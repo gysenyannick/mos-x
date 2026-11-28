@@ -19,8 +19,11 @@ const diensten: MegaItem[] = [
 
 const links = [
   { label: "Realisaties", href: "/realisaties" },
-  { label: "Over ons",    href: "/over-ons" },
-  { label: "Contact",     href: "/contact" },
+];
+
+const overOns = [
+  { label: "Over ons", sub: "Wie is MOS-X", href: "/over-ons" },
+  { label: "Contact", sub: "Bel, mail of stuur een bericht", href: "/contact" },
 ];
 
 const mobieleDiensten = [
@@ -49,6 +52,8 @@ const linkStijl: React.CSSProperties = {
 export default function SiteNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dienstenOpen, setDienstenOpen] = useState(false);
+  const [overOpen, setOverOpen] = useState(false);
+  const overTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Klein uitstel bij het sluiten, zodat het menu niet wegspringt als je met de muis naar beneden gaat.
   const sluitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openMenu = () => {
@@ -135,6 +140,7 @@ export default function SiteNav() {
         .nav-dienst:active { background: #EEF6E6; }
         .nav-dienst:focus-visible { outline: 2px solid #1A1A1A; outline-offset: -2px; }
         .nav-kop { top: 16px; }
+        .nav-over-menu { width: 250px; }
         /* Megamenu (diensten) */
         .nav-mega-wrap { position: static; }
         .nav-mega { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; animation: nav-mega-in .22s ease; }
@@ -229,6 +235,31 @@ export default function SiteNav() {
                 {l.label}
               </Link>
             ))}
+            <div className="nav-diensten"
+              onMouseEnter={() => { if (overTimer.current) clearTimeout(overTimer.current); setOverOpen(true); }}
+              onMouseLeave={() => { if (overTimer.current) clearTimeout(overTimer.current); overTimer.current = setTimeout(() => setOverOpen(false), 220); }}>
+              <button
+                type="button"
+                className="nav-diensten-knop"
+                aria-expanded={overOpen}
+                aria-haspopup="true"
+                onClick={() => setOverOpen(o => !o)}
+                style={{ ...linkStijl, color: overOpen ? "#9BCB6C" : "#1A1A1A" }}
+              >
+                Over ons
+                <ChevronDown size={15} strokeWidth={2.5} style={{ transition: "transform 200ms ease", transform: overOpen ? "rotate(180deg)" : "none" }} />
+              </button>
+              {overOpen && (
+                <div className="nav-diensten-menu nav-over-menu">
+                  {overOns.map(d => (
+                    <Link key={d.href} href={d.href} className="nav-dienst" onClick={() => setOverOpen(false)}>
+                      {d.label}
+                      <small>{d.sub}</small>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Desktop socials — gecentreerd via margin: auto */}
