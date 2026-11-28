@@ -49,6 +49,7 @@ const stappen = [
 const daktypes = [
   { naam: "Betonpannen", img: "/images/Betonpannen.jpg" },
   { naam: "Keramische pannen", img: "/images/Keramische pannen.jpg" },
+  { naam: "Tegelpannen", img: "/images/Tegelpannen.jpg" },
   { naam: "Kunstleien", img: "/images/Kunstleien.png" },
   { naam: "Natuurleien", img: "/images/Leien dak.jpeg" },
   { naam: "Metalen daken", img: "/images/Metalen daken.jpg" },
@@ -96,7 +97,7 @@ const REINIG_CSS = `
   .dr-acc a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
   .dr-kop { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
   .dr-kop .do-p { max-width: 460px; }
-  .dr-types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .dr-types { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
   .dr-type { overflow: hidden; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: border-color .2s ease, transform .2s ease; }
   .dr-type:hover { border-color: #CFE5B8; transform: translateY(-3px); }
   .dr-type img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
