@@ -1,91 +1,95 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/page-layout";
-import RegioPage from "@/components/regio-page";
+import Link from "next/link";
+import JsonLd from "@/components/json-ld";
+import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
+import { GEMEENTES } from "@/lib/gemeentes";
+import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
+
+const BESCHRIJVING =
+  "Dakreiniging, MOS-PLUS en MOS-MAX-dakcoating in heel de provincie Antwerpen, vanuit Grobbendonk. Van de Kempen tot rond Antwerpen. Gratis plaatsbezoek en een vaste prijs vooraf.";
 
 export const metadata: Metadata = {
-  title: "Dakontmossing en dakcoating in Antwerpen",
+  title: "Dakreiniging en dakcoating in de provincie Antwerpen",
+  description: BESCHRIJVING,
   alternates: { canonical: "/regio/antwerpen" },
-  description: "MOS-X verzorgt professionele dakontmossing en dakcoating in heel de provincie Antwerpen. Actief in Antwerpen, Mechelen, Lier en 27 andere gemeenten. Duidelijke prijs vooraf en schriftelijke garantie.",
+  openGraph: { title: "Dakreiniging en dakcoating in de provincie Antwerpen | MOS-X", description: BESCHRIJVING, url: "/regio/antwerpen", images: [{ url: "/images/Na%20bevel.jpg" }] },
 };
 
-const municipalities = [
-  { name: "Antwerpen",            zip: "2000" },
-  { name: "Mechelen",             zip: "2800" },
-  { name: "Lier",                 zip: "2500" },
-  { name: "Herentals",            zip: "2200" },
-  { name: "Turnhout",             zip: "2300" },
-  { name: "Grobbendonk",          zip: "2280" },
-  { name: "Mol",                  zip: "2400" },
-  { name: "Geel",                 zip: "2440" },
-  { name: "Olen",                 zip: "2250" },
-  { name: "Heist-op-den-Berg",    zip: "2220" },
-  { name: "Duffel",               zip: "2570" },
-  { name: "Boom",                 zip: "2850" },
-  { name: "Rumst",                zip: "2840" },
-  { name: "Zandhoven",            zip: "2240" },
-  { name: "Nijlen",               zip: "2560" },
-  { name: "Berlaar",              zip: "2590" },
-  { name: "Putte",                zip: "2580" },
-  { name: "Sint-Katelijne-Waver", zip: "2860" },
-  { name: "Bornem",               zip: "2880" },
-  { name: "Puurs",                zip: "2870" },
-  { name: "Brecht",               zip: "2960" },
-  { name: "Schilde",              zip: "2970" },
-  { name: "Wuustwezel",           zip: "2990" },
-  { name: "Essen",                zip: "2910" },
-  { name: "Kalmthout",            zip: "2920" },
-  { name: "Brasschaat",           zip: "2930" },
-  { name: "Schoten",              zip: "2900" },
-  { name: "Wommelgem",            zip: "2160" },
-  { name: "Ranst",                zip: "2520" },
-  { name: "Boechout",             zip: "2530" },
+/** Gemeentes die al een eigen pagina hebben. */
+const MET_PAGINA = new Set(["herentals"]);
+
+const faqs = [
+  { q: "Werken jullie in heel de provincie Antwerpen?", a: "Ja. We werken vanuit Grobbendonk, in het midden van de provincie. Het grootste deel van de 69 gemeentes ligt binnen een uur rijden. In de Kempen en rond Herentals, Lier en Zoersel zijn we bijna elke week aan het werk." },
+  { q: "Wat kost een dakreiniging in de provincie Antwerpen?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
+  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk. Ook in het hoogseizoen plannen we het werk zelf binnen maximaal 2 weken in." },
+  { q: "Welke behandeling heeft mijn dak nodig?", a: "Bij elke reiniging hoort een antimosbehandeling. Voor nieuwere daken in goede staat is MOS-PLUS een goede keuze, voor oudere daken die nog stevig zijn MOS-MAX. Bij het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft." },
+  { q: "Zeggen jullie ook nee?", a: "Ja. Heeft je dak veel gebarsten pannen, rot in het onderdak of lekken tot in de isolatie, dan helpt een reiniging of behandeling niet meer. Dan raden we je eerlijk een nieuw dak aan, ook al verliezen we zo de klus." },
 ];
 
-const heroSubtitle =
-  "Professionele dakontmossing en dakcoating in heel Antwerpen. Eerlijk advies, vaste prijzen en garantie op de uitgevoerde werken.";
-
-const intro = [
-  "Antwerpen kent heel uiteenlopende omstandigheden voor daken. In de havenregio zorgen fijnstof, uitlaatgassen en industriële neerslag voor extra vervuiling. In de Kempen zorgen bossen, schaduw en vochtige lucht ervoor dat mos sneller groeit.",
-  "Of je nu in Antwerpen-stad woont, in de Kempen of langs de Schelde, MOS-X voert dakreiniging en dakcoating uit in heel de provincie. De aanpak wordt telkens afgestemd op het type dak, de ligging en de staat van de dakbedekking.",
-  "Eerlijk advies, een vaste prijs vooraf en schriftelijke garantie op de uitgevoerde werken. Soms volstaat een professionele reiniging, soms is een dakcoating de beste oplossing. Je ontvangt altijd een duidelijke offerte vooraf.",
-];
-
-const climateParas = [
-  "In de provincie Antwerpen zorgt de combinatie van maritieme invloeden vanuit de Schelde, industriële neerslag in de havenregio en de vochtige bosrijke gemeenten in de Kempen voor ideale omstandigheden voor mosgroei.",
-  "Dakpannen blijven hier langer vochtig dan in drogere regio's. In de Kempen, van Schilde tot Wuustwezel en Essen, liggen daken vrijwel permanent in de schaduw van hoge bomen. Die schaduw vertraagt de droogtijd na regen en versnelt mosgroei.",
-  "In havengebieden als Boom en Rumst tast luchtvervuiling de beschermlaag van dakpannen extra snel aan. Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is.",
-];
-
-const services = [
-  { title: "Dakreiniging",    desc: "professionele verwijdering van mos, algen en vervuiling", href: "/diensten/dakontmossing" },
-  { title: "Dakcoating",      desc: "beschermende coating met 10 jaar garantie op de hechting", href: "/diensten/dakcoating" },
-  { title: "Onderhoudsplan",   desc: "preventief onderhoud na een reiniging", href: "/diensten/onderhoudsplan" },
-];
+const inhoud: RegioInhoud = {
+  naam: "de provincie Antwerpen",
+  kruimel: [{ naam: "Regio's" }, { naam: "Antwerpen" }],
+  oog: "Dakwerken in heel de provincie Antwerpen",
+  titel: <>Dakreiniging in de provincie Antwerpen: <em>geen nieuw dak, wel een dak als nieuw.</em></>,
+  intro: "Je dak laten reinigen en behandelen gaat over pannen redden die nog jaren mee kunnen. Een nieuw dak kost al snel een veelvoud van een behandeling. Met een reiniging en een MOS-PLUS- of MOS-MAX-behandeling ziet je dak er weer als nieuw uit, voor een fractie van die prijs.",
+  vinkjes: [
+    "Vanuit Grobbendonk snel in Herentals, Lier, Zoersel en de rest van de Kempen",
+    "We zeggen eerlijk wanneer je dak toch vervangen moet worden",
+    "Vrijstaande woningen, rijwoningen en appartementen in heel de provincie",
+  ],
+  voor: "/images/Before bevel.jpg",
+  na: "/images/Na bevel.jpg",
+  kortVraag: "Wat is een dakreiniging met behandeling, en wat kost het in de provincie Antwerpen?",
+  kortAntwoord: "Bij een dakreiniging met behandeling wordt je dak gereinigd, hersteld waar nodig en beschermd, in plaats van vervangen. De prijs hangt af van je dak. Je krijgt een vaste prijs na een gratis plaatsbezoek, en dat is maar een fractie van wat een nieuw dak kost.",
+  locatieZin: "We werken in heel de provincie Antwerpen, van Brecht en Essen tot Mechelen en Mol. Het plaatsbezoek is gratis.",
+  focusProvincie: "antwerpen",
+  lokaalOog: "Lokaal in heel de provincie",
+  lokaalTitel: <>Dakreiniging in de provincie Antwerpen: <span>van de Kempen tot de rand van de stad.</span></>,
+  lokaalIntro: "De provincie Antwerpen heeft niet één soort dak, maar verschillende. We stemmen het werk af op waar je woont, welk dak je hebt en hoe zwaar het het te verduren heeft gehad.",
+  secties: [
+    { titel: "Daarom groeit mos hier sneller dan je denkt", tekst: (<>
+      <p>Het klimaat is hier niet extreem, maar op lange termijn wel genadeloos. In de Kempen liggen veel woningen tussen bossen en hoge bomen, en langs de Kleine Nete, de Grote Nete en het Albertkanaal blijft vochtige lucht in het najaar lang hangen. Daken op het noorden drogen dan nauwelijks op voor de volgende regenbui.</p>
+      <p>Het mos breekt je dak niet zelf af, maar het houdt wel water vast. Als dat water in de winter bevriest en weer ontdooit, scheurt de vorst stilaan het oppervlak van je pannen en leien open. Daarom raden we aan om er op tijd bij te zijn. Lees meer op onze pagina over <Link href="/diensten/dakontmossing">dakreiniging</Link>.</p>
+    </>) },
+    { titel: "Zo werken we vanuit Grobbendonk", tekst: (<>
+      <p>We wonen in Grobbendonk. Daardoor zijn we snel in Herentals, Zandhoven, Vorselaar, Nijlen en Zoersel, en rijden we ook geregeld naar Lier, Schilde, Brecht en Geel. Elke klus start hetzelfde: met een <Link href="/#dakcontrole">dakcontrole</Link>, waarbij we de staat van je pannen, de nokken, de goten en de doorvoeren bekijken, en beoordelen of een behandeling echt de juiste keuze is voor jouw dak.</p>
+      <p>Is het antwoord ja, dan starten we met een zachte <Link href="/diensten/dakontmossing">dakreiniging</Link> die mos, algen en korstmos verwijdert zonder het oppervlak te beschadigen. Daarna kiezen we de behandeling volgens de staat van je dak: <Link href="/diensten/dakcoating">MOS-MAX</Link> voor daken die een stevige, duurzame beschermlaag nodig hebben, en <Link href="/diensten/hydrofuge">MOS-PLUS</Link> voor nieuwere daken die vooral bescherming nodig hebben en hun kleur moeten behouden.</p>
+    </>) },
+    { titel: "Woningen en appartementen vragen een andere aanpak", tekst: (<>
+      <p>In en rond Antwerpen, Mechelen en Lier staan veel appartementsgebouwen met een syndicus of VME. Daar verloopt de beslissing anders dan bij een vrijstaande woning: het bestuur heeft cijfers nodig voor de algemene vergadering, een planning die niemand weken hindert, en een eerlijk antwoord op wat er gebeurt als ze nog twee jaar wachten. Daarvoor hebben we een aparte aanpak <Link href="/zakelijk">voor bedrijven, syndici en VME&apos;s</Link>. Voor een vrijstaande woning is het meestal eenvoudiger: je krijgt een prijs, een datum en een afgewerkte klus.</p>
+      <p>En het belangrijkste: soms zeggen we nee. Heeft je dak veel gebarsten pannen, rot in het onderdak of lekken tot in de isolatie, dan helpt reinigen en behandelen niet meer. Dan raden we je aan een offerte voor een nieuw dak te vragen, ook al verliezen we zo de klus. We zeggen liever vroeg nee dan je te laten betalen voor iets dat je probleem niet oplost.</p>
+    </>) },
+    { titel: "De gemeentes waar we naartoe rijden", tekst: (<>
+      <p>We wonen in Grobbendonk, in het midden van de provincie. Het grootste deel van de provincie ligt daardoor binnen een uur rijden. In Herentals, Zandhoven, Vorselaar, Nijlen, Herenthout en Zoersel zijn we bijna wekelijks. Naar Brecht, Brasschaat, Lier, Mechelen en Mol rijden we wanneer we er meerdere daken in dezelfde ronde hebben.</p>
+      <p>Vorstschade is de meest voorkomende reden waarom dakpannen hier vervangen moeten worden. Toch maakt iemand die echt op je dak staat de veiligste inschatting. Daarom is het plaatsbezoek altijd gratis.</p>
+    </>) },
+  ],
+  faqs,
+  gemeentesTitel: "Alle 69 gemeentes in de provincie Antwerpen",
+  gemeentes: GEMEENTES.filter((g) => g.provincie === "antwerpen")
+    .sort((a, b) => a.km - b.km)
+    .map((g) => ({ naam: g.naam, km: g.km, href: MET_PAGINA.has(g.slug) ? `/regio/antwerpen/${g.slug}` : undefined })),
+};
 
 export default function AntwerpenPage() {
   return (
-    <PageLayout>
-      <RegioPage
-        province="Antwerpen"
-        municipalities={municipalities}
-        intro={intro}
-        climateParas={climateParas}
-        heroSubtitle={heroSubtitle}
-        heroLight
-        useServiceCards
-        ctaContact
-        trustindexSrc="https://cdn.trustindex.io/loader.js?0646a7275bcf131a35763e363e2"
-        mainTitle="Professionele dakreiniging en dakcoating in Antwerpen"
-        municipalityTitle="Actief in heel de provincie Antwerpen"
-        municipalitySubtitle="Ontdek of jouw gemeente in ons werkgebied ligt."
-        services={services}
-        ctaHeadline={<>Benieuwd wat <span style={{ color: "#9BCB6C" }}>jouw dak</span> nodig heeft?</>}
-        ctaSubline="Bereken vrijblijvend je richtprijs. Zo weet je meteen waar je ongeveer rekening mee kunt houden."
-        ctaButton="Bereken je richtprijs"
-        sidebarTitle="Bereken je richtprijs"
-        sidebarSubtitle="Ontvang een persoonlijke richtprijs op maat van jouw dak."
-        sidebarButton="Bereken je richtprijs"
-      />
-    </PageLayout>
+    <>
+      <JsonLd data={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Dakreiniging en dakcoating in de provincie Antwerpen",
+          serviceType: "Dakreiniging, hydrofuge en dakcoating",
+          description: BESCHRIJVING,
+          url: `${SITE}/regio/antwerpen`,
+          provider: { "@id": `${SITE}/#bedrijf` },
+          areaServed: [{ "@type": "AdministrativeArea", name: "Provincie Antwerpen" },
+            ...GEMEENTES.filter((g) => g.provincie === "antwerpen").map((g) => ({ "@type": "City", name: g.naam }))],
+        },
+        faqSchema(faqs),
+        kruimelSchema([["Regio's", "/regio/antwerpen"], ["Antwerpen", "/regio/antwerpen"]]),
+      ]} />
+      <RegioPagina r={inhoud} />
+    </>
   );
 }

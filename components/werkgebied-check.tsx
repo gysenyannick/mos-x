@@ -48,7 +48,8 @@ type Antwoord =
   | { soort: "onbekend" };
 
 /** "Komen we tot bij jou?": postcodecheck met een zoombare kaart van alle Belgische gemeentes. */
-export default function WerkgebiedCheck() {
+/** Optioneel: start ingezoomd op één gemeente (index in de kaartdata) of op een provincie. */
+export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel }: { focusGemeente?: number; focusProvincie?: string; titel?: React.ReactNode } = {}) {
   const [kaart, setKaart] = useState<Kaart | null>(null);
   const [postcode, setPostcode] = useState("");
   const [antwoord, setAntwoord] = useState<Antwoord | null>(null);
@@ -65,9 +66,26 @@ export default function WerkgebiedCheck() {
     let weg = false;
     fetch("/data/belgie-gemeentes.json")
       .then((r) => r.json())
-      .then((d: Kaart) => { if (!weg) { setKaart(d); setView({ x: 0, y: 0, w: d.w, h: d.h }); } })
+      .then((d: Kaart) => {
+        if (weg) return;
+        setKaart(d);
+        let v: View = { x: 0, y: 0, w: d.w, h: d.h };
+        const punten = focusGemeente !== undefined && d.g[focusGemeente]
+          ? [d.g[focusGemeente].c]
+          : focusProvincie ? d.g.filter((g) => g.p === focusProvincie).map((g) => g.c) : [];
+        if (punten.length) {
+          const xs = punten.map((c) => c[0]); const ys = punten.map((c) => c[1]);
+          const cx = (Math.min(...xs) + Math.max(...xs)) / 2; const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+          const w = Math.min(d.w, Math.max(focusGemeente !== undefined ? 300 : 420, (Math.max(...xs) - Math.min(...xs)) * 1.5));
+          const h = w * (d.h / d.w);
+          v = { x: Math.min(d.w - w, Math.max(0, cx - w / 2)), y: Math.min(d.h - h, Math.max(0, cy - h / 2)), w, h };
+        }
+        setView(v);
+        if (focusGemeente !== undefined) setGevonden(focusGemeente);
+      })
       .catch(() => {});
     return () => { weg = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Werkelijke breedte van de kaart op het scherm: tekst krijgt overal dezelfde grootte in pixels.
@@ -275,7 +293,7 @@ export default function WerkgebiedCheck() {
       <div className="wg-wrap">
         <div>
           <p className="wg-oog">Werkgebied</p>
-          <h2 id="wg-titel" className="wg-titel">Komen we <span>tot bij jou?</span></h2>
+          <h2 id="wg-titel" className="wg-titel">{titel ?? <>Komen we <span>tot bij jou?</span></>}</h2>
           <p className="wg-tekst"><span>We werken in <b>Antwerpen</b>, <b>Limburg</b> en <b>Vlaams&#8209;Brabant</b>.</span> <span>Vul je postcode in en je ziet meteen je gemeente.</span></p>
           <form className="wg-pc" onSubmit={check}>
             <label htmlFor="wg-postcode">Vul je postcode in</label>
