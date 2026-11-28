@@ -26,10 +26,6 @@ const uitleg: { q: string; a: React.ReactNode }[] = [
     <p>Een dakreiniging verwijdert mos, algen en vuil, maar bouwt het beschermende oppervlak dat over vele jaren al is weggesleten niet opnieuw op. Daarom komt de vervuiling meestal na relatief korte tijd terug als het dak niet opnieuw behandeld wordt.</p>
     <p>Betonpannen enkel reinigen is een veelgemaakte fout en verkort de levensduur van de pannen. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. <Link href="/diensten/dakcoating">MOS-MAX</Link> geeft op lange termijn de meeste waarde en laat je dak tot 15 jaar langer meegaan, terwijl <Link href="/diensten/hydrofuge">MOS-PLUS</Link> een goedkopere keuze is voor nieuwere daken waarvan de fabriekslaag nog intact is.</p>
   </>) },
-  { q: "Welke nabehandeling past bij jouw dak?", a: (<>
-    <p>Dat hangt af van het type dak en de staat ervan. Betonpannen krijgen <Link href="/diensten/hydrofuge">MOS-PLUS</Link> als het dak nog in goede staat is, of <Link href="/diensten/dakcoating">MOS-MAX</Link> als het al wat ouder is. Kunstleien krijgen meestal een MOS-MAX-coating.</p>
-    <p>Gewone keramische pannen krijgen MOS-PLUS: ze nemen het middel goed op en houden hun originele kleur. Geglazuurde pannen nemen niets op, daar volstaat een antimosbehandeling. Bij het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft, en niet wat het duurste is.</p>
-  </>) },
   { q: "Werken jullie met hoge druk, en is dat niet slecht voor je dak?", a: (<>
     <p>We stemmen de reiniging altijd af op het materiaal, de leeftijd en de staat van het dak. Betonpannen reinigen we nooit met hoge druk zonder het dak achteraf te behandelen, want de druk neemt het beschermende oppervlak weg en onbehandelde pannen raken beschadigd.</p>
     <p>Keramische pannen en metalen daken kunnen wel gereinigd worden, maar met de juiste druk, de juiste spuitkop en de juiste techniek voor dat specifieke dak. Metaal en dakpannen vragen ook verschillende middelen. Zit er een dikke laag mos op je dak, dan verwijderen we het mos eerst mechanisch.</p>
@@ -79,6 +75,20 @@ const faqs: { q: string; a: string; cta?: boolean }[] = [
 ];
 
 const REINIG_CSS = `
+  .dr-advies { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; margin-bottom: 72px; }
+  .dr-advies .do-p { margin-top: 16px; }
+  .dr-advies .do-h2 { font-size: clamp(1.7rem, 2.5vw, 2.25rem); }
+  .dr-advies .do-h2 span { display: block; }
+  .dr-advies .do-p a { color: #1A1A1A; font-weight: 500; text-decoration: none; background: linear-gradient(#9BCB6C, #9BCB6C) 0 100% / 100% 2px no-repeat; transition: color .15s ease; }
+  .dr-advies .do-p a:hover { color: #7AB54E; }
+  .dr-advies .do-p a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
+  .dr-types-oog { margin-bottom: 18px; }
+  @media (max-width: 960px) { .dr-advies { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-bottom: 56px; } }
+  .dr-vinken { margin: 0; padding: 0; list-style: none; display: grid; gap: 26px; }
+  .dr-vinken li { display: flex; gap: 12px; font: 400 15.5px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; }
+  .dr-vinken svg { flex: none; width: 22px; height: 22px; margin-top: 2px; padding: 4px; border-radius: 50%; background: #9BCB6C; color: #FFFFFF; }
+  .dr-vinken b { font-weight: 700; color: #1A1A1A; margin-right: 4px; font-family: var(--font-montserrat), system-ui, sans-serif; }
+  main .dr-vinken li, main .dr-vinken span { text-wrap: pretty; }
   .dr-acc a { color: #1A1A1A; font-weight: 500; text-decoration: none; background: linear-gradient(#9BCB6C, #9BCB6C) 0 100% / 100% 2px no-repeat; transition: color .15s ease; }
   .dr-acc a:hover { color: #7AB54E; }
   .dr-acc a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
@@ -283,13 +293,20 @@ export default function DakontmossingPage() {
       {/* Daktypes */}
       <section className="do-sectie do-wit">
         <div className="do-wrap">
-          <div className="dr-kop">
+          <div className="dr-advies">
             <div>
-              <p className="do-oog">Welke daken reinigen we?</p>
-              <h2 className="do-h2">Elk dak vraagt <span>zijn eigen aanpak.</span></h2>
+              <p className="do-oog">Het juiste advies voor het juiste dak</p>
+              <h2 className="do-h2">Wanneer is dakreiniging <span>een goede keuze?</span></h2>
+              <p className="do-p">Dat hangt af van het type dak dat je hebt, daarom starten we altijd met een inspectie. We beoordelen het materiaal, de leeftijd en de staat van je dak, en raden de oplossing aan die het best bij jou past. Niet per se de duurste.</p>
+              <p className="do-p">Moet je dak daarna nog behandeld worden, lees dan meer over <Link href="/diensten/hydrofuge">MOS-PLUS</Link> en <Link href="/diensten/dakcoating">MOS-MAX</Link>. Wil je weten wat het werk kost voor je beslist, <Link href="/#calculator">bereken dan je richtprijs</Link>, en een <Link href="/#dakcontrole">gratis dakcontrole</Link> geeft je het antwoord voor jouw dak.</p>
             </div>
-            <p className="do-p">We stemmen de reiniging af op het materiaal, de leeftijd en de staat van je dak. Zo blijven je pannen of leien heel.</p>
+            <ul className="dr-vinken">
+              <li><Check size={14} strokeWidth={3.2} /><span><b>Keramische pannen</b> Op gebakken pannen volstaat een grondige reiniging vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat normaal goed tegen een reiniging kan, en veel daken met keramische pannen hebben niet meer nodig dan regelmatig onderhoud om mooi en functioneel te blijven.</span></li>
+              <li><Check size={14} strokeWidth={3.2} /><span><b>Betonpannen</b> Hier ligt het anders. Het beschermende oppervlak slijt over de jaren geleidelijk weg, en een reiniging alleen geeft geen nieuwe bescherming. Integendeel, ze verkort de levensduur. Daarom reinigen we betonpannen nooit zonder het dak achteraf te behandelen.</span></li>
+              <li><Check size={14} strokeWidth={3.2} /><span><b>Metalen daken</b> Stalen en plaatmetalen daken kunnen normaal veel beter tegen een reiniging dan betonpannen. Hier is een grondige wasbeurt op zich al goed onderhoud, en ze wordt vaak gebruikt als voorbehandeling voor het schilderen.</span></li>
+            </ul>
           </div>
+          <p className="do-oog dr-types-oog">Welke daken reinigen we?</p>
           <div className="dr-types">
             {daktypes.map((t) => (
               <div key={t.naam} className="dr-type">
