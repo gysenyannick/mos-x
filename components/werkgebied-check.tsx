@@ -49,7 +49,7 @@ type Antwoord =
 
 /** "Komen we tot bij jou?": postcodecheck met een zoombare kaart van alle Belgische gemeentes. */
 /** Optioneel: start ingezoomd op één gemeente (index in de kaartdata) of op een provincie. */
-export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel }: { focusGemeente?: number; focusProvincie?: string; titel?: React.ReactNode } = {}) {
+export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, tekst, telling }: { focusGemeente?: number; focusProvincie?: string; titel?: React.ReactNode; tekst?: React.ReactNode; telling?: { naam: string; aantal: number }[] } = {}) {
   const [kaart, setKaart] = useState<Kaart | null>(null);
   const [postcode, setPostcode] = useState("");
   const [antwoord, setAntwoord] = useState<Antwoord | null>(null);
@@ -236,6 +236,19 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel }
         .wg-uitslag a:hover { color: #B9DE95; text-decoration: underline; }
         @keyframes wg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
+        .wg-met-paneel { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 0; padding: 0 !important; overflow: hidden; }
+        .wg-met-paneel .wg-links { padding: 14px; }
+        .wg-paneel { padding: 22px 18px; border-left: 1px solid #E5E7EB; display: flex; flex-direction: column; justify-content: flex-end; }
+        .wg-paneel-oog { margin: 0 0 auto; font: 700 11px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8E8E89; }
+        .wg-paneel-tot { display: block; margin: 24px 0 10px; font: 800 15px/1.3 var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; }
+        .wg-paneel ul { margin: 0; padding: 0; list-style: none; }
+        .wg-paneel li { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid #E5E7EB; font: 400 14px var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
+        .wg-paneel li b { font-family: var(--font-montserrat), system-ui, sans-serif; }
+        .wg-paneel-leg { display: grid; gap: 8px; margin-top: 18px; }
+        .wg-paneel-leg span { display: flex; align-items: center; gap: 8px; font: 400 12.5px var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .wg-paneel-leg i { flex: none; width: 13px; height: 13px; border-radius: 4px; }
+        .wg-met-paneel .wg-legende { display: none; }
+        @media (max-width: 620px) { .wg-met-paneel { grid-template-columns: minmax(0, 1fr); } .wg-paneel { border-left: 0; border-top: 1px solid #E5E7EB; } .wg-met-paneel .wg-links { padding: 8px; } }
         .wg-kaart { position: relative; padding: 14px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E5E7EB;
           box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -48px rgba(30,51,36,0.35); }
         .wg-venster { position: relative; overflow: hidden; border-radius: 14px;
@@ -294,7 +307,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel }
         <div>
           <p className="wg-oog">Werkgebied</p>
           <h2 id="wg-titel" className="wg-titel">{titel ?? <>Komen we <span>tot bij jou?</span></>}</h2>
-          <p className="wg-tekst"><span>We werken in <b>Antwerpen</b>, <b>Limburg</b> en <b>Vlaams&#8209;Brabant</b>.</span> <span>Vul je postcode in en je ziet meteen je gemeente.</span></p>
+          {tekst ? <p className="wg-tekst">{tekst}</p> : <p className="wg-tekst"><span>We werken in <b>Antwerpen</b>, <b>Limburg</b> en <b>Vlaams&#8209;Brabant</b>.</span> <span>Vul je postcode in en je ziet meteen je gemeente.</span></p>}
           <form className="wg-pc" onSubmit={check}>
             <label htmlFor="wg-postcode">Vul je postcode in</label>
             <div className="wg-pc-rij">
@@ -323,7 +336,8 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel }
           </form>
         </div>
 
-        <div className="wg-kaart">
+        <div className={telling ? "wg-kaart wg-met-paneel" : "wg-kaart"}>
+          <div className="wg-links">
           <div className="wg-venster">
             {kaart && view ? (
               <svg ref={svgRef} className={`wg-svg${ingezoomd ? " zoom" : ""}${sleept ? " sleept" : ""}`} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="img"
@@ -411,6 +425,20 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel }
               <span><i style={{ background: "#E2E4DF" }} />Bel ons eerst</span>
             </div>
           </div>
+          </div>
+          {telling && (
+            <aside className="wg-paneel">
+              <p className="wg-paneel-oog">België</p>
+              <b className="wg-paneel-tot">{telling.reduce((a, t) => a + t.aantal, 0)} gemeentes in {telling.length} provincies</b>
+              <ul>
+                {telling.map((t) => <li key={t.naam}><span>{t.naam}</span><b>{t.aantal}</b></li>)}
+              </ul>
+              <div className="wg-paneel-leg">
+                <span><i style={{ background: "#9BCB6C" }} />Vast werkgebied</span>
+                <span><i style={{ background: "#E2E4DF" }} />Daarbuiten: bel ons eerst</span>
+              </div>
+            </aside>
+          )}
         </div>
       </div>
     </section>

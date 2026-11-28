@@ -28,6 +28,8 @@ export type RegioInhoud = {
   locatieZin: string;
   focusGemeente?: number;
   focusProvincie?: string;
+  kaartTekst: React.ReactNode;
+  telling: { naam: string; aantal: number }[];
   lokaalOog: string;
   lokaalTitel: React.ReactNode;
   lokaalIntro: string;
@@ -39,11 +41,11 @@ export type RegioInhoud = {
 
 const REGIO_CSS = `
   .rg-hero { padding: 150px 24px 88px; background: radial-gradient(700px 420px at 85% 30%, rgba(155,203,108,0.10), transparent 70%), #FFFFFF; }
-  .rg-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 64px; align-items: center; }
+  .rg-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
   .rg-hero .do-kruimel, .rg-hero .do-kruimel a { color: #545454; }
   .rg-hero .do-kruimel a:hover { color: #7AB54E; }
   .rg-oog { margin: 18px 0 14px; font: 700 12.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #9BCB6C; }
-  .rg-h1 { margin: 0; font: 800 clamp(2rem, 3.6vw, 3.1rem)/1.08 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; }
+  .rg-h1 { margin: 0; font: 800 clamp(1.9rem, 3.2vw, 2.75rem)/1.1 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; }
   .rg-h1 em { font-style: normal; color: #9BCB6C; }
   .rg-intro { margin: 20px 0 0; max-width: 560px; font: 400 17px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
   .rg-vink { list-style: none; margin: 24px 0 30px; padding: 0; display: grid; gap: 12px; }
@@ -180,9 +182,9 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
           </div>
           <div>
             <div className="rg-slider">
-              <BeforeAfterSlider beforeSrc={r.voor} afterSrc={r.na} borderRadius="0" aspectRatio="4/3" />
+              <BeforeAfterSlider beforeSrc={r.voor} afterSrc={r.na} borderRadius="0" aspectRatio="5/4" />
             </div>
-            <p className="rg-slider-tip"><b>← Sleep →</b>Sleep over de foto om het dak voor en na te zien</p>
+            <p className="rg-slider-tip"><b>← Sleep →</b>Sleep over de foto en zie het dak voor en na</p>
           </div>
         </div>
       </section>
@@ -198,7 +200,7 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
               <p className="rg-kort-loc"><MapPin size={17} />{r.locatieZin}</p>
             </div>
             <div className="rg-vakken">
-              <div className="rg-vak"><small>Prijs</small><b>Vaste prijs</b><span>na een gratis plaatsbezoek</span></div>
+              <div className="rg-vak"><small>Planning</small><b>Max. 2 weken</b><span>ook in het hoogseizoen</span></div>
               <div className="rg-vak"><small>Plaatsbezoek</small><b>Gratis</b><span>vrijblijvend, ook in {r.naam}</span></div>
               <div className="rg-vak"><small>Langere levensduur</small><b>Tot 15 jaar</b><span>met een MOS-MAX-dakcoating</span></div>
               <div className="rg-vak"><small>Garantie</small><b>10 jaar</b><span>op MOS-MAX, 5 jaar op MOS-PLUS</span></div>
@@ -213,7 +215,34 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
       </section>
 
       {/* Werkgebied */}
-      <WerkgebiedCheck focusGemeente={r.focusGemeente} focusProvincie={r.focusProvincie} />
+      <WerkgebiedCheck focusGemeente={r.focusGemeente} focusProvincie={r.focusProvincie} tekst={r.kaartTekst} telling={r.telling} />
+
+      {/* Donkere oproep */}
+      <section className="rg-afs">
+        <div>
+          <h2>Zullen we naar je dak <span>in {r.naam}</span> kijken?</h2>
+          <p>Laat je naam en nummer achter, dan bellen we je om een gratis dakinspectie te plannen.</p>
+          {afsStatus === "ok" ? (
+            <p className="rg-afs-ok" role="status">Bedankt! We bellen je snel.</p>
+          ) : (
+            <form onSubmit={(e) => verstuur(e, r.naam, setAfsStatus)}>
+              <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
+              <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
+              <button type="submit" className="do-knop do-knop-g" disabled={afsStatus === "sending"}>
+                {afsStatus === "sending" ? <Loader2 size={17} className="zk-spin" /> : <Phone size={17} />}Bel mij
+              </button>
+            </form>
+          )}
+          {afsStatus === "error" && <p className="rg-afs-noot" role="alert">Er ging iets mis. Bel ons gerust even.</p>}
+          <div className="rg-keur">
+            <div><i>VCA</i><span><b>VCA-gecertificeerd</b><small>Veilig werken op hoogte</small></span></div>
+            <div><i>5,0</i><span><b>5,0 op Google</b><small>Beoordeeld door klanten</small></span></div>
+            <div><i>tv</i><span><b>Bekend van VTM</b><small>Lifestyle &amp; Wonen</small></span></div>
+          </div>
+          <p className="rg-afs-noot">We bellen je om een gratis inspectie te plannen. Vrijblijvend. Door te versturen ga je akkoord met de <Link href="/privacyverklaring" style={{ color: "#9BCB6C" }}>privacyverklaring</Link>.</p>
+        </div>
+      </section>
+
 
       {/* Lokale uitleg + inspectiekaart */}
       <section className="do-sectie do-wit rg-lokaal">
@@ -330,32 +359,6 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
               <img className="dc-eind-foto" src="/images/IMG_4584 Vooraanzicht dakcoating.JPEG" alt="Woning met een vers behandeld dak" loading="lazy" decoding="async" />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Donkere afsluiter */}
-      <section className="rg-afs">
-        <div>
-          <h2>Zullen we naar je dak <span>in {r.naam}</span> kijken?</h2>
-          <p>Laat je naam en nummer achter, dan bellen we je om een gratis dakinspectie te plannen.</p>
-          {afsStatus === "ok" ? (
-            <p className="rg-afs-ok" role="status">Bedankt! We bellen je snel.</p>
-          ) : (
-            <form onSubmit={(e) => verstuur(e, r.naam, setAfsStatus)}>
-              <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
-              <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
-              <button type="submit" className="do-knop do-knop-g" disabled={afsStatus === "sending"}>
-                {afsStatus === "sending" ? <Loader2 size={17} className="zk-spin" /> : <Phone size={17} />}Bel mij
-              </button>
-            </form>
-          )}
-          {afsStatus === "error" && <p className="rg-afs-noot" role="alert">Er ging iets mis. Bel ons gerust even.</p>}
-          <div className="rg-keur">
-            <div><i>VCA</i><span><b>VCA-gecertificeerd</b><small>Veilig werken op hoogte</small></span></div>
-            <div><i>5,0</i><span><b>5,0 op Google</b><small>Beoordeeld door klanten</small></span></div>
-            <div><i>tv</i><span><b>Bekend van VTM</b><small>Lifestyle &amp; Wonen</small></span></div>
-          </div>
-          <p className="rg-afs-noot">We bellen je om een gratis inspectie te plannen. Vrijblijvend. Door te versturen ga je akkoord met de <Link href="/privacyverklaring" style={{ color: "#9BCB6C" }}>privacyverklaring</Link>.</p>
         </div>
       </section>
 
