@@ -22,17 +22,17 @@ const voordelen = [
 ];
 
 const uitleg: { q: string; a: React.ReactNode }[] = [
-  { q: "Waarom een nabehandeling na de reiniging?", a: (<>
-    <p>Een dakreiniging haalt mos, algen en vuil weg, maar bouwt de beschermlaag die over de jaren versleten is niet opnieuw op. Na het reinigen staan de poriën van je pannen zelfs verder open, waardoor ze meer water opnemen.</p>
-    <p>Zonder nabehandeling komt het mos dus sneller terug, en verkort je de levensduur van je dak. Daarom stemmen we na elke reiniging de nabehandeling af op jouw dak.</p>
+  { q: "Waarom is enkel reinigen niet genoeg?", a: (<>
+    <p>Een dakreiniging verwijdert mos, algen en vuil, maar bouwt het beschermende oppervlak dat over vele jaren al is weggesleten niet opnieuw op. Daarom komt de vervuiling meestal na relatief korte tijd terug als het dak niet opnieuw behandeld wordt.</p>
+    <p>Betonpannen enkel reinigen is een veelgemaakte fout en verkort de levensduur van de pannen. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. <Link href="/diensten/dakcoating">MOS-MAX</Link> geeft op lange termijn de meeste waarde en laat je dak tot 15 jaar langer meegaan, terwijl <Link href="/diensten/hydrofuge">MOS-PLUS</Link> een goedkopere keuze is voor nieuwere daken waarvan de fabriekslaag nog intact is.</p>
   </>) },
   { q: "Welke nabehandeling past bij jouw dak?", a: (<>
     <p>Dat hangt af van het type dak en de staat ervan. Betonpannen krijgen <Link href="/diensten/hydrofuge">MOS-PLUS</Link> als het dak nog in goede staat is, of <Link href="/diensten/dakcoating">MOS-MAX</Link> als het al wat ouder is. Kunstleien krijgen meestal een MOS-MAX-coating.</p>
     <p>Gewone keramische pannen krijgen MOS-PLUS: ze nemen het middel goed op en houden hun originele kleur. Geglazuurde pannen nemen niets op, daar volstaat een antimosbehandeling. Bij het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft, en niet wat het duurste is.</p>
   </>) },
   { q: "Werken jullie met hoge druk, en is dat niet slecht voor je dak?", a: (<>
-    <p>Nee, niet zomaar. Met te hoge druk spuit je de toplaag van je pannen weg en duw je water onder het dak. We stemmen de druk, de spuitkop en de techniek altijd af op het materiaal, de leeftijd en de staat van je dak.</p>
-    <p>Moeilijke hoekjes reinigen we met een vuilfrees, en een dikke laag mos halen we eerst mechanisch los. Agressieve producten zoals bleekwater of chloor gebruiken we nooit.</p>
+    <p>We stemmen de reiniging altijd af op het materiaal, de leeftijd en de staat van het dak. Betonpannen reinigen we nooit met hoge druk zonder het dak achteraf te behandelen, want de druk neemt het beschermende oppervlak weg en onbehandelde pannen raken beschadigd.</p>
+    <p>Keramische pannen en metalen daken kunnen wel gereinigd worden, maar met de juiste druk, de juiste spuitkop en de juiste techniek voor dat specifieke dak. Metaal en dakpannen vragen ook verschillende middelen. Zit er een dikke laag mos op je dak, dan verwijderen we het mos eerst mechanisch.</p>
   </>) },
 ];
 
@@ -207,9 +207,9 @@ export default function DakontmossingPage() {
       <section className="do-sectie do-zacht">
         <div className="do-wrap dc-info">
           <div>
-            <p className="do-oog">Eerlijk advies</p>
-            <h2 className="do-h2">Reinigen alleen is <span>niet genoeg.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Een reiniging maakt je dak proper, de nabehandeling houdt het zo. Daarom kijken we eerst naar je dak, en raden we pas daarna iets aan.</p>
+            <p className="do-oog">Eerlijk antwoord</p>
+            <h2 className="do-h2">Dakreiniging, is dat <span>echt de moeite waard?</span></h2>
+            <p className="do-p" style={{ marginTop: 16 }}>Laten we eerlijk zijn: we reinigen betonpannen nooit zonder het dak daarna te behandelen.</p>
             <div className="dc-acc dr-acc">
               {uitleg.map((f, i) => {
                 const open = openUitleg === i;
