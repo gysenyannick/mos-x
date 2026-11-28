@@ -35,6 +35,8 @@ const uitleg: { q: string; a: React.ReactNode }[] = [
 const advies = [
   { q: "Keramische pannen", a: "Op gebakken pannen volstaat een grondige reiniging vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat normaal goed tegen een reiniging kan, en veel daken met keramische pannen hebben niet meer nodig dan regelmatig onderhoud om mooi en functioneel te blijven." },
   { q: "Betonpannen", a: "Hier ligt het anders. Het beschermende oppervlak slijt over de jaren geleidelijk weg, en een reiniging alleen geeft geen nieuwe bescherming. Integendeel, ze verkort de levensduur. Daarom reinigen we betonpannen nooit zonder het dak achteraf te behandelen." },
+  { q: "Tegelpannen", a: "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen zijn poreus en nemen een hydrofuge goed op. Daarom behandelen we ze na de reiniging met MOS-PLUS: de pannen worden waterafstotend en houden hun originele kleur. Zijn ze al wat ouder of in beton, dan is MOS-MAX de betere keuze." },
+  { q: "Kunstleien en natuurleien", a: "Leien reinigen we altijd voorzichtig, met lage druk, zodat ze niet beschadigen of verschuiven. Daarna voorzien we ze best van MOS-MAX: de coating geeft je leien opnieuw een dichte beschermlaag en een egale kleur. Kunstleien verliezen na zo'n vijftien jaar hun fabriekscoating, en net dan rekt een nieuwe coating hun levensduur. Kunstleien van vóór 1998 kunnen asbest bevatten, die controleren we altijd eerst." },
   { q: "Metalen daken", a: "Stalen en plaatmetalen daken kunnen normaal veel beter tegen een reiniging dan betonpannen. Hier is een grondige wasbeurt op zich al goed onderhoud, en ze wordt vaak gebruikt als voorbehandeling voor het schilderen." },
 ];
 
