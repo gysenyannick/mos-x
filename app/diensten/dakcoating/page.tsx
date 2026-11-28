@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronDown, ChevronRight, Loader2, Phone } from "lucide-react";
+import { AlertTriangle, CalendarCheck, Check, Download, ChevronDown, ChevronRight, Loader2, Phone } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
@@ -151,6 +151,13 @@ export default function DakcoatingPage() {
                   </div>
                 );
               })}
+            </div>
+            <div className="do-asbest">
+              <div>
+                <i><AlertTriangle size={20} color="#9BCB6C" /></i>
+                <span><b>Oudere kunstleien?</b><small>Die kunnen asbest bevatten. Check het met onze gratis checklist.</small></span>
+              </div>
+              <a className="do-knop do-knop-g" style={{ height: 46 }} href="/downloads/MOS-X-asbestchecklist.pdf" download><Download size={17} />Download de checklist</a>
             </div>
           </div>
 

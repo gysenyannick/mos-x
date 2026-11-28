@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronDown, ChevronRight, CloudRain, Droplets, Leaf, Loader2, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertTriangle, CalendarCheck, Check, ChevronDown, ChevronRight, CloudRain, Droplets, Leaf, Loader2, Download, Phone, ShieldCheck, Sparkles } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
@@ -300,6 +300,13 @@ export default function DakontmossingPage() {
             ))}
           </div>
           <p className="dr-noot">Welke nabehandeling jouw dak nodig heeft, zeggen we je bij het <Link href="/#dakcontrole">gratis plaatsbezoek</Link>.</p>
+          <div className="do-asbest">
+            <div>
+              <i><AlertTriangle size={20} color="#9BCB6C" /></i>
+              <span><b>Asbestleien op je dak?</b><small>Die mogen we niet reinigen. Check het met onze gratis checklist.</small></span>
+            </div>
+            <a className="do-knop do-knop-g" style={{ height: 46 }} href="/downloads/MOS-X-asbestchecklist.pdf" download><Download size={17} />Download de checklist</a>
+          </div>
         </div>
       </section>
 
