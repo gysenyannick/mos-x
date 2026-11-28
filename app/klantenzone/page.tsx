@@ -24,7 +24,7 @@ const wat = [
   { icoon: Camera, titel: "Foto's van je dak", tekst: "Ik fotografeer je dak voor, tijdens en na de werken. Zo zie je het verschil, ook als je zelf niet thuis bent." },
   { icoon: FileText, titel: "Offerte en factuur", tekst: "Al je documenten bij elkaar, met wat al betaald is en wat nog openstaat. Downloaden wanneer het jou past." },
   { icoon: Clock, titel: "Afspraken verzetten", tekst: "Past een afspraak toch niet? Tot 48 uur vooraf kies je zelf een ander vrij moment. Geen gebel nodig." },
-  { icoon: ShieldCheck, titel: "Je garantie", tekst: "2 jaar mosvrij na reiniging, 10 jaar op je coating. Je ziet precies tot wanneer je gedekt bent." },
+  { icoon: ShieldCheck, titel: "Je garantie", tekst: "10 jaar op je coating. Je ziet precies tot wanneer je gedekt bent." },
 ];
 
 const VERGELIJK: [string, string][] = [

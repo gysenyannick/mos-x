@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const CTA: Record<Artikel["cta"], { titel: string; tekst: string; knoppen: [string, string][] }> = {
   ontmossen: {
     titel: "Je dak laten ontmossen?",
-    tekst: "Met antimosbehandeling en 2 jaar mosvrij-garantie. Het plaatsbezoek is gratis en vrijblijvend.",
+    tekst: "Met antimosbehandeling en een vaste prijs vooraf. Het plaatsbezoek is gratis en vrijblijvend.",
     knoppen: [["Bereken je richtprijs", "/#calculator"], ["Meer over dakontmossing", "/diensten/dakontmossing"]],
   },
   coaten: {

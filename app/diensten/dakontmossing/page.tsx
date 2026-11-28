@@ -40,7 +40,7 @@ const stappen = [
   { titel: "Dakcontrole en voorbereiding", tekst: "We starten met een grondige controle van je dak en vervangen meteen eventuele gebroken pannen of leien." },
   { titel: "Professionele dakreiniging", tekst: "Mos, algen en vervuiling verwijderen we met een (stoom)hogedrukunit, aangevuld met een vuilfrees die ook de moeilijkste hoekjes bereikt. Zo blijft de druk laag en je dakbedekking veilig." },
   { titel: "Controle na de reiniging", tekst: "Na het reinigen controleren we het volledige dak opnieuw, zodat verborgen aandachtspunten zichtbaar worden." },
-  { titel: "Nabehandeling op maat", tekst: "We beschermen je dak met de nabehandeling die erbij past, zodat het mos niet snel terugkomt. Welke dat is, spreken we vooraf met je af bij het plaatsbezoek." },
+  { titel: "Antimosbehandeling", tekst: "We behandelen je dak met een preventief, biologisch afbreekbaar antimosmiddel, zodat mos minder snel terugkomt. Wil je meer bescherming, dan kan dat met MOS-PLUS of MOS-MAX." },
   { titel: "Alles netjes achtergelaten", tekst: "We maken muren, terras en dakgoten netjes op, zodat je meteen kan genieten van een volledig verzorgd resultaat." },
 ];
 
@@ -155,11 +155,11 @@ export default function DakontmossingPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging</p>
             <p className="do-oog">Dakreiniging</p>
             <h1 className="do-h1 dc-h1 dr-h1"><b>Geef je dak opnieuw</b> <b><em>een verzorgde uitstraling.</em></b></h1>
-            <p className="do-p">Een dakreiniging haalt mos, algen en korstmos weg, en je dak ziet er meteen weer verzorgd uit. Na de reiniging beschermen we je dak altijd met een nabehandeling die erbij past, zodat het mos niet snel terugkomt.</p>
+            <p className="do-p">Een dakreiniging haalt mos, algen en korstmos weg, en je dak ziet er meteen weer verzorgd uit. Na de reiniging behandelen we je dak altijd tegen mos, zodat het niet snel terugkomt. Wil je meer bescherming, dan kan dat met MOS&#8209;PLUS of MOS&#8209;MAX.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Werkwijze aangepast aan het materiaal en de staat van je dak</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs na een gratis plaatsbezoek</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Altijd een nabehandeling, afgestemd op je dak</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling altijd inbegrepen</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
@@ -393,7 +393,7 @@ export default function DakontmossingPage() {
               <p className="dc-eind-p">Bereken online meteen je richtprijs. Gratis en vrijblijvend.</p>
               <ul className="dc-eind-lijst">
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Vaste prijs, geen verrassingen</li>
-                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Altijd een nabehandeling</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Antimosbehandeling inbegrepen</li>
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Gratis plaatsbezoek en advies</li>
               </ul>
               <div className="dc-eind-knoppen">

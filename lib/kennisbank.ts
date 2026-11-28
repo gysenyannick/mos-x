@@ -71,7 +71,7 @@ export const ARTIKELS: Artikel[] = [
         kop: "Wat kun je eraan doen?",
         tekst: [
           "Mos verdwijnt niet vanzelf. Het groeit elk jaar verder, en de oude lagen houden vocht en vuil vast waar nieuw mos op groeit. De enige echte oplossing is het dak grondig te reinigen en daarna te behandelen met een antimosmiddel, zodat nieuwe sporen geen kans krijgen.",
-          "Na een dakontmossing bij MOS-X krijg je 2 jaar mosvrij-garantie: komt er binnen 2 jaar toch mos terug, dan brengen we gratis, op onze kosten, een nieuwe antimosbehandeling aan.",
+          "Bij MOS-X krijg je na elke dakreiniging een antimosbehandeling. Zo krijgt nieuw mos veel minder kans, en met het MOS-CARE onderhoudsplan houden we je dak daarna preventief proper.",
         ],
       },
     ],
@@ -271,7 +271,7 @@ export const ARTIKELS: Artikel[] = [
       {
         kop: "Hoe lang blijft het proper?",
         tekst: [
-          "Dat hangt af van de ligging van je woning: veel schaduw en bomen betekenen sneller nieuwe groei. Na een dakontmossing bij MOS-X krijg je 2 jaar mosvrij-garantie, en met het MOS-X Onderhoudsplan houd je je dak daarna preventief proper.",
+          "Dat hangt af van de ligging van je woning: veel schaduw en bomen betekenen sneller nieuwe groei. Na een dakreiniging bij MOS-X krijg je altijd een antimosbehandeling, en met het MOS-CARE onderhoudsplan houd je je dak daarna preventief proper.",
         ],
       },
     ],
@@ -434,9 +434,9 @@ export const ARTIKELS: Artikel[] = [
         ],
       },
       {
-        kop: "Met garantie",
+        kop: "Met een vaste aanpak",
         tekst: [
-          "Na een dakontmossing bij MOS-X krijg je 2 jaar mosvrij-garantie: komt er binnen 2 jaar toch mos terug, dan brengen we gratis, op onze kosten, een nieuwe antimosbehandeling aan.",
+          "Bij MOS-X krijg je na elke dakreiniging een antimosbehandeling. Zo krijgt nieuw mos veel minder kans, en met het MOS-CARE onderhoudsplan houden we je dak daarna preventief proper.",
         ],
       },
     ],
@@ -506,9 +506,9 @@ export const ARTIKELS: Artikel[] = [
         ],
       },
       {
-        kop: "En de garantie?",
+        kop: "En daarna?",
         tekst: [
-          "Na een dakontmossing bij MOS-X krijg je 2 jaar mosvrij-garantie. Komt er binnen die 2 jaar toch mos terug, dan brengen we gratis een nieuwe antimosbehandeling aan.",
+          "Na de reiniging behandelen we je dak altijd met een antimosmiddel, zodat het mos niet snel terugkomt. Met het MOS-CARE onderhoudsplan herhalen we die behandeling op tijd.",
         ],
       },
     ],
@@ -615,9 +615,9 @@ export const ARTIKELS: Artikel[] = [
         ],
       },
       {
-        kop: "Garantie op het resultaat",
+        kop: "Een vakkundig resultaat",
         tekst: [
-          "Bij MOS-X krijg je na een dakontmossing 2 jaar mosvrij-garantie. Komt er binnen 2 jaar toch mos terug, dan brengen we gratis, op onze kosten, een nieuwe antimosbehandeling aan. Die zekerheid heb je niet als je het zelf doet.",
+          "Bij MOS-X krijg je na elke dakreiniging een antimosbehandeling, aangebracht met de juiste uitrusting en veilig gezekerd. Die zekerheid heb je niet als je het zelf doet.",
         ],
       },
     ],
