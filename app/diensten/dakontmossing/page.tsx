@@ -32,12 +32,6 @@ const uitleg: { q: string; a: React.ReactNode }[] = [
   </>) },
 ];
 
-const advies = [
-  { q: "Keramische pannen", a: "Op gebakken pannen volstaat een grondige reiniging vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat normaal goed tegen een reiniging kan, en veel daken met keramische pannen hebben niet meer nodig dan regelmatig onderhoud om mooi en functioneel te blijven." },
-  { q: "Betonpannen", a: "Hier ligt het anders. Het beschermende oppervlak slijt over de jaren geleidelijk weg, en een reiniging alleen geeft geen nieuwe bescherming. Integendeel, ze verkort de levensduur. Daarom reinigen we betonpannen nooit zonder het dak achteraf te behandelen." },
-  { q: "Metalen daken", a: "Stalen en plaatmetalen daken kunnen normaal veel beter tegen een reiniging dan betonpannen. Hier is een grondige wasbeurt op zich al goed onderhoud, en ze wordt vaak gebruikt als voorbehandeling voor het schilderen." },
-];
-
 const stappen = [
   { titel: "Dakcontrole en voorbereiding", tekst: "We starten met een grondige controle van je dak en vervangen meteen eventuele gebroken pannen of leien." },
   { titel: "Professionele dakreiniging", tekst: "Mos, algen en vervuiling verwijderen we met een (stoom)hogedrukunit, aangevuld met een vuilfrees die ook de moeilijkste hoekjes bereikt. Zo blijft de druk laag en je dakbedekking veilig." },
@@ -81,16 +75,6 @@ const faqs: { q: string; a: string; cta?: boolean }[] = [
 ];
 
 const REINIG_CSS = `
-  .dr-advies { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; margin-bottom: 72px; }
-  .dr-advies .do-p { margin-top: 16px; }
-  .dr-advies .do-h2 { font-size: clamp(1.7rem, 2.5vw, 2.25rem); }
-  .dr-advies .do-h2 span { display: block; }
-  .dr-advies .do-p a { color: #1A1A1A; font-weight: 500; text-decoration: none; background: linear-gradient(#9BCB6C, #9BCB6C) 0 100% / 100% 2px no-repeat; transition: color .15s ease; }
-  .dr-advies .do-p a:hover { color: #7AB54E; }
-  .dr-advies .do-p a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
-  .dr-types-oog { margin-bottom: 18px; }
-  .dr-advies-acc { margin-top: 0 !important; align-self: center; }
-  @media (max-width: 960px) { .dr-advies { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-bottom: 56px; } }
   .dr-acc a { color: #1A1A1A; font-weight: 500; text-decoration: none; background: linear-gradient(#9BCB6C, #9BCB6C) 0 100% / 100% 2px no-repeat; transition: color .15s ease; }
   .dr-acc a:hover { color: #7AB54E; }
   .dr-acc a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
@@ -133,7 +117,6 @@ function Knoppen({ open }: { open: () => void }) {
 export default function DakontmossingPage() {
   const [openVoordeel, setOpenVoordeel] = useState<number | null>(null);
   const [openUitleg, setOpenUitleg] = useState<number | null>(null);
-  const [openAdvies, setOpenAdvies] = useState<number | null>(null);
   const [openStap, setOpenStap] = useState<number | null>(null);
   const [openMv, setOpenMv] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -296,29 +279,13 @@ export default function DakontmossingPage() {
       {/* Daktypes */}
       <section className="do-sectie do-wit">
         <div className="do-wrap">
-          <div className="dr-advies">
+          <div className="dr-kop">
             <div>
-              <p className="do-oog">Het juiste advies voor het juiste dak</p>
-              <h2 className="do-h2">Wanneer is dakreiniging <span>een goede keuze?</span></h2>
-              <p className="do-p">Dat hangt af van het type dak dat je hebt, daarom starten we altijd met een inspectie. We beoordelen het materiaal, de leeftijd en de staat van je dak, en raden de oplossing aan die het best bij jou past. Niet per se de duurste.</p>
-              <p className="do-p">Moet je dak daarna nog behandeld worden, lees dan meer over <Link href="/diensten/hydrofuge">MOS-PLUS</Link> en <Link href="/diensten/dakcoating">MOS-MAX</Link>. Wil je weten wat het werk kost voor je beslist, <Link href="/#calculator">bereken dan je richtprijs</Link>, en een <Link href="/#dakcontrole">gratis dakcontrole</Link> geeft je het antwoord voor jouw dak.</p>
+              <p className="do-oog">Welke daken reinigen we?</p>
+              <h2 className="do-h2">Elk dak vraagt <span>zijn eigen aanpak.</span></h2>
             </div>
-            <div className="dc-acc dr-acc dr-advies-acc">
-              {advies.map((f, i) => {
-                const open = openAdvies === i;
-                return (
-                  <div key={f.q} className={open ? "dc-acc-item open" : "dc-acc-item"}>
-                    <button type="button" aria-expanded={open} onClick={() => setOpenAdvies(open ? null : i)}>
-                      {f.q}
-                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
-                    </button>
-                    <div className="dc-acc-tekst"><div><p>{f.a}</p></div></div>
-                  </div>
-                );
-              })}
-            </div>
+            <p className="do-p">We stemmen de reiniging af op het materiaal, de leeftijd en de staat van je dak. Zo blijven je pannen of leien heel.</p>
           </div>
-          <p className="do-oog dr-types-oog">Welke daken reinigen we?</p>
           <div className="dr-types">
             {daktypes.map((t) => (
               <div key={t.naam} className="dr-type">
