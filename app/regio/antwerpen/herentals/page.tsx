@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
+import { PROVINCIE_TELLING, TOTAAL_GEMEENTES } from "@/lib/provincie-gemeentes";
 import { GEMEENTES, gemeente } from "@/lib/gemeentes";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
@@ -43,8 +44,8 @@ const inhoud: RegioInhoud = {
   kortAntwoord: "",
   locatieZin: "",
   focusGemeente: g.kaart,
-  kaartTekst: <>We werken in {GEMEENTES.length} gemeentes in de provincies Antwerpen, Limburg en Vlaams&#8209;Brabant. Vul je postcode in en je krijgt meteen antwoord.</>,
-  telling: (["antwerpen", "vlaams-brabant", "limburg"] as const).map((p) => ({ naam: p === "antwerpen" ? "Antwerpen" : p === "limburg" ? "Limburg" : "Vlaams-Brabant", aantal: GEMEENTES.filter((x) => x.provincie === p).length })),
+  kaartTekst: <>We werken in {TOTAAL_GEMEENTES} gemeentes in de provincies Antwerpen, Limburg en Vlaams&#8209;Brabant. Vul je postcode in en je krijgt meteen antwoord.</>,
+  telling: PROVINCIE_TELLING,
   lokaalOog: "Dakreiniging in Herentals",
   lokaalTitel: <>Professionele dakreiniging <span>in Herentals.</span></>,
   lokaalIntro: "Herentals ligt in het hart van de Kempen. Daarom stemmen we de aanpak telkens af op het type dak, de ligging en de staat van de dakbedekking.",

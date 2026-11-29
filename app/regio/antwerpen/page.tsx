@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
+import { PROVINCIE_TELLING, TOTAAL_GEMEENTES } from "@/lib/provincie-gemeentes";
 import { GEMEENTES } from "@/lib/gemeentes";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
@@ -41,8 +42,8 @@ const inhoud: RegioInhoud = {
   kortAntwoord: "Dakrenovatie betekent dat je dak gereinigd, hersteld en beschermd wordt, in plaats van vervangen. In de provincie Antwerpen krijg je een vaste prijs na een gratis plaatsbezoek. Dat is maar een fractie van wat een nieuw dak kost, en je dak gaat tot 15 jaar langer mee.",
   locatieZin: "We werken in heel de provincie Antwerpen, van Brecht en Essen tot Mechelen en Mol. Het plaatsbezoek is gratis.",
   focusProvincie: "antwerpen",
-  kaartTekst: <>We werken in {GEMEENTES.length} gemeentes in de provincies Antwerpen, Limburg en Vlaams&#8209;Brabant. Vul je postcode in en je krijgt meteen antwoord.</>,
-  telling: (["antwerpen", "vlaams-brabant", "limburg"] as const).map((p) => ({ naam: p === "antwerpen" ? "Antwerpen" : p === "limburg" ? "Limburg" : "Vlaams-Brabant", aantal: GEMEENTES.filter((x) => x.provincie === p).length })),
+  kaartTekst: <>We werken in {TOTAAL_GEMEENTES} gemeentes in de provincies Antwerpen, Limburg en Vlaams&#8209;Brabant. Vul je postcode in en je krijgt meteen antwoord.</>,
+  telling: PROVINCIE_TELLING,
   lokaalOog: "Dakreiniging in de provincie Antwerpen",
   lokaalTitel: <>Professionele dakreiniging <span>in de provincie Antwerpen.</span></>,
   lokaalIntro: "Antwerpen kent heel uiteenlopende omstandigheden voor daken. Daarom stemmen we de aanpak telkens af op het type dak, de ligging en de staat van de dakbedekking.",

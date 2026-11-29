@@ -1,91 +1,91 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/page-layout";
-import RegioPage  from "@/components/regio-page";
+import JsonLd from "@/components/json-ld";
+import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
+import { PROVINCIE_GEMEENTES, PROVINCIE_TELLING, TOTAAL_GEMEENTES } from "@/lib/provincie-gemeentes";
+import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
+
+const BESCHRIJVING =
+  "Professionele dakreiniging en dakcoating in heel Limburg. Eerlijk advies, tot 10 jaar garantie op dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.";
 
 export const metadata: Metadata = {
-  title: "Dakontmossing en dakcoating in Limburg",
+  title: "Dakreiniging en dakcoating in Limburg",
+  description: BESCHRIJVING,
   alternates: { canonical: "/regio/limburg" },
-  description: "MOS-X verzorgt professionele dakontmossing en dakcoating in heel Limburg. Actief in Hasselt, Genk, Sint-Truiden en 27 andere gemeenten. Duidelijke prijs vooraf en schriftelijke garantie.",
+  openGraph: { title: "Dakreiniging en dakcoating in Limburg | MOS-X", description: BESCHRIJVING, url: "/regio/limburg", images: [{ url: "/images/Na%20bevel.jpg" }] },
 };
 
-const municipalities = [
-  { name: "Hasselt",              zip: "3500" },
-  { name: "Genk",                 zip: "3600" },
-  { name: "Sint-Truiden",         zip: "3800" },
-  { name: "Tongeren",             zip: "3700" },
-  { name: "Maaseik",              zip: "3680" },
-  { name: "Lommel",               zip: "3920" },
-  { name: "Beringen",             zip: "3580" },
-  { name: "Heusden-Zolder",       zip: "3550" },
-  { name: "Herk-de-Stad",         zip: "3540" },
-  { name: "Diest",                zip: "3290" },
-  { name: "Halen",                zip: "3545" },
-  { name: "Nieuwerkerken",        zip: "3850" },
-  { name: "Gingelom",             zip: "3890" },
-  { name: "Borgloon",             zip: "3840" },
-  { name: "Riemst",               zip: "3770" },
-  { name: "Bilzen",               zip: "3740" },
-  { name: "Lanaken",              zip: "3620" },
-  { name: "Maasmechelen",         zip: "3630" },
-  { name: "Dilsen-Stokkem",       zip: "3650" },
-  { name: "Kinrooi",              zip: "3640" },
-  { name: "Bocholt",              zip: "3950" },
-  { name: "Neerpelt",             zip: "3910" },
-  { name: "Overpelt",             zip: "3900" },
-  { name: "Peer",                 zip: "3990" },
-  { name: "Houthalen-Helchteren", zip: "3530" },
-  { name: "Zonhoven",             zip: "3520" },
-  { name: "Diepenbeek",           zip: "3590" },
-  { name: "Alken",                zip: "3570" },
-  { name: "Wellen",               zip: "3830" },
-  { name: "Kortessem",            zip: "3720" },
+const faqs = [
+  { q: "Werken jullie in heel Limburg?", a: "Ja. We werken in alle 42 gemeentes van Limburg, van Lommel en Leopoldsburg tot Tessenderlo en Ham." },
+  { q: "Wat kost een dakreiniging in Limburg?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
+  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk. Ook in het hoogseizoen plannen we het werk zelf binnen maximaal 2 weken in." },
+  { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
-const heroSubtitle =
-  "Professionele dakontmossing en dakcoating in heel Limburg. Eerlijk advies, vaste prijzen en garantie op de uitgevoerde werken.";
-
-const intro = [
-  "Limburg is de groenste provincie van Vlaanderen. In Haspengouw zorgen uitgestrekte boomgaarden voor organische aanslag in het najaar. Bloemenpollen, bladeren en sporen van fruitbomen belanden massaal op dakpannen en vormen de ideale voedingsbodem voor mos.",
-  "Langs de Maasvallei, in gemeenten als Maasmechelen, Dilsen-Stokkem en Kinrooi, trekt ochtendmist regelmatig over de naburige woonwijken en houdt dakpannen lang vochtig. In de bosrijke Kempen, rond Peer, Pelt en Bocholt, blijven daken door schaduw van dichte bossen langdurig vochtig. Beide omgevingen creëren ideale omstandigheden voor mos- en algengroei.",
-  "Eerlijk advies, een vaste prijs vooraf en garantie op de uitgevoerde werken. Soms volstaat een professionele reiniging, soms is een dakcoating de beste oplossing. Je ontvangt altijd een duidelijke offerte vooraf.",
-];
-
-const climateParas = [
-  "Limburg heeft een continentaler klimaat dan de kustprovincies, met warmere zomers maar ook hardere vorstperiodes in de winter. Die vorstcycli zijn bijzonder schadelijk voor daken die al besmet zijn met mos of korstmos. Vocht dat door de worteltjes van korstmos in de poriën van dakpannen is doorgedrongen, zet uit bij vriesweer en veroorzaakt kleine maar aanhoudende scheurtjes. Na enkele winters zijn dakpannen poreuzer dan ooit.",
-  "De bosrijke omgeving in de Kempen en rond de Maasvallei zorgt voor een permanente aanvoer van organisch materiaal op daken: bladeren, naaldval, berkenpollen en mosdeeltjes. Dat organisch dek houdt pannen nat en geeft mos een ideale kiembodem. In Haspengouw produceren fruitteeltgebieden extra sporen en stuifmeel, ook voor daken een belasting die niet onderschat mag worden.",
-  "Wie dakonderhoud uitstelt in Limburg, riskeert verstopte goten, vochtproblemen en een dak dat vroeger aan vervanging toe is. Regelmatige dakreiniging en een beschermende dakcoating helpen de levensduur van je dak aanzienlijk te verlengen.",
-];
-
-const services = [
-  { title: "Dakreiniging",  desc: "professionele verwijdering van mos, algen en vervuiling", href: "/diensten/dakontmossing" },
-  { title: "Dakcoating",    desc: "beschermende coating met 10 jaar garantie op de hechting", href: "/diensten/dakcoating" },
-  { title: "Onderhoudsplan", desc: "preventief onderhoud na een reiniging", href: "/diensten/onderhoudsplan" },
-];
+const inhoud: RegioInhoud = {
+  naam: "Limburg",
+  kruimel: [{ naam: "Regio's" }, { naam: "Limburg" }],
+  oog: "Dakreiniging en dakcoating in Limburg",
+  titel: <>Een proper, beschermd <em>en verzorgd dak.</em></>,
+  intro: "Bij MOS-X adviseren we de juiste behandeling voor jouw dak, met eerlijk advies, professioneel vakmanschap en een vaste prijs vooraf.",
+  vinkjes: [
+    "Tot 10 jaar garantie op dakcoating",
+    "Gratis plaatsbezoek, vaste prijs vooraf",
+    "Je richtprijs online in 60 seconden",
+  ],
+  voor: "/images/Before bevel.jpg",
+  na: "/images/Na bevel.jpg",
+  kortVraag: "",
+  kortAntwoord: "",
+  locatieZin: "",
+  focusProvincie: "limburg",
+  kaartTekst: <>We werken in {TOTAAL_GEMEENTES} gemeentes in de provincies Antwerpen, Limburg en Vlaams&#8209;Brabant. Vul je postcode in en je krijgt meteen antwoord.</>,
+  telling: PROVINCIE_TELLING,
+  lokaalOog: "Dakreiniging in Limburg",
+  lokaalTitel: <>Professionele dakreiniging <span>in Limburg.</span></>,
+  lokaalIntro: "Limburg is de groenste provincie van Vlaanderen. Daarom stemmen we de aanpak telkens af op het type dak, de ligging en de staat van de dakbedekking.",
+  secties: [
+    { titel: "Het klimaat in Limburg", tekst: (<>
+      <p>Limburg heeft een continentaler klimaat dan de kustprovincies, met warmere zomers maar ook hardere vorstperiodes in de winter. Die vorstcycli zijn bijzonder schadelijk voor daken die al met mos of korstmos bedekt zijn.</p>
+      <p>Vocht dat in de poriën van dakpannen is doorgedrongen, zet uit bij vriesweer en veroorzaakt kleine maar aanhoudende scheurtjes. Na enkele winters zijn dakpannen poreuzer dan ooit.</p>
+    </>) },
+    { titel: "Bossen, boomgaarden en de Maasvallei", tekst: (<>
+      <p>In de bosrijke Kempen, rond Lommel, Pelt en Peer, blijven daken door de schaduw van dichte bossen langdurig vochtig. Langs de Maasvallei trekt ochtendmist regelmatig over de woonwijken.</p>
+      <p>In Haspengouw zorgen uitgestrekte boomgaarden in het najaar voor bladeren, pollen en sporen op de dakpannen. Dat organisch materiaal houdt pannen nat en geeft mos een ideale voedingsbodem.</p>
+    </>) },
+    { titel: "Dakreiniging en dakcoating in heel Limburg", tekst: (<>
+      <p>Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en een dak dat vroeger aan vervanging toe is.</p>
+      <p>Soms volstaat een professionele reiniging, soms is een dakcoating de beste oplossing. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
+    </>) },
+  ],
+  faqs,
+  gemeentesTitel: "Alle 42 gemeentes in Limburg",
+  gemeentes: PROVINCIE_GEMEENTES["limburg"].map((naam) => ({ naam })),
+  resultaten: [
+    { voor: "/images/herentals-voor.png", na: "/images/herentals-na.png" },
+    { voor: "/images/olen-voor.png", na: "/images/olen-na.png" },
+    { voor: "/images/koningshooikt-voor.jpg", na: "/images/koningshooikt-na.jpg" },
+  ],
+};
 
 export default function LimburgPage() {
   return (
-    <PageLayout>
-      <RegioPage
-        province="Limburg"
-        municipalities={municipalities}
-        intro={intro}
-        climateParas={climateParas}
-        heroSubtitle={heroSubtitle}
-        heroLight
-        useServiceCards
-        ctaContact
-        trustindexSrc="https://cdn.trustindex.io/loader.js?0646a7275bcf131a35763e363e2"
-        mainTitle="Professionele dakreiniging en dakcoating in Limburg"
-        municipalityTitle="Actief in heel de provincie Limburg"
-        municipalitySubtitle="Ontdek of jouw gemeente in ons werkgebied ligt."
-        services={services}
-        ctaHeadline={<>Benieuwd wat <span style={{ color: "#9BCB6C" }}>jouw dak</span> nodig heeft?</>}
-        ctaSubline="Bereken vrijblijvend je richtprijs. Zo krijg je snel een eerste indicatie van de kostprijs voor jouw dak."
-        ctaButton="Bereken je richtprijs"
-        sidebarTitle="Bereken je richtprijs"
-        sidebarSubtitle="Ontvang een persoonlijke richtprijs op maat van jouw dak."
-        sidebarButton="Bereken je richtprijs"
-      />
-    </PageLayout>
+    <>
+      <JsonLd data={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Dakreiniging en dakcoating in Limburg",
+          serviceType: "Dakreiniging en dakcoating",
+          description: BESCHRIJVING,
+          url: `${SITE}/regio/limburg`,
+          provider: { "@id": `${SITE}/#bedrijf` },
+          areaServed: [{ "@type": "AdministrativeArea", name: "Provincie Limburg" },
+            ...PROVINCIE_GEMEENTES["limburg"].map((naam) => ({ "@type": "City", name: naam }))],
+        },
+        faqSchema(faqs),
+        kruimelSchema([["Limburg", "/regio/limburg"]]),
+      ]} />
+      <RegioPagina r={inhoud} />
+    </>
   );
 }
