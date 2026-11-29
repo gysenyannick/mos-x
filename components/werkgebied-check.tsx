@@ -56,6 +56,9 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
   const [gevonden, setGevonden] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
   const [view, setView] = useState<View | null>(null);
+  /** Startuitsnede: ons werkgebied, niet heel België. */
+  const [start, setStart] = useState<View | null>(null);
+  const asp = start ? start.h / start.w : 0.66;
   const [sleept, setSleept] = useState(false);
   const [pxBreed, setPxBreed] = useState(590);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -69,15 +72,21 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
       .then((d: Kaart) => {
         if (weg) return;
         setKaart(d);
-        let v: View = { x: 0, y: 0, w: d.w, h: d.h };
+        const wg = d.g.filter((g) => WERKGEBIED.has(g.p)).map((g) => g.c);
+        const wx0 = Math.min(...wg.map((c) => c[0])) - 40, wx1 = Math.max(...wg.map((c) => c[0])) + 64;
+        const wy0 = Math.max(0, Math.min(...wg.map((c) => c[1])) - 32), wy1 = Math.max(...wg.map((c) => c[1])) + 36;
+        const st: View = { x: Math.max(0, wx0), y: wy0, w: wx1 - wx0, h: wy1 - wy0 };
+        const ratio = st.h / st.w;
+        setStart(st);
+        let v: View = st;
         const punten = focusGemeente !== undefined && d.g[focusGemeente]
           ? [d.g[focusGemeente].c]
           : focusProvincie ? d.g.filter((g) => g.p === focusProvincie).map((g) => g.c) : [];
         if (punten.length) {
           const xs = punten.map((c) => c[0]); const ys = punten.map((c) => c[1]);
           const cx = (Math.min(...xs) + Math.max(...xs)) / 2; const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-          const w = Math.min(d.w, Math.max(focusGemeente !== undefined ? 300 : 420, (Math.max(...xs) - Math.min(...xs)) * 1.5));
-          const h = w * (d.h / d.w);
+          const w = Math.min(st.w, Math.max(focusGemeente !== undefined ? 340 : 380, (Math.max(...xs) - Math.min(...xs)) * 1.4));
+          const h = w * ratio;
           v = { x: Math.min(d.w - w, Math.max(0, cx - w / 2)), y: Math.min(d.h - h, Math.max(0, cy - h / 2)), w, h };
         }
         setView(v);
@@ -100,11 +109,11 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
   const begrens = useCallback((v: View): View => {
     if (!kaart) return v;
     const w = Math.min(kaart.w, Math.max(MIN_W, v.w));
-    const h = w * (kaart.h / kaart.w);
+    const h = Math.min(kaart.h, w * asp);
     const x = Math.min(kaart.w - w, Math.max(0, v.x));
     const y = Math.min(kaart.h - h, Math.max(0, v.y));
     return { x, y, w, h };
-  }, [kaart]);
+  }, [kaart, asp]);
 
   /** Vloeiend naar een nieuwe uitsnede bewegen. */
   const gaNaar = useCallback((doel: View) => {
@@ -135,7 +144,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
     gaNaar({ x: mx - (mx - view.x) * factor, y: my - (my - view.y) * factor, w: view.w * factor, h: view.h * factor });
   }, [view, gaNaar]);
 
-  const reset = useCallback(() => { if (kaart) gaNaar({ x: 0, y: 0, w: kaart.w, h: kaart.h }); }, [kaart, gaNaar]);
+  const reset = useCallback(() => { if (start) gaNaar(start); }, [start, gaNaar]);
 
   function naarKaartPunt(clientX: number, clientY: number) {
     const svg = svgRef.current;
@@ -156,8 +165,8 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
     const g = kaart.g[i];
     setGevonden(i);
     setAntwoord({ soort: WERKGEBIED.has(g.p) ? "ja" : "nee", gemeente: g.n, provincie: PROV_NAAM[g.p] ?? "" });
-    const w = 300;
-    const h = w * (kaart.h / kaart.w);
+    const w = 260;
+    const h = w * asp;
     gaNaar({ x: g.c[0] - w / 2, y: g.c[1] - h / 2, w, h });
   }
 
@@ -174,7 +183,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
   const px = view ? view.w / pxBreed : 1;
   /** Provincienamen iets kleiner op een smal scherm, zodat ze niet over elkaar vallen. */
   const lblF = Math.min(1, Math.max(0.7, pxBreed / 590));
-  const ingezoomd = k < 0.97;
+  const ingezoomd = !!(view && start && Math.abs(view.w - start.w) > 2) || !!(view && start && (Math.abs(view.x - start.x) > 2 || Math.abs(view.y - start.y) > 2));
   const toonGemeentes = k < 0.42;
 
   /** Gemeentenamen die in beeld passen zonder over elkaar te vallen. */
@@ -208,8 +217,8 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
   return (
     <section className="wg-sectie" aria-labelledby="wg-titel">
       <style>{`
-        .wg-sectie { position: relative; padding: 88px 20px; background: radial-gradient(700px 420px at 85% 40%, rgba(155,203,108,0.10), transparent 70%), #F7F8F6; }
-        .wg-wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 56px; align-items: center; }
+        .wg-sectie { position: relative; padding: 80px 20px; background: radial-gradient(700px 420px at 85% 40%, rgba(155,203,108,0.10), transparent 70%), #F7F8F6; }
+        .wg-wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
         .wg-titel { margin: 0; white-space: nowrap; font: 800 clamp(1.9rem, 3vw, 2.5rem)/1.1 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; }
         .wg-titel span { color: #9BCB6C; }
         .wg-oog { margin: 0 0 12px; font: 700 12.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #9BCB6C; }
@@ -407,7 +416,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
                 })()}
               </svg>
             ) : (
-              <div className="wg-leeg" aria-hidden="true" />
+              <div className="wg-leeg" aria-hidden="true" style={{ aspectRatio: `1 / ${asp}` }} />
             )}
             <div className="wg-zoom">
               <button type="button" aria-label="Inzoomen" onClick={() => zoom(0.6)} disabled={!view || view.w <= MIN_W + 1}><Plus size={18} /></button>
