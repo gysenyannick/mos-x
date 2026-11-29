@@ -43,7 +43,7 @@ export type RegioInhoud = {
   resultaten: { voor: string; na: string }[];
 };
 
-const REGIO_CSS = `
+export const REGIO_CSS = `
   .rg-hero { padding: 150px 24px 88px; background: radial-gradient(700px 420px at 85% 30%, rgba(155,203,108,0.10), transparent 70%), #FFFFFF; }
   .rg-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
   .rg-hero .do-kruimel, .rg-hero .do-kruimel a { color: #545454; }
@@ -134,7 +134,7 @@ const REGIO_CSS = `
   }
 `;
 
-async function verstuur(e: React.FormEvent<HTMLFormElement>, waar: string, zet: (s: "idle" | "sending" | "ok" | "error") => void) {
+export async function verstuur(e: React.FormEvent<HTMLFormElement>, waar: string, zet: (s: "idle" | "sending" | "ok" | "error") => void) {
   e.preventDefault();
   zet("sending");
   const fd = new FormData(e.currentTarget);
