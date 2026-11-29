@@ -193,24 +193,24 @@ export default function HydrofugePage() {
           <div>
             <p className="do-oog">Het verschil in beeld</p>
             <h2 className="do-h2">Zie zelf hoe <span>MOS&#8209;PLUS werkt.</span></h2>
-            <p className="do-p mp-beeld-intro">In de video gieten we water over één en dezelfde dakpan. Alleen het onderste deel is behandeld met MOS&#8209;PLUS. Het verschil zie je meteen.</p>
+            <p className="do-p mp-beeld-intro">In deze video gieten we water over één en dezelfde dakpan. Alleen het onderste deel is behandeld met MOS&#8209;PLUS. Het verschil zie je meteen.</p>
             <ul className="mp-beeld-lijst">
               <li>
                 <span className="mp-nr">1</span>
                 <div>
                   <b>Bovenaan: onbehandeld</b>
-                  <p>Het water trekt meteen in de pan. Je ziet ze donker kleuren: de poriën zuigen zich vol vocht. Net in dat vocht groeien mos en algen, en in de winter bevriest het en doet het de pan barsten.</p>
+                  <p>Het water trekt in de dakpan, waardoor deze donker kleurt. Het opgenomen vocht creëert gunstige omstandigheden voor mos en algen en kan bij vriesweer bijdragen aan vorstschade.</p>
                 </div>
               </li>
               <li>
                 <span className="mp-nr mp-nr-g">2</span>
                 <div>
                   <b>Onderaan: met MOS&#8209;PLUS</b>
-                  <p>Het water parelt af in druppels en loopt gewoon van de pan. De poriën blijven droog, dus mos krijgt geen kans en vorst kan de pan niet kapotmaken.</p>
+                  <p>Het water parelt af en loopt van de dakpan. De pan neemt minder vocht op, waardoor mos en algen minder kans krijgen en het risico op vorstschade vermindert.</p>
                 </div>
               </li>
             </ul>
-            <p className="do-p mp-beeld-slot">En het mooiste: je ziet het niet. MOS&#8209;PLUS is kleurloos, dus je dak houdt zijn originele kleur.</p>
+            <p className="do-p mp-beeld-slot">Onzichtbare bescherming, met behoud van de originele uitstraling van je dak.</p>
             <div className="dc-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
               <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Gratis plaatsbezoek</button>
