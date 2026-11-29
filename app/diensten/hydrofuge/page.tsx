@@ -61,8 +61,8 @@ const beeld = [
 
 const PLUS_CSS = `
   .mp-beeld-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 72px; align-items: center; }
-  .mp-beeld-intro { margin-top: 16px; color: rgba(255,255,255,0.75) !important; }
-  .mp-beeld-intro span { display: block; }
+  .mp-beeld-intro { margin-top: 16px; max-width: 600px; color: rgba(255,255,255,0.75) !important; text-wrap: balance; }
+  .mp-beeld-intro span { display: inline; }
   .mp-stappen { margin-top: 26px; }
   .mp-beeld-slot { margin: 20px 0 0; font: 500 15.5px/1.5 var(--font-inter), system-ui, sans-serif; color: #FFFFFF; white-space: nowrap; }
   .mp-beeld-video { position: relative; justify-self: center; width: 100%; max-width: 300px; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 22px; background: #0B0F0C;
