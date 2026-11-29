@@ -171,11 +171,11 @@ export default function DakontmossingPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging</p>
             <p className="do-oog">Dakreiniging</p>
             <h1 className="do-h1 dc-h1 dr-h1"><b>Geef je dak opnieuw</b> <b><em>een verzorgde uitstraling.</em></b></h1>
-            <p className="do-p">Een dakreiniging haalt mos, algen en korstmos weg, en je dak ziet er meteen weer verzorgd uit. Na de reiniging krijgt je dak altijd een antimosbehandeling, die nieuwe mosgroei afremt. Wil je meer bescherming, dan kan dat met MOS&#8209;PLUS of MOS&#8209;MAX.</p>
+            <p className="do-p">Een dakreiniging haalt mos, algen en korstmos weg, en je dak ziet er meteen weer verzorgd uit. Na de reiniging krijgt je dak altijd een antimosbehandeling, die nieuwe mosgroei afremt. Wil je meer bescherming, dan kan dat met een MOS&#8209;PLUS- of MOS&#8209;MAX&#8209;behandeling.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Werkwijze aangepast aan het materiaal en de staat van je dak</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling inbegrepen</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs na een gratis plaatsbezoek</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling altijd inbegrepen</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Werkwijze aangepast aan het materiaal en de staat van je dak</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
@@ -223,9 +223,9 @@ export default function DakontmossingPage() {
       <section className="do-sectie do-zacht">
         <div className="do-wrap dc-info">
           <div>
-            <p className="do-oog">Eerlijk antwoord</p>
-            <h2 className="do-h2">Dakreiniging, is dat <span>echt de moeite waard?</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Laten we eerlijk zijn: we reinigen betonpannen nooit zonder het dak daarna te behandelen.</p>
+            <p className="do-oog">Eerlijk advies</p>
+            <h2 className="do-h2">Niet elk dak heeft <span style={{ display: "block" }}>dezelfde behandeling nodig.</span></h2>
+            <p className="do-p" style={{ marginTop: 16 }}>Bij sommige daken volstaat een reiniging met een antimosbehandeling. Andere daken halen meer profijt uit MOS&#8209;PLUS of MOS&#8209;MAX. Daarom kijken we altijd eerst naar het materiaal, de leeftijd en de staat van je dak, en adviseren we de behandeling die je dak echt nodig heeft.</p>
             <div className="dc-acc dr-acc">
               {uitleg.map((f, i) => {
                 const open = openUitleg === i;

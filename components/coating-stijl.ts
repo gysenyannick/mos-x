@@ -171,7 +171,7 @@ export const COATING_CSS = `
 
   @media (max-width: 960px) {
     .dc-info { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .dc-bel { position: static; }
+    .dc-bel { position: relative; top: auto; }
   }
   @media (max-width: 560px) {
     .dc-knoppen .do-knop { width: 100%; }
