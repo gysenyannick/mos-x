@@ -12,7 +12,6 @@ import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 import BeforeAfterSlider from "@/components/before-after-slider";
 import { gemeentesIn, PROV_NAAM, type ProvSlug } from "@/lib/gemeentes";
-import { gemeenteHref } from "@/lib/gemeente-inhoud";
 
 type Hoofdstuk = {
   oog: string;
@@ -394,7 +393,7 @@ export default function OverOnsPage() {
                       <div className="ol-prov-inhoud" role="region" aria-label={`Gemeenten in ${PROV_NAAM[p]}`}>
                         <Link className="ol-prov-link" href={`/regio/${p}`}>Alles over provincie {PROV_NAAM[p]} ›</Link>
                         <ul>
-                          {lijst.map((g) => <li key={g.slug}><Link href={gemeenteHref(g.slug)}>{g.naam}</Link></li>)}
+                          {lijst.map((g) => <li key={g.slug}><Link href={`/regio/${p}/${g.slug}`}>{g.naam}</Link></li>)}
                         </ul>
                       </div>
                     )}
