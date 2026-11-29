@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, useEffect, useCallback } from "react";
-import { Droplets, Shield, CalendarCheck, ChevronRight, CloudRain, Star } from "lucide-react";
+import { Droplets, Shield, CalendarCheck, ChevronRight, Umbrella, Star } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
@@ -22,22 +22,6 @@ const services = [
     link: "Ontdek dakreiniging",
   },
   {
-    id: "hydrofuge",
-    title: "Hydrofuge",
-    pakket: "MOS-PLUS",
-    imgSubtitle: "Opfrisbeurt voor daken van 5 à 7 jaar.",
-    badge: "5 jaar garantie",
-    sticker: { groot: "5", klein: "garantie" },
-    href: "/diensten/hydrofuge",
-    img: "/images/hydrofuge-poster.jpg",
-    video: "/videos/hydrofuge.mp4",
-    videoEinde: 0,
-    videoPosition: "center 100%",
-    Icon: CloudRain,
-    desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
-    link: "Ontdek MOS-PLUS",
-  },
-  {
     id: "dak-coaten",
     populair: true,
     title: "Dakcoating",
@@ -51,6 +35,22 @@ const services = [
     Icon: Shield,
     desc: "Een nieuwe, beschermende laag over je pannen. Je dak ziet er weer als nieuw uit.",
     link: "Ontdek dakcoating",
+  },
+  {
+    id: "hydrofuge",
+    title: "Hydrofuge",
+    pakket: "MOS-PLUS",
+    imgSubtitle: "Opfrisbeurt voor daken van 5 à 7 jaar.",
+    badge: "5 jaar garantie",
+    sticker: { groot: "5", klein: "garantie" },
+    href: "/diensten/hydrofuge",
+    img: "/images/hydrofuge-poster.jpg",
+    video: "/videos/hydrofuge.mp4",
+    videoEinde: 0,
+    videoPosition: "center 100%",
+    Icon: Umbrella,
+    desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
+    link: "Ontdek MOS-PLUS",
   },
 ];
 
