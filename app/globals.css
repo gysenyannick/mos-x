@@ -434,6 +434,7 @@
 
   /* Footer: center all text on mobile */
   .footer-grid { text-align: center; }
+  .footer-grid .ft-adres2 { margin-left: auto; margin-right: auto; }
 
   /* Brand column: center children along the column axis */
   .footer-grid > div:first-child { align-items: center !important; }
