@@ -17,7 +17,7 @@ import { COATING_CSS } from "@/components/coating-stijl";
 const info: { q: string; a: React.ReactNode }[] = [
   { q: "Zo werkt het impregneren van dakpannen", a: (<>
     <p>Betonpannen zijn poreus. Na verloop van tijd slijt de toplaag en begint de pan water op te nemen in plaats van het te laten aflopen. Een vochtige pan is een voedingsbodem voor mos, algen en korstmos, en in de winter bevriest het water en zet het uit in de poriën. Het is die vorst die de pan uiteindelijk voorgoed afbreekt. Impregneren legt een waterafstotende laag in de bovenste millimeters van de pan, zodat het water afparelt en de poriën de hele winter droog blijven.</p>
-    <p>Het werk start altijd met een grondige <Link href="/diensten/dakontmossing">dakreiniging</Link>, waarbij we mos, vuil en losse deeltjes met lage druk verwijderen. Daarna brengen we de impregnatie aan op een volledig droge pan, bij voorkeur in twee lagen op de meest blootgestelde delen. Het dak behoudt zijn originele kleur, en je krijgt geen nieuw oppervlak om je zorgen over te maken. Twijfel je wat je dak echt nodig heeft, begin dan met een <Link href="/#dakcontrole">gratis dakcontrole</Link>.</p>
+    <p>Het werk start altijd met een grondige <Link href="/diensten/dakontmossing">dakreiniging</Link>, waarbij we mos, vuil en losse deeltjes met lage druk verwijderen. Daarna brengen we de impregnatie in één laag aan op een volledig droge pan. Je dak behoudt zijn originele kleur. Twijfel je wat je dak echt nodig heeft, begin dan met een <Link href="/#dakcontrole">gratis dakcontrole</Link>.</p>
   </>) },
   { q: "Wanneer je beter iets anders kiest dan MOS-PLUS", a: (<>
     <p>We zeggen vaker nee dan mensen denken. Het impregneren van dakpannen gaat ervan uit dat de pan nog een stevig oppervlak heeft. Brokkelt het oppervlak af tussen je vingers, dan heeft de behandeling weinig zin, want dan is er geen stevig oppervlak meer om aan te hechten. Hetzelfde geldt voor daken met veel gebarsten pannen, een slecht onderdak of zichtbare lekken. Daar helpt geen enkele behandeling, en dan weet je dat beter meteen.</p>
@@ -130,8 +130,8 @@ export default function HydrofugePage() {
         <div className="do-wrap dc-info">
           <div>
             <p className="do-oog">Over de behandeling</p>
-            <h2 className="do-h2">Wanneer loont impregneren, <span>en wanneer is het zonde?</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>MOS-PLUS is de keuze als je dak vijf tot tien jaar oud is en de beschermende fabriekslaag op de pan nog intact is. De behandeling maakt geen nieuw oppervlak, ze maakt het oppervlak dat er al is waterafstotend. Ze is ook tijdelijk: binnen vijf à zeven jaar verdwijnt de impregnatie uit de pan. Hieronder lees je wat de behandeling doet, voor wie ze geschikt is en wat ze kost. Je krijgt 5 jaar garantie op de werking.</p>
+            <h2 className="do-h2">Wanneer loont impregneren, <span>en wanneer niet?</span></h2>
+            <p className="do-p" style={{ marginTop: 16 }}>MOS-PLUS is de keuze als je dak vijf tot tien jaar oud is en de beschermende fabriekslaag op de pan nog intact is. De behandeling legt geen nieuwe laag óp je pannen, maar trekt erin en maakt je bestaande pannen waterafstotend. Ze is ook tijdelijk: binnen vijf à zeven jaar verdwijnt de impregnatie uit de pan. Hieronder lees je wat de behandeling doet, voor wie ze geschikt is en wat ze kost. Je krijgt 5 jaar garantie op de werking.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
