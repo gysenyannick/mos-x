@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, useEffect, useCallback } from "react";
-import { Droplets, Shield, CalendarCheck, ChevronRight, Umbrella, Star } from "lucide-react";
+import { Droplets, Shield, ShieldCheck, CalendarCheck, ChevronRight, Star } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
@@ -45,7 +45,7 @@ const services = [
     sticker: { groot: "5", klein: "garantie" },
     href: "/diensten/hydrofuge",
     img: "/images/mos-plus-kaart.webp",
-    Icon: Umbrella,
+    Icon: ShieldCheck,
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
     link: "Ontdek MOS-PLUS",
   },
