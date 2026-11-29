@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, useEffect, useCallback } from "react";
-import { Droplets, Shield, CalendarCheck, ChevronRight, CloudRain } from "lucide-react";
+import { Droplets, Shield, CalendarCheck, ChevronRight, CloudRain, Star } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
@@ -22,20 +22,6 @@ const services = [
     link: "Ontdek dakreiniging",
   },
   {
-    id: "dak-coaten",
-    title: "Dakcoating",
-    pakket: "MOS-MAX",
-    imgSubtitle: "Bescherming en vernieuwing.",
-    badge: "10 jaar garantie",
-    sticker: { groot: "10", klein: "garantie" },
-    href: "/diensten/dakcoating",
-    img: "/images/IMG_4468 (2).JPEG",
-    video: "/videos/dakcoating-kaart.mp4",
-    Icon: Shield,
-    desc: "Een nieuwe, beschermende laag over je pannen. Je dak ziet er weer als nieuw uit.",
-    link: "Ontdek dakcoating",
-  },
-  {
     id: "hydrofuge",
     title: "Hydrofuge",
     pakket: "MOS-PLUS",
@@ -51,9 +37,26 @@ const services = [
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
     link: "Ontdek MOS-PLUS",
   },
+  {
+    id: "dak-coaten",
+    populair: true,
+    title: "Dakcoating",
+    pakket: "MOS-MAX",
+    imgSubtitle: "Bescherming en vernieuwing.",
+    badge: "10 jaar garantie",
+    sticker: { groot: "10", klein: "garantie" },
+    href: "/diensten/dakcoating",
+    img: "/images/IMG_4468 (2).JPEG",
+    video: "/videos/dakcoating-kaart.mp4",
+    Icon: Shield,
+    desc: "Een nieuwe, beschermende laag over je pannen. Je dak ziet er weer als nieuw uit.",
+    link: "Ontdek dakcoating",
+  },
 ];
 
-function ServiceCard({ s, isActive, onMount }: { s: typeof services[0]; isActive: boolean; onMount: (id: string, el: HTMLDivElement | null) => void }) {
+type Dienst = (typeof services)[number] & { populair?: boolean; pakket?: string; sticker?: { groot: string; klein: string }; videoEinde?: number; videoPosition?: string };
+
+function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; onMount: (id: string, el: HTMLDivElement | null) => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hovered, setHovered] = useState(false);
   const { Icon } = s;
@@ -82,11 +85,13 @@ function ServiceCard({ s, isActive, onMount }: { s: typeof services[0]; isActive
     : "0 4px 24px rgba(0,0,0,0.13), 0 1px 4px rgba(0,0,0,0.06)";
 
   return (
-    <div ref={(el) => onMount(s.id, el)} data-card-id={s.id} style={{ position: "relative", transform: hovered ? "translateY(-4px)" : "translateY(0)", transition: "transform 300ms ease" }}>
+    <div ref={(el) => onMount(s.id, el)} data-card-id={s.id} className={s.populair ? "sv-populair" : undefined} style={{ position: "relative", transform: hovered ? "translateY(-4px)" : "translateY(0)", transition: "transform 300ms ease" }}>
+    {s.populair && <span className="sv-gloed" aria-hidden="true" />}
+    {s.populair && <span className="sv-badge"><Star size={13} strokeWidth={2.5} fill="currentColor" aria-hidden="true" />Meest gekozen</span>}
     <Link
       href={s.href}
       data-service={s.id}
-      className="group flex flex-col service-card"
+      className={`group flex flex-col service-card${s.populair ? " sv-populair-kaart" : ""}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -94,8 +99,9 @@ function ServiceCard({ s, isActive, onMount }: { s: typeof services[0]; isActive
         borderRadius: "16px",
         overflow: "hidden",
         textDecoration: "none",
-        boxShadow: cardBoxShadow,
+        boxShadow: s.populair ? undefined : cardBoxShadow,
         transition: "box-shadow 300ms ease",
+        position: "relative", zIndex: 1,
         display: "flex", flexDirection: "column",
       }}
     >
@@ -314,6 +320,18 @@ export default function SiteServices() {
       }} />
 
       {/* Gsm: titel en ondertitel met meer lucht, kaarten verder uit elkaar */}
+
+      <style>{`
+        .sv-populair { isolation: isolate; }
+        .sv-gloed { position: absolute; inset: -40px; z-index: 0; border-radius: 40px; pointer-events: none;
+          background: radial-gradient(closest-side, rgba(155,203,108,0.5) 0%, rgba(155,203,108,0.2) 55%, rgba(155,203,108,0) 100%); filter: blur(20px); animation: sv-gloed 3.2s ease-in-out infinite; }
+        @keyframes sv-gloed { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+        .sv-populair-kaart { box-shadow: 0 0 0 2px #9BCB6C, 0 0 46px 6px rgba(155,203,108,0.5), 0 24px 50px -24px rgba(0,0,0,0.8) !important; }
+        .sv-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); z-index: 21; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 999px; white-space: nowrap;
+          background: #9BCB6C; color: #0B0F0C; font: 800 12px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 20px -8px rgba(122,181,78,0.9); }
+        @media (prefers-reduced-motion: reduce) { .sv-gloed { animation: none; } }
+        @media (max-width: 1023px) { .sv-populair { margin-top: 14px; } }
+      `}</style>
 
       <style>{`@media (max-width: 1023px) { .services-grid { row-gap: 40px !important; } .diensten-kop { margin-bottom: 48px !important; } .diensten-kop h2 { line-height: 1.22 !important; } .diensten-kop p { margin-top: 18px !important; line-height: 1.65 !important; } .diensten-kop .dk-regel { display: block; } } @media (max-width: 400px) { .diensten-kop p { font-size: clamp(14.5px, 4.35vw, 16px) !important; } .dk-link { font-size: clamp(12.5px, 3.9vw, 14px) !important; white-space: nowrap; } }`}</style>
 
