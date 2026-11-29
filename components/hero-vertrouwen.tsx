@@ -1,7 +1,7 @@
 import { GOOGLE_REVIEWS_URL } from "@/components/google-balk";
 
 /** Vertrouwensregel onder de knoppen van een donkere hero: VTM + Google, zoals op de homepage. */
-export default function HeroVertrouwen({ licht = false }: { licht?: boolean }) {
+export default function HeroVertrouwen({ licht = false, meer = false }: { licht?: boolean; meer?: boolean }) {
   return (
     <div className={licht ? "hvr hvr-licht" : "hvr"}>
       <style>{`
@@ -25,6 +25,10 @@ export default function HeroVertrouwen({ licht = false }: { licht?: boolean }) {
         .hvr-licht .hvr-lijn { background: #E5E7EB; }
         .hvr-licht .hvr-google .st { color: #F5B300; }
         .hvr-licht .hvr-google:hover { color: #7AB54E; }
+        .hvr-rij2 { margin-top: 12px; }
+        .hvr-feit { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 600 13.5px var(--font-inter), system-ui, sans-serif; }
+        .hvr-feit i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #9BCB6C; color: #FFFFFF; font-style: normal; }
+        .hvr-feit b { font: 800 14.5px var(--font-montserrat), system-ui, sans-serif; }
         @media (max-width: 480px) { .hvr-lijn { display: none; } .hvr-rij { gap: 10px 18px; } }
       `}</style>
       <p className="hvr-titel">Bekend van tv, geliefd bij onze klanten</p>
@@ -39,6 +43,13 @@ export default function HeroVertrouwen({ licht = false }: { licht?: boolean }) {
           <b>5,0</b><span className="st" aria-hidden="true">★★★★★</span><span className="n">16 Google-reviews</span>
         </a>
       </div>
+        {meer && (
+          <div className="hvr-rij hvr-rij2">
+            <span className="hvr-feit"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></i><b>150+</b> daken gereinigd</span>
+            <span className="hvr-lijn" aria-hidden="true" />
+            <span className="hvr-feit"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></i>VCA&#8209;gecertificeerd</span>
+          </div>
+        )}
     </div>
   );
 }

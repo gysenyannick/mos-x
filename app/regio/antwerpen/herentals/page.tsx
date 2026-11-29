@@ -29,9 +29,9 @@ const naamVan = (slug: string) => GEMEENTES.find((x) => x.slug === slug)?.naam ?
 const inhoud: RegioInhoud = {
   naam: "Herentals",
   kruimel: [{ naam: "Antwerpen", href: "/regio/antwerpen" }, { naam: "Herentals" }],
-  oog: "Herentals, Morkhoven en Noorderwijk",
-  titel: <>Dakreiniging en dakcoating <em>in Herentals.</em></>,
-  intro: "Professionele dakreiniging en dakcoating in Herentals, Morkhoven en Noorderwijk. Eerlijk advies, een vaste prijs vooraf en garantie op de uitgevoerde werken.",
+  oog: "Dakreiniging en dakcoating in Herentals",
+  titel: <>Een proper, beschermd <em>en verzorgd dak.</em></>,
+  intro: "Bij MOS-X adviseren we de juiste behandeling voor jouw dak, met eerlijk advies, professioneel vakmanschap en een vaste prijs vooraf.",
   vinkjes: [
     "Tot 10 jaar garantie op dakcoating",
     "Gratis plaatsbezoek, vaste prijs vooraf",

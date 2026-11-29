@@ -27,9 +27,9 @@ const faqs = [
 const inhoud: RegioInhoud = {
   naam: "de provincie Antwerpen",
   kruimel: [{ naam: "Regio's" }, { naam: "Antwerpen" }],
-  oog: "Provincie Antwerpen",
-  titel: <>Dakreiniging en dakcoating <em>in de provincie Antwerpen.</em></>,
-  intro: "Professionele dakreiniging en dakcoating in heel de provincie Antwerpen. Eerlijk advies, een vaste prijs vooraf en garantie op de uitgevoerde werken.",
+  oog: "Dakreiniging en dakcoating in de provincie Antwerpen",
+  titel: <>Een proper, beschermd <em>en verzorgd dak.</em></>,
+  intro: "Bij MOS-X adviseren we de juiste behandeling voor jouw dak, met eerlijk advies, professioneel vakmanschap en een vaste prijs vooraf.",
   vinkjes: [
     "Tot 10 jaar garantie op dakcoating",
     "Gratis plaatsbezoek, vaste prijs vooraf",

@@ -50,7 +50,8 @@ const REGIO_CSS = `
   .rg-hero .do-kruimel a:hover { color: #7AB54E; }
   .rg-oog { margin: 18px 0 14px; font: 700 12.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #9BCB6C; }
   .rg-h1 { margin: 0; font: 800 clamp(1.9rem, 3.2vw, 2.75rem)/1.1 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; }
-  .rg-h1 em { font-style: normal; color: #9BCB6C; }
+  .rg-h1 em { font-style: normal; color: #9BCB6C; display: block; }
+  @media (max-width: 640px) { .rg-h1 { font-size: 7vw; } }
   .rg-intro { margin: 20px 0 0; max-width: 560px; font: 400 17px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
   .rg-vink { list-style: none; margin: 24px 0 30px; padding: 0; display: grid; gap: 12px; }
   .rg-vink li { display: flex; align-items: flex-start; gap: 10px; font: 400 15.5px/1.5 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; text-wrap: pretty; }
@@ -182,7 +183,7 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
               <a className="do-knop do-knop-tel" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
             </div>
-            <HeroVertrouwen />
+            <HeroVertrouwen licht meer />
           </div>
           <div>
             <div className="rg-slider">
