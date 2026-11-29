@@ -120,6 +120,7 @@ export const COATING_CSS = `
   .dc-h1 b { display: block; font-weight: inherit; white-space: nowrap; }
   .dc-h1 em { font-style: normal; color: #9BCB6C; }
   @media (max-width: 640px) { .dc-h1 { font-size: clamp(1.9rem, 9.6vw, 2.5rem); } }
+  @media (max-width: 640px) { .dc-hero .dc-h1-mx { font-size: 8.6vw; } }
   .dc-hero .do-p { margin-bottom: 30px; }
   .dc-hero .do-hero-knoppen { margin-bottom: 40px; }
   .dc-hero-vink { list-style: none; margin: 0 0 36px; padding: 0; display: grid; gap: 14px; }

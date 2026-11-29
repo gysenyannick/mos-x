@@ -108,9 +108,9 @@ export default function DakcoatingPage() {
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS-MAX</p>
-            <p className="do-oog">Vergeet je zorgen over je dak</p>
-            <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
-            <p className="do-p">MOS-MAX is onze dakcoating: een professionele coating die over je dakpannen wordt aangebracht en je dak nieuw leven en betere bescherming geeft, voor een fractie van de prijs van een nieuw dak.</p>
+            <p className="do-oog">MOS-MAX® dakcoating</p>
+            <h1 className="do-h1 dc-h1 dc-h1-mx"><b>Een dak dat er weer</b> <b><em>als nieuw uitziet.</em></b></h1>
+            <p className="do-p">Vernieuw en bescherm je bestaande dak zonder onnodig je dakpannen te vervangen. Met de professionele MOS&#8209;MAX&#8209;behandeling geef je geschikte dakpannen een tweede leven.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je stelt een nieuw dak uit, of vermijdt het helemaal</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je bespaart duizenden euro&apos;s</li>
