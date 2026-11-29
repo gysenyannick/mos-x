@@ -391,7 +391,7 @@ export default function OverOnsPage() {
                       <ChevronDown size={20} className="ol-prov-pijl" aria-hidden="true" />
                     </button>
                     {open && (
-                      <div className="ol-prov-inhoud">
+                      <div className="ol-prov-inhoud" role="region" aria-label={`Gemeenten in ${PROV_NAAM[p]}`}>
                         <Link className="ol-prov-link" href={`/regio/${p}`}>Alles over provincie {PROV_NAAM[p]} ›</Link>
                         <ul>
                           {lijst.map((g) => <li key={g.slug}><Link href={gemeenteHref(g.slug)}>{g.naam}</Link></li>)}
