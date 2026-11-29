@@ -21,7 +21,7 @@ export default function SiteDakcheck() {
         .dc-titel span { white-space: nowrap; color: #9BCB6C; }
                 .dc-p b { font-weight: 600; color: #FFFFFF; white-space: nowrap; }
                 .dc-p { margin: 0 0 18px; max-width: 590px; font: 400 15.5px/1.7 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.72); }
-        .dc-lijst { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+        .dc-lijst { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
         .dc-lijst li { display: flex; align-items: center; gap: 12px; font: 400 14px var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.88); }
         .dc-lijst i { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #9BCB6C; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; }
         .dc-actie { display: flex; align-items: center; justify-content: flex-start; gap: 16px 32px; flex-wrap: wrap; max-width: 590px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12); }
