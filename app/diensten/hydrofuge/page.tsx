@@ -324,9 +324,9 @@ export default function HydrofugePage() {
               <h2>Wat kost MOS&#8209;PLUS <span>voor jouw dak?</span></h2>
               <p className="dc-eind-p">Bereken online meteen je richtprijs. Gratis en vrijblijvend.</p>
               <ul className="dc-eind-lijst">
-                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Vaste prijs, geen verrassingen</li>
-                <li><Check size={15} strokeWidth={3} aria-hidden="true" />5 jaar garantie op de werking</li>
-                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Dakreiniging inbegrepen</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je ziet meteen je prijs, vrijblijvend</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je vergelijkt de opties voor je beslist</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je bespaart tijd én geld</li>
               </ul>
               <div className="dc-eind-knoppen">
                 <Link className="do-knop do-knop-g mx-glow dc-eind-hoofd" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={18} /></Link>
