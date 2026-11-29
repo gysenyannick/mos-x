@@ -44,10 +44,7 @@ const services = [
     badge: "5 jaar garantie",
     sticker: { groot: "5", klein: "garantie" },
     href: "/diensten/hydrofuge",
-    img: "/images/hydrofuge-poster.jpg",
-    video: "/videos/hydrofuge.mp4",
-    videoEinde: 0,
-    videoPosition: "center 100%",
+    img: "/images/mos-plus-kaart.webp",
     Icon: Umbrella,
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
     link: "Ontdek MOS-PLUS",
@@ -110,7 +107,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         {!s.video && (
           <img loading="lazy" decoding="async"
             src={s.img}
-            alt={s.title}
+            alt={s.id === "hydrofuge" ? "Regendruppels parelen af op dakpannen behandeld met een hydrofuge" : s.title}
             className="absolute inset-0 w-full h-full object-cover"
             style={{ transition: "transform 400ms ease" }}
           />
