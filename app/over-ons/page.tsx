@@ -3,74 +3,107 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Check, ChevronRight, MessageCircle } from "lucide-react";
+import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
+import HeroVertrouwen from "@/components/hero-vertrouwen";
 import SiteReviews from "@/components/site-reviews";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
+import { DIENST_CSS } from "@/components/dienst-stijl";
 
-const hoofdstukken = [
+type Hoofdstuk = {
+  oog: string;
+  titel: string;
+  groen: string;
+  beeld?: string;
+  video?: string;
+  poster?: string;
+  alt: string;
+  onderschrift: string;
+  tekst: string[];
+  lijst?: string[];
+  naLijst?: string[];
+};
+
+const hoofdstukken: Hoofdstuk[] = [
   {
-    titel: "Het begin",
+    oog: "Het begin",
+    titel: "Een jonge ondernemer",
+    groen: "met een duidelijk plan.",
     beeld: "/images/IMG_5898.JPEG",
     alt: "Yannick reinigt een dak met oranje dakpannen",
     onderschrift: "Werk waar je trots op kunt zijn. Daar begon het.",
     tekst: [
       "Yannick wilde altijd al ondernemer worden. Als kind had hij grote plannen, en als jonge gast was hij voortdurend met iets eigens bezig.",
-      "Met zijn technische achtergrond zag hij iets wat veel anderen niet zagen: overal stonden daken die verwaarloosd werden. Daken die met wat onderhoud nog jaren mee konden, maar die stilaan kapotgingen door mos en vocht.",
+      "Met zijn technische achtergrond zag hij wat veel anderen over het hoofd zagen: daken die te vroeg vervangen werden, terwijl ze met het juiste onderhoud nog jaren mee konden. Onderhouden is overhouden. Dat inzicht werd de basis van alles.",
       "Via iemand uit het vak kwam hij in contact met dakonderhoud. Hij zag meteen de kans. Dit werd zijn vak.",
     ],
   },
   {
-    titel: "Wat klanten echt nodig hadden",
+    oog: "Wat er misliep",
+    titel: "Wat klanten",
+    groen: "echt nodig hadden.",
     beeld: "/images/yannick-werk.png",
     alt: "Een dak wordt gereinigd",
     onderschrift: "Een plaatsbezoek is een gesprek, geen verkooppraatje.",
-    tekst: [
-      "Wie rondkeek in de sector, zag telkens dezelfde problemen. Daken die te hard werden afgespoten. Reinigingen zonder behandeling, waardoor het mos na korte tijd terug was. Prijzen die achteraf hoger uitvielen dan afgesproken.",
-      "Klanten wilden iets eenvoudigs: iemand die eerlijk zegt wat hun dak nodig heeft, vooraf een vaste prijs geeft en doet wat hij belooft.",
-      "Vakmanschap alleen was dus niet genoeg. Het ging net zo goed om duidelijkheid, afspraken en respect voor iemands woning.",
+    tekst: ["Wie rondkeek in de sector, zag telkens dezelfde problemen:"],
+    lijst: [
+      "offertes die weken bleven liggen, of nooit kwamen;",
+      "daken die met de verkeerde techniek of te hoge druk werden gereinigd;",
+      "geen behandeling na de reiniging, of de verkeerde, waardoor het mos snel terug was;",
+      "slordige afwerking en een werf die niet werd opgeruimd;",
+      "malafide praktijken, zoals prijzen die achteraf stegen.",
     ],
+    naLijst: ["Klanten wilden iets eenvoudigs: snel een duidelijke offerte, eerlijk advies over wat hun dak nodig heeft, en iemand die doet wat hij belooft."],
   },
   {
-    titel: "MOS-X is geboren",
+    oog: "MOS‑X is geboren",
+    titel: "Eén vak,",
+    groen: "tot in de puntjes.",
     video: "/videos/Dakreiniging_yannick.mp4",
     poster: "/images/dakreiniging-dienst-poster.jpg",
     alt: "Video van een dakreiniging door MOS-X",
-    onderschrift: "Eén vak, tot in de puntjes.",
+    onderschrift: "Specialist in dakonderhoud.",
     tekst: [
-      "Zo ontstond MOS\u2011X. Geen dakwerker die van alles een beetje doet, maar een specialist in één ding: daken reinigen, beschermen en onderhouden.",
-      "Voor elk type dak werkten we een eigen behandeling uit: een dakreiniging met antimosbehandeling, MOS\u2011PLUS voor nieuwere daken, MOS\u2011MAX voor daken die een nieuwe beschermlaag nodig hebben, en MOS\u2011CARE om je dak daarna verzorgd te houden.",
+      "Zo ontstond MOS‑X: een specialist in dakonderhoud. Daken reinigen, beschermen en onderhouden. Dat is ons vak, en daar gaan we volledig voor.",
+      "Voor elk type dak werkten we een eigen aanpak uit: een dakreiniging met antimosbehandeling, MOS‑PLUS voor nieuwere daken, MOS‑MAX voor daken die een nieuwe beschermlaag nodig hebben, en MOS‑CARE om je dak daarna verzorgd te houden.",
       "Drie waarden staan centraal: eerlijk, vakkundig en persoonlijk. Niet als slogan, maar in elke stap: van het eerste advies tot het opruimen na de werken.",
     ],
   },
   {
-    titel: "Kwaliteit bewaken terwijl we groeien",
+    oog: "Groeien",
+    titel: "Kwaliteit bewaken",
+    groen: "terwijl we groeien.",
     beeld: "/images/yannick-hero-poster.jpg",
     alt: "De bestelwagen van MOS-X bij een werf",
     onderschrift: "Elke werf volgens dezelfde werkwijze.",
     tekst: [
-      "Groeien is makkelijk. Groeien zonder dat de kwaliteit verwatert, is de echte uitdaging. Daarom werkt elk dak bij MOS\u2011X volgens dezelfde vaste werkwijze, afgestemd op het materiaal en de staat van dat dak.",
+      "Groeien is makkelijk. Groeien zonder dat de kwaliteit verwatert, is de echte uitdaging. Daarom werkt elk dak bij MOS‑X volgens dezelfde vaste werkwijze, afgestemd op het materiaal en de staat van dat dak.",
       "Wordt het druk, dan werken we enkel met vakmensen die we vertrouwen en die dezelfde aanpak volgen. We zijn VCA-gecertificeerd, en de zaakvoerder staat nog altijd zelf mee op het dak.",
       "Voor jou verandert er niets: je hebt één vast aanspreekpunt, van de eerste vraag tot na de werken.",
     ],
   },
   {
-    titel: "Slim werken met technologie",
+    oog: "Technologie",
+    titel: "Slim werken,",
+    groen: "sneller geholpen.",
     beeld: "/images/dak-antraciet-bestelwagen.webp",
     alt: "Een gecoat dak van bovenaf gezien",
     onderschrift: "Sneller duidelijkheid, minder wachten.",
     tekst: [
       "We investeren volop in technologie en AI. Niet om het persoonlijke contact te vervangen, maar om je sneller en beter te helpen.",
-      "Op onze website bereken je in 60 seconden een richtprijs, en zie je op een foto van je eigen woning hoe je dak eruitziet in een nieuwe kleur. Na de werken vind je in je eigen klantenzone de planning, de foto's, je documenten en je garantie terug.",
-      "Minder wachten op een offerte, meer duidelijkheid. Zo hoort dakonderhoud vandaag te werken.",
+      "Op onze website bereken je in 60 seconden een richtprijs, en zie je op een foto van je eigen woning hoe je dak eruitziet in een nieuwe kleur. Vragen beantwoorden we snel via WhatsApp, ook met foto's van je dak.",
+      "Geen offertes meer die blijven liggen, wel snel duidelijkheid. Zo hoort dakonderhoud vandaag te werken.",
     ],
   },
   {
-    titel: "Dezelfde belofte als op dag één",
-    beeld: "/images/IMG_4584 Vooraanzicht dakcoating.JPEG",
-    alt: "Woning met een vernieuwd, gecoat dak",
+    oog: "Onze belofte",
+    titel: "Dezelfde belofte",
+    groen: "als op dag één.",
+    beeld: "/images/FullSizeRender.JPEG",
+    alt: "Villa met een verzorgd dak",
     onderschrift: "Een dak om trots op te zijn.",
     tekst: [
-      "Onze ambitie is groot: MOS\u2011X uitbouwen tot dé referentie in dakonderhoud in Vlaanderen.",
+      "Onze ambitie is groot: MOS‑X uitbouwen tot dé referentie in dakonderhoud in Vlaanderen.",
       "Maar groeien doen we enkel als de service mee kan groeien. Elke klant moet hetzelfde gevoel hebben als bij onze allereerste klus: een dak dat er weer verzorgd uitziet, en de zekerheid dat alles klopt.",
     ],
   },
@@ -84,69 +117,53 @@ const realisaties = [
 ];
 
 const CSS = `
-  .ol-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .ol-oog { margin: 0 0 14px; font: 700 12.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #7AB54E; }
-  .ol-knoppen { display: flex; flex-wrap: wrap; gap: 12px; }
-  .ol-knop { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 22px; border-radius: 12px; border: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
-    font: 700 15.5px var(--font-montserrat), system-ui, sans-serif; transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease, border-color .2s ease, color .2s ease; }
-  .ol-knop-g { background: #9BCB6C; color: #FFFFFF; box-shadow: 0 12px 26px -12px rgba(122,181,78,0.9); }
-  .ol-knop-g:hover { background: #7AB54E; box-shadow: 0 14px 30px -12px rgba(122,181,78,1); }
-  .ol-knop-d { background: #1A1A1A; color: #FFFFFF; box-shadow: 0 12px 26px -14px rgba(26,26,26,0.7); }
-  .ol-knop-d:hover { background: #2A2A2A; }
-  .ol-knop-l { background: transparent; color: #1A1A1A; border: 1.5px solid #1A1A1A; }
-  .ol-knop-l:hover { background: #1A1A1A; color: #FFFFFF; }
-  .ol-knop:active { transform: translateY(1px); }
-  .ol-knop:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
+  .ol-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: center; }
+  .ol-hero .do-hero-tekst { max-width: 620px; }
+  .ol-h1 { font-size: clamp(2.6rem, 5vw, 4.2rem) !important; line-height: 1.02 !important; }
+  .ol-h1 span { color: #9BCB6C; }
+  .ol-hero .ol-figuur figcaption { color: rgba(255,255,255,0.7); }
 
-  .ol-hero { position: relative; padding: 150px 0 72px; background: radial-gradient(760px 420px at 85% 0%, rgba(155,203,108,0.16), transparent 70%), radial-gradient(560px 360px at 0% 100%, rgba(155,203,108,0.07), transparent 70%), #F7F8F6; }
-  .ol-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; align-items: center; }
-  .ol-regio { margin: 0 0 18px; font: 700 13px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #545454; }
-  .ol-hero h1 { margin: 0 0 22px; font: 800 clamp(2.6rem, 5vw, 4.2rem)/1.02 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.035em; color: #1A1A1A; }
-  .ol-hero h1 span { color: #9BCB6C; }
-  .ol-hero-p { margin: 0 0 32px; max-width: 540px; font: 400 18px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
   .ol-figuur { margin: 0; }
-  .ol-figuur img, .ol-figuur video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; background: #E8EDE2;
+  .ol-figuur img, .ol-figuur video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: #E8EDE2;
     box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -40px rgba(30,51,36,0.5); }
+  .ol-hero .ol-figuur img { border: 1px solid rgba(155,203,108,0.35); box-shadow: 0 40px 80px -36px rgba(0,0,0,0.8); }
   .ol-figuur figcaption { display: flex; align-items: center; gap: 10px; margin-top: 14px; font: italic 400 14.5px var(--font-inter), system-ui, sans-serif; color: #545454; }
   .ol-figuur figcaption::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #9BCB6C; }
 
-  .ol-bewijs { padding: 72px 0 96px; background: #FFFFFF; }
   .ol-bewijs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
   .ol-kaarten { display: grid; gap: 24px; }
-  .ol-kaart { padding: 36px 36px 34px; border-radius: 24px; }
-  .ol-kaart-g { background: radial-gradient(420px 240px at 100% 0%, rgba(255,255,255,0.22), transparent 70%), #9BCB6C; color: #0B0F0C; box-shadow: 0 30px 60px -36px rgba(122,181,78,0.9); }
-  .ol-kaart-l { background: #F7F8F6; border: 1px solid #E5E7EB; }
-  .ol-kaart .ol-oog { color: rgba(11,15,12,0.7); }
-  .ol-kaart-l .ol-oog { color: #545454; }
-  .ol-groot { margin: 0; font: 800 clamp(3.4rem, 6.5vw, 5.4rem)/0.95 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.045em; }
-  .ol-middel { margin: 0; font: 800 clamp(1.9rem, 3.2vw, 2.6rem)/1.05 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.035em; color: #1A1A1A; }
-  .ol-sub { margin: 10px 0 14px; font: 800 22px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; }
-  .ol-uitleg { margin: 0; max-width: 520px; font: 400 16px/1.65 var(--font-inter), system-ui, sans-serif; }
+  .ol-kaart { padding: 36px 36px 34px; border-radius: 20px; }
+  .ol-kaart-g { background: radial-gradient(420px 240px at 100% 0%, rgba(255,255,255,0.22), transparent 70%), #9BCB6C; box-shadow: 0 30px 60px -36px rgba(122,181,78,0.9); }
+  .ol-kaart-l { background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+  .ol-kaart-g .do-oog { color: rgba(11,15,12,0.65); }
+  .ol-groot { margin: 0; font: 800 clamp(3.4rem, 6.5vw, 5.4rem)/0.95 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.045em; color: #0B0F0C; }
+  .ol-middel { margin: 0; font: 800 clamp(1.9rem, 3.2vw, 2.6rem)/1.05 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; }
+  .ol-middel span { color: #9BCB6C; }
+  .ol-sub { margin: 10px 0 14px; font: 800 22px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; color: #0B0F0C; }
+  .ol-uitleg { margin: 0; max-width: 520px; font: 400 16px/1.65 var(--font-inter), system-ui, sans-serif; text-wrap: pretty; }
   .ol-kaart-g .ol-uitleg { color: rgba(11,15,12,0.78); }
   .ol-kaart-l .ol-uitleg { margin-top: 14px; color: #545454; }
-  .ol-kaart p { text-wrap: balance; }
-  .ol-bewijs-foto { position: relative; border-radius: 24px; overflow: hidden; min-height: 420px; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -40px rgba(30,51,36,0.5); }
+  .ol-bewijs-foto { position: relative; border-radius: 20px; overflow: hidden; min-height: 420px; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -40px rgba(30,51,36,0.5); }
   .ol-bewijs-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .ol-bewijs-foto span { position: absolute; left: 18px; bottom: 18px; right: 18px; width: fit-content; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,0.95); font: 600 13.5px var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
+  .ol-bewijs-foto span { position: absolute; left: 18px; bottom: 18px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,0.95); font: 600 13.5px var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
 
-  .ol-hoofdstuk { padding: 96px 0; }
-  .ol-hoofdstuk.zacht { background: radial-gradient(600px 360px at 100% 0%, rgba(155,203,108,0.06), transparent 70%), #F7F8F6; }
-  .ol-hoofdstuk.wit { background: #FFFFFF; }
   .ol-hoofdstuk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
-  .ol-hoofdstuk.omgekeerd .ol-figuur { order: -1; }
-  .ol-hoofdstuk h2 { margin: 0 0 22px; font: 800 clamp(1.9rem, 3.2vw, 2.6rem)/1.1 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.03em; color: #1A1A1A; text-wrap: balance; }
-  .ol-hoofdstuk p { margin: 0 0 18px; max-width: 580px; font: 400 17px/1.75 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
-  .ol-hoofdstuk p:last-child { margin-bottom: 0; }
+  .ol-omgekeerd .ol-figuur { order: -1; }
+  .ol-hoofdstuk .do-h2 span { display: block; }
+  .ol-hoofdstuk .do-h2 { margin-bottom: 22px; }
+  .ol-tekst p { margin: 0 0 16px; max-width: 580px; font: 400 17px/1.75 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
+  .ol-tekst p:last-child { margin-bottom: 0; }
+  .ol-tekst ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 580px; }
+  .ol-tekst li { position: relative; padding-left: 32px; font: 400 16.5px/1.6 var(--font-inter), system-ui, sans-serif; color: #3A3A3A; text-wrap: pretty; }
+  .ol-tekst li::before { content: ""; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%;
+    background: #ECEDEA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23545454' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / 11px no-repeat; }
 
-  .ol-real { padding: 96px 0 88px; background: #F7F8F6; }
   .ol-real-kop { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-  .ol-real-kop h2 { margin: 0 0 6px; font: 800 clamp(1.9rem, 3.2vw, 2.6rem)/1.1 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.03em; color: #1A1A1A; }
-  .ol-real-kop p { margin: 0; font: 400 16px var(--font-inter), system-ui, sans-serif; color: #545454; }
   .ol-real-kop a { flex: none; font: 700 15px var(--font-montserrat), system-ui, sans-serif; color: #7AB54E; text-decoration: none; transition: color .2s ease; }
   .ol-real-kop a:hover { color: #1A1A1A; }
   .ol-real-kop a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; border-radius: 4px; }
   .ol-real-rij { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .ol-real-kaart { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: transform .25s ease, box-shadow .25s ease; }
+  .ol-real-kaart { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: transform .25s ease, box-shadow .25s ease; }
   .ol-real-kaart:hover { transform: translateY(-4px); box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 28px 50px -28px rgba(26,26,26,0.5); }
   .ol-real-kaart:active { transform: translateY(-1px); }
   .ol-real-kaart:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
@@ -154,42 +171,34 @@ const CSS = `
   .ol-real-kaart:hover img { transform: scale(1.05); }
   .ol-real-kaart::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgba(8,12,9,0.85), transparent); }
   .ol-real-kaart span { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; color: #FFFFFF; font: 800 18px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.015em; }
-  .ol-real-kaart small { display: block; margin-top: 2px; font: 500 13px var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.8); }
+  .ol-real-kaart small { display: block; margin-top: 2px; font: 500 13px var(--font-inter), system-ui, sans-serif; color: #9BCB6C; }
 
-  .ol-band { padding: 44px 0; background: radial-gradient(520px 260px at 0% 100%, rgba(255,255,255,0.2), transparent 70%), #9BCB6C; }
-  .ol-band-grid { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-  .ol-band .ol-oog { color: rgba(11,15,12,0.7); margin-bottom: 8px; }
-  .ol-band h2 { margin: 0 0 8px; font: 800 clamp(1.6rem, 2.6vw, 2.1rem)/1.1 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #0B0F0C; }
-  .ol-band p { margin: 0 0 14px; max-width: 560px; font: 400 16px/1.6 var(--font-inter), system-ui, sans-serif; color: rgba(11,15,12,0.8); }
-  .ol-band ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
-  .ol-band li { display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--font-inter), system-ui, sans-serif; color: #0B0F0C; }
-  .ol-band li svg { flex: none; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: #0B0F0C; color: #FFFFFF; }
-  .ol-band-knoppen { display: flex; flex-direction: column; gap: 10px; flex: none; }
-  .ol-band .ol-knop-l { border-color: #0B0F0C; color: #0B0F0C; }
-  .ol-band .ol-knop-l:hover { background: #0B0F0C; color: #FFFFFF; }
+  .ol-slot { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 44px 48px; border-radius: 24px; color: #FFFFFF;
+    background: radial-gradient(520px 320px at 0% 100%, rgba(155,203,108,0.16), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 75%);
+    border: 1px solid rgba(155,203,108,0.3); box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -36px rgba(11,15,12,0.65); }
+  .ol-slot .do-h2 { color: #FFFFFF; margin-bottom: 12px; }
+  .ol-slot p.ol-slot-p { margin: 0 0 18px; max-width: 560px; font: 400 16.5px/1.65 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); }
+  .ol-slot ul { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+  .ol-slot li { display: inline-flex; align-items: center; gap: 10px; font: 500 15px var(--font-inter), system-ui, sans-serif; color: #FFFFFF; }
+  .ol-slot li svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #9BCB6C; color: #FFFFFF; }
+  .ol-slot-knoppen { display: flex; flex-direction: column; gap: 10px; flex: none; }
 
   @media (max-width: 1024px) {
     .ol-hero-grid, .ol-hoofdstuk-grid, .ol-bewijs-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-    .ol-hoofdstuk.omgekeerd .ol-figuur { order: 0; }
+    .ol-omgekeerd .ol-figuur { order: 0; }
     .ol-bewijs-foto { min-height: 340px; }
     .ol-real-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ol-band-grid { flex-direction: column; align-items: flex-start; }
-    .ol-band-knoppen { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .ol-slot { flex-direction: column; align-items: stretch; padding: 36px 28px; }
   }
   @media (max-width: 640px) {
-    .ol-wrap { padding: 0 16px; }
-    .ol-hero { padding: 120px 0 56px; }
-    .ol-hero-p { font-size: 16.5px; }
-    .ol-regio { font-size: 11px; letter-spacing: .06em; }
-    .ol-knoppen .ol-knop, .ol-band-knoppen .ol-knop { width: 100%; }
-    .ol-bewijs { padding: 56px 0 72px; }
+    .ol-hero .do-oog { font-size: 10.5px; letter-spacing: .06em; }
     .ol-kaart { padding: 28px 24px 26px; }
-    .ol-hoofdstuk { padding: 72px 0; }
-    .ol-hoofdstuk p { font-size: 16.5px; }
-    .ol-real { padding: 72px 0 64px; }
+    .ol-tekst p { font-size: 16.5px; }
     .ol-real-kop { flex-direction: column; align-items: flex-start; }
     .ol-real-rij { gap: 12px; }
     .ol-real-kaart span { left: 12px; bottom: 12px; font-size: 15.5px; }
+    .ol-slot { padding: 30px 20px; }
+    .ol-slot-knoppen .do-knop { width: 100%; justify-content: center; }
   }
 `;
 
@@ -198,18 +207,22 @@ export default function OverOnsPage() {
 
   return (
     <PageLayout>
-      <style>{CSS}</style>
+      <style>{DIENST_CSS + CSS}</style>
 
-      <section className="ol-hero">
-        <div className="ol-wrap ol-hero-grid">
-          <div>
-            <p className="ol-regio">Antwerpen · Limburg · Vlaams-Brabant</p>
-            <h1>Wij zijn <span>MOS-X</span></h1>
-            <p className="ol-hero-p">Wij reinigen, beschermen en onderhouden daken. Zo dat de klant vooraf weet waar hij aan toe is, en wij trots kunnen zijn op elk dak dat we afleveren. Dat is geen toeval. Daarvoor is MOS&#8209;X opgericht.</p>
-            <div className="ol-knoppen">
-              <button type="button" className="ol-knop ol-knop-g" onClick={() => setBezoekOpen(true)}>Plan een gratis plaatsbezoek<CalendarCheck size={18} aria-hidden="true" /></button>
-              <a className="ol-knop ol-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer">Vraag het via WhatsApp<MessageCircle size={18} aria-hidden="true" /></a>
+      {/* Hero */}
+      <section className="do-hero ol-hero">
+        <div className="do-wrap ol-hero-grid">
+          <div className="do-hero-tekst">
+            <BackLink href="/" dark />
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Over ons</p>
+            <p className="do-oog">Antwerpen · Limburg · Vlaams-Brabant</p>
+            <h1 className="do-h1 ol-h1">Wij zijn <span>MOS&#8209;X.</span></h1>
+            <p className="do-p">Wij reinigen, beschermen en onderhouden daken, met eerlijk advies en een vaste prijs vooraf. Elk dak dat we afleveren, moet een dak zijn waar we trots op zijn. Dat is geen toeval. Daarvoor is MOS&#8209;X opgericht.</p>
+            <div className="do-hero-knoppen">
+              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Plan een gratis plaatsbezoek<ChevronRight size={17} /></button>
+              <a className="do-knop do-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Vraag het via WhatsApp</a>
             </div>
+            <HeroVertrouwen />
           </div>
           <figure className="ol-figuur">
             <img src="/images/yannick-op-dak-srgb.JPEG" alt="Yannick Gysen, oprichter van MOS-X, op een dak" />
@@ -218,19 +231,20 @@ export default function OverOnsPage() {
         </div>
       </section>
 
-      <section className="ol-bewijs" aria-label="MOS-X in het kort">
-        <div className="ol-wrap ol-bewijs-grid">
+      {/* Bewijs */}
+      <section className="do-sectie do-wit" aria-label="MOS-X in het kort">
+        <div className="do-wrap ol-bewijs-grid">
           <div className="ol-kaarten">
             <div className="ol-kaart ol-kaart-g">
-              <p className="ol-oog">Klanten</p>
+              <p className="do-oog">Klanten</p>
               <p className="ol-groot">5,0</p>
               <p className="ol-sub">op Google, alle reviews 5 sterren</p>
               <p className="ol-uitleg">Aanbevelingen ontstaan op het dak, niet in reclameslogans. Elke tevreden klant vertelt het verder.</p>
             </div>
             <div className="ol-kaart ol-kaart-l">
-              <p className="ol-oog">Bekend van tv</p>
-              <p className="ol-middel">vtm Lifestyle &amp; Wonen</p>
-              <p className="ol-uitleg">MOS-X kwam in beeld op vtm Lifestyle &amp; Wonen. Een mooie erkenning voor ons vak, en voor wat we elke dag op de daken doen.</p>
+              <p className="do-oog">Bekend van tv</p>
+              <p className="ol-middel">vtm <span>Lifestyle &amp; Wonen</span></p>
+              <p className="ol-uitleg">MOS&#8209;X kwam in beeld op vtm Lifestyle &amp; Wonen. Een mooie erkenning voor ons vak, en voor wat we elke dag op de daken doen.</p>
             </div>
           </div>
           <div className="ol-bewijs-foto">
@@ -240,12 +254,16 @@ export default function OverOnsPage() {
         </div>
       </section>
 
+      {/* Het verhaal in hoofdstukken */}
       {hoofdstukken.map((h, i) => (
-        <section key={h.titel} className={`ol-hoofdstuk ${i % 2 === 0 ? "zacht" : "wit omgekeerd"}`}>
-          <div className="ol-wrap ol-hoofdstuk-grid">
-            <div>
-              <h2>{h.titel}</h2>
+        <section key={h.oog} className={`do-sectie ol-hoofdstuk ${i % 2 === 0 ? "do-zacht" : "do-wit ol-omgekeerd"}`}>
+          <div className="do-wrap ol-hoofdstuk-grid">
+            <div className="ol-tekst">
+              <p className="do-oog">{h.oog}</p>
+              <h2 className="do-h2">{h.titel} <span>{h.groen}</span></h2>
               {h.tekst.map((t) => <p key={t}>{t}</p>)}
+              {h.lijst && <ul>{h.lijst.map((l) => <li key={l}>{l}</li>)}</ul>}
+              {h.naLijst?.map((t) => <p key={t}>{t}</p>)}
             </div>
             <figure className="ol-figuur">
               {h.video
@@ -257,12 +275,13 @@ export default function OverOnsPage() {
         </section>
       ))}
 
-      <section className="ol-real">
-        <div className="ol-wrap">
+      {/* Realisaties */}
+      <section className="do-sectie do-zacht">
+        <div className="do-wrap">
           <div className="ol-real-kop">
             <div>
-              <h2>Ons werk</h2>
-              <p>Echte daken, echte resultaten.</p>
+              <p className="do-oog">Realisaties</p>
+              <h2 className="do-h2">Echte daken, <span>echte resultaten.</span></h2>
             </div>
             <Link href="/realisaties">Bekijk alle realisaties ›</Link>
           </div>
@@ -277,26 +296,29 @@ export default function OverOnsPage() {
         </div>
       </section>
 
-      <section className="ol-band">
-        <div className="ol-wrap ol-band-grid">
-          <div>
-            <p className="ol-oog">Gratis plaatsbezoek</p>
-            <h2>Ontmoet ons ter plaatse</h2>
-            <p>Plan een plaatsbezoek. We komen langs en zeggen je eerlijk wat je dak nodig heeft, en wat niet.</p>
-            <ul>
-              <li><Check strokeWidth={3} aria-hidden="true" />Vrijblijvend</li>
-              <li><Check strokeWidth={3} aria-hidden="true" />Snel antwoord</li>
-              <li><Check strokeWidth={3} aria-hidden="true" />Vaste prijs als je doorgaat</li>
-            </ul>
-          </div>
-          <div className="ol-band-knoppen">
-            <button type="button" className="ol-knop ol-knop-l" onClick={() => setBezoekOpen(true)}>Plan een gratis plaatsbezoek<CalendarCheck size={18} aria-hidden="true" /></button>
-            <a className="ol-knop ol-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer">Vraag het via WhatsApp<ChevronRight size={18} aria-hidden="true" /></a>
+      <SiteReviews />
+
+      {/* Afsluiter */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="ol-slot">
+            <div>
+              <p className="do-oog">Gratis plaatsbezoek</p>
+              <h2 className="do-h2">Ontmoet ons <span>ter plaatse.</span></h2>
+              <p className="ol-slot-p">We komen langs en zeggen je eerlijk wat je dak nodig heeft, en wat niet.</p>
+              <ul>
+                <li><Check strokeWidth={3} aria-hidden="true" />Vrijblijvend</li>
+                <li><Check strokeWidth={3} aria-hidden="true" />Snel antwoord</li>
+                <li><Check strokeWidth={3} aria-hidden="true" />Vaste prijs als je doorgaat</li>
+              </ul>
+            </div>
+            <div className="ol-slot-knoppen">
+              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
+              <a className="do-knop do-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Vraag het via WhatsApp</a>
+            </div>
           </div>
         </div>
       </section>
-
-      <SiteReviews />
 
       <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron="Over ons pagina" />
     </PageLayout>
