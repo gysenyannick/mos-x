@@ -33,6 +33,7 @@ export const COATING_CSS = `
   .dc-eind-tekst { position: relative; z-index: 1; padding: 56px 24px 52px 56px; }
   .dc-eind h2 { margin: 0; font: 800 clamp(1.7rem, 2.9vw, 2.4rem)/1.12 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #FFFFFF; text-wrap: balance; }
   .dc-eind h2 span { color: #9BCB6C; white-space: nowrap; }
+  @media (max-width: 480px) { .dc-eind h2 span { white-space: normal; } }
   .dc-eind-p { margin: 16px 0 0; max-width: 460px; font: 400 16.5px/1.65 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); text-wrap: pretty; }
   .dc-eind-lijst { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   .dc-eind-lijst li { display: flex; align-items: center; gap: 10px; font: 500 15px var(--font-inter), system-ui, sans-serif; color: #FFFFFF; }
@@ -154,7 +155,7 @@ export const COATING_CSS = `
   .dc-bel::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 250px;
     background: linear-gradient(to bottom, rgba(11,15,12,0.05) 0%, rgba(11,15,12,0.55) 55%, #0B0F0C 100%), url("/images/dakcontrole.webp") center 22% / cover no-repeat; }
   .dc-bel-oog { margin: 0 0 10px; font: 700 12px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #9BCB6C; }
-  .dc-bel h3 { margin: 0 0 10px; white-space: nowrap; font: 800 clamp(17px, 1.55vw, 21px)/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.025em; }
+  .dc-bel h3 { margin: 0 0 10px; text-wrap: balance; font: 800 clamp(17px, 1.55vw, 21px)/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.025em; }
   @media (max-width: 960px) { .dc-bel h3 { font-size: clamp(16px, 5.2vw, 21px); } }
   .dc-bel-sub { margin: 0 0 22px; font: 400 14px/1.6 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.7); }
   .dc-bel input { width: 100%; box-sizing: border-box; height: 48px; margin-bottom: 10px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);

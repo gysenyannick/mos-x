@@ -78,7 +78,7 @@ const PLUS_CSS = `
   .mp-acc a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
   .mp-hero-foto { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; object-position: 40% center; z-index: -2; }
   @media (max-width: 960px) { .mp-hero-foto { width: 100%; } }
-  @media (max-width: 640px) { .mp-hero .dc-h1 { font-size: 8.4vw; } }
+  @media (max-width: 640px) { .mp-hero .dc-h1 { font-size: 7.9vw; } }
 `;
 
 function WhatsAppIcoon() {

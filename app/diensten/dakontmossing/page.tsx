@@ -116,7 +116,7 @@ const REINIG_CSS = `
   .dr-h1 { font-size: clamp(2rem, 3.5vw, 3.1rem); }
   .do-waarom .do-h2 { font-size: clamp(1.6rem, 2.5vw, 2.15rem); }
   @media (min-width: 961px) { .do-waarom .do-h2 span { white-space: nowrap; } }
-  @media (max-width: 640px) { .dc-hero .dr-h1 { font-size: 7.2vw; } }
+  @media (max-width: 640px) { .dc-hero .dr-h1 { font-size: 6.7vw; } }
 `;
 
 function WhatsAppIcoon() {

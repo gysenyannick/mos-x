@@ -134,7 +134,8 @@ export default function SiteFooter() {
             <span style={colTitle}>Diensten</span>
             <FLink href="/diensten/dakontmossing">Dakreiniging</FLink>
             <FLink href="/diensten/dakcoating">Dakcoating</FLink>
-            <FLink href="/contact">Onderhoudsplan</FLink>
+            <FLink href="/diensten/hydrofuge">Hydrofuge</FLink>
+            <FLink href="/diensten/onderhoudsplan">Onderhoudsplan</FLink>
           </div>
 
           {/* Col 3 — Regio's */}

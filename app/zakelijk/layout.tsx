@@ -3,7 +3,7 @@ import JsonLd from "@/components/json-ld";
 import { kruimelSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "B2B: dakreiniging, coolroofing en dakbeheer voor bedrijven en syndici",
+  title: "Dakreiniging en coolroofing voor bedrijven en syndici",
   description:
     "MOS-X voor bedrijven, KMO's, syndici en vastgoedbeheerders: dakreiniging, coating, coolroofing en planmatig dakonderhoud van bedrijfspanden en appartementsgebouwen. Offerte op maat per gebouw, factuur op firma.",
   alternates: { canonical: "/zakelijk" },

@@ -40,7 +40,7 @@ export default function SiteDakcheck() {
           mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, #000 40%); }
         .dc-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; display: block; }
         @media (max-width: 960px) {
-          .dc-kaart { grid-template-columns: 1fr; }
+          .dc-kaart { grid-template-columns: minmax(0, 1fr); }
           .dc-foto { position: relative; width: auto; order: -1; height: 230px;
             -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
@@ -48,11 +48,12 @@ export default function SiteDakcheck() {
           .dc-foto img { object-position: 60% 12%; }
           .dc-tekst { padding: 30px 22px 26px; }
         }
+        @media (max-width: 380px) { .dc-knop { font-size: 13.5px; gap: 6px; } .dc-sectie .dc-lijst li { white-space: normal; align-items: flex-start; line-height: 1.45; font-size: 13px; } .dc-lijst i { margin-top: 1px; } }
         @media (max-width: 480px) {
           .dc-sectie { padding: 56px 0 32px; }
           .dc-wrap { padding: 0 16px; }
           .dc-foto { height: 200px; }
-          .dc-knop { width: 100%; justify-content: center; }
+          .dc-knop { width: 100%; justify-content: center; padding: 0 14px; white-space: nowrap; }
           .dc-titel { font-size: 1.5rem; }
           .dc-titel br { display: none; }
           .dc-p { font-size: 14.5px; }
