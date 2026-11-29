@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pagina("/contact", 0.7),
     pagina("/faq", 0.6),
     pagina("/regio/antwerpen", 0.7),
+    pagina("/regio/antwerpen/herentals", 0.6),
     pagina("/regio/oost-vlaanderen", 0.7),
     pagina("/regio/vlaams-brabant", 0.7),
     pagina("/regio/limburg", 0.7),
