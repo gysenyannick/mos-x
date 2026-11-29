@@ -404,7 +404,7 @@ export default function OverOnsPage() {
             </div>
           </div>
           <div className="ol-gebied-foto">
-            <img src="/images/16.JPEG" alt="Een woning met een behandeld dak en de bestelwagen van MOS-X" loading="lazy" />
+            <img src="/images/IMG_4581 achteraanzicht coating.JPEG" alt="Achterzijde van een woning met een gecoat dak" loading="lazy" />
           </div>
         </div>
       </section>
