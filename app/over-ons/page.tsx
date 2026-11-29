@@ -18,7 +18,7 @@ type Hoofdstuk = {
   video?: string;
   poster?: string;
   alt: string;
-  label: string;
+  label?: string;
   tekst: string[];
   problemen?: string[];
   slot?: string;
@@ -29,9 +29,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "Het begin",
     titel: "Een jonge ondernemer",
     groen: "met een duidelijk plan.",
-    beeld: "/images/IMG_5898.JPEG",
-    alt: "Yannick reinigt een dak met oranje dakpannen",
-    label: "Werk waar je trots op kunt zijn",
+    beeld: "/images/yannick-op-dak-srgb.JPEG",
+    alt: "Yannick Gysen, oprichter van MOS-X, op een dak",
     tekst: [
       "Yannick wilde altijd al ondernemer worden. Als kind had hij grote plannen, en als jonge gast was hij voortdurend met iets eigens bezig.",
       "Met zijn technische achtergrond zag hij wat veel anderen over het hoofd zagen: daken die te vroeg vervangen werden, terwijl ze met het juiste onderhoud nog jaren mee konden.",
@@ -42,9 +41,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "Wat er misliep",
     titel: "Wat klanten",
     groen: "echt nodig hadden.",
-    beeld: "/images/yannick-werk.png",
-    alt: "Een dak wordt gereinigd",
-    label: "Een gesprek, geen verkooppraatje",
+    beeld: "/images/Goot voor.JPEG",
+    alt: "Mos en vuil tussen dakpannen en in de goot",
     tekst: ["Wie rondkeek in de sector, zag telkens dezelfde problemen."],
     problemen: [
       "Offertes die blijven liggen",
@@ -61,7 +59,6 @@ const hoofdstukken: Hoofdstuk[] = [
     video: "/videos/Dakreiniging_yannick.mp4",
     poster: "/images/dakreiniging-dienst-poster.jpg",
     alt: "Video van een dakreiniging door MOS-X",
-    label: "Specialist in dakonderhoud",
     tekst: [
       "Zo ontstond MOS‑X: een specialist in dakonderhoud. Daken reinigen, beschermen en onderhouden. Dat is ons vak, en daar gaan we volledig voor.",
       "Wat ons drijft, is eenvoudig. Eerlijk advies, ook als je minder nodig hebt dan je dacht. Een prijs die vooraf vastligt. En afspraken die we nakomen, tot de laatste pan.",
@@ -73,7 +70,6 @@ const hoofdstukken: Hoofdstuk[] = [
     groen: "terwijl we groeien.",
     beeld: "/images/yannick-hero-poster.jpg",
     alt: "De bestelwagen van MOS-X bij een werf",
-    label: "Elke werf dezelfde werkwijze",
     tekst: [
       "Groeien zonder dat de kwaliteit verwatert, is de echte uitdaging. Daarom werkt elk dak bij MOS‑X volgens dezelfde vaste werkwijze, afgestemd op het materiaal en de staat van dat dak.",
       "Wordt het druk, dan werken we enkel met vakmensen die we vertrouwen. We zijn VCA-gecertificeerd, de zaakvoerder staat zelf mee op het dak, en jij houdt één vast aanspreekpunt.",
@@ -83,9 +79,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "Technologie",
     titel: "Slim werken,",
     groen: "sneller geholpen.",
-    beeld: "/images/dak-antraciet-bestelwagen.webp",
-    alt: "Een gecoat dak van bovenaf gezien",
-    label: "Sneller duidelijkheid",
+    beeld: "/images/IMG_5942.JPEG",
+    alt: "Een dak met oranje pannen wordt gereinigd, van bovenaf gezien",
     tekst: [
       "We investeren volop in technologie en AI. Niet om het persoonlijke contact te vervangen, maar om je sneller te helpen.",
       "Je berekent online in 60 seconden een richtprijs, ziet je dak in een nieuwe kleur op een foto van je eigen woning en krijgt via WhatsApp snel antwoord. Geen offertes die blijven liggen.",
@@ -95,9 +90,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "Onze belofte",
     titel: "Dezelfde belofte",
     groen: "als op dag één.",
-    beeld: "/images/FullSizeRender.JPEG",
-    alt: "Villa met een verzorgd dak",
-    label: "Een dak om trots op te zijn",
+    beeld: "/images/Lichtaart - After.png",
+    alt: "Woning met een verzorgd dak na de werken",
     tekst: [
       "Onze ambitie is groot: MOS‑X uitbouwen tot dé referentie in dakonderhoud in Vlaanderen.",
       "Maar groeien doen we enkel als de service mee kan groeien. Elke klant moet hetzelfde gevoel hebben als bij onze allereerste klus: een verzorgd dak, en de zekerheid dat alles klopt.",
@@ -112,13 +106,17 @@ const realisaties = [
   { beeld: "/images/Na bevel.jpg", plaats: "Bevel" },
 ];
 
-/** Een fijn patroon van dakpanbogen, heel zacht op de achtergrond. */
-const PANNEN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cpath d='M0 28c0-11 6-20 14-20s14 9 14 20M28 28c0-11 6-20 14-20s14 9 14 20M-14 14c0-11 6-20 14-20s14 9 14 20M14 14c0-11 6-20 14-20s14 9 14 20M42 14c0-11 6-20 14-20s14 9 14 20' fill='none' stroke='%239BCB6C' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E")`;
-
 const CSS = `
   /* Hero */
-  .ol-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 72px; align-items: center; }
-  .ol-hero .do-hero-tekst { max-width: 600px; }
+  .ol-hero { padding-bottom: 120px; }
+  .ol-hero::after { display: none !important; }
+  .ol-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(640px 420px at 88% 30%, rgba(155,203,108,0.22), transparent 70%), radial-gradient(520px 380px at 8% 100%, rgba(155,203,108,0.10), transparent 70%),
+      linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.94) 45%, rgba(11,15,12,0.55) 100%), url("/images/IMG_4496.JPEG") right center / cover no-repeat; }
+  .ol-hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,203,108,0.6), transparent); }
+  .ol-hero-grid { display: block; }
+  @media (max-width: 1024px) { .ol-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/IMG_4496.JPEG") center / cover no-repeat; } }
+  .ol-hero .do-hero-tekst { max-width: 680px; }
   .ol-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
   .ol-h1 span { display: block; color: #9BCB6C; }
   .ol-hero .do-p { max-width: 540px; text-wrap: balance; }
@@ -150,7 +148,7 @@ const CSS = `
   /* Verhaal als tijdlijn */
   .ol-verhaal { position: relative; overflow: hidden; padding: 104px 0 64px;
     background: radial-gradient(700px 520px at 0% 12%, rgba(155,203,108,0.08), transparent 70%), radial-gradient(700px 520px at 100% 48%, rgba(155,203,108,0.07), transparent 70%), radial-gradient(700px 520px at 0% 86%, rgba(155,203,108,0.07), transparent 70%), linear-gradient(180deg, #F7F8F6 0%, #FFFFFF 50%, #F7F8F6 100%); }
-  .ol-verhaal::before { content: ""; position: absolute; inset: 0; background: ${PANNEN}; background-size: 56px 28px; pointer-events: none;
+  .ol-verhaal::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(155,203,108,0.06) 39px 40px); pointer-events: none;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, transparent 40%, #000 62%, transparent 92%); mask-image: linear-gradient(180deg, transparent 0%, #000 12%, transparent 40%, #000 62%, transparent 92%); }
   .ol-verhaal-kop { position: relative; max-width: 620px; margin: 0 auto 72px; text-align: center; }
   .ol-verhaal-kop .do-h2 span { display: block; }
@@ -171,6 +169,10 @@ const CSS = `
   .ol-stap-tekst p:not(.do-oog) { margin: 0 0 14px; max-width: 520px; font: 400 16.5px/1.72 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
   .ol-stap-tekst p:not(.do-oog):last-child { margin-bottom: 0; }
   .ol-stap-beeld img, .ol-stap-beeld video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: #E8EDE2; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 36px 70px -40px rgba(30,51,36,0.55); }
+  .ol-dit { position: absolute; z-index: 2; left: -18px; top: -30px; display: grid; grid-template-columns: auto; padding: 10px 16px 10px 14px; border-radius: 12px; background: #0B0F0C; box-shadow: 0 16px 30px -14px rgba(11,15,12,0.6); transform: rotate(-3deg); }
+  .ol-dit b { font: 800 17px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; color: #FFFFFF; }
+  .ol-dit small { font: 500 12px/1.3 var(--font-inter), system-ui, sans-serif; color: #9BCB6C; }
+  .ol-dit svg { position: absolute; left: calc(100% - 30px); top: 22px; width: 92px; height: 54px; transform: rotate(8deg); }
   .ol-problemen { margin: 6px 0 18px; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 440px; }
   .ol-problemen li { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; font: 600 14px/1.35 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
   .ol-problemen svg { flex: none; width: 20px; height: 20px; padding: 4px; border-radius: 50%; background: #F1F2EF; color: #8E8E89; }
@@ -223,6 +225,9 @@ const CSS = `
     .ol-lijn::before { left: 19px; }
     .ol-stap { grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
     .ol-nr { width: 40px; height: 40px; font-size: 13px; box-shadow: 0 0 0 5px #FFFFFF, 0 0 0 6px rgba(155,203,108,0.45); }
+    .ol-dit { left: 8px; top: -22px; padding: 8px 13px 8px 12px; }
+    .ol-dit b { font-size: 15px; }
+    .ol-dit svg { width: 70px; height: 42px; top: 18px; }
     .ol-label { left: 12px; bottom: 12px; right: 12px; width: fit-content; font-size: 12px; white-space: normal; }
     .ol-real-kop { flex-direction: column; align-items: flex-start; }
     .ol-real-rij { gap: 12px; }
@@ -241,22 +246,19 @@ export default function OverOnsPage() {
 
       {/* Hero */}
       <section className="do-hero ol-hero">
+        <span className="ol-hero-bg" aria-hidden="true" />
         <div className="do-wrap ol-hero-grid">
           <div className="do-hero-tekst">
             <BackLink href="/" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Over ons</p>
             <p className="do-oog">Over MOS&#8209;X</p>
             <h1 className="do-h1 ol-h1">Wij houden je dak <span>in topconditie.</span></h1>
-            <p className="do-p">MOS&#8209;X reinigt, beschermt en onderhoudt daken in Antwerpen, Limburg en Vlaams-Brabant. Met eerlijk advies en een vaste prijs vooraf, voor een verzorgd dak en de gemoedsrust die erbij hoort.</p>
+            <p className="do-p">MOS&#8209;X reinigt, beschermt en onderhoudt daken in Antwerpen, Limburg en Vlaams&#8209;Brabant. Zodat je dak jaren langer meegaat, en jij er geen omkijken meer naar hebt.</p>
             <div className="do-hero-knoppen">
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Plan een gratis plaatsbezoek<ChevronRight size={17} /></button>
               <a className="do-knop do-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Vraag het via WhatsApp</a>
             </div>
             <HeroVertrouwen />
-          </div>
-          <div className="ol-hero-foto">
-            <img src="/images/yannick-op-dak-srgb.JPEG" alt="Yannick Gysen, oprichter van MOS-X, op een dak" />
-            <span className="ol-label"><span>Yannick Gysen<small>Oprichter &amp; zaakvoerder</small></span></span>
           </div>
         </div>
       </section>
@@ -309,7 +311,13 @@ export default function OverOnsPage() {
                   {h.video
                     ? <video src={h.video} poster={h.poster} autoPlay muted loop playsInline preload="metadata" aria-label={h.alt} />
                     : <img src={h.beeld} alt={h.alt} loading="lazy" />}
-                  <span className="ol-label">{h.label}</span>
+                  {i === 0 && (
+                    <span className="ol-dit">
+                      <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M6 10 C 40 4, 78 14, 98 52" fill="none" stroke="#9BCB6C" strokeWidth="3.5" strokeLinecap="round" /><path d="M86 46 L99 55 L102 39" fill="none" stroke="#9BCB6C" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <b>Dit is Yannick</b>
+                      <small>Oprichter &amp; zaakvoerder</small>
+                    </span>
+                  )}
                 </div>
               </li>
             ))}
