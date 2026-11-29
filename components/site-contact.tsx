@@ -54,11 +54,11 @@ export default function SiteContact() {
         .ct-gegevens a:hover { color: #1A1A1A; }
         .ct-gegevens a:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; border-radius: 4px; }
         .ct-gegevens small { display: block; font-size: 13.5px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
-        .ct-bewijs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 28px; border-top: 1px solid #E5E7EB; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
-        .ct-google { flex-basis: 100%; }
-        .ct-bewijs > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-        .ct-bewijs b { color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
-        .ct-bewijs > i { width: 1px; height: 22px; background: #E5E7EB; }
+        .ct-bewijs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 28px; border-top: 1px solid #E5E7EB; }
+        .ct-google { display: inline-flex; }
+        .ct-pil { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 9px; white-space: nowrap;
+          font: 600 12px var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .ct-pil b { font: 800 12.5px var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; }
 
         .ct-kaart { border-radius: 20px; background: #FFFFFF; border: 1px solid #E5E7EB; border-top: 4px solid #9BCB6C; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 30px 60px -34px rgba(11,15,12,0.45); overflow: hidden; }
         .ct-kop { display: flex; align-items: center; gap: 16px; padding: 26px 30px 24px; color: #FFFFFF;
@@ -95,8 +95,6 @@ export default function SiteContact() {
           .ct-lijst { padding: 4px 12px 18px; }
           .ct-optie { grid-template-columns: 42px minmax(0, 1fr) 16px; gap: 12px; padding: 12px 14px 12px 12px; }
           .ct-icoon { width: 42px; height: 42px; }
-          .ct-bewijs { font-size: 13.5px; }
-          .ct-bewijs > i { display: none; }
           .ct-lijst { padding: 4px 8px 16px; }
           .ct-optie { grid-template-columns: 38px minmax(0, 1fr) 14px; gap: 10px; padding: 12px 12px 12px 10px; }
           .ct-icoon { width: 38px; height: 38px; border-radius: 11px; }
@@ -132,8 +130,8 @@ export default function SiteContact() {
           </ul>
           <div className="ct-bewijs">
             <div className="ct-google"><GoogleBalk compact /></div>
-            <span><ShieldCheck size={18} color="#9BCB6C" aria-hidden="true" /><b>Tot 10 jaar</b> garantie</span>
-            <span><HardHat size={18} color="#9BCB6C" aria-hidden="true" /><b>VCA</b> gecertificeerd</span>
+            <span className="ct-pil"><ShieldCheck size={15} color="#9BCB6C" aria-hidden="true" /><b>Tot 10 jaar</b> garantie</span>
+            <span className="ct-pil"><HardHat size={15} color="#9BCB6C" aria-hidden="true" /><b>VCA</b> gecertificeerd</span>
           </div>
         </div>
 
