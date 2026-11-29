@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import GemeentePagina, { type GemeenteInhoud } from "@/components/gemeente-pagina";
 import { GEMEENTES, gemeente } from "@/lib/gemeentes";
+import { gemeenteHref } from "@/lib/gemeente-inhoud";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
 const g = gemeente("herentals")!;
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "Werkt MOS-X in Herentals?", a: "Ja. We werken in heel Herentals, ook in de deelgemeenten Morkhoven en Noorderwijk, en in de gemeentes errond." },
   { q: "Wat kost een dakreiniging in Herentals?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
-  { q: "Hoe snel kunnen jullie in Herentals langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk. Ook in het hoogseizoen plannen we het werk zelf binnen maximaal 2 weken in." },
+  { q: "Hoe snel kunnen jullie in Herentals langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
   { q: "Hebben jullie al daken in Herentals gedaan?", a: "Ja. Bovenaan deze pagina zie je een dak met betonpannen in Herentals, voor en na een dakreiniging en dakcoating." },
   { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
@@ -47,7 +48,7 @@ const inhoud: GemeenteInhoud = {
     { voor: "/images/koningshooikt-voor.jpg", na: "/images/koningshooikt-na.jpg" },
     { voor: "/images/Before bevel.jpg", na: "/images/Na bevel.jpg" },
   ],
-  buren: g.buren.map((s) => ({ naam: naamVan(s) })).sort((a, b) => a.naam.localeCompare(b.naam, "nl")),
+  buren: g.buren.map((s) => ({ naam: naamVan(s), href: gemeenteHref(s) })).sort((a, b) => a.naam.localeCompare(b.naam, "nl")),
   faqs,
 };
 

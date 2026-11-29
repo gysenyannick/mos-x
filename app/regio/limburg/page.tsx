@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
 import { PROVINCIE_GEMEENTES, PROVINCIE_TELLING, TOTAAL_GEMEENTES } from "@/lib/provincie-gemeentes";
+import { gemeentesIn } from "@/lib/gemeentes";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
 const BESCHRIJVING =
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "Werken jullie in heel Limburg?", a: "Ja. We werken in alle 42 gemeentes van Limburg, van Lommel en Leopoldsburg tot Tessenderlo en Ham." },
   { q: "Wat kost een dakreiniging in Limburg?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
-  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk. Ook in het hoogseizoen plannen we het werk zelf binnen maximaal 2 weken in." },
+  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
   { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
@@ -59,7 +60,7 @@ const inhoud: RegioInhoud = {
   ],
   faqs,
   gemeentesTitel: "Alle 42 gemeentes in Limburg",
-  gemeentes: PROVINCIE_GEMEENTES["limburg"].map((naam) => ({ naam })),
+  gemeentes: gemeentesIn("limburg").map((g) => ({ naam: g.naam, href: `/regio/limburg/${g.slug}` })),
   resultaten: [
     { voor: "/images/herentals-voor.png", na: "/images/herentals-na.png" },
     { voor: "/images/olen-voor.png", na: "/images/olen-na.png" },

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/seo";
+import { GEMEENTES } from "@/lib/gemeentes";
 import { ARTIKELS, KENNISBANK_ONLINE } from "@/lib/kennisbank";
 
 /** Alle openbare pagina's voor Google. De klantenzone en het beheer staan er bewust niet in. */
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pagina("/contact", 0.7),
     pagina("/faq", 0.6),
     pagina("/regio/antwerpen", 0.7),
-    pagina("/regio/antwerpen/herentals", 0.6),
+    ...GEMEENTES.map((g) => pagina(`/regio/${g.provincie}/${g.slug}`, 0.6)),
     pagina("/regio/oost-vlaanderen", 0.7),
     pagina("/regio/vlaams-brabant", 0.7),
     pagina("/regio/limburg", 0.7),

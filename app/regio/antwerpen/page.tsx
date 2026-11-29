@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
 import { PROVINCIE_TELLING, TOTAAL_GEMEENTES } from "@/lib/provincie-gemeentes";
-import { GEMEENTES } from "@/lib/gemeentes";
+import { GEMEENTES, gemeentesIn } from "@/lib/gemeentes";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
 const BESCHRIJVING =
@@ -15,13 +15,10 @@ export const metadata: Metadata = {
   openGraph: { title: "Dakreiniging en dakcoating in de provincie Antwerpen | MOS-X", description: BESCHRIJVING, url: "/regio/antwerpen", images: [{ url: "/images/Na%20bevel.jpg" }] },
 };
 
-/** Gemeentes die al een eigen pagina hebben. */
-const MET_PAGINA = new Set(["herentals"]);
-
 const faqs = [
   { q: "Werken jullie in heel de provincie Antwerpen?", a: "Ja. We werken in alle 69 gemeentes van de provincie Antwerpen, van Brecht en Essen tot Mechelen en Mol." },
   { q: "Wat kost een dakreiniging in de provincie Antwerpen?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
-  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk. Ook in het hoogseizoen plannen we het werk zelf binnen maximaal 2 weken in." },
+  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
   { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
@@ -63,8 +60,7 @@ const inhoud: RegioInhoud = {
   ],
   faqs,
   gemeentesTitel: "Alle 69 gemeentes in de provincie Antwerpen",
-  gemeentes: GEMEENTES.filter((g) => g.provincie === "antwerpen")
-    .map((g) => ({ naam: g.naam, href: MET_PAGINA.has(g.slug) ? `/regio/antwerpen/${g.slug}` : undefined })),
+  gemeentes: gemeentesIn("antwerpen").map((g) => ({ naam: g.naam, href: `/regio/antwerpen/${g.slug}` })),
   resultaten: [
     { voor: "/images/herentals-voor.png", na: "/images/herentals-na.png" },
     { voor: "/images/olen-voor.png", na: "/images/olen-na.png" },
