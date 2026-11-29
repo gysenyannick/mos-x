@@ -127,7 +127,7 @@ export default function HydrofugePage() {
             <h1 className="do-h1 dc-h1"><b>Regen parelt af,</b> <b><em>mos krijgt geen kans.</em></b></h1>
             <p className="do-p">MOS-PLUS is onze oplossing voor daken die nog in goede staat zijn en niet te oud. We verwijderen mos en algen en brengen een kleurloos middel aan dat diep in de pan trekt en ze waterafstotend maakt. Je dak verandert niet van uitzicht. Daarom is de behandeling ook geschikt voor meerkleurige pannen, waarbij je de originele look&nbsp;wil&nbsp;behouden.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Gaat 5 à 7 jaar mee op daken in goede staat</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Met 5 jaar garantie op de werking</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Dakreiniging inbegrepen in de prijs</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>De tussenstap tussen een reiniging en een coating</li>
             </ul>
