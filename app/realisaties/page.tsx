@@ -1,12 +1,14 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronRight, MessageCircle } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
 import Realisatieboek from "@/components/realisatieboek";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
+import SiteReviews from "@/components/site-reviews";
+import { DIENST_CSS } from "@/components/dienst-stijl";
 
 const projecten = [
   {
@@ -57,7 +59,7 @@ function InstaIcoon({ size = 18 }: { size?: number }) {
 export default function RealisatiesPage() {
   return (
     <PageLayout>
-      <style>{`
+      <style>{DIENST_CSS + `
         .rz-oog { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9BCB6C; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-h2 { margin: 0; font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.028em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-h2 span { color: #9BCB6C; }
@@ -71,16 +73,15 @@ export default function RealisatiesPage() {
         .rz-knop-l:hover { background: #F2F8EC; border-color: #9BCB6C; }
 
         /* Hero */
-        .rz-hero { padding: 132px 24px 72px; background: radial-gradient(700px 420px at 100% 0%, rgba(155,203,108,0.10), transparent 65%), #F7F8F6; }
-        .rz-hero-raster { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-        .rz-kruimel { margin: 14px 0 22px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
-        .rz-kruimel a { color: #1A1A1A; text-decoration: none; transition: color .2s ease; }
-        .rz-kruimel a:hover { color: #7AB54E; }
-        .rz-h1 { margin: 0 0 18px; font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
+        .rz-hero { padding-bottom: 120px; }
+        .rz-hero::after { display: none !important; }
+        .rz-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+          background: radial-gradient(640px 420px at 88% 30%, rgba(155,203,108,0.2), transparent 70%), linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.92) 45%, rgba(11,15,12,0.5) 100%), url("/images/17.JPEG") right center / cover no-repeat; }
+        .rz-hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,203,108,0.6), transparent); }
+        .rz-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
         .rz-h1 span { display: block; color: #9BCB6C; }
-        .rz-hero-foto { position: relative; aspect-ratio: 5 / 4; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -40px rgba(30,51,36,0.45); }
-        .rz-hero-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .rz-hero-label { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.94); font-size: 13px; font-weight: 600; color: #1A1A1A; font-family: var(--font-inter), system-ui, sans-serif; }
+        .rz-hero .do-p { max-width: 540px; text-wrap: balance; }
+        @media (max-width: 1024px) { .rz-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/17.JPEG") center / cover no-repeat; } }
 
         .rz-bewijs { margin-top: 28px; padding-top: 24px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
         .rz-bewijs b { color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
@@ -117,7 +118,7 @@ export default function RealisatiesPage() {
 
         /* Afsluiter */
         .rz-cta { padding: 96px 24px; background: #FFFFFF; }
-        .rz-cta-kaart { max-width: 1180px; margin: 0 auto; padding: 48px 56px; border-radius: 24px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: radial-gradient(600px 300px at 100% 100%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 75%); box-shadow: 0 28px 70px -30px rgba(11,15,12,0.6); }
+        .rz-cta-kaart { max-width: 1180px; margin: 0 auto; padding: 48px 56px; border-radius: 24px; border: 1px solid rgba(155,203,108,0.3); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: radial-gradient(600px 300px at 100% 100%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 75%); box-shadow: 0 28px 70px -30px rgba(11,15,12,0.6); }
         .rz-cta-kaart h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.028em; color: #FFFFFF; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-cta-kaart h2 span { color: #9BCB6C; }
         .rz-cta-kaart p { margin: 0; font-size: 16px; color: rgba(255,255,255,0.7); font-family: var(--font-inter), system-ui, sans-serif; }
@@ -127,8 +128,7 @@ export default function RealisatiesPage() {
         .rz-cta .rz-knop:focus-visible { outline-color: #FFFFFF; }
 
         @media (max-width: 960px) {
-          .rz-hero { padding: 112px 16px 56px; }
-          .rz-hero-raster, .rz-ig-raster { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+          .rz-ig-raster { grid-template-columns: minmax(0, 1fr); gap: 36px; }
           .rz-vn, .rz-ig, .rz-cta { padding: 72px 16px; }
           .rz-projecten { grid-template-columns: minmax(0, 1fr); }
           .rz-cta-kaart { padding: 36px 24px; }
@@ -141,24 +141,23 @@ export default function RealisatiesPage() {
       `}</style>
 
       {/* Hero */}
-      <section className="rz-hero">
-        <div className="rz-hero-raster">
-          <div>
-            <BackLink href="/" />
-            <p className="rz-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Realisaties</p>
-            <h1 className="rz-h1">Onze realisaties <span>spreken voor zich.</span></h1>
-            <p className="rz-p">Het resultaat van onze werven. Blader door ons realisatieboek of bekijk hieronder een paar recente projecten.</p>
-            <div style={{ marginTop: 28 }}><HeroVertrouwen licht /></div>
-          </div>
-          <div className="rz-hero-foto">
-            <img src="/images/17.JPEG" alt="Afgewerkt dak na dakreiniging en coating" />
-            <span className="rz-hero-label">Dakreiniging en dakcoating</span>
+      <section className="do-hero rz-hero">
+        <span className="rz-hero-bg" aria-hidden="true" />
+        <div className="do-wrap">
+          <div className="do-hero-tekst">
+            <BackLink href="/" dark />
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Realisaties</p>
+            <p className="do-oog">Realisaties</p>
+            <h1 className="do-h1 rz-h1">Onze realisaties <span>spreken voor zich.</span></h1>
+            <p className="do-p">Echte daken, echte resultaten. Schuif over de foto&apos;s, blader door ons realisatieboek en zie het verschil.</p>
+            <div className="do-hero-knoppen">
+              <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
+              <a className="do-knop do-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Vraag het via WhatsApp</a>
+            </div>
+            <HeroVertrouwen />
           </div>
         </div>
       </section>
-
-      {/* Realisatieboek */}
-      <Realisatieboek />
 
       {/* Voor en na */}
       <section className="rz-vn">
@@ -182,6 +181,9 @@ export default function RealisatiesPage() {
           ))}
         </div>
       </section>
+
+      {/* Realisatieboek */}
+      <Realisatieboek />
 
       {/* Instagram */}
       <section className="rz-ig">
@@ -207,16 +209,18 @@ export default function RealisatiesPage() {
         </div>
       </section>
 
+      <SiteReviews />
+
       {/* Afsluiter */}
       <section className="rz-cta">
         <div className="rz-cta-kaart">
           <div>
             <h2>Wordt jouw dak <span>het volgende?</span></h2>
-            <p>Ontvang binnen 1 minuut een persoonlijke richtprijs.</p>
+            <p>Bereken je richtprijs in 60 seconden, of plan een gratis plaatsbezoek.</p>
           </div>
           <div className="rz-cta-knoppen">
             <Link className="rz-knop rz-knop-g mx-glow" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
-            <a className="rz-knop rz-knop-d" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
+            <a className="rz-knop rz-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />Vraag het via WhatsApp</a>
           </div>
         </div>
       </section>
