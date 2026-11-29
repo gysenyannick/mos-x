@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CalendarCheck, ChevronRight, Euro, Mail, MapPin, Palette, Phone, ShieldCheck } from "lucide-react";
+import { BookOpen, Calculator, CalendarCheck, ChevronRight, HardHat, Mail, MapPin, Palette, Phone, ShieldCheck } from "lucide-react";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 import MosAchtergrond from "@/components/mos-achtergrond";
 import GoogleBalk from "@/components/google-balk";
@@ -54,15 +54,18 @@ export default function SiteContact() {
         .ct-gegevens a:hover { color: #1A1A1A; }
         .ct-gegevens a:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; border-radius: 4px; }
         .ct-gegevens small { display: block; font-size: 13.5px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
-        .ct-bewijs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-top: 28px; border-top: 1px solid #E5E7EB; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
+        .ct-bewijs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 28px; border-top: 1px solid #E5E7EB; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
+        .ct-google { flex-basis: 100%; }
         .ct-bewijs > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
         .ct-bewijs b { color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .ct-bewijs > i { width: 1px; height: 22px; background: #E5E7EB; }
 
-        .ct-kaart { border-radius: 20px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); overflow: hidden; }
-        .ct-kop { padding: 28px 30px 22px; border-bottom: 1px solid #E5E7EB; }
-        .ct-kop h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.028em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
-        .ct-kop p { margin: 6px 0 0; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
+        .ct-kaart { border-radius: 20px; background: #FFFFFF; border: 1px solid #E5E7EB; border-top: 4px solid #9BCB6C; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 30px 60px -34px rgba(11,15,12,0.45); overflow: hidden; }
+        .ct-kop { display: flex; align-items: center; gap: 16px; padding: 26px 30px 24px; color: #FFFFFF;
+          background: radial-gradient(360px 200px at 100% 0%, rgba(155,203,108,0.22), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 80%); }
+        .ct-kop img { flex: none; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid #9BCB6C; }
+        .ct-kop h3 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -0.028em; color: #FFFFFF; font-family: var(--font-montserrat), system-ui, sans-serif; }
+        .ct-kop p { margin: 4px 0 0; font-size: 14.5px; color: rgba(255,255,255,0.72); font-family: var(--font-inter), system-ui, sans-serif; }
         .ct-lijst { padding: 8px 22px 24px; background: #F7F8F6; }
         .ct-groep { display: flex; align-items: center; gap: 12px; margin: 18px 4px 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #8E8E89; font-family: var(--font-montserrat), system-ui, sans-serif; }
                 .ct-groep-start { color: #9BCB6C; }
@@ -71,7 +74,7 @@ export default function SiteContact() {
         .ct-optie:hover { border-color: #9BCB6C; box-shadow: 0 10px 24px -14px rgba(30,51,36,0.35); transform: translateY(-1px); }
         .ct-optie:active { transform: translateY(0); }
         .ct-optie:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 2px; }
-        .ct-icoon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #F7F8F6; color: #1A1A1A; border: 1px solid #E5E7EB; }
+        .ct-icoon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #EEF6E6; color: #7AB54E; border: 1px solid #DCEBCB; }
         .ct-optie-tekst b { display: block; font-size: 15.5px; font-weight: 700; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .ct-optie-tekst small { display: block; margin-top: 2px; font-size: 13.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
         .ct-pijl { color: #8E8E89; transition: transform .2s ease, color .2s ease; }
@@ -79,6 +82,8 @@ export default function SiteContact() {
         .ct-optie-start { border-color: #CFE5B8; }
         .ct-optie-start .ct-icoon { background: #9BCB6C; border-color: #9BCB6C; color: #FFFFFF; }
         .ct-optie-start .ct-pijl { color: #9BCB6C; }
+        .ct-optie-start:hover .ct-icoon { background: #7AB54E; border-color: #7AB54E; }
+        @media (max-width: 520px) { .ct-kop { padding: 22px 20px 20px; gap: 12px; } .ct-kop img { width: 46px; height: 46px; } .ct-kop h3 { font-size: 20px; } }
 
         @media (max-width: 960px) {
           .ct { padding: 72px 20px; }
@@ -106,7 +111,7 @@ export default function SiteContact() {
         <div>
           <p className="ct-oog">Contact</p>
           <h2 className="ct-titel">Klaar voor een <span>verzorgd dak?</span></h2>
-          <p className="ct-tekst">Vragen, een richtprijs of een plaatsbezoek? Kies hiernaast wat je zoekt, of neem rechtstreeks contact met ons op.</p>
+          <p className="ct-tekst">Vragen, een richtprijs of een gratis plaatsbezoek? Kies hiernaast wat je zoekt, of neem rechtstreeks contact op. Je krijgt altijd eerlijk advies en een vaste prijs vooraf.</p>
           <ul className="ct-gegevens">
             <li>
               <span className="ct-blok"><MapPin size={20} /></span>
@@ -122,31 +127,36 @@ export default function SiteContact() {
             </li>
             <li>
               <span className="ct-blok"><Phone size={20} /></span>
-              <div><b>Telefoon</b><a href="tel:+32468352869">+32 468 35 28 69</a><small>Ma - za: 08:00 - 17:00 · zo: gesloten</small></div>
+              <div><b>Telefoon en WhatsApp</b><a href="tel:+32468352869">+32 468 35 28 69</a><small>Ma - za: 08:00 - 17:00 · zo: gesloten</small></div>
             </li>
           </ul>
           <div className="ct-bewijs">
-            <GoogleBalk compact />
-            <i aria-hidden="true" />
-            <span><ShieldCheck size={18} color="#9BCB6C" aria-hidden="true" /><b>10 jaar</b> garantie</span>
+            <div className="ct-google"><GoogleBalk compact /></div>
+            <span><ShieldCheck size={18} color="#9BCB6C" aria-hidden="true" /><b>Tot 10 jaar</b> garantie</span>
+            <span><HardHat size={18} color="#9BCB6C" aria-hidden="true" /><b>VCA</b> gecertificeerd</span>
           </div>
         </div>
 
         <div className="ct-kaart">
           <div className="ct-kop">
-            <h3>Waar ben je naar op zoek?</h3>
-            <p>We helpen je graag verder.</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/yannick-avatar.jpg" alt="" width={54} height={54} loading="lazy" />
+            <div>
+              <h3>Waar ben je naar op zoek?</h3>
+              <p>Yannick helpt je graag verder.</p>
+            </div>
           </div>
           <div className="ct-lijst">
             <p className="ct-groep">Ontdekken</p>
             <div className="ct-opties">
-              <Optie icoon={<Euro size={20} />} titel="Wat kost mijn dak?" sub="Bereken je richtprijs in 1 minuut" href="/#calculator" />
+              <Optie icoon={<Calculator size={20} />} titel="Wat kost mijn dak?" sub="Bereken je richtprijs in 60 seconden" href="/#calculator" />
               <Optie icoon={<Palette size={20} />} titel="Zie mijn dak in een nieuwe kleur" sub="Upload een foto van je huis" href="/#dakkleur" />
+              <Optie icoon={<BookOpen size={20} />} titel="Wat heeft mijn dak nodig?" sub="Eerlijk advies in onze kennisbank" href="/kennisbank" />
             </div>
 
             <p className="ct-groep ct-groep-start">Klaar om te starten</p>
             <div className="ct-opties">
-              <Optie start icoon={<CalendarCheck size={20} />} titel="Plan een gratis plaatsbezoek" sub="We bekijken je dak ter plaatse" onClick={() => setBezoekOpen(true)} />
+              <Optie start icoon={<CalendarCheck size={20} />} titel="Plan een gratis plaatsbezoek" sub="Ter plaatse, met een vaste prijs vooraf" onClick={() => setBezoekOpen(true)} />
               <Optie start extern icoon={<WhatsAppIcoon />} titel="Stuur ons een WhatsApp" sub="Snel antwoord, ook met foto's van je dak" href="https://wa.me/32468352869" />
             </div>
           </div>
