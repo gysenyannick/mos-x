@@ -183,7 +183,7 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
               <a className="do-knop do-knop-tel" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
             </div>
-            <HeroVertrouwen licht meer />
+            <HeroVertrouwen licht />
           </div>
           <div>
             <div className="rg-slider">
