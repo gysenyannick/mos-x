@@ -2,13 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronRight, MessageCircle, X } from "lucide-react";
+import { CalendarCheck, Check, ChevronDown, ChevronRight, MapPin, MessageCircle, X } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
 import SiteReviews from "@/components/site-reviews";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 import { DIENST_CSS } from "@/components/dienst-stijl";
+import { COATING_CSS } from "@/components/coating-stijl";
+import BeforeAfterSlider from "@/components/before-after-slider";
+import { gemeentesIn, PROV_NAAM, type ProvSlug } from "@/lib/gemeentes";
+import { gemeenteHref } from "@/lib/gemeente-inhoud";
 
 type Hoofdstuk = {
   oog: string;
@@ -99,11 +103,12 @@ const hoofdstukken: Hoofdstuk[] = [
 ];
 
 const realisaties = [
-  { beeld: "/images/herentals-na.png", plaats: "Herentals" },
-  { beeld: "/images/olen-na.png", plaats: "Olen" },
-  { beeld: "/images/koningshooikt-na.jpg", plaats: "Koningshooikt" },
-  { beeld: "/images/Na bevel.jpg", plaats: "Bevel" },
+  { voor: "/images/olen-voor.png", na: "/images/olen-na.png" },
+  { voor: "/images/koningshooikt-voor.jpg", na: "/images/koningshooikt-na.jpg" },
+  { voor: "/images/Before bevel.jpg", na: "/images/Na bevel.jpg" },
 ];
+
+const PROVINCIES: ProvSlug[] = ["antwerpen", "limburg", "vlaams-brabant"];
 
 const CSS = `
   /* Hero */
@@ -169,21 +174,33 @@ const CSS = `
   .ol-problemen svg { flex: none; width: 20px; height: 20px; padding: 4px; border-radius: 50%; background: #F1F2EF; color: #8E8E89; }
   .ol-slotzin { font-weight: 600 !important; color: #1A1A1A !important; }
 
-  /* Realisaties */
-  .ol-real-kop { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-  .ol-real-kop a { flex: none; font: 700 15px var(--font-montserrat), system-ui, sans-serif; color: #7AB54E; text-decoration: none; transition: color .2s ease; }
-  .ol-real-kop a:hover { color: #1A1A1A; }
-  .ol-real-kop a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; border-radius: 4px; }
-  .ol-real-rij { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .ol-real-kaart { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; text-decoration: none; box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: transform .25s ease, box-shadow .25s ease; }
-  .ol-real-kaart:hover { transform: translateY(-4px); box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 28px 50px -28px rgba(26,26,26,0.5); }
-  .ol-real-kaart:active { transform: translateY(-1px); }
-  .ol-real-kaart:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
-  .ol-real-kaart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-  .ol-real-kaart:hover img { transform: scale(1.05); }
-  .ol-real-kaart::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgba(8,12,9,0.85), transparent); }
-  .ol-real-kaart span { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; color: #FFFFFF; font: 800 18px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.015em; }
-  .ol-real-kaart small { display: block; margin-top: 2px; font: 500 13px var(--font-inter), system-ui, sans-serif; color: #9BCB6C; }
+  /* Werkgebied */
+  .ol-gebied { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .ol-gebied-p { margin: 14px 0 26px; font: 400 16.5px/1.65 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
+  .ol-prov { display: grid; gap: 10px; }
+  .ol-prov-item { border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E7EB; overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease; }
+  .ol-prov-item.open { border-color: #9BCB6C; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+  .ol-prov-item > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 18px; border: 0; background: transparent; cursor: pointer; text-align: left;
+    font: 800 17px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.015em; color: #1A1A1A; transition: background-color .2s ease, color .2s ease; }
+  .ol-prov-item > button svg:first-child { color: #9BCB6C; flex: none; }
+  .ol-prov-item > button small { margin-left: auto; font: 500 13px var(--font-inter), system-ui, sans-serif; color: #8E8E89; }
+  .ol-prov-item > button:hover { color: #7AB54E; }
+  .ol-prov-item > button:active { background: #F7F8F6; }
+  .ol-prov-item > button:focus-visible { outline: 2px solid #9BCB6C; outline-offset: -2px; border-radius: 14px; }
+  .ol-prov-item.open > button { background: #F2F8EC; }
+  .ol-prov-pijl { flex: none; color: #8E8E89; transition: transform .2s ease; }
+  .ol-prov-item.open .ol-prov-pijl { transform: rotate(180deg); color: #7AB54E; }
+  .ol-prov-inhoud { padding: 14px 18px 18px; border-top: 1px solid #E5E7EB; max-height: 300px; overflow-y: auto; }
+  .ol-prov-inhoud .ol-prov-link { display: inline-block; margin-bottom: 12px; font: 700 14px var(--font-montserrat), system-ui, sans-serif; color: #7AB54E; text-decoration: none; }
+  .ol-prov-inhoud .ol-prov-link:hover { color: #1A1A1A; text-decoration: none; }
+  .ol-prov-inhoud ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 14px; }
+  .ol-prov-inhoud a { font: 400 14.5px/1.5 var(--font-inter), system-ui, sans-serif; color: #3A3A3A; text-decoration: none; transition: color .2s ease; }
+  .ol-prov-inhoud a:hover { color: #7AB54E; text-decoration: underline; text-underline-offset: 3px; }
+  .ol-prov-inhoud a:focus-visible, .ol-prov-link:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 3px; }
+  .ol-gebied-foto { position: sticky; top: 110px; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 4.4; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -40px rgba(30,51,36,0.5); }
+  .ol-gebied-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 1024px) { .ol-gebied { grid-template-columns: minmax(0, 1fr); gap: 36px; } .ol-gebied-foto { position: static; aspect-ratio: 4 / 3; } }
+  @media (max-width: 520px) { .ol-prov-inhoud ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* Afsluiter */
   .ol-slot { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 44px 48px; border-radius: 24px; color: #FFFFFF;
@@ -205,7 +222,6 @@ const CSS = `
     .ol-nr { grid-column: 1 !important; grid-row: 1; }
     .ol-stap .ol-stap-tekst { grid-column: 2 !important; grid-row: 1; padding: 0 !important; }
     .ol-stap .ol-stap-beeld { grid-column: 2 !important; grid-row: 2; }
-    .ol-real-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ol-slot { flex-direction: column; align-items: stretch; padding: 36px 28px; }
   }
   @media (max-width: 640px) {
@@ -219,9 +235,6 @@ const CSS = `
     .ol-dit { left: 8px; top: -22px; padding: 8px 13px 8px 12px; }
     .ol-dit b { font-size: 15px; }
     .ol-dit svg { width: 70px; height: 42px; top: 18px; }
-    .ol-real-kop { flex-direction: column; align-items: flex-start; }
-    .ol-real-rij { gap: 12px; }
-    .ol-real-kaart span { left: 12px; bottom: 12px; font-size: 15.5px; }
     .ol-slot { padding: 30px 20px; }
     .ol-slot-knoppen .do-knop { width: 100%; justify-content: center; }
   }
@@ -229,10 +242,11 @@ const CSS = `
 
 export default function OverOnsPage() {
   const [bezoekOpen, setBezoekOpen] = useState(false);
+  const [openProv, setOpenProv] = useState<ProvSlug | null>("antwerpen");
 
   return (
     <PageLayout>
-      <style>{DIENST_CSS + CSS}</style>
+      <style>{DIENST_CSS + COATING_CSS + CSS}</style>
 
       {/* Hero */}
       <section className="do-hero ol-hero">
@@ -316,21 +330,20 @@ export default function OverOnsPage() {
       </section>
 
       {/* Realisaties */}
-      <section className="do-sectie do-zacht">
+      <section className="do-sectie do-wit">
         <div className="do-wrap">
-          <div className="ol-real-kop">
+          <div className="do-kop">
             <div>
-              <p className="do-oog">Realisaties</p>
-              <h2 className="do-h2">Echte daken, <span>echte resultaten.</span></h2>
+              <p className="do-oog">Voor en na</p>
+              <h2 className="do-h2">Onze <span>realisaties.</span></h2>
             </div>
-            <Link href="/realisaties">Bekijk alle realisaties ›</Link>
+            <Link className="do-knop do-knop-licht" href="/realisaties">Bekijk alle realisaties<ChevronRight size={17} /></Link>
           </div>
-          <div className="ol-real-rij">
-            {realisaties.map((r) => (
-              <Link key={r.plaats} className="ol-real-kaart" href="/realisaties">
-                <img src={encodeURI(r.beeld)} alt={`Dak in ${r.plaats} na de werken van MOS-X`} loading="lazy" />
-                <span>{r.plaats}<small>Bekijk voor en na</small></span>
-              </Link>
+          <div className="do-resultaten">
+            {realisaties.map((x) => (
+              <div key={x.voor} className="dc-res">
+                <BeforeAfterSlider beforeSrc={x.voor} afterSrc={x.na} borderRadius="0" aspectRatio="4/3" />
+              </div>
             ))}
           </div>
         </div>
@@ -344,8 +357,8 @@ export default function OverOnsPage() {
           <div className="ol-slot">
             <div>
               <p className="do-oog">Gratis plaatsbezoek</p>
-              <h2 className="do-h2">Ontmoet ons <span>ter plaatse.</span></h2>
-              <p className="ol-slot-p">We komen langs en zeggen je eerlijk wat je dak nodig heeft, en wat niet.</p>
+              <h2 className="do-h2">Benieuwd wat je dak <span>nog in zich heeft?</span></h2>
+              <p className="ol-slot-p">We bekijken je dak ter plaatse en tonen je welke behandeling het jaren extra geeft.</p>
               <ul>
                 <li><Check strokeWidth={3} aria-hidden="true" />Vrijblijvend</li>
                 <li><Check strokeWidth={3} aria-hidden="true" />Snel antwoord</li>
@@ -356,6 +369,42 @@ export default function OverOnsPage() {
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
               <a className="do-knop do-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Vraag het via WhatsApp</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Werkgebied */}
+      <section className="do-sectie do-zacht">
+        <div className="do-wrap ol-gebied">
+          <div>
+            <p className="do-oog">Werkgebied</p>
+            <h2 className="do-h2">Hier vind je <span>MOS&#8209;X.</span></h2>
+            <p className="ol-gebied-p">We werken in drie provincies. Kies je provincie en vind je gemeente.</p>
+            <div className="ol-prov">
+              {PROVINCIES.map((p) => {
+                const open = openProv === p;
+                const lijst = gemeentesIn(p).slice().sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
+                return (
+                  <div key={p} className={open ? "ol-prov-item open" : "ol-prov-item"}>
+                    <button type="button" aria-expanded={open} onClick={() => setOpenProv(open ? null : p)}>
+                      <MapPin size={18} aria-hidden="true" />{PROV_NAAM[p]}<small>{lijst.length} gemeenten</small>
+                      <ChevronDown size={20} className="ol-prov-pijl" aria-hidden="true" />
+                    </button>
+                    {open && (
+                      <div className="ol-prov-inhoud">
+                        <Link className="ol-prov-link" href={`/regio/${p}`}>Alles over provincie {PROV_NAAM[p]} ›</Link>
+                        <ul>
+                          {lijst.map((g) => <li key={g.slug}><Link href={gemeenteHref(g.slug)}>{g.naam}</Link></li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="ol-gebied-foto">
+            <img src="/images/16.JPEG" alt="Een woning met een behandeld dak en de bestelwagen van MOS-X" loading="lazy" />
           </div>
         </div>
       </section>
