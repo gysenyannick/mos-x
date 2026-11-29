@@ -207,9 +207,9 @@ export default function RealisatiesPage() {
         <div className="do-wrap">
           <div className="dc-eind">
             <div className="dc-eind-tekst">
-              <p className="do-oog">Klaar in 60 seconden</p>
-              <h2>Wat kost het <span>voor jouw dak?</span></h2>
-              <p className="dc-eind-p">Bereken online meteen je richtprijs. Gratis en vrijblijvend.</p>
+              <p className="do-oog">Jouw dak</p>
+              <h2>Wordt jouw dak <span>het volgende?</span></h2>
+              <p className="dc-eind-p">Bereken in 60 seconden je richtprijs. Gratis en vrijblijvend.</p>
               <ul className="dc-eind-lijst">
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je ziet meteen je prijs, vrijblijvend</li>
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je bespaart tijd én geld</li>
