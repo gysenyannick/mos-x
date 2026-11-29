@@ -70,8 +70,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "Groeien",
     titel: "Kwaliteit bewaken",
     groen: "terwijl we groeien.",
-    beeld: "/images/yannick-hero-poster.jpg",
-    alt: "De bestelwagen van MOS-X bij een werf",
+    beeld: "/images/IMG_4543.JPEG",
+    alt: "Vakman van MOS-X reinigt een dak, veilig gezekerd met ladder en lijn",
     tekst: [
       "Groeien zonder dat de kwaliteit verwatert, is de echte uitdaging. Daarom werkt elk dak bij MOS‑X volgens dezelfde vaste werkwijze, afgestemd op het materiaal en de staat van dat dak.",
       "Wordt het druk, dan werken we enkel met vakmensen die we vertrouwen. We zijn VCA-gecertificeerd, de zaakvoerder staat zelf mee op het dak, en jij houdt één vast aanspreekpunt.",
