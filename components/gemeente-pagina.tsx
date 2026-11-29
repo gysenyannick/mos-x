@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronDown, ChevronRight, Loader2, MapPin, Phone } from "lucide-react";
+import { CalendarCheck, Check, ChevronDown, ChevronRight, MapPin, Phone } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
 import SiteReviews from "@/components/site-reviews";
 import SiteServices from "@/components/site-services";
+import SiteDakcheck from "@/components/site-dakcheck";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
-import { REGIO_CSS, verstuur } from "@/components/regio-pagina";
+import { REGIO_CSS } from "@/components/regio-pagina";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 
@@ -56,7 +57,6 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
   const [openLokaal, setOpenLokaal] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const plaatsen = r.deelgemeenten.length ? `${r.naam}, ${r.deelgemeenten.join(" en ")}` : r.naam;
 
   return (
@@ -157,25 +157,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
       <SiteReviews />
 
       {/* 6 · Gratis dakinspectie */}
-      <section className="rg-afs">
-        <div>
-          <h2>Gratis dakinspectie <span>in {r.naam}.</span></h2>
-          <p>Laat je naam en nummer achter, dan bellen we je om een gratis dakinspectie te plannen.</p>
-          {status === "ok" ? (
-            <p className="rg-afs-ok" role="status">Bedankt! We bellen je snel.</p>
-          ) : (
-            <form onSubmit={(e) => verstuur(e, r.naam, setStatus)}>
-              <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
-              <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
-              <button type="submit" className="do-knop do-knop-g" disabled={status === "sending"}>
-                {status === "sending" ? <Loader2 size={17} className="zk-spin" /> : <CalendarCheck size={17} />}Vraag gratis inspectie aan
-              </button>
-            </form>
-          )}
-          {status === "error" && <p className="rg-afs-noot" role="alert">Er ging iets mis. Bel ons gerust even op +32 468 35 28 69.</p>}
-          <p className="rg-afs-noot">Vrijblijvend. Door te versturen ga je akkoord met de <Link href="/privacyverklaring" style={{ color: "#9BCB6C" }}>privacyverklaring</Link>.</p>
-        </div>
-      </section>
+      <SiteDakcheck />
 
       {/* 7 · In jouw omgeving */}
       <section className="do-sectie do-zacht">
@@ -233,8 +215,8 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
               <p className="dc-eind-p">Bereken online meteen je richtprijs. Gratis en vrijblijvend.</p>
               <ul className="dc-eind-lijst">
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je ziet meteen je prijs, vrijblijvend</li>
-                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je vergelijkt de opties voor je beslist</li>
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je bespaart tijd én geld</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je vergelijkt de opties voor je beslist</li>
               </ul>
               <div className="dc-eind-knoppen">
                 <Link className="do-knop do-knop-g mx-glow dc-eind-hoofd" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={18} /></Link>
