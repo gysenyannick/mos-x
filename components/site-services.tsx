@@ -328,7 +328,7 @@ export default function SiteServices() {
         @keyframes sv-gloed { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
         .sv-populair-kaart { box-shadow: 0 0 0 2px #9BCB6C, 0 0 46px 6px rgba(155,203,108,0.5), 0 24px 50px -24px rgba(0,0,0,0.8) !important; }
         .sv-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); z-index: 21; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 999px; white-space: nowrap;
-          background: #9BCB6C; color: #0B0F0C; font: 800 12px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 20px -8px rgba(122,181,78,0.9); }
+          background: #9BCB6C; color: #0B0F0C; font: 800 12px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 20px -8px rgba(122,181,78,0.9); pointer-events: none; }
         @media (prefers-reduced-motion: reduce) { .sv-gloed { animation: none; } }
         @media (max-width: 1023px) { .sv-populair { margin-top: 14px; } }
       `}</style>
