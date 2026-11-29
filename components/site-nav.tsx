@@ -140,7 +140,7 @@ export default function SiteNav() {
         .nav-dienst:active { background: #EEF6E6; }
         .nav-dienst:focus-visible { outline: 2px solid #1A1A1A; outline-offset: -2px; }
         .nav-kop { top: 16px; }
-        .nav-over-menu { width: 250px; }
+        .nav-over-menu { width: 180px; }
         /* Megamenu (diensten) */
         .nav-mega-wrap { position: static; }
         .nav-mega { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; animation: nav-mega-in .22s ease; }
