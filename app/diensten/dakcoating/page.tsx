@@ -163,8 +163,8 @@ export default function DakcoatingPage() {
 
           <aside className="dc-bel" aria-label="Vraag een gratis dakinspectie aan">
             <p className="dc-bel-oog">Gratis dakinspectie</p>
-            <h3>Laat je dak gratis inspecteren.</h3>
-            <p className="dc-bel-sub">We bekijken je dak ter plaatse en je krijgt een vaste prijs. Laat je naam en nummer achter, dan bellen we je om een afspraak te maken.</p>
+            <h3>Komt mijn dak in aanmerking?</h3>
+            <p className="dc-bel-sub">We bekijken gratis of je dak geschikt is en je krijgt meteen een vaste prijs. Laat je naam en nummer achter, dan bellen we je.</p>
             {belStatus === "ok" ? (
               <p className="dc-bel-ok" role="status">Bedankt! We bellen je snel om je gratis dakinspectie in te plannen.</p>
             ) : (
