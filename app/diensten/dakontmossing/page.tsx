@@ -22,6 +22,10 @@ const voordelen = [
 ];
 
 const uitleg: { q: string; a: React.ReactNode }[] = [
+  { q: "Wat is een antimosbehandeling?", a: (<>
+    <p>Een antimosbehandeling is een preventieve behandeling die nieuwe groei van mos en algen afremt. Na het reinigen brengen we een biologisch afbreekbaar middel aan op je dakpannen. Het doodt de laatste sporen die na de reiniging achterblijven, zodat je dak een stuk langer proper blijft.</p>
+    <p>Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend. Daarvoor is er <Link href="/diensten/hydrofuge">MOS-PLUS</Link>, een kleurloze impregnatie, of <Link href="/diensten/dakcoating">MOS-MAX</Link>, een volledig nieuwe beschermlaag. Bij onze dakreiniging is de antimosbehandeling altijd inbegrepen.</p>
+  </>) },
   { q: "Waarom is enkel reinigen niet genoeg?", a: (<>
     <p>Een dakreiniging verwijdert mos, algen en vuil, maar bouwt het beschermende oppervlak dat over vele jaren al is weggesleten niet opnieuw op. Daarom komt de vervuiling meestal na relatief korte tijd terug als het dak niet opnieuw behandeld wordt.</p>
     <p>Betonpannen enkel reinigen is een veelgemaakte fout en verkort de levensduur van de pannen. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. <Link href="/diensten/dakcoating">MOS-MAX</Link> geeft op lange termijn de meeste waarde en laat je dak tot 15 jaar langer meegaan, terwijl <Link href="/diensten/hydrofuge">MOS-PLUS</Link> een goedkopere keuze is voor nieuwere daken waarvan de fabriekslaag nog intact is.</p>
@@ -62,7 +66,6 @@ const misverstanden: { q: string; a: string }[] = [
   { q: "Een dakreiniging kost bijna evenveel als een behandeling.", a: "Nee. Een dakreiniging is de eerste stap en kost het minst. Een behandeling zoals MOS-PLUS of MOS-MAX komt erbovenop. Na het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft, en niet wat het duurste is." },
   { q: "Hoe hoger de druk, hoe properder het dak.", a: "Met te hoge druk spuit je de toplaag van je pannen weg en duw je water onder het dak. Je dak ziet er even proper uit, maar wordt sneller weer groen. Wij werken met aangepaste druk." },
   { q: "Is het mos wegschrapen niet beter?", a: "Schrapen haalt het zichtbare mos weg, maar de sporen blijven zitten. Zonder reiniging en behandeling komt het mos snel terug." },
-  { q: "Wat doet een antimosbehandeling?", a: "Na het reinigen spuiten we een biologisch afbreekbaar antimosmiddel op je dak. Het doodt de laatste sporen en zorgt dat mos en algen minder snel terugkomen." },
   { q: "Ik huur een hogedrukreiniger en doe het zelf.", a: "Dat kan, maar met een gewone hogedrukreiniger beschadig je makkelijk je pannen, en je staat op hoogte zonder beveiliging. Wij werken veilig gezekerd, met de juiste uitrusting." },
   { q: "Een dakreiniging maakt je pannen kapot.", a: "Niet als het goed gebeurt. Met de juiste druk, de juiste spuitkop en de juiste techniek voor jouw dak blijven je pannen heel. Gebroken pannen vervangen we meteen." },
 ];
