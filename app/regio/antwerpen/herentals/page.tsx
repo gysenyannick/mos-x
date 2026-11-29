@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import JsonLd from "@/components/json-ld";
 import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
 import { GEMEENTES, gemeente } from "@/lib/gemeentes";
@@ -8,7 +7,7 @@ import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 const g = gemeente("herentals")!;
 
 const BESCHRIJVING =
-  "Dakreiniging, MOS-PLUS-hydrofuge en MOS-MAX-dakcoating in Herentals, Morkhoven en Noorderwijk. Een behandeling op maat van je dak, met tot 10 jaar garantie, een gratis plaatsbezoek en een vaste prijs.";
+  "Professionele dakreiniging en dakcoating in Herentals, Morkhoven en Noorderwijk. Eerlijk advies, tot 10 jaar garantie op dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.";
 
 export const metadata: Metadata = {
   title: "Dakreiniging en dakcoating in Herentals",
@@ -22,7 +21,7 @@ const faqs = [
   { q: "Wat kost een dakreiniging in Herentals?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
   { q: "Hoe snel kunnen jullie in Herentals langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk. Ook in het hoogseizoen plannen we het werk zelf binnen maximaal 2 weken in." },
   { q: "Hebben jullie al daken in Herentals gedaan?", a: "Ja. Bovenaan deze pagina zie je een dak met betonpannen in Herentals, voor en na een dakreiniging en dakcoating." },
-  { q: "Welke behandeling heeft mijn dak nodig?", a: "Na elke reiniging volgt een antimosbehandeling. Voor nieuwere daken in goede staat is MOS-PLUS een goede keuze, voor oudere daken die nog stevig zijn MOS-MAX. Bij het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft." },
+  { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
 const naamVan = (slug: string) => GEMEENTES.find((x) => x.slug === slug)?.naam ?? slug;
@@ -32,9 +31,9 @@ const inhoud: RegioInhoud = {
   kruimel: [{ naam: "Antwerpen", href: "/regio/antwerpen" }, { naam: "Herentals" }],
   oog: "Herentals, Morkhoven en Noorderwijk",
   titel: <>Dakreiniging en dakcoating <em>in Herentals.</em></>,
-  intro: "Van een professionele dakreiniging tot een MOS-PLUS-hydrofuge of een MOS-MAX-dakcoating: bij MOS-X krijg je een behandeling die is afgestemd op het materiaal en de staat van jouw dak.",
+  intro: "Professionele dakreiniging en dakcoating in Herentals, Morkhoven en Noorderwijk. Eerlijk advies, een vaste prijs vooraf en garantie op de uitgevoerde werken.",
   vinkjes: [
-    "Tot 10 jaar garantie op MOS\u2011MAX",
+    "Tot 10 jaar garantie op dakcoating",
     "Gratis plaatsbezoek, vaste prijs vooraf",
     "Je richtprijs online in 60 seconden",
   ],
@@ -46,23 +45,17 @@ const inhoud: RegioInhoud = {
   focusGemeente: g.kaart,
   kaartTekst: <>We werken in {GEMEENTES.length} gemeentes in de provincies Antwerpen, Limburg en Vlaams&#8209;Brabant. Vul je postcode in en je krijgt meteen antwoord.</>,
   telling: (["antwerpen", "vlaams-brabant", "limburg"] as const).map((p) => ({ naam: p === "antwerpen" ? "Antwerpen" : p === "limburg" ? "Limburg" : "Vlaams-Brabant", aantal: GEMEENTES.filter((x) => x.provincie === p).length })),
-  lokaalOog: "Dakwerken in Herentals",
-  lokaalTitel: <>Een verzorgd dak <span>in Herentals.</span></>,
-  lokaalIntro: "Elk dak is anders. We stemmen de reiniging en de behandeling af op het type dak, de leeftijd en de staat ervan.",
+  lokaalOog: "Dakreiniging in Herentals",
+  lokaalTitel: <>Professionele dakreiniging <span>in Herentals.</span></>,
+  lokaalIntro: "Herentals ligt in het hart van de Kempen. Daarom stemmen we de aanpak telkens af op het type dak, de ligging en de staat van de dakbedekking.",
   secties: [
-    { titel: "Waarom groeit mos in Herentals zo snel?", tekst: (<>
-      <p>Herentals ligt in het hart van de Kempen, tussen de Kleine Nete en het Albertkanaal, met veel groen en bos rond de stad. In het najaar blijft vochtige lucht er lang hangen, en daken op het noorden of onder hoge bomen drogen nauwelijks op. Ideale omstandigheden voor mos.</p>
-      <p>Mos houdt water vast. Als dat water in de winter bevriest en ontdooit, scheurt het stilaan het oppervlak van je pannen open. Daarom raden we aan om er op tijd bij te zijn. Lees meer over <Link href="/diensten/dakontmossing">dakreiniging</Link>.</p>
+    { titel: "Het klimaat in Herentals", tekst: (<>
+      <p>Herentals ligt tussen de Kleine Nete en het Albertkanaal, met veel groen en bos rond de stad. In het najaar blijft vochtige lucht er lang hangen, en daken op het noorden of onder hoge bomen drogen nauwelijks op. Ideale omstandigheden voor mosgroei.</p>
+      <p>Mos houdt water vast. Als dat water in de winter bevriest en ontdooit, scheurt het stilaan het oppervlak van je pannen open. Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is.</p>
     </>) },
-    { titel: "Welke behandeling past bij jouw dak?", tekst: (<>
-      <p>Elke klus start met een <Link href="/#dakcontrole">dakcontrole</Link>. We bekijken de pannen, de nokken, de goten en de doorvoeren, en beoordelen wat je dak echt nodig heeft.</p>
-      <p>Na een <Link href="/diensten/dakontmossing">dakreiniging</Link> met antimosbehandeling kiezen we samen de bescherming: <Link href="/diensten/hydrofuge">MOS-PLUS</Link> voor nieuwere daken die hun kleur moeten behouden, of <Link href="/diensten/dakcoating">MOS-MAX</Link> voor daken die een volledig nieuwe beschermlaag nodig hebben.</p>
-    </>) },
-    { titel: "Appartementen, syndici en VME's", tekst: (<>
-      <p>Voor een appartementsgebouw met een syndicus of VME maken we een aparte offerte, met cijfers voor de algemene vergadering en een planning die niemand weken hindert. Meer info op onze pagina <Link href="/zakelijk">voor bedrijven</Link>.</p>
-    </>) },
-    { titel: "Zeggen jullie ook nee?", tekst: (<>
-      <p>Ja. Heeft je dak veel gebarsten pannen, rot in het onderdak of lekken tot in de isolatie, dan helpt reinigen en behandelen niet meer. Dan raden we je eerlijk een nieuw dak aan, ook al verliezen we zo de klus.</p>
+    { titel: "Dakreiniging en dakcoating in Herentals", tekst: (<>
+      <p>Of je nu in het centrum van Herentals woont, in Morkhoven of in Noorderwijk, MOS-X voert dakreiniging en dakcoating uit in heel de gemeente.</p>
+      <p>Soms volstaat een professionele reiniging, soms is een dakcoating de beste oplossing. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
     </>) },
   ],
   faqs,
@@ -83,7 +76,7 @@ export default function HerentalsPage() {
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Dakreiniging en dakcoating in Herentals",
-          serviceType: "Dakreiniging, hydrofuge en dakcoating",
+          serviceType: "Dakreiniging en dakcoating",
           description: BESCHRIJVING,
           url: `${SITE}/regio/antwerpen/herentals`,
           provider: { "@id": `${SITE}/#bedrijf` },
