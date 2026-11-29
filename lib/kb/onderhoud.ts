@@ -38,8 +38,8 @@ export const ONDERHOUD: Artikel[] = [
         kop: "Hoe ver is het?",
         tekst: [],
         lijst: [
-          "Dof, maar water parelt nog af: je pannen zijn gezond. Een reiniging met antimosbehandeling of MOS-PLUS houdt ze zo.",
-          "Dof en ze nemen water op, maar zijn nog stevig: de beschermlaag is weg. Een MOS-MAX-coating sluit ze opnieuw af.",
+          "Dof, maar water parelt nog af: je pannen zijn gezond. Een reiniging met antimosbehandeling of een hydrofuge ([MOS-PLUS](/diensten/hydrofuge)) houdt ze zo.",
+          "Dof en ze nemen water op, maar zijn nog stevig: de beschermlaag is weg. Een dakcoating ([MOS-MAX](/diensten/dakcoating)) sluit ze opnieuw af.",
           "Ze brokkelen af of veel pannen zijn gebarsten: daar valt weinig meer te redden. Dan is vervanging de eerlijke oplossing.",
         ],
       },
@@ -101,24 +101,24 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "Welk onderhoud past bij betonpannen?",
         tekst: [
-          "Betonpannen reinigen we nooit zonder het dak achteraf te behandelen, want een reiniging opent de poriën verder. Is de beschermlaag nog intact, dan houdt MOS-PLUS ze droog. Is ze versleten, dan geeft een MOS-MAX-coating ze hun beschermlaag en kleur terug.",
+          "Betonpannen reinigen we nooit zonder het dak achteraf te behandelen, want een reiniging opent de poriën verder. Is de beschermlaag nog intact, dan houdt een hydrofuge ([MOS-PLUS](/diensten/hydrofuge)) ze droog. Is ze versleten, dan geeft een dakcoating ([MOS-MAX](/diensten/dakcoating)) ze hun beschermlaag en kleur terug.",
         ],
       },
       {
         kop: "Welk onderhoud past bij keramische pannen?",
         tekst: [
-          "Op keramische pannen volstaat een reiniging met antimosbehandeling vaak. Ongeglazuurde keramische pannen nemen MOS-PLUS goed op. Geglazuurde pannen nemen niets op, daar blijft het bij een antimosbehandeling.",
+          "Op keramische pannen volstaat een reiniging met antimosbehandeling vaak. Ongeglazuurde keramische pannen nemen een hydrofuge goed op. Geglazuurde pannen nemen niets op, daar blijft het bij een antimosbehandeling.",
         ],
       },
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Weet je niet zeker welke pannen er op je dak liggen? Stuur gerust een foto via WhatsApp, of laat het bekijken tijdens een gratis plaatsbezoek. Dan weet je meteen welke behandeling bij jouw dak past.",
+          "Weet je niet zeker welke pannen er op je dak liggen? Stuur gerust een foto via [WhatsApp](https://wa.me/32468352869), of laat het bekijken tijdens een gratis plaatsbezoek. Dan weet je meteen welke behandeling bij jouw dak past.",
         ],
       },
     ],
     faq: [
-      { q: "Kan je keramische pannen coaten?", a: "Op keramische pannen is een coating meestal niet nodig. Een reiniging met antimosbehandeling volstaat vaak, eventueel met MOS-PLUS op ongeglazuurde pannen." },
+      { q: "Kan je keramische pannen coaten?", a: "Op keramische pannen is een coating meestal niet nodig. Een reiniging met antimosbehandeling volstaat vaak, eventueel met een hydrofuge op ongeglazuurde pannen." },
       { q: "Zijn betonpannen slechter dan keramische?", a: "Niet slechter, wel anders. Ze zijn goedkoper, maar hun beschermlaag slijt sneller. Met het juiste onderhoud gaan ook betonpannen lang mee." },
     ],
     verwant: ["welke-dakpannen-kun-je-coaten", "versleten-dakpannen-herkennen", "beschadigt-hogedrukreiniger-dakpannen"],
@@ -174,7 +174,7 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Twijfel je? Download onze gratis asbestchecklist, of laat het ons nakijken voor we aan de slag gaan. Bij oudere kunstleien controleren we het altijd eerst. Blijkt je dak asbest te bevatten, dan zeggen we het je eerlijk, en behandelen we het niet.",
+          "Twijfel je? Download onze gratis [asbestchecklist](/downloads/MOS-X-asbestchecklist.pdf), of laat het ons nakijken voor we aan de slag gaan. Bij oudere kunstleien controleren we het altijd eerst. Blijkt je dak asbest te bevatten, dan zeggen we het je eerlijk, en behandelen we het niet.",
         ],
       },
     ],
@@ -270,13 +270,13 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "2. Je pannen droog houden",
         tekst: [
-          "Mos groeit op vochtige pannen. Een hydrofuge (MOS-PLUS) maakt nieuwere pannen waterafstotend. Op oudere pannen waarvan de beschermlaag weg is, sluit een coating (MOS-MAX) het oppervlak opnieuw af. Een droge pan is de beste bescherming tegen mos.",
+          "Mos groeit op vochtige pannen. Een hydrofuge ([MOS-PLUS](/diensten/hydrofuge)) maakt nieuwere pannen waterafstotend. Op oudere pannen waarvan de beschermlaag weg is, sluit een coating ([MOS-MAX](/diensten/dakcoating)) het oppervlak opnieuw af. Een droge pan is de beste bescherming tegen mos.",
         ],
       },
       {
         kop: "3. Preventief onderhoud",
         tekst: [
-          "Door je dak tijdig opnieuw te behandelen, voorkom je dat er weer een dikke laag mos groeit. Met het MOS-CARE onderhoudsplan doen we dat voor je, samen met een controle van je dak, je dakgoten en je afvoer, en een rapport.",
+          "Door je dak tijdig opnieuw te behandelen, voorkom je dat er weer een dikke laag mos groeit. Met het [MOS-CARE-onderhoudsplan](/diensten/onderhoudsplan) doen we dat voor je, samen met een controle van je dak, je dakgoten en je afvoer, en een rapport.",
         ],
       },
       {
@@ -303,7 +303,7 @@ export const ONDERHOUD: Artikel[] = [
       },
     ],
     faq: [
-      { q: "Wat kost het MOS-CARE onderhoudsplan?", a: "Een onderhoudsbeurt kost vanaf €250. De exacte prijs hangt af van de grootte van je dak. Je kent die prijs vooraf." },
+      { q: "Wat kost een onderhoudsplan voor je dak?", a: "Bij het [MOS-CARE-onderhoudsplan](/diensten/onderhoudsplan) kost een onderhoudsbeurt vanaf €250. De exacte prijs hangt af van de grootte van je dak. Je kent die prijs vooraf." },
       { q: "Helpt een koperdraad of zinkstrip tegen mos?", a: "Zulke strips kunnen lokaal wat helpen onder de strip, maar beschermen niet je hele dak. Een behandeling na de reiniging en droge pannen doen meer." },
     ],
     verwant: ["hoe-vaak-dak-ontmossen", "wat-is-een-antimosbehandeling", "wat-is-hydrofuge"],

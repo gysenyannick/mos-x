@@ -39,7 +39,7 @@ export const DAKCOATING: Artikel[] = [
           "Veel pannen zijn gebarsten of brokkelen af: een coating plakt geen kapotte pannen aan elkaar.",
           "Het dak lekt op meerdere plaatsen of het onderdak is versleten.",
           "Je wilt je dak isoleren of de structuur aanpassen: dan moet het dak toch open.",
-          "Je dak is nog vrij nieuw: dan is MOS-PLUS vaak voldoende, en goedkoper.",
+          "Je dak is nog vrij nieuw: dan is een hydrofuge (bij ons [MOS-PLUS](/diensten/hydrofuge)) vaak voldoende, en goedkoper.",
           "Je dak bevat asbest: dat mag niet gereinigd of gecoat worden.",
         ],
       },
@@ -53,14 +53,14 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Laat je dak eerst bekijken. Bij de gratis dakinspectie zeggen we eerlijk of coaten nog zin heeft, of dat een reiniging of MOS-PLUS volstaat. We raden aan wat echt nodig is, niet het duurste.",
-          "Benieuwd hoe je dak eruitziet in een nieuwe kleur? Met de dakkleur-tool op onze homepage zie je het op een foto van je eigen woning.",
+          "Laat je dak eerst bekijken. Bij de gratis dakinspectie zeggen we eerlijk of coaten nog zin heeft, of dat een reiniging of een hydrofuge ([MOS-PLUS](/diensten/hydrofuge)) volstaat. We raden aan wat echt nodig is, niet het duurste.",
+          "Benieuwd hoe je dak eruitziet in een nieuwe kleur? Met de [dakkleur-tool](/#dakkleur) op onze homepage zie je het op een foto van je eigen woning.",
         ],
       },
     ],
     faq: [
       { q: "Hoe lang duurt een dakcoating?", a: "Voor een gemiddelde woning zijn we meestal in 1 dag klaar, afhankelijk van de grootte van het dak en het weer." },
-      { q: "Welke garantie krijg ik op een coating?", a: "Op MOS-MAX krijg je 10 jaar garantie op de hechting: de coating blijft aan je pannen hechten en bladert niet af. Verbleking van de kleur door zon en weer valt daar niet onder." },
+      { q: "Welke garantie krijg ik op een coating?", a: "Op onze dakcoating [MOS-MAX](/diensten/dakcoating) krijg je 10 jaar garantie op de hechting: de coating blijft aan je pannen hechten en bladert niet af. Verbleking van de kleur door zon en weer valt daar niet onder." },
       { q: "Stijgt de waarde van mijn woning door een coating?", a: "Een verzorgd dak maakt een betere indruk bij een verkoop. Hoeveel dat in euro's oplevert, kan niemand je eerlijk beloven." },
     ],
     verwant: ["dakcoating-of-nieuwe-dakpannen", "hoelang-gaat-dakcoating-mee", "wat-kost-een-dakcoating"],
@@ -75,7 +75,7 @@ export const DAKCOATING: Artikel[] = [
     intro: [
       "Wie een coating laat aanbrengen, wil weten hoeveel jaar rust dat oplevert. Online vind je de meest uiteenlopende cijfers, van vijf tot twintig jaar. Hier lees je wat realistisch is, en vooral waar het verschil tussen een korte en een lange levensduur in zit.",
     ],
-    kortAntwoord: "Een goed aangebrachte coating laat je dak tot 15 jaar langer meegaan. In de sector rekent men gemiddeld op 10 à 15 jaar. Op onze MOS-MAX-coating krijg je 10 jaar garantie op de hechting. Hoelang het precies duurt, hangt vooral af van de voorbereiding en de staat van je dak.",
+    kortAntwoord: "Een goed aangebrachte coating laat je dak tot 15 jaar langer meegaan. In de sector rekent men gemiddeld op 10 à 15 jaar. Een goede vakman geeft garantie op de hechting, bij ons 10 jaar. Hoelang het precies duurt, hangt vooral af van de voorbereiding en de staat van je dak.",
     beeld: "/images/IMG_4581 achteraanzicht coating.JPEG",
     beeldAlt: "Achterzijde van een woning met een gecoat dak",
     secties: [
@@ -100,7 +100,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Wat de garantie wel en niet dekt",
         tekst: [
-          "De 10 jaar garantie op MOS-MAX gaat over de hechting: de coating blijft aan je pannen hechten en bladert niet af. Een kleur die door zon en weer wat verbleekt, valt daar niet onder. Dat is normale veroudering, net zoals bij elk buitenmateriaal. Ook schade door storm, vallende takken of het betreden van het dak valt erbuiten.",
+          "De 10 jaar garantie op onze coating [MOS-MAX](/diensten/dakcoating) gaat over de hechting: de coating blijft aan je pannen hechten en bladert niet af. Een kleur die door zon en weer wat verbleekt, valt daar niet onder. Dat is normale veroudering, net zoals bij elk buitenmateriaal. Ook schade door storm, vallende takken of het betreden van het dak valt erbuiten.",
         ],
       },
       {
@@ -112,7 +112,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Coat op het juiste moment: wanneer je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Wacht je te lang, dan valt er minder te redden. Coat je te vroeg, op een dak dat nog in goede staat is, dan is MOS-PLUS vaak de betere en goedkopere keuze.",
+          "Coat op het juiste moment: wanneer je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Wacht je te lang, dan valt er minder te redden. Coat je te vroeg, op een dak dat nog in goede staat is, dan is een hydrofuge zoals [MOS-PLUS](/diensten/hydrofuge) vaak de betere en goedkopere keuze.",
         ],
       },
     ],
@@ -163,7 +163,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "En als het toch gebeurt?",
         tekst: [
-          "Op onze MOS-MAX-coating krijg je 10 jaar garantie op de hechting. Bladert de coating af door de werken, dan valt dat onder de garantie. Schade door storm, vallende takken, het betreden van het dak of vocht van onder het dak valt daar niet onder.",
+          "Op onze dakcoating [MOS-MAX](/diensten/dakcoating) krijg je 10 jaar garantie op de hechting. Bladert de coating af door de werken, dan valt dat onder de garantie. Schade door storm, vallende takken, het betreden van het dak of vocht van onder het dak valt daar niet onder.",
         ],
       },
       {
@@ -252,7 +252,7 @@ export const DAKCOATING: Artikel[] = [
     intro: [
       "Niet elk dak heeft dezelfde behandeling nodig. Een coating doet wonderen op het ene dak, en is overbodig op het andere. Het verschil zit in het materiaal en in hoe dat materiaal veroudert.",
     ],
-    kortAntwoord: "Een coating is vooral zinvol op betonpannen en kunstleien die hun beschermlaag verloren hebben. Ook natuurleien kunnen we na een voorzichtige reiniging coaten. Op keramische pannen volstaat vaak een reiniging met antimosbehandeling, eventueel met MOS-PLUS. Asbesthoudende daken coaten we nooit.",
+    kortAntwoord: "Een coating is vooral zinvol op betonpannen en kunstleien die hun beschermlaag verloren hebben. Ook natuurleien kunnen we na een voorzichtige reiniging coaten. Op keramische pannen volstaat vaak een reiniging met antimosbehandeling, eventueel met een hydrofuge. Asbesthoudende daken coaten we nooit.",
     beeld: "/images/Betonpannen.jpg",
     beeldAlt: "Dak met betonpannen",
     secties: [
@@ -272,8 +272,8 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Keramische pannen en tegelpannen",
         tekst: [
-          "Gebakken pannen zijn een duurzaam materiaal dat goed tegen een reiniging kan. Daar volstaat een grondige reiniging met antimosbehandeling vaak. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan MOS-PLUS goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos.",
-          "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen behandelen we met MOS-PLUS. Zijn ze al wat ouder of in beton, dan is MOS-MAX de betere keuze.",
+          "Gebakken pannen zijn een duurzaam materiaal dat goed tegen een reiniging kan. Daar volstaat een grondige reiniging met antimosbehandeling vaak. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan een hydrofuge zoals [MOS-PLUS](/diensten/hydrofuge) goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos.",
+          "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen behandelen we met een hydrofuge ([MOS-PLUS](/diensten/hydrofuge)). Zijn ze al wat ouder of in beton, dan is een coating ([MOS-MAX](/diensten/dakcoating)) de betere keuze.",
         ],
       },
       {
@@ -295,7 +295,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Twijfel je wat er op je dak ligt of wat het nodig heeft? Stuur gerust een foto via WhatsApp, of vraag een gratis dakinspectie aan. Met de dakkleur-tool op onze homepage zie je vooraf hoe je dak eruitziet in een nieuwe kleur.",
+          "Twijfel je wat er op je dak ligt of wat het nodig heeft? Stuur gerust een foto via [WhatsApp](https://wa.me/32468352869), of vraag een gratis dakinspectie aan. Met de [dakkleur-tool](/#dakkleur) op onze homepage zie je vooraf hoe je dak eruitziet in een nieuwe kleur.",
         ],
       },
     ],

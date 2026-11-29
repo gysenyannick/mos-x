@@ -82,6 +82,10 @@ export const KENNISBANK_CSS = `
   .ka-tekst section + section { margin-top: 40px; }
   .ka-tekst h2 { margin: 0 0 14px; font: 800 clamp(1.3rem, 2vw, 1.55rem)/1.25 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; scroll-margin-top: 110px; }
   .ka-tekst p:not(.kb-oog) { margin: 0 0 14px; font-size: 17px; line-height: 1.75; color: #3A3A3A; text-wrap: pretty; }
+  .ka-tekst p a, .ka-tekst li a { color: #1A1A1A; font-weight: 600; text-decoration: underline; text-decoration-color: #9BCB6C; text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease; }
+  .ka-tekst p a:hover, .ka-tekst li a:hover { color: #7AB54E; text-decoration-color: #7AB54E; }
+  .ka-tekst p a:active, .ka-tekst li a:active { color: #1A1A1A; }
+  .ka-tekst p a:focus-visible, .ka-tekst li a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
   .ka-tekst ul { margin: 4px 0 14px; padding: 0; list-style: none; display: grid; gap: 10px; }
   .ka-tekst li { position: relative; padding-left: 32px; font-size: 16.5px; line-height: 1.65; color: #3A3A3A; text-wrap: pretty; }
   .ka-tekst li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%;

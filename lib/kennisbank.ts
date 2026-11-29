@@ -33,6 +33,6 @@ export const categorieVoor = (id: Categorie) => CATEGORIEEN.find((c) => c.id ===
 
 /** Geschatte leestijd in minuten (200 woorden per minuut). */
 export function leestijd(a: Artikel) {
-  const tekst = [...a.intro, a.kortAntwoord, ...a.secties.flatMap((s) => [s.kop, ...s.tekst, ...(s.lijst ?? []), ...(s.naLijst ?? [])]), ...a.faq.flatMap((f) => [f.q, f.a])].join(" ");
+  const tekst = [...a.intro, a.kortAntwoord, ...a.secties.flatMap((s) => [s.kop, ...s.tekst, ...(s.lijst ?? []), ...(s.naLijst ?? [])]), ...a.faq.flatMap((f) => [f.q, f.a])].join(" ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   return Math.max(2, Math.round(tekst.split(/\s+/).length / 200));
 }

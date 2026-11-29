@@ -5,6 +5,7 @@ import { CalendarCheck, ChevronRight, Phone } from "lucide-react";
 import PageLayout from "@/components/page-layout";
 import JsonLd from "@/components/json-ld";
 import KennisbankKaart from "@/components/kennisbank-kaart";
+import KbTekst, { kaal } from "@/components/kennisbank-tekst";
 import { KENNISBANK_CSS } from "@/components/kennisbank-stijl";
 import { ARTIKELS, KENNISBANK_DATUM, KENNISBANK_ONLINE, artikelVoor, categorieVoor, leestijd, type Artikel } from "@/lib/kennisbank";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
@@ -63,7 +64,7 @@ export default async function KennisbankArtikel({ params }: Props) {
             publisher: { "@id": `${SITE}/#bedrijf` },
           },
           kruimelSchema([["Kennisbank", "/kennisbank"], [a.titel.replace(/\u00AD/g, ""), `/kennisbank/${a.slug}`]]),
-          ...(a.faq.length ? [faqSchema(a.faq)] : []),
+          ...(a.faq.length ? [faqSchema(a.faq.map((f) => ({ q: f.q, a: kaal(f.a) })))] : []),
         ]}
       />
 
@@ -93,7 +94,7 @@ export default async function KennisbankArtikel({ params }: Props) {
       <div className="ka-raster">
         <article className="ka-tekst">
           <div className="ka-intro">
-            {a.intro.map((t) => <p key={t}>{t}</p>)}
+            {a.intro.map((t) => <p key={t}><KbTekst t={t} /></p>)}
           </div>
           <div className="ka-kort">
             <p className="kb-oog">Kort antwoord</p>
@@ -102,9 +103,9 @@ export default async function KennisbankArtikel({ params }: Props) {
           {a.secties.map((s) => (
             <section key={s.kop} aria-labelledby={anker(s.kop)}>
               <h2 id={anker(s.kop)}>{s.kop}</h2>
-              {s.tekst.map((t) => <p key={t}>{t}</p>)}
-              {s.lijst && <ul>{s.lijst.map((l) => <li key={l}>{l}</li>)}</ul>}
-              {s.naLijst?.map((t) => <p key={t}>{t}</p>)}
+              {s.tekst.map((t) => <p key={t}><KbTekst t={t} /></p>)}
+              {s.lijst && <ul>{s.lijst.map((l) => <li key={l}><KbTekst t={l} /></li>)}</ul>}
+              {s.naLijst?.map((t) => <p key={t}><KbTekst t={t} /></p>)}
             </section>
           ))}
           {a.faq.length > 0 && (
@@ -113,7 +114,7 @@ export default async function KennisbankArtikel({ params }: Props) {
               {a.faq.map((f) => (
                 <details key={f.q}>
                   <summary>{f.q}</summary>
-                  <p>{f.a}</p>
+                  <p><KbTekst t={f.a} /></p>
                 </details>
               ))}
             </section>

@@ -23,7 +23,7 @@ export const PRIJZEN: Artikel[] = [
           "De bereikbaarheid: kan er een hoogwerker staan, of moet er anders gewerkt worden?",
           "De hoeveelheid mos: een dikke laag moet eerst mechanisch weg.",
           "Het type dakbedekking: pannen, leien en metaal vragen elk een andere aanpak.",
-          "De behandeling erna: enkel antimos, MOS-PLUS of een MOS-MAX-coating.",
+          "De behandeling erna: enkel antimos, een hydrofuge of een dakcoating.",
         ],
       },
       {
@@ -55,7 +55,7 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Vergelijk niet alleen de prijs per m², maar ook wat erin zit. Een reiniging zonder behandeling erna lijkt goedkoper, maar het mos staat er snel weer. Bereken je richtprijs in 60 seconden op onze homepage, dan weet je meteen in welke orde van grootte je moet denken.",
+          "Vergelijk niet alleen de prijs per m², maar ook wat erin zit. Een reiniging zonder behandeling erna lijkt goedkoper, maar het mos staat er snel weer. [Bereken je richtprijs in 60 seconden](/#calculator) op onze homepage, dan weet je meteen in welke orde van grootte je moet denken.",
         ],
       },
     ],
@@ -76,7 +76,7 @@ export const PRIJZEN: Artikel[] = [
     intro: [
       "Een dakcoating is een investering die je maar om de zoveel jaar doet. Dan wil je weten waar je aan toe bent, en vooral of het de moeite is tegenover een nieuw dak. Hier lees je wat er in de prijs zit, wat marktprijzen zijn en hoe je snel een richtprijs voor jouw dak krijgt.",
     ],
-    kortAntwoord: "De prijs van een dakcoating hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en de staat van je pannen. Prijsvergelijkers geven voor reinigen en coaten samen gemiddeld zo'n €20 tot €40 per m². Een coating kost meer dan een reiniging of MOS-PLUS, maar maar een deel van een nieuw dak.",
+    kortAntwoord: "De prijs van een dakcoating hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en de staat van je pannen. Prijsvergelijkers geven voor reinigen en coaten samen gemiddeld zo'n €20 tot €40 per m². Een coating kost meer dan een reiniging of een hydrofuge, maar maar een deel van een nieuw dak.",
     beeld: "/images/IMG_4468 dakcoating pagina.JPEG",
     beeldAlt: "Woning met een gecoat dak",
     secties: [
@@ -107,7 +107,7 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Wanneer is de prijs het waard?",
         tekst: [
-          "Als je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Dan stel je met een coating een nieuw dak uit, of vermijd je het helemaal. Is je dak nog nieuw, dan is MOS-PLUS goedkoper en vaak voldoende. Is het echt op, dan is een coating weggegooid geld.",
+          "Als je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Dan stel je met een coating een nieuw dak uit, of vermijd je het helemaal. Is je dak nog nieuw, dan is een hydrofuge ([MOS-PLUS](/diensten/hydrofuge)) goedkoper en vaak voldoende. Is het echt op, dan is een coating weggegooid geld.",
         ],
       },
       {
@@ -119,7 +119,7 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Bereken je richtprijs online. Na het gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur, zonder meerwerk achteraf. Met de dakkleur-tool zie je meteen hoe je dak eruitziet in een nieuwe kleur.",
+          "[Bereken je richtprijs online](/#calculator). Na het gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur, zonder meerwerk achteraf. Met de [dakkleur-tool](/#dakkleur) zie je meteen hoe je dak eruitziet in een nieuwe kleur.",
         ],
       },
     ],
@@ -135,13 +135,13 @@ export const PRIJZEN: Artikel[] = [
     categorie: "prijzen",
     titel: "Wat kost een hydrofuge\u00ADbehandeling?",
     seoTitel: "Wat kost een hydrofugebehandeling voor je dak?",
-    omschrijving: "Waar de prijs van MOS-PLUS van afhangt, en hoe het zich verhoudt tot een coating.",
+    omschrijving: "Waar de prijs van een hydrofuge van afhangt, en hoe het zich verhoudt tot een coating.",
     intro: [
       "Een hydrofuge is de betaalbare manier om een nieuwer dak te beschermen. Maar wat betekent betaalbaar precies, en wat krijg je voor je geld? Hier lees je wat er in de prijs zit en hoe het zich verhoudt tot een reiniging en een coating.",
     ],
-    kortAntwoord: "De prijs van een hydrofugebehandeling hangt af van de oppervlakte, de helling, de bereikbaarheid en de staat van je dak. Prijsvergelijkers geven voor ontmossen met een waterafstotende behandeling gemiddeld zo'n €10 tot €20 per m². MOS-PLUS kost minder dan een MOS-MAX-coating op hetzelfde dak, en de dakreiniging zit er altijd in.",
+    kortAntwoord: "De prijs van een hydrofugebehandeling hangt af van de oppervlakte, de helling, de bereikbaarheid en de staat van je dak. Prijsvergelijkers geven voor ontmossen met een waterafstotende behandeling gemiddeld zo'n €10 tot €20 per m². Een hydrofuge kost minder dan een coating op hetzelfde dak.",
     beeld: "/images/mos-plus-hero.webp",
-    beeldAlt: "Woning met een dak behandeld met MOS-PLUS",
+    beeldAlt: "Woning met een dak behandeld met een kleurloze hydrofuge",
     secties: [
       {
         kop: "Wat er in de prijs zit",
@@ -169,19 +169,19 @@ export const PRIJZEN: Artikel[] = [
         kop: "Wanneer is het de prijs waard?",
         tekst: [
           "Op een dak van vijf tot tien jaar oud met gezonde pannen. Dan houd je die pannen droog en gezond, en stel je een duurdere coating uit, of vermijd je ze helemaal.",
-          "Op een ouder dak waarvan de beschermlaag weg is, is het geen goede investering. MOS-PLUS gaat 5 à 7 jaar mee en herstelt geen versleten oppervlak. Daar geeft een coating meer waarde voor je geld.",
+          "Op een ouder dak waarvan de beschermlaag weg is, is het geen goede investering. Een hydrofuge gaat 5 à 7 jaar mee en herstelt geen versleten oppervlak. Daar geeft een coating meer waarde voor je geld.",
         ],
       },
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Bereken vrijblijvend je richtprijs. Na het plaatsbezoek krijg je een vaste prijs, en zeggen we eerlijk of je dak geschikt is voor MOS-PLUS.",
+          "[Bereken vrijblijvend je richtprijs](/#calculator). Na het plaatsbezoek krijg je een vaste prijs, en zeggen we eerlijk of je dak geschikt is voor [MOS-PLUS](/diensten/hydrofuge).",
         ],
       },
     ],
     faq: [
-      { q: "Is MOS-PLUS goedkoper dan MOS-MAX?", a: "Ja. MOS-PLUS kost minder dan een coating op hetzelfde dak, maar gaat ook minder lang mee: 5 à 7 jaar." },
-      { q: "Zit de reiniging in de prijs?", a: "Ja. De dakreiniging en de antimosbehandeling zitten altijd in de prijs van MOS-PLUS." },
+      { q: "Is een hydrofuge goedkoper dan een dakcoating?", a: "Ja. Een hydrofuge kost minder dan een coating op hetzelfde dak, maar gaat ook minder lang mee: 5 à 7 jaar." },
+      { q: "Zit de reiniging in de prijs?", a: "Ja. Bij [MOS-PLUS](/diensten/hydrofuge) zitten de dakreiniging en de antimosbehandeling altijd in de prijs." },
     ],
     verwant: ["hydrofuge-of-dakcoating", "wat-is-hydrofuge", "wat-kost-dakontmossing-per-m2"],
     bronnen: [BRON.bobexOntmossen, BRON.trustupPrijs],
@@ -278,7 +278,7 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Reiniging en behandeling horen samen",
         tekst: [
-          "Een dakreiniging haalt mos en vuil weg, maar geeft geen nieuwe bescherming. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. Een reiniging is het goedkoopste deel. Een behandeling zoals MOS-PLUS of MOS-MAX komt erbovenop, en net die zorgt dat je dak jaren goed blijft.",
+          "Een dakreiniging haalt mos en vuil weg, maar geeft geen nieuwe bescherming. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. Een reiniging is het goedkoopste deel. Een behandeling zoals een hydrofuge ([MOS-PLUS](/diensten/hydrofuge)) of een dakcoating ([MOS-MAX](/diensten/dakcoating)) komt erbovenop, en net die zorgt dat je dak jaren goed blijft.",
         ],
       },
       {

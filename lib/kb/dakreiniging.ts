@@ -57,7 +57,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat adviseren wij?",
         tekst: [
           "Wacht niet tot er schade is. Hoe vroeger je ingrijpt, hoe kleiner de kans dat de pannen zelf aangetast raken, en hoe goedkoper de oplossing. Een dakreiniging haalt het mos weg, en de antimosbehandeling die erbij inbegrepen is, remt nieuwe groei af.",
-          "Bij een gratis plaatsbezoek kijken we ook of je dak daarna nog een extra bescherming nodig heeft. Op een nieuwer dak kan dat MOS-PLUS zijn, op een ouder dak met versleten pannen een MOS-MAX-coating. Volstaat een reiniging, dan zeggen we dat ook gewoon.",
+          "Bij een gratis plaatsbezoek kijken we ook of je dak daarna nog een extra bescherming nodig heeft. Op een nieuwer dak kan dat een hydrofuge zijn ([MOS-PLUS](/diensten/hydrofuge)), op een ouder dak met versleten pannen een dakcoating ([MOS-MAX](/diensten/dakcoating)). Volstaat een reiniging, dan zeggen we dat ook gewoon.",
         ],
       },
     ],
@@ -159,7 +159,7 @@ export const DAKREINIGING: Artikel[] = [
       {
         kop: "Wanneer volstaat minder vaak?",
         tekst: [
-          "Ligt je dak open en in de zon, zonder bomen in de buurt, en is het na de reiniging goed behandeld? Dan kan je vaak langer dan tien jaar wachten. Ook een dak met een MOS-MAX-coating of MOS-PLUS blijft langer proper, omdat het water afloopt in plaats van in de pan te trekken.",
+          "Ligt je dak open en in de zon, zonder bomen in de buurt, en is het na de reiniging goed behandeld? Dan kan je vaak langer dan tien jaar wachten. Ook een dak met een coating of hydrofuge blijft langer proper, omdat het water afloopt in plaats van in de pan te trekken.",
         ],
       },
       {
@@ -178,7 +178,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat adviseren wij?",
         tekst: [
           "Kijk elk voorjaar even naar je dak en je dakgoten, vanaf de straat of vanuit een dakraam. Zie je groene plekjes verschijnen, dan is het tijd voor een behandeling.",
-          "Wil je je er niet mee bezighouden? Met het MOS-CARE onderhoudsplan volgen wij je dak op: we behandelen het preventief tegen mos en controleren meteen je pannen, dakgoten en afvoer.",
+          "Wil je je er niet mee bezighouden? Met het [MOS-CARE-onderhoudsplan](/diensten/onderhoudsplan) volgen wij je dak op: we behandelen het preventief tegen mos en controleren meteen je pannen, dakgoten en afvoer.",
         ],
       },
     ],
@@ -218,7 +218,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat het niet doet",
         tekst: [
           "Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend en geeft geen nieuwe beschermlaag. Een poreuze pan blijft dus water opnemen.",
-          "Wil je dat je pannen droog blijven, dan is er een extra stap nodig: MOS-PLUS, een kleurloze hydrofuge voor nieuwere daken, of MOS-MAX, een coating die een nieuwe beschermlaag op oudere pannen legt.",
+          "Wil je dat je pannen droog blijven, dan is er een extra stap nodig: een kleurloze hydrofuge voor nieuwere daken (bij ons [MOS-PLUS](/diensten/hydrofuge)), of een dakcoating die een nieuwe beschermlaag op oudere pannen legt (bij ons [MOS-MAX](/diensten/dakcoating)).",
         ],
       },
       {
@@ -237,7 +237,7 @@ export const DAKREINIGING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Laat een dak nooit reinigen zonder antimosbehandeling erna. Bij onze dakreiniging zit ze altijd inbegrepen, je hoeft er dus niet apart naar te vragen. Wil je je dak daarna proper houden, dan kan de behandeling op tijd herhaald worden, bijvoorbeeld met het MOS-CARE onderhoudsplan.",
+          "Laat een dak nooit reinigen zonder antimosbehandeling erna. Bij onze dakreiniging zit ze altijd inbegrepen, je hoeft er dus niet apart naar te vragen. Wil je je dak daarna proper houden, dan kan de behandeling op tijd herhaald worden, bijvoorbeeld met het [MOS-CARE-onderhoudsplan](/diensten/onderhoudsplan).",
         ],
       },
     ],
