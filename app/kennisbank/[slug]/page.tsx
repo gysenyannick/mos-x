@@ -58,6 +58,7 @@ export default async function KennisbankArtikel({ params }: Props) {
             articleSection: cat.naam,
             datePublished: KENNISBANK_DATUM,
             dateModified: KENNISBANK_DATUM,
+            ...(a.bronnen ? { citation: a.bronnen.map((b) => b.url) } : {}),
             author: { "@type": "Person", name: "Yannick Gysen", jobTitle: "Zaakvoerder en dakspecialist", url: `${SITE}/over-ons`, worksFor: { "@id": `${SITE}/#bedrijf` } },
             publisher: { "@id": `${SITE}/#bedrijf` },
           },
@@ -111,6 +112,14 @@ export default async function KennisbankArtikel({ params }: Props) {
                   <p>{f.a}</p>
                 </details>
               ))}
+            </section>
+          )}
+          {a.bronnen && (
+            <section className="ka-bronnen" aria-labelledby="bronnen">
+              <h2 id="bronnen">Bronnen</h2>
+              <ul>
+                {a.bronnen.map((b) => <li key={b.url}><a href={b.url} target="_blank" rel="noopener nofollow">{b.naam}</a></li>)}
+              </ul>
             </section>
           )}
         </article>

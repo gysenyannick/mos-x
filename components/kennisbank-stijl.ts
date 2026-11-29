@@ -94,6 +94,14 @@ export const KENNISBANK_CSS = `
   .ka-faq summary:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 4px; }
   .ka-faq details p { margin: 0 0 18px; }
 
+  .ka-tekst .ka-bronnen { margin-top: 48px; padding-top: 28px; border-top: 1px solid #E5E7EB; }
+  .ka-bronnen h2 { font-size: 15px; letter-spacing: 0; margin-bottom: 10px; color: #545454; }
+  .ka-bronnen ul { gap: 6px; }
+  .ka-bronnen li { padding-left: 0; font-size: 14px; }
+  .ka-bronnen li::before { display: none; }
+  .ka-bronnen a { color: #545454; text-decoration: underline; text-decoration-color: #9BCB6C; text-underline-offset: 3px; transition: color .2s ease; }
+  .ka-bronnen a:hover { color: #7AB54E; }
+  .ka-bronnen a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
   .ka-zij { position: sticky; top: 110px; display: grid; gap: 16px; }
   .ka-cta { position: relative; overflow: hidden; isolation: isolate; padding: 28px 26px 24px; border-radius: 20px; color: #FFFFFF;
     background: radial-gradient(360px 220px at 100% 0%, rgba(155,203,108,0.22), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 80%);

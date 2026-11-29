@@ -28,6 +28,8 @@ export type Artikel = {
   secties: Sectie[];
   faq?: { q: string; a: string }[];
   verwant: string[];
+  /** Externe bronnen waarop het artikel steunt. */
+  bronnen?: { naam: string; url: string }[];
 };
 
 export const CATEGORIEEN: { id: Categorie; naam: string; dienst: { naam: string; href: string; tekst: string } }[] = [
@@ -342,7 +344,7 @@ export const ARTIKELS: Artikel[] = [
       {
         kop: "Wat de garantie wel en niet dekt",
         tekst: [
-          "De 10 jaar garantie gaat over de hechting: de coating blijft aan je pannen hechten en bladert niet af. Een kleur die door zon en weer wat verbleekt, valt daar niet onder. Dat is normale veroudering, net zoals bij elk buitenmateriaal.",
+          "Ter vergelijking: in de sector rekent men voor een goed aangebrachte dakcoating gemiddeld op 10 à 15 jaar. De 10 jaar garantie gaat over de hechting: de coating blijft aan je pannen hechten en bladert niet af. Een kleur die door zon en weer wat verbleekt, valt daar niet onder. Dat is normale veroudering, net zoals bij elk buitenmateriaal.",
         ],
       },
       {
@@ -359,6 +361,10 @@ export const ARTIKELS: Artikel[] = [
       },
     ],
     verwant: ["kan-dakcoating-afbladderen", "is-dakcoating-zijn-geld-waard", "welke-dakpannen-kun-je-coaten"],
+    bronnen: [
+      { naam: "Homedeal, hoe lang gaan dakpannen mee?", url: "https://www.homedeal.nl/inspiratie/hoe-lang-gaan-dakpannen-mee" },
+      { naam: "Bobex, waarom dakpannen coaten?", url: "https://www.bobex.be/ontmossen-daken/over-dak-ontmossen-en-coaten" },
+    ],
   },
   {
     slug: "kan-dakcoating-afbladderen",
@@ -722,7 +728,7 @@ export const ARTIKELS: Artikel[] = [
     titel: "Hoe herken je versleten dakpannen?",
     seoTitel: "Hoe herken je versleten dakpannen?",
     omschrijving: "Aan deze signalen zie je dat je pannen hun bescherming verloren hebben.",
-    kortAntwoord: "Versleten dakpannen zijn dof en vlekkerig, blijven na regen lang donker en nat, en voelen ruw aan. Bij betonpannen vind je vaak zand of korrels in de dakgoot. Brokkelt het oppervlak af of zie je barsten, dan is de pan ver aangetast.",
+    kortAntwoord: "Versleten dakpannen zijn dof en vlekkerig, blijven na regen lang donker en nat, en voelen ruw aan. Brokkelt het oppervlak af of zie je barsten, dan is de pan ver aangetast.",
     beeld: "/images/waarom-1-mos.webp",
     beeldAlt: "Verweerde dakpannen met mos",
     secties: [
@@ -734,13 +740,14 @@ export const ARTIKELS: Artikel[] = [
           "Na een regenbui blijven de pannen lang donker: ze nemen water op.",
           "Er groeit veel mos en algen, ook kort na een reiniging.",
           "Het oppervlak voelt ruw of zanderig aan.",
-          "In je dakgoot vind je zand of korrels van de pannen.",
+          "Bij betonpannen: zand of korreltjes in je dakgoot.",
           "Pannen schilferen af of vertonen barsten.",
         ],
       },
       {
         kop: "Hoe ver is het?",
         tekst: [
+          "Bij betonpannen begint de beschermlaag uit de fabriek meestal na zo'n 15 à 20 jaar te slijten. Vanaf dan verbleekt de kleur en wordt het beton poreus.",
           "Zijn de pannen dof en nemen ze water op, maar zijn ze nog stevig? Dan kun je ze nog goed beschermen: met MOS-PLUS als het oppervlak nog intact is, met een MOS-MAX-coating als de beschermlaag weg is. Brokkelen ze af tussen je vingers of zijn veel pannen gebarsten, dan valt er weinig meer te redden.",
         ],
       },
@@ -780,7 +787,8 @@ export const ARTIKELS: Artikel[] = [
       {
         kop: "Hoe ze verouderen",
         tekst: [
-          "Bij betonpannen slijt het beschermende oppervlak door zon, regen en vorst. Het beton eronder is ruw en neemt water op, en dat is precies wat mos nodig heeft. Keramische pannen zijn een duurzaam, natuurlijk materiaal. Ook daar groeit mos, vooral in de naden en op de noordkant, maar het oppervlak blijft veel langer gaaf.",
+          "Bij betonpannen begint de beschermlaag uit de fabriek na zo'n 15 à 20 jaar te slijten door zon, regen en vorst. Het beton eronder is ruw en neemt water op, en dat is precies wat mos nodig heeft. Keramische pannen zijn een duurzaam, natuurlijk materiaal. Ook daar groeit mos, vooral in de naden en op de noordkant, maar het oppervlak blijft veel langer gaaf.",
+          "Ook in levensduur is er verschil. Bronnen uit de bouwsector rekenen voor betonpannen op ongeveer 30 tot 50 jaar, en voor keramische pannen op 50 jaar of meer. Betonpannen zijn wel goedkoper en daarom erg verspreid in Vlaanderen.",
         ],
       },
       {
@@ -797,6 +805,10 @@ export const ARTIKELS: Artikel[] = [
       },
     ],
     verwant: ["welke-dakpannen-kun-je-coaten", "versleten-dakpannen-herkennen", "beschadigt-hogedrukreiniger-dakpannen"],
+    bronnen: [
+      { naam: "Bobex, betonnen dakpannen", url: "https://www.bobex.be/nl-be/dakwerken/betonnen-dakpannen/" },
+      { naam: "Homedeal, hoe lang gaan dakpannen mee?", url: "https://www.homedeal.nl/inspiratie/hoe-lang-gaan-dakpannen-mee" },
+    ],
   },
   {
     slug: "asbestleien-herkennen",
@@ -804,15 +816,15 @@ export const ARTIKELS: Artikel[] = [
     titel: "Hoe herken je mogelijke asbestleien?",
     seoTitel: "Asbestleien herkennen: waar moet je op letten?",
     omschrijving: "Waar je op let bij kunstleien en golfplaten, en waarom een asbestdak niet gereinigd mag worden.",
-    kortAntwoord: "Het bouwjaar is de belangrijkste aanwijzing. Kunstleien en golfplaten die vóór 1998 werden gelegd, kunnen asbest bevatten. Zekerheid krijg je pas met een staalname door een erkend labo. Asbesthoudende daken mogen niet gereinigd, ontmost of gecoat worden.",
+    kortAntwoord: "Het bouwjaar is de belangrijkste aanwijzing. Asbestcement werd in België in 1998 verboden, dus kunstleien en golfplaten van vóór 1998 kunnen asbest bevatten. Zekerheid krijg je pas met een staalname door een erkend labo. In Vlaanderen is elke vorm van reinigen en ontmossen van een asbestcementdak verboden.",
     beeld: "/images/Kunstleien.jfif",
     beeldAlt: "Oudere kunstleien op een dak",
     secties: [
       {
         kop: "Waar zit asbest vaak in?",
-        tekst: ["In België werd asbest tot 1998 gebruikt in bouwmaterialen. Op daken vind je het vooral in:"],
+        tekst: ["Asbestcement werd in België in 1998 verboden. Sinds 2002 is asbest volledig verboden. Op daken vind je het vooral in:"],
         lijst: [
-          "kunstleien van vezelcement die vóór 1998 werden gelegd;",
+          "kunstleien van vezelcement die vóór 1998 werden gelegd. Hoe ouder, hoe groter de kans;",
           "golfplaten op garages, schuren en bijgebouwen;",
           "sommige onderdelen uit die periode, zoals dakgoten, afvoeren en nokstukken.",
         ],
@@ -820,13 +832,20 @@ export const ARTIKELS: Artikel[] = [
       {
         kop: "Hoe herken je het?",
         tekst: [
-          "Weet je wanneer je dak gelegd is? Dat is de beste aanwijzing. Soms staat er een code of merkteken op de achterkant van de lei. Een vermoeden is geen zekerheid: die krijg je enkel met een staalname door een erkend labo. Raak verdachte materialen niet aan en breek er zeker geen stukken af.",
+          "Weet je wanneer je dak gelegd is? Dat is de beste aanwijzing. Soms staat er een code of merkteken op de achterkant van de lei. Op asbestvrij vezelcement staat vaak de vermelding NT. Een vermoeden is geen zekerheid: die krijg je enkel met een staalname door een erkend labo. Raak verdachte materialen niet aan en breek er zeker geen stukken af.",
+          "Verkoop je je woning? Dan heb je er sowieso een antwoord op nodig. Sinds 23 november 2022 is in Vlaanderen een asbestattest verplicht bij de verkoop van een woning die vóór 2001 gebouwd is. Tegen 2032 moet elke woning van vóór 2001 zo'n attest hebben.",
         ],
       },
       {
         kop: "Waarom een asbestdak niet gereinigd mag worden",
         tekst: [
-          "Bij het reinigen kunnen vezels vrijkomen, en die zijn schadelijk voor de gezondheid. Asbesthoudende dakmaterialen mogen volgens de huidige regelgeving dan ook niet gereinigd worden. Ook zelf afspuiten is geen goed idee.",
+          "Ontmossen of reinigen beschadigt het oppervlak van asbestcement, en dan verspreiden er asbestvezels rond je woning. Volgens OVAM is elke vorm van reinigen en ontmossen van asbestcementen leien en golfplaten daarom verboden. Een hogedrukreiniger op asbesthoudend materiaal is ook federaal verboden. Ook zelf afspuiten is dus geen optie.",
+        ],
+      },
+      {
+        kop: "Wat staat er nog te gebeuren?",
+        tekst: [
+          "Vlaanderen wil tegen 2040 asbestveilig zijn. Asbestcementen daken en gevels krijgen voorrang: die wil de Vlaamse overheid tegen 2034 weg. Voor openbare gebouwen is dat al verplicht. Bekijk bij je gemeente of er een ophaal- of begeleidingsproject loopt.",
         ],
       },
       {
@@ -837,6 +856,13 @@ export const ARTIKELS: Artikel[] = [
       },
     ],
     verwant: ["welke-dakpannen-kun-je-coaten", "versleten-dakpannen-herkennen", "betonpannen-of-keramische-dakpannen"],
+    bronnen: [
+      { naam: "OVAM, brochure asbest (2025)", url: "https://ovam.vlaanderen.be/documents/d/nl/20251013_brochure-asbest-algemeen-web" },
+      { naam: "Vlaanderen.be, asbest bij bouwen en verbouwen", url: "https://www.vlaanderen.be/nl/bouwen-wonen-en-energie/bouwen-en-verbouwen/asbest" },
+      { naam: "Vlaanderen.be, asbestattest", url: "https://www.vlaanderen.be/nl/asbestattest" },
+      { naam: "FOD WASO, asbest", url: "https://werk.belgie.be/nl/themas/welzijn-op-het-werk/chemische-kankerverwekkende-mutagene-en-reprotoxische-agentia-en-5" },
+      { naam: "Test-Aankoop, asbest in België", url: "https://www.test-aankoop.be/woning-energie/isolatie/dossier/asbest-belgie" },
+    ],
   },
   {
     slug: "waarom-groeit-er-mos-op-mijn-dak",
@@ -961,6 +987,12 @@ export const ARTIKELS: Artikel[] = [
         ],
       },
       {
+        kop: "Wat zeggen prijsvergelijkers?",
+        tekst: [
+          "Belgische prijsvergelijkingssites geven voor een dakontmossing zonder extra behandeling gemiddeld zo'n €5 tot €15 per m². Met een waterafstotende behandeling erbij spreken ze van ongeveer €10 tot €20 per m². Dat zijn gemiddelden over heel wat aanbieders, vaak exclusief btw, en wat erin zit verschilt sterk.",
+        ],
+      },
+      {
         kop: "Hoe de prijs berekend wordt",
         tekst: [
           "We werken met een eenheidsprijs per m², vermenigvuldigd met de oppervlakte van je dak. Na het plaatsbezoek krijg je een vaste prijs: offerte = factuur, geen uurloon en geen meerwerk achteraf.",
@@ -974,6 +1006,10 @@ export const ARTIKELS: Artikel[] = [
       },
     ],
     verwant: ["waarom-verschillen-offertes-dakreiniging", "goedkope-dakreiniging-duurder", "wat-kost-een-dakcoating"],
+    bronnen: [
+      { naam: "Bobex, prijs dak ontmossen", url: "https://www.bobex.be/nl-be/ontmossen-daken/" },
+      { naam: "Trustup, prijs dakontmossing", url: "https://blog.trustup.be/nl/prijs-dakontmossing/" },
+    ],
   },
   {
     slug: "wat-kost-een-dakcoating",
@@ -1003,6 +1039,12 @@ export const ARTIKELS: Artikel[] = [
         ],
       },
       {
+        kop: "Wat zeggen prijsvergelijkers?",
+        tekst: [
+          "Prijsvergelijkingssites geven voor reinigen en coaten samen gemiddeld zo'n €20 tot €40 per m². Voor nieuwe pannen, inclusief plaatsing, noemen ze al snel €40 tot €110 per m², en dan komen afbraak, latten en folie er vaak nog bij. Het zijn gemiddelden: wat er in een offerte zit, verschilt sterk.",
+        ],
+      },
+      {
         kop: "Coating tegenover een nieuw dak",
         tekst: [
           "Voor een nieuw dak betaal je nieuwe pannen, latten, folie, stellingen en vaak weken werk. Een coating is meestal in 1 dag klaar en kost een fractie daarvan, met 10 jaar garantie op de hechting.",
@@ -1016,6 +1058,12 @@ export const ARTIKELS: Artikel[] = [
       },
     ],
     verwant: ["is-dakcoating-zijn-geld-waard", "dakcoating-of-nieuwe-dakpannen", "wat-kost-hydrofuge"],
+    bronnen: [
+      { naam: "Bobex, prijs dak ontmossen en coaten", url: "https://www.bobex.be/nl-be/ontmossen-daken/" },
+      { naam: "Trustoo, dakpannen coaten kosten", url: "https://trustoo.nl/kosten/dakdekker-kosten/dakpannen-coaten-kosten/" },
+      { naam: "Bobex, betonnen dakpannen", url: "https://www.bobex.be/nl-be/dakwerken/betonnen-dakpannen/" },
+      { naam: "Homedeal, kosten dakpannen vervangen", url: "https://www.homedeal.nl/dakbedekking/kosten-dakpannen-vervangen/" },
+    ],
   },
   {
     slug: "wat-kost-hydrofuge",
@@ -1040,7 +1088,7 @@ export const ARTIKELS: Artikel[] = [
       {
         kop: "Waar de prijs van afhangt",
         tekst: [
-          "De oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er eerst weg moet.",
+          "De oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er eerst weg moet. Ter indicatie: prijsvergelijkingssites geven voor ontmossen met een waterafstotende behandeling gemiddeld zo'n €10 tot €20 per m², vaak exclusief btw.",
         ],
       },
       {
@@ -1057,6 +1105,10 @@ export const ARTIKELS: Artikel[] = [
       },
     ],
     verwant: ["hydrofuge-of-dakcoating", "wat-is-hydrofuge", "wat-kost-dakontmossing-per-m2"],
+    bronnen: [
+      { naam: "Bobex, prijs dak ontmossen en impregneren", url: "https://www.bobex.be/nl-be/ontmossen-daken/" },
+      { naam: "Trustup, prijs dakontmossing", url: "https://blog.trustup.be/nl/prijs-dakontmossing/" },
+    ],
   },
   {
     slug: "waarom-verschillen-offertes-dakreiniging",
