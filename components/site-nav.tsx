@@ -22,8 +22,8 @@ const links = [
 ];
 
 const overOns = [
-  { label: "Over ons", sub: "Wie is MOS-X", href: "/over-ons" },
-  { label: "Contact", sub: "Bel, mail of stuur een bericht", href: "/contact" },
+  { label: "Over ons", href: "/over-ons" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const mobieleDiensten = [
@@ -254,7 +254,6 @@ export default function SiteNav() {
                   {overOns.map(d => (
                     <Link key={d.href} href={d.href} className="nav-dienst" onClick={() => setOverOpen(false)}>
                       {d.label}
-                      <small>{d.sub}</small>
                     </Link>
                   ))}
                 </div>
