@@ -14,28 +14,10 @@ import { COATING_CSS } from "@/components/coating-stijl";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 const projecten = [
-  {
-    titel: "Dakreiniging en dakcoating",
-    plaats: "Herentals",
-    voor: "/images/herentals-voor.png",
-    na: "/images/herentals-na.png",
-    kenmerken: ["Betonpannen", "120 m²", "2 dagen"],
-  },
-  {
-    titel: "Dakreiniging en antimos",
-    plaats: "Olen",
-    voor: "/images/olen-voor.png",
-    na: "/images/olen-na.png",
-    kenmerken: ["Keramische pannen", "200 m²", "2 dagen"],
-  },
-  {
-    titel: "Dakreiniging en dakcoating",
-    plaats: "Bevel",
-    voor: "/images/Before bevel.jpg",
-    na: "/images/Na bevel.jpg",
-    kenmerken: ["Betonpannen", "200 m²", "2 dagen"],
-  },
-];
+  { voor: "/images/herentals-voor.png", na: "/images/herentals-na.png" },
+  { voor: "/images/olen-voor.png", na: "/images/olen-na.png" },
+  { voor: "/images/Before bevel.jpg", na: "/images/Na bevel.jpg" },
+]
 
 const feed = [
   { src: "/images/drone-dakreiniging-oranje.webp", pos: "center" },
@@ -90,17 +72,6 @@ export default function RealisatiesPage() {
         .rz-bewijs { margin-top: 28px; padding-top: 24px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
         .rz-bewijs b { color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
 
-        /* Voor en na */
-        .rz-vn { padding: 96px 24px; background: #FFFFFF; }
-        .rz-kop { max-width: 1180px; margin: 0 auto 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-        .rz-kop .rz-p { max-width: 440px; }
-        .rz-projecten { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .rz-project { border-radius: 16px; overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
-        .rz-project-info { padding: 18px 20px 20px; }
-        .rz-project h3 { margin: 0 0 2px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
-        .rz-project small { display: block; margin-bottom: 14px; font-size: 13.5px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
-        .rz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .rz-chips span { padding: 5px 10px; border-radius: 8px; background: #F7F8F6; border: 1px solid #E5E7EB; font-size: 12.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
 
         /* Instagram */
         .rz-ig { padding: 96px 24px; background: #F7F8F6; }
@@ -123,7 +94,6 @@ export default function RealisatiesPage() {
 
         @media (max-width: 960px) {
           .rz-ig-raster { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-          .rz-projecten { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 520px) {
           .rz-p { font-size: clamp(15px, 4.2vw, 16.5px); }
@@ -151,25 +121,22 @@ export default function RealisatiesPage() {
       </section>
 
       {/* Voor en na */}
-      <section className="rz-vn">
-        <div className="rz-kop">
-          <div>
-            <p className="rz-oog">Voor en na</p>
-            <h2 className="rz-h2">Recente <span>projecten.</span></h2>
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="do-kop">
+            <div>
+              <p className="do-oog">Voor en na</p>
+              <h2 className="do-h2">Recente <span>projecten.</span></h2>
+            </div>
+            <p className="do-p" style={{ margin: 0 }}>Schuif over de foto om het verschil te zien.</p>
           </div>
-          <p className="rz-p">Schuif over de foto om het verschil te zien.</p>
-        </div>
-        <div className="rz-projecten">
-          {projecten.map((p) => (
-            <article key={p.plaats} className="rz-project">
-              <BeforeAfterSlider beforeSrc={p.voor} afterSrc={p.na} borderRadius="0" aspectRatio="4/3" />
-              <div className="rz-project-info">
-                <h3>{p.titel}</h3>
-                <small>{p.plaats}</small>
-                <div className="rz-chips">{p.kenmerken.map((k) => <span key={k}>{k}</span>)}</div>
+          <div className="do-resultaten">
+            {projecten.map((p) => (
+              <div key={p.voor} className="dc-res">
+                <BeforeAfterSlider beforeSrc={p.voor} afterSrc={p.na} borderRadius="0" aspectRatio="4/3" />
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
