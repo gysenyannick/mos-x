@@ -29,6 +29,10 @@ export type GemeenteInhoud = {
 };
 
 const GEM_CSS = `
+  .gp-h1 { font-size: clamp(1.4rem, 2.45vw, 2.2rem); }
+  .gp-h1 span { display: block; white-space: nowrap; }
+  @media (max-width: 960px) { .gp-h1 { font-size: clamp(1.3rem, 4.6vw, 2.2rem); } }
+  @media (max-width: 640px) { .gp-h1 { font-size: 5.6vw; } }
   .gp-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 72px; align-items: center; }
   .gp-intro .do-p { margin-top: 16px; }
   .gp-foto { position: relative; }
@@ -70,7 +74,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
               {r.naam}
             </p>
             <p className="rg-oog">{plaatsen}</p>
-            <h1 className="rg-h1">Dakontmossing en dakcoating <em>in {r.naam}.</em></h1>
+            <h1 className="rg-h1 gp-h1"><span>Dakontmossing en dakcoating</span> <em>in {r.naam}.</em></h1>
             <p className="rg-intro">Op zoek naar een betrouwbare dakspecialist in {r.naam}? MOS&#8209;X reinigt, beschermt en vernieuwt je dak, met een behandeling afgestemd op jouw woning.</p>
             <ul className="rg-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 10 jaar garantie op dakcoating</li>
