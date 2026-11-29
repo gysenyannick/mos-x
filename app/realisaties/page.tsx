@@ -82,6 +82,7 @@ export default function RealisatiesPage() {
         .rz-avatar img { width: 38px; height: auto; display: block; }
         .rz-profiel b { display: block; font-size: 15.5px; font-weight: 800; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-profiel small { font-size: 13.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
+        @media (max-width: 520px) { .rz-br { display: none; } }
         .rz-feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
         .rz-tegel { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; display: block; background: #E5E7EB; }
         .rz-tegel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
@@ -153,7 +154,7 @@ export default function RealisatiesPage() {
               <span className="rz-avatar"><span><img src="/images/logo.avif" alt="" /></span></span>
               <div><b>@mosx.be</b><small>Nieuwe werven, elke week</small></div>
             </div>
-            <p className="rz-p" style={{ marginBottom: 28 }}>Voor en na, werven in beeld en tips voor een verzorgd dak. Volg ons en zie elke week nieuwe daken.</p>
+            <p className="rz-p" style={{ marginBottom: 28 }}>Voor en na, werven in beeld en tips voor een<br className="rz-br" /> verzorgd dak. Volg ons en zie elke week nieuwe&nbsp;daken.</p>
             <a className="rz-knop rz-knop-g" href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><InstaIcoon />Volg ons op Instagram</a>
           </div>
           <div className="rz-feed">
