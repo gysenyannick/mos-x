@@ -157,7 +157,7 @@ export default function SiteHero() {
               className="hero-desc leading-relaxed mb-8"
               style={{ color: "rgba(255,255,255,0.68)", fontSize: "18px", maxWidth: "600px" }}
             >
-              Een dak zonder mos is een dak zonder zorgen. <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> reinigt en coat je dak, en houdt het <strong style={{ color: "#FFFFFF", fontWeight: 700 }}>levenslang mosvrij</strong> met ons unieke onderhoudsplan.
+              Een dak zonder mos is een dak zonder zorgen. <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> reinigt en coat je dak, en houdt het levenslang mosvrij met ons unieke onderhoudsplan.
             </p>
 
             {/* CTAs */}
