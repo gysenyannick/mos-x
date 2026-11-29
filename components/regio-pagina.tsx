@@ -273,6 +273,10 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
               </div>
             ))}
           </div>
+          <div className="dc-knoppen dc-knoppen-midden">
+            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
+          </div>
         </div>
       </section>
 
@@ -316,6 +320,10 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
                 </div>
               );
             })}
+            <div className="dc-faq-meer">
+              <b>Staat je vraag er niet bij?</b>
+              <a className="do-knop do-knop-g" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><Phone size={16} />Stel je vraag via WhatsApp</a>
+            </div>
           </div>
         </div>
       </section>

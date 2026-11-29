@@ -218,6 +218,10 @@ export default function DakontmossingPage() {
                 );
               })}
             </ul>
+            <div className="dc-knoppen">
+              <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+              <button type="button" className="do-knop do-knop-licht" onClick={openBezoek}><CalendarCheck size={17} />Gratis plaatsbezoek</button>
+            </div>
           </div>
         </div>
       </section>
