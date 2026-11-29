@@ -2,7 +2,7 @@ import { Check, X } from "lucide-react";
 
 const rijen = [
   { ja: "Richtprijs binnen 60 seconden", jaSub: "Bereken online meteen wat je dak ongeveer kost.|Meteen online je richtprijs.", nee: "Weken wachten, zonder idee van een prijs.|Weken wachten op een prijs." },
-  { ja: "Snel en flexibel ingepland", jaSub: "Ook in het hoogseizoen binnen maximaal 2 weken.|Ook in het hoogseizoen, max. 2 weken.", nee: "Lange wachtlijsten, ook buiten het seizoen.|Lange wachtlijsten." },
+  { ja: "Snel en flexibel ingepland", jaSub: "Ook in het hoogseizoen zoeken we snel een moment dat past.|Ook in het hoogseizoen snel ingepland.", nee: "Lange wachtlijsten, ook buiten het seizoen.|Lange wachtlijsten." },
   { ja: "Prijsvaste offerte", jaSub: "Offerte = factuur. Geen meerwerk achteraf.", nee: "De prijs wijzigt achteraf door meerwerk." },
   { ja: "Tot 10 jaar garantie op de coating", jaSub: "Schriftelijk garantiebewijs, zwart op wit.", nee: "Weinig of geen garantie." },
   { ja: "Dakwerkers, geen schoonmakers", jaSub: "We kennen het vak en kunnen ook herstellen.", nee: "Schoonmakers zonder dakkennis." },

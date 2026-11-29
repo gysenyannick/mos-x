@@ -25,7 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pagina("/faq", 0.6),
     pagina("/regio/antwerpen", 0.7),
     ...GEMEENTES.map((g) => pagina(`/regio/${g.provincie}/${g.slug}`, 0.6)),
-    pagina("/regio/oost-vlaanderen", 0.7),
     pagina("/regio/vlaams-brabant", 0.7),
     pagina("/regio/limburg", 0.7),
     ...(KENNISBANK_ONLINE ? [pagina("/kennisbank", 0.7, "weekly"), ...ARTIKELS.map((a) => pagina(`/kennisbank/${a.slug}`, 0.6))] : []),
