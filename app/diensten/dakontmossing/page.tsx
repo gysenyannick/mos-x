@@ -24,7 +24,7 @@ const voordelen = [
 const uitleg: { q: string; a: React.ReactNode }[] = [
   { q: "Wat is een antimosbehandeling?", a: (<>
     <p>Een antimosbehandeling is een preventieve behandeling die nieuwe groei van mos en algen afremt. Na het reinigen brengen we een biologisch afbreekbaar middel aan op je dakpannen. Het doodt de laatste sporen die na de reiniging achterblijven, zodat je dak een stuk langer proper blijft.</p>
-    <p>Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend. Daarvoor is er <Link href="/diensten/hydrofuge">MOS-PLUS</Link>, een kleurloze impregnatie, of <Link href="/diensten/dakcoating">MOS-MAX</Link>, een volledig nieuwe beschermlaag. Bij onze dakreiniging is de antimosbehandeling altijd inbegrepen.</p>
+    <p>Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend: daarvoor zijn <Link href="/diensten/hydrofuge">MOS-PLUS</Link> en <Link href="/diensten/dakcoating">MOS-MAX</Link> er. Bij onze dakreiniging is de antimosbehandeling altijd inbegrepen.</p>
   </>) },
   { q: "Waarom is enkel reinigen niet genoeg?", a: (<>
     <p>Een dakreiniging verwijdert mos, algen en vuil, maar bouwt het beschermende oppervlak dat over vele jaren al is weggesleten niet opnieuw op. Daarom komt de vervuiling meestal na relatief korte tijd terug als het dak niet opnieuw behandeld wordt.</p>
@@ -37,7 +37,7 @@ const uitleg: { q: string; a: React.ReactNode }[] = [
 ];
 
 const advies = [
-  { q: "Keramische pannen", a: "Op gebakken pannen volstaat een grondige reiniging vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat normaal goed tegen een reiniging kan, en veel daken met keramische pannen hebben niet meer nodig dan regelmatig onderhoud om mooi en functioneel te blijven." },
+  { q: "Keramische pannen", a: "Op gebakken pannen volstaat een grondige reiniging met een antimosbehandeling vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat goed tegen een reiniging kan. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan MOS-PLUS goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos." },
   { q: "Betonpannen", a: "Hier ligt het anders. Het beschermende oppervlak slijt over de jaren geleidelijk weg, en een reiniging alleen geeft geen nieuwe bescherming. Integendeel, ze verkort de levensduur. Daarom reinigen we betonpannen nooit zonder het dak achteraf te behandelen." },
   { q: "Tegelpannen", a: "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen zijn poreus en nemen een hydrofuge goed op. Daarom behandelen we ze na de reiniging met MOS-PLUS: de pannen worden waterafstotend en houden hun originele kleur. Zijn ze al wat ouder of in beton, dan is MOS-MAX de betere keuze." },
   { q: "Kunstleien en natuurleien", a: "Leien reinigen we altijd voorzichtig, met lage druk, zodat ze niet beschadigen of verschuiven. Daarna voorzien we ze best van MOS-MAX: de coating geeft je leien opnieuw een dichte beschermlaag en een egale kleur. Kunstleien verliezen na zo'n vijftien jaar hun fabriekscoating, en net dan rekt een nieuwe coating hun levensduur. Kunstleien van vóór 1998 kunnen asbest bevatten, die controleren we altijd eerst." },
@@ -48,7 +48,7 @@ const stappen = [
   { titel: "Dakcontrole en voorbereiding", tekst: "We starten met een grondige controle van je dak en vervangen meteen eventuele gebroken pannen of leien." },
   { titel: "Professionele dakreiniging", tekst: "Mos, algen en vervuiling verwijderen we met een (stoom)hogedrukunit, aangevuld met een vuilfrees die ook de moeilijkste hoekjes bereikt. Zo blijft de druk laag en je dakbedekking veilig." },
   { titel: "Controle na de reiniging", tekst: "Na het reinigen controleren we het volledige dak opnieuw, zodat verborgen aandachtspunten zichtbaar worden." },
-  { titel: "Antimosbehandeling", tekst: "We behandelen je dak met een preventief, biologisch afbreekbaar antimosmiddel, zodat mos minder snel terugkomt. Wil je meer bescherming, dan kan dat met MOS-PLUS of MOS-MAX." },
+  { titel: "Antimosbehandeling", tekst: "We behandelen je dak met een preventief, biologisch afbreekbaar antimosmiddel, zodat mos minder snel terugkomt." },
   { titel: "Alles netjes achtergelaten", tekst: "We maken muren, terras en dakgoten netjes op, zodat je meteen kan genieten van een volledig verzorgd resultaat." },
 ];
 
