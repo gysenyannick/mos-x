@@ -56,9 +56,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "MOS‑X is geboren",
     titel: "Eén vak,",
     groen: "tot in de puntjes.",
-    video: "/videos/Dakreiniging_yannick.mp4",
-    poster: "/images/dakreiniging-dienst-poster.jpg",
-    alt: "Video van een dakreiniging door MOS-X",
+    beeld: "/images/Weer een dak ontmost.jpg",
+    alt: "Woning met een gereinigd dak, de bestelwagen van MOS-X en het bord 'Weer een dak ontmost'",
     tekst: [
       "Zo ontstond MOS‑X: een specialist in dakonderhoud. Daken reinigen, beschermen en onderhouden. Dat is ons vak, en daar gaan we volledig voor.",
       "Wat ons drijft, is eenvoudig. Eerlijk advies, ook als je minder nodig hebt dan je dacht. Een prijs die vooraf vastligt. En afspraken die we nakomen, tot de laatste pan.",
