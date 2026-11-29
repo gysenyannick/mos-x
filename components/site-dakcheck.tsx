@@ -65,11 +65,11 @@ export default function SiteDakcheck() {
           <div className="dc-tekst">
             <p className="dc-oog">Gratis dakcontrole</p>
             <h2 id="dc-titel" className="dc-titel">Weet jij in welke <br />staat je dak <span>eigenlijk is?</span></h2>
-            <p className="dc-p">Een dakexpert komt langs en <b>inspecteert je dak ter plaatse</b>. Je krijgt een <b>schriftelijk verslag met foto&apos;s</b> van alles wat we vinden en wat er moet gebeuren om de levensduur van je dak te verlengen. Vrijblijvend.</p>
+            <p className="dc-p">Een dakexpert inspecteert je dak ter plaatse. Je krijgt een schriftelijk verslag over de risicozones en de maatregelen om de levensduur te verlengen, vrijblijvend.</p>
             <ul className="dc-lijst">
               <li><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>In welke staat is je dak?</li>
               <li><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>Welke maatregelen zijn nodig?</li>
-              <li><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>Verslag met foto&apos;s, zonder aankoopverplichting</li>
+              <li><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>Schriftelijk verslag, zonder aankoopverplichting</li>
             </ul>
             <p className="dc-prijs">Normale prijs <s>€149</s> <b>Nu €0,-</b></p>
             <button type="button" className="dc-knop mx-glow" onClick={() => setOpen(true)}>Boek een gratis dakcontrole<ChevronRight size={16} strokeWidth={2.5} /></button>
