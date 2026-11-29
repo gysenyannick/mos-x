@@ -199,8 +199,8 @@ export default function RealisatiesPage() {
             <a className="rz-knop rz-knop-g" href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><InstaIcoon />Volg ons op Instagram</a>
           </div>
           <div className="rz-feed">
-            {feed.map((f) => (
-              <a key={f.src} className="rz-tegel" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Bekijk op Instagram">
+            {feed.map((f, i) => (
+              <a key={f.src} className="rz-tegel" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label={`Realisatie ${i + 1}: bekijk meer op Instagram`}>
                 <img src={f.src} alt="" loading="lazy" style={{ objectPosition: f.pos }} />
                 <i><ArrowUpRight size={26} /></i>
               </a>
