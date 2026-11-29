@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronDown, ChevronRight, MapPin, MessageCircle, MessageSquareText, X } from "lucide-react";
+import { CalendarCheck, Check, ChevronDown, ChevronRight, Loader2, MapPin, MessageCircle, MessageSquareText, X } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
@@ -115,10 +115,10 @@ const CSS = `
   .ol-hero::after { display: none !important; }
   .ol-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(640px 420px at 88% 30%, rgba(155,203,108,0.22), transparent 70%), radial-gradient(520px 380px at 8% 100%, rgba(155,203,108,0.10), transparent 70%),
-      linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.94) 45%, rgba(11,15,12,0.55) 100%), url("/images/IMG_4496.JPEG") right center / cover no-repeat; }
+      linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.94) 45%, rgba(11,15,12,0.55) 100%), url("/images/dak-antraciet-bestelwagen.webp") right center / cover no-repeat; }
   .ol-hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,203,108,0.6), transparent); }
   .ol-hero-grid { display: block; }
-  @media (max-width: 1024px) { .ol-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/IMG_4496.JPEG") center / cover no-repeat; } }
+  @media (max-width: 1024px) { .ol-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/dak-antraciet-bestelwagen.webp") center / cover no-repeat; } }
   .ol-hero .do-hero-tekst { max-width: 680px; }
   .ol-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
   .ol-h1 span { display: block; color: #9BCB6C; }
@@ -206,13 +206,32 @@ const CSS = `
   .ol-fb-grid { display: flex; align-items: center; justify-content: space-between; gap: 32px 48px; }
   .ol-fb-titel { margin: 0 0 8px; font: 800 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; }
   .ol-fb-titel span { color: #9BCB6C; }
-  .ol-fb-p { margin: 0; max-width: 460px; font: 400 16px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
+  .ol-fb-p { margin: 0; white-space: nowrap; font: 400 16px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
   .ol-fb-knoppen { display: grid; gap: 10px; flex: none; width: min(380px, 100%); }
   .ol-fb-knoppen .do-knop { justify-content: center; width: 100%; }
   .ol-fb-knoppen .do-knop svg:last-child { margin-left: auto; }
   .ol-fb-knoppen .do-knop svg:first-child { flex: none; }
   @media (max-width: 640px) { .ol-fb { padding: 56px 16px; } }
   @media (max-width: 860px) { .ol-fb-grid { flex-direction: column; align-items: stretch; } .ol-fb-knoppen { width: 100%; } }
+
+  @media (max-width: 1080px) { .ol-fb-p { white-space: normal; max-width: 460px; } }
+  .ol-fbm { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(11,15,12,0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .ol-fbm-kaart { position: relative; width: min(480px, 100%); padding: 32px 30px 28px; border-radius: 20px; background: #FFFFFF; border-top: 4px solid #9BCB6C; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.6); }
+  .ol-fbm-sluit { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; display: grid; place-items: center; background: #F7F8F6; color: #545454; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .ol-fbm-sluit:hover { background: #EEF6E6; color: #1A1A1A; }
+  .ol-fbm-sluit:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
+  .ol-fbm-titel { margin: 0 0 20px; font: 800 26px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; }
+  .ol-fbm-titel span { color: #9BCB6C; }
+  .ol-fbm-label { display: block; margin: 0 0 6px; font: 700 14px var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; }
+  .ol-fbm-label small { font: 400 12.5px var(--font-inter), system-ui, sans-serif; color: #8E8E89; }
+  .ol-fbm textarea, .ol-fbm input:not(.ol-fbm-pot) { width: 100%; box-sizing: border-box; margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFFFFF;
+    font: 400 16px/1.5 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; transition: border-color .2s ease, box-shadow .2s ease; resize: vertical; }
+  .ol-fbm textarea:focus, .ol-fbm input:focus { outline: none; border-color: #9BCB6C; box-shadow: 0 0 0 4px rgba(155,203,108,0.18); }
+  .ol-fbm-pot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .ol-fbm form .do-knop { width: 100%; justify-content: center; }
+  .ol-fbm-ok { display: flex; align-items: center; gap: 10px; margin: 0; padding: 16px; border-radius: 12px; background: #F2F8EC; font: 600 15.5px var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
+  .ol-fbm-ok svg { color: #7AB54E; }
+  .ol-fbm-fout { margin: 12px 0 0; font: 400 14px var(--font-inter), system-ui, sans-serif; color: #B42318; }
 
   /* Afsluiter */
   .ol-slot { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 44px 48px; border-radius: 24px; color: #FFFFFF;
@@ -254,7 +273,16 @@ const CSS = `
 
 export default function OverOnsPage() {
   const [bezoekOpen, setBezoekOpen] = useState(false);
-  const [openProv, setOpenProv] = useState<ProvSlug | null>("antwerpen");
+  const [fbOpen, setFbOpen] = useState(false);
+  const [fbStatus, setFbStatus] = useState<"" | "bezig" | "ok" | "fout">("");
+  const stuurFeedback = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setFbStatus("bezig");
+    const fd = new FormData(e.currentTarget);
+    fd.set("pagina", window.location.pathname);
+    try { const r = await fetch("/api/feedback", { method: "POST", body: fd }); setFbStatus(r.ok ? "ok" : "fout"); } catch { setFbStatus("fout"); }
+  };
+  const [openProv, setOpenProv] = useState<ProvSlug | null>(null);
 
   return (
     <PageLayout>
@@ -369,8 +397,8 @@ export default function OverOnsPage() {
           <div className="ol-slot">
             <div>
               <p className="do-oog">Gratis plaatsbezoek</p>
-              <h2 className="do-h2">Benieuwd wat je dak <span>nog in zich heeft?</span></h2>
-              <p className="ol-slot-p">We bekijken je dak ter plaatse en tonen je welke behandeling het jaren extra geeft.</p>
+              <h2 className="do-h2">Klaar voor een <span>verzorgd dak?</span></h2>
+              <p className="ol-slot-p">Plan een gratis plaatsbezoek. Je krijgt meteen een vaste prijs.</p>
               <ul>
                 <li><Check strokeWidth={3} aria-hidden="true" />Vrijblijvend</li>
                 <li><Check strokeWidth={3} aria-hidden="true" />Snel antwoord</li>
@@ -426,14 +454,39 @@ export default function OverOnsPage() {
         <div className="do-wrap ol-fb-grid">
           <div>
             <h2 id="fb-titel" className="ol-fb-titel">Vond je wat <span>je zocht?</span></h2>
-            <p className="ol-fb-p">Zo niet, laat het ons weten. Zo maken we de website elke dag een beetje beter.</p>
+            <p className="ol-fb-p">Zo niet, laat het ons weten. Zo maken we de website elke dag beter.</p>
           </div>
           <div className="ol-fb-knoppen">
             <a className="do-knop do-knop-g" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Stel je vraag via WhatsApp<ChevronRight size={17} /></a>
-            <a className="do-knop do-knop-licht" href="mailto:info@mos-x.be?subject=Feedback%20op%20de%20website"><MessageSquareText size={17} />Geef feedback op de website<ChevronRight size={17} /></a>
+            <button type="button" className="do-knop do-knop-licht" onClick={() => { setFbStatus(""); setFbOpen(true); }}><MessageSquareText size={17} />Geef feedback op de website<ChevronRight size={17} /></button>
           </div>
         </div>
       </section>
+
+      {fbOpen && (
+        <div className="ol-fbm" role="dialog" aria-modal="true" aria-labelledby="fbm-titel" onClick={(e) => { if (e.target === e.currentTarget) setFbOpen(false); }} onKeyDown={(e) => { if (e.key === "Escape") setFbOpen(false); }}>
+          <div className="ol-fbm-kaart">
+            <button type="button" className="ol-fbm-sluit" onClick={() => setFbOpen(false)} aria-label="Sluiten"><X size={20} /></button>
+            <p className="do-oog">Feedback</p>
+            <h2 id="fbm-titel" className="ol-fbm-titel">Wat kunnen we <span>beter doen?</span></h2>
+            {fbStatus === "ok" ? (
+              <p className="ol-fbm-ok" role="status"><Check size={18} strokeWidth={3} aria-hidden="true" />Bedankt! We lezen elke reactie.</p>
+            ) : (
+              <form onSubmit={stuurFeedback}>
+                <label className="ol-fbm-label" htmlFor="fb-bericht">Je feedback</label>
+                <textarea id="fb-bericht" name="bericht" required minLength={3} rows={4} placeholder="Wat zocht je, of wat kan beter?" autoFocus />
+                <label className="ol-fbm-label" htmlFor="fb-email">E-mail <small>(niet verplicht, als je een antwoord wil)</small></label>
+                <input id="fb-email" name="email" type="email" autoComplete="email" placeholder="naam@voorbeeld.be" />
+                <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ol-fbm-pot" />
+                <button type="submit" className="do-knop do-knop-g" disabled={fbStatus === "bezig"}>
+                  {fbStatus === "bezig" ? <Loader2 size={17} className="zk-spin" /> : <MessageSquareText size={17} />}Verstuur feedback
+                </button>
+                {fbStatus === "fout" && <p className="ol-fbm-fout" role="alert">Er ging iets mis. Stuur je feedback gerust naar info@mos-x.be.</p>}
+              </form>
+            )}
+          </div>
+        </div>
+      )}
 
       <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron="Over ons pagina" />
     </PageLayout>
