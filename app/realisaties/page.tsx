@@ -1,7 +1,8 @@
 ﻿"use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Check, ChevronRight, MessageCircle } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
@@ -9,6 +10,8 @@ import Realisatieboek from "@/components/realisatieboek";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
 import SiteReviews from "@/components/site-reviews";
 import { DIENST_CSS } from "@/components/dienst-stijl";
+import { COATING_CSS } from "@/components/coating-stijl";
+import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 const projecten = [
   {
@@ -57,9 +60,10 @@ function InstaIcoon({ size = 18 }: { size?: number }) {
 }
 
 export default function RealisatiesPage() {
+  const [bezoekOpen, setBezoekOpen] = useState(false);
   return (
     <PageLayout>
-      <style>{DIENST_CSS + `
+      <style>{DIENST_CSS + COATING_CSS + `
         .rz-oog { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9BCB6C; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-h2 { margin: 0; font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.028em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-h2 span { color: #9BCB6C; }
@@ -116,27 +120,14 @@ export default function RealisatiesPage() {
         .rz-tegel:hover::after, .rz-tegel:hover i { opacity: 1; }
         .rz-tegel:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 2px; }
 
-        /* Afsluiter */
-        .rz-cta { padding: 96px 24px; background: #FFFFFF; }
-        .rz-cta-kaart { max-width: 1180px; margin: 0 auto; padding: 48px 56px; border-radius: 24px; border: 1px solid rgba(155,203,108,0.3); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: radial-gradient(600px 300px at 100% 100%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 75%); box-shadow: 0 28px 70px -30px rgba(11,15,12,0.6); }
-        .rz-cta-kaart h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.028em; color: #FFFFFF; font-family: var(--font-montserrat), system-ui, sans-serif; }
-        .rz-cta-kaart h2 span { color: #9BCB6C; }
-        .rz-cta-kaart p { margin: 0; font-size: 16px; color: rgba(255,255,255,0.7); font-family: var(--font-inter), system-ui, sans-serif; }
-        .rz-cta-knoppen { display: flex; gap: 10px; flex-wrap: wrap; }
-        .rz-knop-d { background: transparent; color: #FFFFFF; border: 1px solid rgba(155,203,108,0.5); }
-        .rz-knop-d:hover { border-color: #9BCB6C; color: #9BCB6C; }
-        .rz-cta .rz-knop:focus-visible { outline-color: #FFFFFF; }
 
         @media (max-width: 960px) {
           .rz-ig-raster { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-          .rz-vn, .rz-ig, .rz-cta { padding: 72px 16px; }
           .rz-projecten { grid-template-columns: minmax(0, 1fr); }
-          .rz-cta-kaart { padding: 36px 24px; }
         }
         @media (max-width: 520px) {
           .rz-p { font-size: clamp(15px, 4.2vw, 16.5px); }
           .rz-feed { gap: 6px; }
-          .rz-cta-knoppen, .rz-cta-knoppen .rz-knop { width: 100%; justify-content: center; }
         }
       `}</style>
 
@@ -212,18 +203,32 @@ export default function RealisatiesPage() {
       <SiteReviews />
 
       {/* Afsluiter */}
-      <section className="rz-cta">
-        <div className="rz-cta-kaart">
-          <div>
-            <h2>Wordt jouw dak <span>het volgende?</span></h2>
-            <p>Bereken je richtprijs in 60 seconden, of plan een gratis plaatsbezoek.</p>
-          </div>
-          <div className="rz-cta-knoppen">
-            <Link className="rz-knop rz-knop-g mx-glow" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
-            <a className="rz-knop rz-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />Vraag het via WhatsApp</a>
+      <section className="do-sectie do-wit dc-eind-sectie">
+        <div className="do-wrap">
+          <div className="dc-eind">
+            <div className="dc-eind-tekst">
+              <p className="do-oog">Klaar in 60 seconden</p>
+              <h2>Wat kost het <span>voor jouw dak?</span></h2>
+              <p className="dc-eind-p">Bereken online meteen je richtprijs. Gratis en vrijblijvend.</p>
+              <ul className="dc-eind-lijst">
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je ziet meteen je prijs, vrijblijvend</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je bespaart tijd én geld</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je vergelijkt de opties voor je beslist</li>
+              </ul>
+              <div className="dc-eind-knoppen">
+                <Link className="do-knop do-knop-g mx-glow dc-eind-hoofd" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={18} /></Link>
+                <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Gratis plaatsbezoek</button>
+              </div>
+            </div>
+            <div className="dc-eind-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="dc-eind-foto" src="/images/IMG_4584 Vooraanzicht dakcoating.JPEG" alt="Woning met een vers behandeld dak" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
       </section>
+
+      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron="Realisaties pagina" />
     </PageLayout>
   );
 }
