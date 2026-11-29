@@ -38,7 +38,7 @@ const projecten = [
 ];
 
 const feed = [
-  { src: "/images/dak-antraciet-bestelwagen.webp", pos: "center" },
+  { src: "/images/drone-dakreiniging-oranje.webp", pos: "center" },
   { src: "/images/IMG_5898.JPEG", pos: "center 30%" },
   { src: "/images/dak-zonnepanelen.webp", pos: "center 40%" },
   { src: "/images/15.JPEG", pos: "center" },
@@ -80,12 +80,12 @@ export default function RealisatiesPage() {
         .rz-hero { padding-bottom: 120px; }
         .rz-hero::after { display: none !important; }
         .rz-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-          background: radial-gradient(640px 420px at 88% 30%, rgba(155,203,108,0.2), transparent 70%), linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.92) 45%, rgba(11,15,12,0.5) 100%), url("/images/17.JPEG") right center / cover no-repeat; }
+          background: radial-gradient(640px 420px at 88% 30%, rgba(155,203,108,0.2), transparent 70%), linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.92) 45%, rgba(11,15,12,0.5) 100%), url("/images/villa-gecoat-zwembad.webp") right 62% / cover no-repeat; }
         .rz-hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,203,108,0.6), transparent); }
         .rz-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
         .rz-h1 span { display: block; color: #9BCB6C; }
         .rz-hero .do-p { max-width: 540px; text-wrap: balance; }
-        @media (max-width: 1024px) { .rz-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/17.JPEG") center / cover no-repeat; } }
+        @media (max-width: 1024px) { .rz-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/villa-gecoat-zwembad.webp") center 62% / cover no-repeat; } }
 
         .rz-bewijs { margin-top: 28px; padding-top: 24px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
         .rz-bewijs b { color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }

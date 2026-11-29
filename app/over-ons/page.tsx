@@ -81,8 +81,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "Technologie",
     titel: "Slim werken,",
     groen: "sneller geholpen.",
-    beeld: "/images/IMG_5942.JPEG",
-    alt: "Een dak met oranje pannen wordt gereinigd, van bovenaf gezien",
+    beeld: "/images/drone-dakreiniging-oranje.webp",
+    alt: "Dronebeeld van een dak met oranje pannen tijdens een dakreiniging: half gereinigd, half nog vol mos",
     tekst: [
       "We investeren volop in technologie en AI. Niet om het persoonlijke contact te vervangen, maar om je sneller te helpen.",
       "Je berekent online in 60 seconden een richtprijs, ziet je dak in een nieuwe kleur op een foto van je eigen woning en krijgt via WhatsApp snel antwoord. Geen offertes die blijven liggen.",
@@ -92,8 +92,8 @@ const hoofdstukken: Hoofdstuk[] = [
     oog: "Onze belofte",
     titel: "Dezelfde belofte",
     groen: "als op dag één.",
-    beeld: "/images/Lichtaart - After.png",
-    alt: "Woning met een verzorgd dak na de werken",
+    beeld: "/images/villa-gecoat-zwembad.webp",
+    alt: "Moderne villa met een verzorgd donker dak, tuin en zwembad",
     tekst: [
       "Onze ambitie is groot: MOS‑X uitbouwen tot dé referentie in dakonderhoud in Vlaanderen.",
       "Maar groeien doen we enkel als de service mee kan groeien. Elke klant moet hetzelfde gevoel hebben als bij onze allereerste klus: een verzorgd dak, en de zekerheid dat alles klopt.",
@@ -163,6 +163,7 @@ const CSS = `
   .ol-stap .do-h2 span { display: block; }
   .ol-stap-tekst p:not(.do-oog) { margin: 0 0 14px; max-width: 520px; font: 400 16.5px/1.72 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
   .ol-stap-tekst p:not(.do-oog):last-child { margin-bottom: 0; }
+  .ol-stap-beeld img[src*="villa-gecoat"] { object-position: center 80%; }
   .ol-stap-beeld img, .ol-stap-beeld video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: #E8EDE2; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 36px 70px -40px rgba(30,51,36,0.55); }
   .ol-dit { position: absolute; z-index: 2; left: -18px; top: -30px; display: grid; grid-template-columns: auto; padding: 10px 16px 10px 14px; border-radius: 12px; background: #0B0F0C; box-shadow: 0 16px 30px -14px rgba(11,15,12,0.6); transform: rotate(-3deg); }
   .ol-dit b { font: 800 17px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; color: #FFFFFF; }
