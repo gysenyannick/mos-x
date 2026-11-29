@@ -39,7 +39,8 @@ export type RegioInhoud = {
   secties: { titel: string; tekst: React.ReactNode }[];
   faqs: { q: string; a: string }[];
   gemeentesTitel: string;
-  gemeentes: { naam: string; href?: string; km?: number }[];
+  gemeentes: { naam: string; href?: string }[];
+  resultaten: { voor: string; na: string }[];
 };
 
 const REGIO_CSS = `
@@ -89,13 +90,14 @@ const REGIO_CSS = `
   .rg-acc a { color: #1A1A1A; font-weight: 500; text-decoration: none; background: linear-gradient(#9BCB6C, #9BCB6C) 0 100% / 100% 2px no-repeat; }
   .rg-acc a:hover { color: #7AB54E; }
 
-  .rg-buren { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 980px; margin: 0 auto; }
-  .rg-buren a, .rg-buren span { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E5E7EB; font: 600 14px var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; text-decoration: none; transition: border-color .15s ease, color .15s ease, transform .15s ease; }
-  .rg-buren span { color: #545454; font-weight: 500; }
-  .rg-buren a:hover { border-color: #9BCB6C; color: #7AB54E; transform: translateY(-1px); }
-  .rg-buren a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
-  .rg-buren small { font: 400 12.5px var(--font-inter), system-ui, sans-serif; color: #8E8E89; }
 
+  .rg-gemeentes { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; columns: 4 200px; column-gap: 32px; }
+  .rg-gemeentes li { break-inside: avoid; border-bottom: 1px solid #E5E7EB; }
+  .rg-gemeentes span, .rg-gemeentes a { display: flex; align-items: center; justify-content: space-between; padding: 11px 2px; font: 500 15px var(--font-inter), system-ui, sans-serif; color: #1A1A1A; text-decoration: none; }
+  .rg-gemeentes a { font-weight: 700; color: #1A1A1A; transition: color .15s ease; }
+  .rg-gemeentes a svg { color: #9BCB6C; }
+  .rg-gemeentes a:hover { color: #7AB54E; }
+  .rg-gemeentes a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 4px; }
   .rg-afs { padding: 88px 24px; background: #0B0F0C; text-align: center; }
   .rg-afs h2 { margin: 0; font: 800 clamp(1.6rem, 2.8vw, 2.2rem)/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #FFFFFF; text-wrap: balance; }
   .rg-afs h2 span { color: #9BCB6C; }
@@ -253,6 +255,26 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
       {/* Waarom MOS-X */}
       <SiteVergelijking />
 
+      {/* Voor en na */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="do-kop">
+            <div>
+              <p className="do-oog">Voor en na</p>
+              <h2 className="do-h2">Onze <span>resultaten.</span></h2>
+            </div>
+            <Link className="do-knop do-knop-licht" href="/realisaties">Bekijk alle realisaties<ChevronRight size={17} /></Link>
+          </div>
+          <div className="do-resultaten">
+            {r.resultaten.map((x) => (
+              <div key={x.voor} className="dc-res">
+                <BeforeAfterSlider beforeSrc={x.voor} afterSrc={x.na} borderRadius="0" aspectRatio="4/3" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Gemeentes */}
       <section className="do-sectie do-zacht">
         <div className="do-wrap">
@@ -260,11 +282,13 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
             <p className="do-oog">Werkgebied</p>
             <h2 className="do-h2">{r.gemeentesTitel}</h2>
           </div>
-          <div className="rg-buren">
-            {r.gemeentes.map((g) => g.href
-              ? <Link key={g.naam} href={g.href}>{g.naam}{g.km !== undefined && <small>{g.km === 0 ? "thuisbasis" : `${g.km} km`}</small>}</Link>
-              : <span key={g.naam}>{g.naam}{g.km !== undefined && <small>{g.km === 0 ? "thuisbasis" : `${g.km} km`}</small>}</span>)}
-          </div>
+          <ul className="rg-gemeentes">
+            {[...r.gemeentes].sort((x, y) => x.naam.localeCompare(y.naam, "nl")).map((g) => (
+              <li key={g.naam}>
+                {g.href ? <Link href={g.href}>{g.naam}<ChevronRight size={14} /></Link> : <span>{g.naam}</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

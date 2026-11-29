@@ -17,7 +17,7 @@ export const BEDRIJF = {
     { straat: "Bovenpad 100", postcode: "2280", gemeente: "Grobbendonk" },
     { straat: "Pastorijstraat 47", postcode: "2590", gemeente: "Berlaar" },
   ],
-  provincies: ["Antwerpen", "Oost-Vlaanderen", "Vlaams-Brabant", "Limburg"],
+  provincies: ["Antwerpen", "Vlaams-Brabant", "Limburg"],
   socials: [
     "https://www.facebook.com/profile.php?id=61551512872835",
     "https://www.instagram.com/mosx.be/",
