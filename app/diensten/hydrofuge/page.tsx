@@ -55,6 +55,22 @@ const faqs: { q: string; a: string; cta?: boolean }[] = [
 ];
 
 const PLUS_CSS = `
+  .mp-beeld-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 72px; align-items: center; }
+  .mp-beeld-intro { margin-top: 16px; color: rgba(255,255,255,0.75) !important; max-width: 540px; }
+  .mp-beeld-lijst { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+  .mp-beeld-lijst li { display: flex; gap: 16px; padding: 18px 20px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+  .mp-beeld-lijst b { display: block; font: 700 16px var(--font-montserrat), system-ui, sans-serif; color: #FFFFFF; }
+  .mp-beeld-lijst p { margin: 6px 0 0; font: 400 15px/1.65 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.72); text-wrap: pretty; }
+  .mp-nr { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.1); color: #FFFFFF; font: 800 14px var(--font-montserrat), system-ui, sans-serif; }
+  .mp-nr-g { background: #9BCB6C; }
+  .mp-beeld-slot { margin-top: 20px; color: rgba(255,255,255,0.75) !important; max-width: 540px; }
+  .mp-beeld-video { position: relative; justify-self: center; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 22px; background: #0B0F0C;
+    border: 1px solid rgba(155,203,108,0.35); box-shadow: 0 40px 80px -36px rgba(0,0,0,0.8), 0 0 0 6px rgba(155,203,108,0.06); }
+  .mp-beeld-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mp-tag { position: absolute; left: 14px; padding: 6px 11px; border-radius: 999px; font: 700 11.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 8px 18px -8px rgba(0,0,0,0.6); }
+  .mp-tag-boven { top: 14px; background: rgba(11,15,12,0.82); color: #FFFFFF; }
+  .mp-tag-onder { bottom: 14px; background: #9BCB6C; color: #FFFFFF; }
+  @media (max-width: 960px) { .mp-beeld-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } .mp-beeld-grid { gap: 0; } .mp-beeld-grid > div:first-child { display: contents; } .mp-beeld-grid > div:first-child > * { order: 3; } .mp-beeld-grid > div:first-child > :nth-child(-n+3) { order: 1; } .mp-beeld-video { order: 2; max-width: 300px; margin: 28px auto 4px; } }
   .mp-hero::after { display: none; }
   .mp-acc a { color: #1A1A1A; font-weight: 500; text-decoration: none; background: linear-gradient(#9BCB6C, #9BCB6C) 0 100% / 100% 2px no-repeat; transition: color .15s ease; }
   .mp-acc a:hover { color: #7AB54E; }
@@ -168,6 +184,43 @@ export default function HydrofugePage() {
             <Link className="do-knop do-knop-d" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>
             <a className="dc-bel-tel" href="tel:+32468352869"><Phone size={15} />+32 468 35 28 69</a>
           </aside>
+        </div>
+      </section>
+
+      {/* Het verschil in beeld */}
+      <section className="do-sectie do-donker mp-beeld">
+        <div className="do-wrap mp-beeld-grid">
+          <div>
+            <p className="do-oog">Het verschil in beeld</p>
+            <h2 className="do-h2">Zie zelf hoe <span>MOS&#8209;PLUS werkt.</span></h2>
+            <p className="do-p mp-beeld-intro">In de video gieten we water over één en dezelfde dakpan. Alleen het onderste deel is behandeld met MOS&#8209;PLUS. Het verschil zie je meteen.</p>
+            <ul className="mp-beeld-lijst">
+              <li>
+                <span className="mp-nr">1</span>
+                <div>
+                  <b>Bovenaan: onbehandeld</b>
+                  <p>Het water trekt meteen in de pan. Je ziet ze donker kleuren: de poriën zuigen zich vol vocht. Net in dat vocht groeien mos en algen, en in de winter bevriest het en doet het de pan barsten.</p>
+                </div>
+              </li>
+              <li>
+                <span className="mp-nr mp-nr-g">2</span>
+                <div>
+                  <b>Onderaan: met MOS&#8209;PLUS</b>
+                  <p>Het water parelt af in druppels en loopt gewoon van de pan. De poriën blijven droog, dus mos krijgt geen kans en vorst kan de pan niet kapotmaken.</p>
+                </div>
+              </li>
+            </ul>
+            <p className="do-p mp-beeld-slot">En het mooiste: je ziet het niet. MOS&#8209;PLUS is kleurloos, dus je dak houdt zijn originele kleur.</p>
+            <div className="dc-knoppen">
+              <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+              <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Gratis plaatsbezoek</button>
+            </div>
+          </div>
+          <div className="mp-beeld-video">
+            <video src="/videos/hydrofuge.mp4" poster="/images/hydrofuge-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Video: water trekt in het onbehandelde deel van een dakpan en parelt af van het deel met MOS-PLUS" />
+            <span className="mp-tag mp-tag-boven">Onbehandeld</span>
+            <span className="mp-tag mp-tag-onder">Met MOS&#8209;PLUS</span>
+          </div>
         </div>
       </section>
 
