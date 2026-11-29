@@ -48,7 +48,7 @@ export default async function KennisbankArtikel({ params }: Props) {
           {
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: a.titel,
+            headline: a.titel.replace(/\u00AD/g, ""),
             description: a.omschrijving,
             abstract: a.kortAntwoord,
             image: `${SITE}${encodeURI(a.beeld)}`,
@@ -62,8 +62,8 @@ export default async function KennisbankArtikel({ params }: Props) {
             author: { "@type": "Person", name: "Yannick Gysen", jobTitle: "Zaakvoerder en dakspecialist", url: `${SITE}/over-ons`, worksFor: { "@id": `${SITE}/#bedrijf` } },
             publisher: { "@id": `${SITE}/#bedrijf` },
           },
-          kruimelSchema([["Kennisbank", "/kennisbank"], [a.titel, `/kennisbank/${a.slug}`]]),
-          ...(a.faq ? [faqSchema(a.faq)] : []),
+          kruimelSchema([["Kennisbank", "/kennisbank"], [a.titel.replace(/\u00AD/g, ""), `/kennisbank/${a.slug}`]]),
+          ...(a.faq.length ? [faqSchema(a.faq)] : []),
         ]}
       />
 
@@ -92,6 +92,9 @@ export default async function KennisbankArtikel({ params }: Props) {
 
       <div className="ka-raster">
         <article className="ka-tekst">
+          <div className="ka-intro">
+            {a.intro.map((t) => <p key={t}>{t}</p>)}
+          </div>
           <div className="ka-kort">
             <p className="kb-oog">Kort antwoord</p>
             <p>{a.kortAntwoord}</p>
@@ -101,9 +104,10 @@ export default async function KennisbankArtikel({ params }: Props) {
               <h2 id={anker(s.kop)}>{s.kop}</h2>
               {s.tekst.map((t) => <p key={t}>{t}</p>)}
               {s.lijst && <ul>{s.lijst.map((l) => <li key={l}>{l}</li>)}</ul>}
+              {s.naLijst?.map((t) => <p key={t}>{t}</p>)}
             </section>
           ))}
-          {a.faq && (
+          {a.faq.length > 0 && (
             <section className="ka-faq" aria-labelledby="veelgestelde-vragen">
               <h2 id="veelgestelde-vragen">Veelgestelde vragen</h2>
               {a.faq.map((f) => (

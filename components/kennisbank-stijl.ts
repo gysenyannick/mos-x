@@ -74,9 +74,11 @@ export const KENNISBANK_CSS = `
 
   .ka-raster { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; }
   .ka-tekst { max-width: 720px; font-family: var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
+  .ka-tekst .ka-intro p:not(.kb-oog) { font-size: 18.5px; line-height: 1.7; color: #1A1A1A; }
+  .ka-intro { margin: 0 0 24px; }
   .ka-kort { margin: 0 0 44px; padding: 24px 26px; border-radius: 16px; background: linear-gradient(135deg, rgba(155,203,108,0.12), rgba(155,203,108,0.04)); border: 1px solid rgba(155,203,108,0.35); }
   .ka-kort .kb-oog { margin-bottom: 8px; }
-  .ka-kort p:not(.kb-oog) { margin: 0; font: 500 17.5px/1.7 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; text-wrap: pretty; }
+  .ka-tekst .ka-kort p:not(.kb-oog) { margin: 0; font: 500 17.5px/1.7 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; text-wrap: pretty; }
   .ka-tekst section + section { margin-top: 40px; }
   .ka-tekst h2 { margin: 0 0 14px; font: 800 clamp(1.3rem, 2vw, 1.55rem)/1.25 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; scroll-margin-top: 110px; }
   .ka-tekst p:not(.kb-oog) { margin: 0 0 14px; font-size: 17px; line-height: 1.75; color: #3A3A3A; text-wrap: pretty; }
@@ -162,8 +164,9 @@ export const KENNISBANK_CSS = `
     .ka-beeld { padding: 0 16px; }
     .ka-raster { padding: 40px 16px 80px; }
     .ka-kort { padding: 20px; }
-    .ka-kort p:not(.kb-oog) { font-size: 16.5px; }
+    .ka-tekst .ka-kort p:not(.kb-oog) { font-size: 16.5px; }
     .ka-tekst p:not(.kb-oog) { font-size: 16.5px; }
+    .ka-tekst .ka-intro p:not(.kb-oog) { font-size: 17.5px; }
     .ka-verwant { padding: 64px 16px 80px; }
   }
 `;

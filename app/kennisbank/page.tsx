@@ -34,7 +34,7 @@ export default function Kennisbank() {
             publisher: { "@id": `${SITE}/#bedrijf` },
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: ARTIKELS.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/kennisbank/${a.slug}`, name: a.titel })),
+              itemListElement: ARTIKELS.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/kennisbank/${a.slug}`, name: a.titel.replace(/\u00AD/g, "") })),
             },
           },
         ]}

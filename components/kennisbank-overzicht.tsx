@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import KennisbankKaart from "@/components/kennisbank-kaart";
 import { ARTIKELS, CATEGORIEEN, type Categorie } from "@/lib/kennisbank";
 
-const normaal = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const normaal = (t: string) => t.replace(/\u00AD/g, "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 /** Kop met zoekbalk en filterknoppen, en daaronder de artikelkaarten van de kennisbank. */
 export default function KennisbankOverzicht() {
