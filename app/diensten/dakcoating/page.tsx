@@ -152,7 +152,7 @@ export default function DakcoatingPage() {
                 );
               })}
             </div>
-            <div className="do-asbest">
+            <div className="do-asbest dc-asbest-smal">
               <div>
                 <i><AlertTriangle size={20} color="#9BCB6C" /></i>
                 <span><b>Oudere kunstleien?</b><small>Die kunnen asbest bevatten. Check het met onze gratis checklist.</small></span>

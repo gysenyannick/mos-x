@@ -1,5 +1,9 @@
 /** Gedeelde opmaak voor de behandelingspagina's (MOS-MAX, MOS-PLUS). */
 export const COATING_CSS = `
+  .dc-asbest-smal { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .dc-asbest-smal > div:first-child { flex: none; width: 100%; }
+  .dc-asbest-smal small { white-space: nowrap; }
+  @media (max-width: 560px) { .dc-asbest-smal small { white-space: normal; } .dc-asbest-smal .do-knop { width: 100%; } }
   .dc-res { border-radius: 16px; overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
   .dc-knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .dc-knoppen-midden { justify-content: center; margin-top: 44px; }
