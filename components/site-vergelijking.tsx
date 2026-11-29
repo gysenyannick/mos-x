@@ -5,8 +5,8 @@ const rijen = [
   { ja: "Snel en flexibel ingepland", jaSub: "Ook in het hoogseizoen zoeken we snel een moment dat past.|Ook in het hoogseizoen snel ingepland.", nee: "Vaak lange wachtlijsten voor je aan de beurt bent.|Lange wachtlijsten." },
   { ja: "Prijsvaste offerte", jaSub: "Offerte = factuur. Geen meerwerk achteraf.", nee: "De prijs wijzigt achteraf door meerwerk." },
   { ja: "Tot 10 jaar garantie op de coating", jaSub: "Schriftelijk garantiebewijs, zwart op wit.", nee: "Weinig of geen garantie." },
-  { ja: "Dakwerkers, geen schoonmakers", jaSub: "We weten hoe een dak in elkaar zit, niet alleen hoe je het proper krijgt.|We kennen daken, niet alleen hun buitenkant.", nee: "Schoonmakers zonder dakkennis." },
-  { ja: "Kleine herstellingen inbegrepen", jaSub: "Zien we een gebroken pan of losse nok, dan lossen we dat meteen op.|Gebroken pan? Meteen opgelost.", nee: "Voor herstellingen bel je een tweede firma.|Herstellingen? Bel een tweede firma." },
+  { ja: "Dakwerkers, geen schoonmakers", jaSub: "We weten hoe een dak in elkaar zit, en kunnen het ook herstellen.|We kennen daken en herstellen ze ook.", nee: "Schoonmakers zonder dakkennis." },
+  { ja: "Kleine herstellingen inbegrepen", jaSub: "Een losse pan of kapotte nokpan nemen we gewoon mee tijdens de werken.|Losse pan? Nemen we gewoon mee.", nee: "Voor herstellingen bel je een tweede firma.|Herstellingen? Bel een tweede firma." },
   { ja: "VCA-gecertificeerd", jaSub: "Veilig werken op hoogte, met de juiste uitrusting.|Veilig werken op hoogte.", nee: "Geen veiligheidsattest voor werken op hoogte.|Geen veiligheidsattest." },
   { ja: "Eén vast aanspreekpunt", jaSub: "Geen tussenpersonen. Direct contact via WhatsApp.|Direct contact via WhatsApp.", nee: "Telkens een andere contactpersoon." },
 ];
