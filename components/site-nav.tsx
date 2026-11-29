@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, MessageCircle, Building2, CloudRain } from "lucide-react";
+import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, MessageCircle, Building2, CloudRain, BookOpen } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 
 type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; img: string };
@@ -19,6 +19,7 @@ const diensten: MegaItem[] = [
 
 const links = [
   { label: "Realisaties", href: "/realisaties" },
+  { label: "Kennisbank", href: "/kennisbank" },
 ];
 
 const overOns = [
@@ -35,6 +36,7 @@ const mobieleDiensten = [
 
 const mobieleLinks = [
   { label: "Realisaties", href: "/realisaties", Icoon: Images },
+  { label: "Kennisbank",  href: "/kennisbank",  Icoon: BookOpen },
   { label: "Over ons",    href: "/over-ons",    Icoon: Users },
   { label: "Contact",     href: "/contact",     Icoon: Mail },
 ];

@@ -152,6 +152,7 @@ export default function SiteFooter() {
             <span style={colTitle}>Navigatie</span>
             <FLink href="/">Home</FLink>
             <FLink href="/realisaties">Realisaties</FLink>
+            <FLink href="/kennisbank">Kennisbank</FLink>
             <FLink href="/over-ons">Over ons</FLink>
             <FLink href="/contact">Contact</FLink>
             <FLink href="/faq">FAQ</FLink>

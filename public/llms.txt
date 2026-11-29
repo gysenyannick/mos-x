@@ -26,6 +26,10 @@ Contact: +32 468 35 28 69 (telefoon en WhatsApp), info@mos-x.be. Bereikbaar maan
 - [Provincie Limburg](https://www.mos-x.be/regio/limburg)
 - Elke gemeente in die provincies heeft een eigen pagina, bijvoorbeeld [Herentals](https://www.mos-x.be/regio/antwerpen/herentals). Het formaat is https://www.mos-x.be/regio/{provincie}/{gemeente}.
 
+## Kennisbank
+
+- [Kennisbank](https://www.mos-x.be/kennisbank): 25 artikels met eerlijke antwoorden over dakreiniging, dakcoating, hydrofuge, dakonderhoud en prijzen, geschreven door Yannick Gysen. Elk artikel begint met een kort antwoord.
+
 ## Pagina's
 
 - [Realisaties: voor en na](https://www.mos-x.be/realisaties)

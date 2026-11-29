@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CalendarCheck, ChevronRight, Phone } from "lucide-react";
 import PageLayout from "@/components/page-layout";
 import JsonLd from "@/components/json-ld";
 import KennisbankKaart from "@/components/kennisbank-kaart";
 import { KENNISBANK_CSS } from "@/components/kennisbank-stijl";
-import { ARTIKELS, CATEGORIEEN, KENNISBANK_ONLINE, artikelVoor, type Artikel } from "@/lib/kennisbank";
+import { ARTIKELS, KENNISBANK_DATUM, KENNISBANK_ONLINE, artikelVoor, categorieVoor, leestijd, type Artikel } from "@/lib/kennisbank";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return ARTIKELS.map((a) => ({ slug: a.slug }));
@@ -21,39 +24,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: a.seoTitel,
     description: a.omschrijving,
     alternates: { canonical: `/kennisbank/${a.slug}` },
-    openGraph: { type: "article", title: `${a.seoTitel} | MOS-X`, description: a.omschrijving, url: `/kennisbank/${a.slug}`, images: [{ url: encodeURI(a.beeld) }] },
+    openGraph: {
+      type: "article", title: `${a.seoTitel} | MOS-X`, description: a.omschrijving, url: `/kennisbank/${a.slug}`,
+      images: [{ url: encodeURI(a.beeld) }], publishedTime: KENNISBANK_DATUM, modifiedTime: KENNISBANK_DATUM, authors: ["Yannick Gysen"],
+    },
   };
 }
 
-const CTA: Record<Artikel["cta"], { titel: string; tekst: string; knoppen: [string, string][] }> = {
-  ontmossen: {
-    titel: "Je dak laten ontmossen?",
-    tekst: "Met antimosbehandeling en een vaste prijs vooraf. Het plaatsbezoek is gratis en vrijblijvend.",
-    knoppen: [["Bereken je richtprijs", "/#calculator"], ["Meer over dakontmossing", "/diensten/dakontmossing"]],
-  },
-  coaten: {
-    titel: "Je dak opnieuw als nieuw?",
-    tekst: "Een coating geeft je dak zijn kleur en beschermlaag terug, met 10 jaar garantie op de hechting.",
-    knoppen: [["Bereken je richtprijs", "/#calculator"], ["Zie je dak in een nieuwe kleur", "/#dakkleur"]],
-  },
-  dakzorg: {
-    titel: "Je dak proper houden?",
-    tekst: "Met het MOS-X Onderhoudsplan behandelen we je dak preventief tegen mos en controleren we meteen je hele dak.",
-    knoppen: [["Ontdek het onderhoudsplan", "/diensten/onderhoudsplan"], ["Bereken je richtprijs", "/#calculator"]],
-  },
-  asbest: {
-    titel: "Twijfel je over asbest?",
-    tekst: "Met onze gratis checklist ga je zelf na of je dak asbest kan bevatten. Asbestvrij? Dan helpen we je graag verder.",
-    knoppen: [["Download de checklist", "/downloads/MOS-X-asbestchecklist.pdf"], ["Bereken je richtprijs", "/#calculator"]],
-  },
-};
+const anker = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default async function KennisbankArtikel({ params }: Props) {
   const a = artikelVoor((await params).slug);
   if (!a || !KENNISBANK_ONLINE) notFound();
-  const categorie = CATEGORIEEN.find((c) => c.id === a.categorie)!;
+  const cat = categorieVoor(a.categorie);
   const verwant = a.verwant.map(artikelVoor).filter((x): x is Artikel => !!x);
-  const cta = CTA[a.cta];
   const url = `${SITE}/kennisbank/${a.slug}`;
 
   return (
@@ -66,43 +50,61 @@ export default async function KennisbankArtikel({ params }: Props) {
             "@type": "Article",
             headline: a.titel,
             description: a.omschrijving,
+            abstract: a.kortAntwoord,
             image: `${SITE}${encodeURI(a.beeld)}`,
             url,
             mainEntityOfPage: url,
             inLanguage: "nl-BE",
-            author: { "@id": `${SITE}/#bedrijf` },
+            articleSection: cat.naam,
+            datePublished: KENNISBANK_DATUM,
+            dateModified: KENNISBANK_DATUM,
+            author: { "@type": "Person", name: "Yannick Gysen", jobTitle: "Zaakvoerder en dakspecialist", url: `${SITE}/over-ons`, worksFor: { "@id": `${SITE}/#bedrijf` } },
             publisher: { "@id": `${SITE}/#bedrijf` },
           },
           kruimelSchema([["Kennisbank", "/kennisbank"], [a.titel, `/kennisbank/${a.slug}`]]),
           ...(a.faq ? [faqSchema(a.faq)] : []),
         ]}
       />
-      <header className="kb-kop">
-        <div className="kb-kop-in">
+
+      <header className="ka-kop">
+        <div className="ka-kop-in">
           <nav className="kb-kruimel" aria-label="Kruimelpad">
-            <Link href="/">Home</Link><span aria-hidden="true">›</span>
-            <Link href="/kennisbank">Kennisbank</Link><span aria-hidden="true">›</span>
-            <span>{categorie.naam}</span>
+            <Link href="/">Home</Link><span aria-hidden="true">/</span>
+            <Link href="/kennisbank">Kennisbank</Link><span aria-hidden="true">/</span>
+            <Link href={`/kennisbank?categorie=${cat.id}`}>{cat.naam}</Link>
           </nav>
-          <p className="kb-oog">{categorie.naam}</p>
+          <p className="kb-oog">{cat.naam}</p>
           <h1>{a.titel}</h1>
-          <p className="kb-intro">{a.intro}</p>
+          <div className="ka-auteur">
+            <img src="/images/yannick-avatar.jpg" alt="" width={44} height={44} />
+            <div>
+              <b>Geschreven door Yannick</b>
+              Dakspecialist bij MOS-X · {leestijd(a)} min leestijd
+            </div>
+          </div>
         </div>
       </header>
 
-      <div className="kb-raster">
-        <article className="kb-tekst">
-          <img className="kb-beeld" src={encodeURI(a.beeld)} alt={a.beeldAlt} />
+      <div className="ka-beeld">
+        <img src={encodeURI(a.beeld)} alt={a.beeldAlt} fetchPriority="high" />
+      </div>
+
+      <div className="ka-raster">
+        <article className="ka-tekst">
+          <div className="ka-kort">
+            <p className="kb-oog">Kort antwoord</p>
+            <p>{a.kortAntwoord}</p>
+          </div>
           {a.secties.map((s) => (
-            <section key={s.kop}>
-              <h2>{s.kop}</h2>
+            <section key={s.kop} aria-labelledby={anker(s.kop)}>
+              <h2 id={anker(s.kop)}>{s.kop}</h2>
               {s.tekst.map((t) => <p key={t}>{t}</p>)}
               {s.lijst && <ul>{s.lijst.map((l) => <li key={l}>{l}</li>)}</ul>}
             </section>
           ))}
           {a.faq && (
-            <section className="kb-faq">
-              <h2>Veelgestelde vragen</h2>
+            <section className="ka-faq" aria-labelledby="veelgestelde-vragen">
+              <h2 id="veelgestelde-vragen">Veelgestelde vragen</h2>
               {a.faq.map((f) => (
                 <details key={f.q}>
                   <summary>{f.q}</summary>
@@ -113,23 +115,30 @@ export default async function KennisbankArtikel({ params }: Props) {
           )}
         </article>
 
-        <aside className="kb-cta">
-          <p className="kb-oog">MOS-X</p>
-          <b>{cta.titel}</b>
-          <p>{cta.tekst}</p>
-          {cta.knoppen.map(([label, href], i) => (
-            href.endsWith(".pdf")
-              ? <a key={href} href={href} download className={`kb-knop ${i === 0 ? "kb-knop-g" : "kb-knop-l"}`}>{label}</a>
-              : <Link key={href} href={href} className={`kb-knop ${i === 0 ? "kb-knop-g" : "kb-knop-l"}`}>{label}</Link>
-          ))}
+        <aside className="ka-zij" aria-label="Advies voor jouw dak">
+          <div className="ka-cta">
+            <h2>Wat heeft jouw dak nodig?</h2>
+            <p>Ontvang persoonlijk advies van MOS-X. Het plaatsbezoek is gratis en je krijgt vooraf een vaste prijs.</p>
+            <Link className="ka-knop ka-knop-g" href="/#dakcontrole"><CalendarCheck size={17} aria-hidden="true" />Gratis dakinspectie</Link>
+            <Link className="ka-knop ka-knop-l" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} aria-hidden="true" /></Link>
+            <a className="ka-tel" href="tel:+32468352869"><Phone size={15} aria-hidden="true" />+32 468 35 28 69</a>
+          </div>
+          {cat.id !== "prijzen" && (
+            <Link className="ka-dienst" href={cat.dienst.href}>
+              <b>Meer over {cat.dienst.naam}<ChevronRight size={18} aria-hidden="true" /></b>
+              <small>{cat.dienst.tekst}</small>
+            </Link>
+          )}
         </aside>
       </div>
 
       {verwant.length > 0 && (
-        <section className="kb-verwant" aria-labelledby="verwant">
-          <h2 id="verwant">Lees ook</h2>
-          <div className="kb-kaarten">
-            {verwant.map((v) => <KennisbankKaart key={v.slug} artikel={v} />)}
+        <section className="ka-verwant" aria-labelledby="verwant">
+          <div className="ka-verwant-in">
+            <h2 id="verwant">Gerelateerde artikels</h2>
+            <div className="kb-grid drie">
+              {verwant.map((v) => <KennisbankKaart key={v.slug} artikel={v} />)}
+            </div>
           </div>
         </section>
       )}
