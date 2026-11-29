@@ -119,14 +119,6 @@ const CSS = `
   .ol-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
   .ol-h1 span { display: block; color: #9BCB6C; }
   .ol-hero .do-p { max-width: 540px; text-wrap: balance; }
-  .ol-hero-foto { position: relative; isolation: isolate; }
-  .ol-hero-foto::before { content: ""; position: absolute; inset: -14%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(155,203,108,0.2) 0%, rgba(155,203,108,0.06) 45%, transparent 70%); filter: blur(26px); }
-  .ol-hero-foto img { display: block; width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; object-position: center 30%; border-radius: 22px;
-    box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.45), 0 0 48px 6px rgba(155,203,108,0.22), 0 40px 80px -36px rgba(0,0,0,0.8); }
-  .ol-label { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 10px;
-    background: rgba(11,15,12,0.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font: 700 13px/1.25 var(--font-montserrat), system-ui, sans-serif; color: #FFFFFF; white-space: nowrap; }
-  .ol-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9BCB6C; box-shadow: 0 0 0 3px rgba(155,203,108,0.28); }
-  .ol-label small { display: block; font: 500 11.5px var(--font-inter), system-ui, sans-serif; color: #9BCB6C; }
 
   /* Bewijs */
   .ol-bewijs { position: relative; overflow: hidden; }
@@ -227,7 +219,6 @@ const CSS = `
     .ol-dit { left: 8px; top: -22px; padding: 8px 13px 8px 12px; }
     .ol-dit b { font-size: 15px; }
     .ol-dit svg { width: 70px; height: 42px; top: 18px; }
-    .ol-label { left: 12px; bottom: 12px; right: 12px; width: fit-content; font-size: 12px; white-space: normal; }
     .ol-real-kop { flex-direction: column; align-items: flex-start; }
     .ol-real-rij { gap: 12px; }
     .ol-real-kaart span { left: 12px; bottom: 12px; font-size: 15.5px; }
