@@ -82,7 +82,7 @@ export default function SiteDakcheck() {
           </div>
           <div className="dc-foto">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/dakcontrole.webp" alt="Dakdekker controleert de dakpannen" loading="lazy" decoding="async" />
+            <img src="/images/dakcontrole.webp" alt="Yannick controleert de dakpannen tijdens een gratis dakcontrole" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
