@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, ChevronDown, ChevronRight, MapPin, MessageCircle, X } from "lucide-react";
+import { CalendarCheck, Check, ChevronDown, ChevronRight, MapPin, MessageCircle, MessageSquareText, X } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
@@ -200,6 +200,19 @@ const CSS = `
   .ol-gebied-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
   @media (max-width: 1024px) { .ol-gebied { grid-template-columns: minmax(0, 1fr); gap: 36px; } .ol-gebied-foto { position: static; aspect-ratio: 4 / 3; } }
   @media (max-width: 520px) { .ol-prov-inhoud ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Feedback */
+  .ol-fb { padding: 64px 24px; background: #FFFFFF; border-top: 1px solid #E5E7EB; }
+  .ol-fb-grid { display: flex; align-items: center; justify-content: space-between; gap: 32px 48px; }
+  .ol-fb-titel { margin: 0 0 8px; font: 800 clamp(1.6rem, 2.6vw, 2.1rem)/1.12 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; }
+  .ol-fb-titel span { color: #9BCB6C; }
+  .ol-fb-p { margin: 0; max-width: 460px; font: 400 16px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
+  .ol-fb-knoppen { display: grid; gap: 10px; flex: none; width: min(380px, 100%); }
+  .ol-fb-knoppen .do-knop { justify-content: center; width: 100%; }
+  .ol-fb-knoppen .do-knop svg:last-child { margin-left: auto; }
+  .ol-fb-knoppen .do-knop svg:first-child { flex: none; }
+  @media (max-width: 640px) { .ol-fb { padding: 56px 16px; } }
+  @media (max-width: 860px) { .ol-fb-grid { flex-direction: column; align-items: stretch; } .ol-fb-knoppen { width: 100%; } }
 
   /* Afsluiter */
   .ol-slot { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 44px 48px; border-radius: 24px; color: #FFFFFF;
@@ -404,6 +417,20 @@ export default function OverOnsPage() {
           </div>
           <div className="ol-gebied-foto">
             <img src="/images/IMG_4581 achteraanzicht coating.JPEG" alt="Achterzijde van een woning met een gecoat dak" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      {/* Feedback */}
+      <section className="ol-fb" aria-labelledby="fb-titel">
+        <div className="do-wrap ol-fb-grid">
+          <div>
+            <h2 id="fb-titel" className="ol-fb-titel">Vond je wat <span>je zocht?</span></h2>
+            <p className="ol-fb-p">Zo niet, laat het ons weten. Zo maken we de website elke dag een beetje beter.</p>
+          </div>
+          <div className="ol-fb-knoppen">
+            <a className="do-knop do-knop-g" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Stel je vraag via WhatsApp<ChevronRight size={17} /></a>
+            <a className="do-knop do-knop-licht" href="mailto:info@mos-x.be?subject=Feedback%20op%20de%20website"><MessageSquareText size={17} />Geef feedback op de website<ChevronRight size={17} /></a>
           </div>
         </div>
       </section>
