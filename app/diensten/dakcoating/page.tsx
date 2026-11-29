@@ -109,12 +109,12 @@ export default function DakcoatingPage() {
             <BackLink href="/#diensten" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS-MAX</p>
             <p className="do-oog">MOS-MAX® dakcoating</p>
-            <h1 className="do-h1 dc-h1 dc-h1-mx"><b>Een dak dat er weer</b> <b><em>als nieuw uitziet.</em></b></h1>
+            <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
             <p className="do-p">Vernieuw en bescherm je bestaande dak zonder onnodig je dakpannen te vervangen. Met de professionele MOS&#8209;MAX&#8209;behandeling geef je geschikte dakpannen een tweede leven.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Je stelt een nieuw dak uit, of vermijdt het helemaal</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Je bespaart duizenden euro&apos;s</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je dak ziet er weer als nieuw uit, en gaat jaren mee</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 10 jaar garantie op de coating</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Je stelt een nieuw dak uit, of vermijdt het helemaal</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
