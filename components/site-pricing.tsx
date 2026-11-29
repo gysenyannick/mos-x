@@ -738,11 +738,13 @@ export default function SitePricing() {
               }}>
                 Ontvang een <span style={{ color: GREEN }}>richtprijs</span><br />voor jouw dak
               </h2>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                {["Binnen 1 minuut resultaat", "Persoonlijk dakadvies", "Vrijblijvend en zonder verplichtingen"].map((txt) => (
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                {["Je ziet meteen je prijs, vrijblijvend", "Je vergelijkt de opties voor je beslist", "Je bespaart tijd én geld"].map((txt) => (
                   <div key={txt} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: GREEN, flexShrink: 0, display: "inline-block" }} />
-                    <span style={{ fontSize: "14px", color: "#555", fontFamily: "var(--font-inter), system-ui, sans-serif" }}>{txt}</span>
+                    <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: GREEN, flexShrink: 0, display: "grid", placeItems: "center" }}>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    </span>
+                    <span style={{ fontSize: "14.5px", color: "#1A1A1A", fontFamily: "var(--font-inter), system-ui, sans-serif", whiteSpace: "nowrap" }}>{txt}</span>
                   </div>
                 ))}
               </div>
