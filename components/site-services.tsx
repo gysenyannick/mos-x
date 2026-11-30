@@ -144,7 +144,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
               style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", color: hovered ? "#9BCB6C" : "#FFFFFF", transition: "color 200ms ease", letterSpacing: "-0.02em" }}>
               <span className="sv-titel">
                 {s.pakket && <span className="sv-dienst">{s.title}</span>}
-                <span style={{ whiteSpace: "nowrap", textTransform: "uppercase", letterSpacing: "0" }}>{s.pakket ?? s.title}</span>
+                <span style={{ whiteSpace: "nowrap" }}>{s.pakket ?? s.title}</span>
               </span>
             </p>
           </div>

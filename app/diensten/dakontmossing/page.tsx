@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, CalendarCheck, Check, ChevronDown, ChevronRight, CloudRain, Droplets, Leaf, Loader2, Download, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertTriangle, CalendarCheck, Check, ChevronDown, ChevronRight, CloudRain, Droplets, Leaf, Download, Phone, ShieldCheck, Sparkles } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
@@ -10,6 +10,7 @@ import HeroVertrouwen from "@/components/hero-vertrouwen";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 import WerkgebiedCheck from "@/components/werkgebied-check";
 import SiteReviews from "@/components/site-reviews";
+import SiteDakcheck from "@/components/site-dakcheck";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 
@@ -19,29 +20,6 @@ const voordelen = [
   { Icoon: CloudRain, titel: "Minder vochtproblemen", tekst: "Mos werkt als een spons. Het houdt water vast en kruipt tussen je pannen, waardoor er water onder kan lopen. Zonder mos blijft je dak droog." },
   { Icoon: ShieldCheck, titel: "Je dak gaat langer mee", tekst: "Mos houdt je pannen voortdurend nat. Bij vorst zet dat water uit en barsten je pannen. Een mosvrij dak droogt sneller op en gaat jaren langer mee." },
   { Icoon: Sparkles, titel: "Een frisse uitstraling", tekst: "Een proper dak geeft je hele woning een verzorgde look. Dat valt meteen op in de straat en verhoogt de waarde van je woning als je ooit verkoopt." },
-];
-
-const uitleg: { q: string; a: React.ReactNode }[] = [
-  { q: "Wat is een antimosbehandeling?", a: (<>
-    <p>Een antimosbehandeling is een preventieve behandeling die nieuwe groei van mos en algen afremt. Na het reinigen brengen we een biologisch afbreekbaar middel aan op je dakpannen. Het doodt de laatste sporen die na de reiniging achterblijven, zodat je dak een stuk langer proper blijft.</p>
-    <p>Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend: daarvoor is er een <Link href="/diensten/hydrofuge">hydrofuge</Link> of een <Link href="/diensten/dakcoating">dakcoating</Link>. Bij onze dakreiniging is de antimosbehandeling altijd inbegrepen.</p>
-  </>) },
-  { q: "Waarom is enkel reinigen niet genoeg?", a: (<>
-    <p>Een dakreiniging verwijdert mos, algen en vuil, maar bouwt het beschermende oppervlak dat over vele jaren al is weggesleten niet opnieuw op. Daarom komt de vervuiling meestal na relatief korte tijd terug als het dak niet opnieuw behandeld wordt.</p>
-    <p>Betonpannen enkel reinigen is een veelgemaakte fout en verkort de levensduur van de pannen. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. Een <Link href="/diensten/dakcoating">dakcoating</Link> geeft op lange termijn de meeste waarde en laat je dak tot 15 jaar langer meegaan, terwijl een <Link href="/diensten/hydrofuge">hydrofuge</Link> een goedkopere keuze is voor nieuwere daken waarvan de fabriekslaag nog intact is.</p>
-  </>) },
-  { q: "Werken jullie met hoge druk, en is dat niet slecht voor je dak?", a: (<>
-    <p>We stemmen de reiniging altijd af op het materiaal, de leeftijd en de staat van het dak. Betonpannen reinigen we nooit met hoge druk zonder het dak achteraf te behandelen, want de druk neemt het beschermende oppervlak weg en onbehandelde pannen raken beschadigd.</p>
-    <p>Keramische pannen en metalen daken kunnen wel gereinigd worden, maar met de juiste druk, de juiste spuitkop en de juiste techniek voor dat specifieke dak. Metaal en dakpannen vragen ook verschillende middelen. Zit er een dikke laag mos op je dak, dan verwijderen we het mos eerst mechanisch.</p>
-  </>) },
-];
-
-const advies = [
-  { q: "Keramische pannen", a: "Op gebakken pannen volstaat een grondige reiniging met een antimosbehandeling vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat goed tegen een reiniging kan. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan een hydrofuge goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos." },
-  { q: "Betonpannen", a: "Hier ligt het anders. Het beschermende oppervlak slijt over de jaren geleidelijk weg, en een reiniging alleen geeft geen nieuwe bescherming. Integendeel, ze verkort de levensduur. Daarom reinigen we betonpannen nooit zonder het dak achteraf te behandelen." },
-  { q: "Tegelpannen", a: "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen zijn poreus en nemen een hydrofuge goed op. Daarom behandelen we ze na de reiniging met een hydrofuge: de pannen worden waterafstotend en houden hun originele kleur. Zijn ze al wat ouder of in beton, dan is een dakcoating de betere keuze." },
-  { q: "Kunstleien en natuurleien", a: "Leien reinigen we altijd voorzichtig, met lage druk, zodat ze niet beschadigen of verschuiven. Daarna voorzien we ze best van een dakcoating: de coating geeft je leien opnieuw een dichte beschermlaag en een egale kleur. Kunstleien verliezen na zo'n vijftien jaar hun fabriekscoating, en net dan rekt een nieuwe coating hun levensduur. Kunstleien van vóór 1998 kunnen asbest bevatten, die controleren we altijd eerst." },
-  { q: "Metalen daken", a: "Stalen en plaatmetalen daken kunnen normaal veel beter tegen een reiniging dan betonpannen. Hier is een grondige wasbeurt op zich al goed onderhoud, en ze wordt vaak gebruikt als voorbehandeling voor het schilderen." },
 ];
 
 const stappen = [
@@ -138,28 +116,11 @@ function Knoppen({ open }: { open: () => void }) {
 
 export default function DakontmossingPage() {
   const [openVoordeel, setOpenVoordeel] = useState<number | null>(null);
-  const [openUitleg, setOpenUitleg] = useState<number | null>(null);
-  const [openAdvies, setOpenAdvies] = useState<number | null>(null);
   const [openStap, setOpenStap] = useState<number | null>(null);
   const [openMv, setOpenMv] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
-  const [belStatus, setBelStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const openBezoek = () => setBezoekOpen(true);
-
-  async function belMij(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setBelStatus("sending");
-    const fd = new FormData(e.currentTarget);
-    fd.set("dienst", "dakreiniging");
-    fd.set("bericht", "Aanvraag gratis dakinspectie (dakreiniging)");
-    try {
-      const res = await fetch("/api/contact", { method: "POST", body: fd });
-      setBelStatus(res.ok ? "ok" : "error");
-    } catch {
-      setBelStatus("error");
-    }
-  }
 
   return (
     <PageLayout>
@@ -172,9 +133,9 @@ export default function DakontmossingPage() {
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging</p>
-            <p className="do-oog">Dakreiniging</p>
+            <p className="do-oog">Dakontmossen</p>
             <h1 className="do-h1 dc-h1 dr-h1"><b>Geef je dak opnieuw</b> <b><em>een verzorgde uitstraling.</em></b></h1>
-            <p className="do-p">Een dakreiniging haalt mos, algen en korstmos weg, en je dak ziet er meteen weer verzorgd uit. Na de reiniging krijgt je dak altijd een antimosbehandeling, die nieuwe mosgroei afremt. Wil je meer bescherming, dan kan dat met een hydrofuge of een dakcoating.</p>
+            <p className="do-p">Mos en vuil houden vocht vast en laten je dak sneller verouderen. We verwijderen ze veilig, zonder hoge druk, en beschermen je dak met een antimosbehandeling erna.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling inbegrepen</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs na een gratis plaatsbezoek</li>
@@ -226,51 +187,8 @@ export default function DakontmossingPage() {
         </div>
       </section>
 
-      {/* Uitleg + inspectiekaart */}
-      <section className="do-sectie do-zacht">
-        <div className="do-wrap dc-info">
-          <div>
-            <p className="do-oog">Eerlijk advies</p>
-            <h2 className="do-h2">Niet elk dak heeft <span style={{ display: "block" }}>dezelfde behandeling nodig.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Bij sommige daken volstaat een reiniging met een antimosbehandeling. Andere daken halen meer profijt uit een hydrofuge of een dakcoating. Daarom kijken we altijd eerst naar het materiaal, de leeftijd en de staat van je dak, en adviseren we de behandeling die je dak echt nodig heeft.</p>
-            <div className="dc-acc dr-acc">
-              {uitleg.map((f, i) => {
-                const open = openUitleg === i;
-                return (
-                  <div key={f.q} className={open ? "dc-acc-item open" : "dc-acc-item"}>
-                    <button type="button" aria-expanded={open} onClick={() => setOpenUitleg(open ? null : i)}>
-                      {f.q}
-                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
-                    </button>
-                    <div className="dc-acc-tekst"><div>{f.a}</div></div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <aside className="dc-bel" aria-label="Vraag een gratis dakinspectie aan">
-            <p className="dc-bel-oog">Gratis dakinspectie</p>
-            <h3>Laat je dak gratis inspecteren.</h3>
-            <p className="dc-bel-sub">We bekijken je dak ter plaatse en je krijgt een vaste prijs. Laat je naam en nummer achter, dan bellen we je om een afspraak te maken.</p>
-            {belStatus === "ok" ? (
-              <p className="dc-bel-ok" role="status">Bedankt! We bellen je snel om je gratis dakinspectie in te plannen.</p>
-            ) : (
-              <form onSubmit={belMij}>
-                <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
-                <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
-                <button type="submit" className="do-knop do-knop-g" disabled={belStatus === "sending"}>
-                  {belStatus === "sending" ? <Loader2 size={17} className="zk-spin" /> : <CalendarCheck size={17} />}Vraag gratis inspectie aan
-                </button>
-                {belStatus === "error" && <p className="dc-bel-of" role="alert">Er ging iets mis. Bel ons gerust even.</p>}
-              </form>
-            )}
-            <p className="dc-bel-of">of</p>
-            <Link className="do-knop do-knop-d" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>
-            <a className="dc-bel-tel" href="tel:+32468352869"><Phone size={15} />+32 468 35 28 69</a>
-          </aside>
-        </div>
-      </section>
+      {/* Gratis dakinspectie */}
+      <SiteDakcheck />
 
       {/* Werkwijze */}
       <section className="do-sectie do-donker dc-mw">
@@ -306,43 +224,23 @@ export default function DakontmossingPage() {
       {/* Daktypes */}
       <section className="do-sectie do-wit">
         <div className="do-wrap">
-          <div className="dr-advies">
+          <div className="do-kop">
             <div>
-              <p className="do-oog">Het juiste advies voor het juiste dak</p>
-              <h2 className="do-h2">Wanneer is dakreiniging <span>een goede keuze?</span></h2>
-              <p className="do-p">Dat hangt af van het type dak dat je hebt, daarom starten we altijd met een inspectie. We beoordelen het materiaal, de leeftijd en de staat van je dak, en raden de oplossing aan die het best bij jou past. Niet per se de duurste.</p>
-              <p className="do-p">Moet je dak daarna nog behandeld worden, lees dan meer over <Link href="/diensten/hydrofuge">hydrofuge</Link> en <Link href="/diensten/dakcoating">dakcoating</Link>. Wil je weten wat het werk kost voor je beslist, <Link href="/#calculator">bereken dan je richtprijs</Link>, en een <Link href="/#dakcontrole">gratis dakcontrole</Link> geeft je het antwoord voor jouw dak.</p>
+              <p className="do-oog">Welke daken?</p>
+              <h2 className="do-h2">Elk dak vraagt <span>zijn eigen aanpak.</span></h2>
             </div>
-            <div className="dc-acc dr-acc dr-advies-acc">
-              {advies.map((f, i) => {
-                const open = openAdvies === i;
-                return (
-                  <div key={f.q} className={open ? "dc-acc-item open" : "dc-acc-item"}>
-                    <button type="button" aria-expanded={open} onClick={() => setOpenAdvies(open ? null : i)}>
-                      {f.q}
-                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
-                    </button>
-                    <div className="dc-acc-tekst"><div><p>{f.a}</p></div></div>
-                  </div>
-                );
-              })}
-            </div>
+            <p className="do-p">We stemmen de reiniging af op het type dakbedekking en de staat van je dak.</p>
           </div>
-          <p className="do-oog dr-types-oog">Welke daken reinigen we?</p>
-          <div className="dr-types">
+          <div className="do-types">
             {daktypes.map((t) => (
-              <div key={t.naam} className="dr-type">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t.img} alt={t.naam} loading="lazy" decoding="async" />
-                <div><b>{t.naam}</b></div>
-              </div>
+              // eslint-disable-next-line @next/next/no-img-element
+              <div key={t.naam} className="do-type"><img src={t.img} alt={t.naam} loading="lazy" /><span>{t.naam}</span></div>
             ))}
           </div>
-          <p className="dr-noot">Welke nabehandeling jouw dak nodig heeft, zeggen we je bij het <Link href="/#dakcontrole">gratis plaatsbezoek</Link>.</p>
           <div className="do-asbest">
             <div>
               <i><AlertTriangle size={20} color="#9BCB6C" /></i>
-              <span><b>Asbestleien op je dak?</b><small>Die mogen we niet reinigen. Check het met onze gratis checklist.</small></span>
+              <span><b>Asbestleien op je dak?</b><small>Die mogen we niet ontmossen. Check het met onze gratis checklist.</small></span>
             </div>
             <a className="do-knop do-knop-g" style={{ height: 46 }} href="/downloads/MOS-X-asbestchecklist.pdf" download><Download size={17} />Download de checklist</a>
           </div>
