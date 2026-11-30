@@ -10,7 +10,7 @@ import { BtnPress } from "@/components/btn-press";
 type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; img: string };
 
 const diensten: MegaItem[] = [
-  { naam: "Dakreiniging", tekst: "Mos, algen en vuil weg. Je dak ziet er weer verzorgd uit.", href: "/diensten/dakontmossing", img: "/images/menu-dakreiniging-drone.webp" },
+  { naam: "Dakontmossing", tekst: "Mos, algen en vuil weg. Je dak ziet er weer verzorgd uit.", href: "/diensten/dakontmossing", img: "/images/menu-dakreiniging-drone.webp" },
   { naam: "Dakcoating", tekst: "Een nieuwe beschermlaag. Je dak gaat tot 15 jaar langer mee.", href: "/diensten/dakcoating", img: "/images/menu-mosmax.webp" },
   { naam: "Hydrofuge", tekst: "Een waterafstotende laag. Regen parelt af, mos krijgt minder kans.", href: "/diensten/hydrofuge", img: "/images/menu-mosplus.webp" },
   { naam: "MOS-CARE", dienst: "Onderhoudsplan", tekst: "We volgen je dak op en houden het jaar na jaar verzorgd.", href: "/diensten/onderhoudsplan", img: "/images/menu-moscare.webp" },
@@ -27,7 +27,7 @@ const overOns = [
 ];
 
 const mobieleDiensten = [
-  { label: "Dakreiniging", sub: "Mos, algen en vuil weg", href: "/diensten/dakontmossing", Icoon: Droplets },
+  { label: "Dakontmossing", sub: "Mos, algen en vuil weg", href: "/diensten/dakontmossing", Icoon: Droplets },
   { label: "Dakcoating", sub: "Nieuwe beschermlaag en kleur", href: "/diensten/dakcoating", Icoon: Paintbrush },
   { label: "Hydrofuge", sub: "Waterafstotend, kleurloos", href: "/diensten/hydrofuge", Icoon: CloudRain },
   { label: "MOS-CARE", sub: "Onderhoudsplan", href: "/diensten/onderhoudsplan", Icoon: CalendarCheck },

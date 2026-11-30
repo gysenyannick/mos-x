@@ -109,14 +109,14 @@ export default function DakontmossingPage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakontmossing</p>
             <p className="do-oog">Dakontmossen</p>
             <h1 className="do-h1 dc-h1 dr-h1"><b>Geef je dak opnieuw</b> <b><em>een verzorgde uitstraling.</em></b></h1>
             <p className="do-p">Mos en vuil houden vocht vast en laten je dak sneller verouderen. We verwijderen ze veilig, zonder hoge druk, en beschermen je dak met een antimosbehandeling&nbsp;erna.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling inbegrepen</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs na een gratis plaatsbezoek</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Werkwijze aangepast aan het materiaal en de staat van je dak</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Zonder hoge druk, veilig voor je pannen</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling altijd inbegrepen</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs vooraf, geen verrassingen</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
