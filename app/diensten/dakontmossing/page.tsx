@@ -234,7 +234,7 @@ export default function DakontmossingPage() {
           <div className="do-types">
             {daktypes.map((t) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <div key={t.naam} className="do-type"><img src={t.img} alt={t.naam} loading="lazy" /><span>{t.naam}</span></div>
+              <div key={t.naam} className="do-type"><img src={t.img} alt={`Dak met ${t.naam.toLowerCase()}`} loading="lazy" decoding="async" /><span>{t.naam}</span></div>
             ))}
           </div>
           <div className="do-asbest">
