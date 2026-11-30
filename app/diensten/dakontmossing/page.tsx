@@ -40,8 +40,6 @@ const daktypes = [
 ];
 
 const misverstanden: { q: string; a: string }[] = [
-  { q: "Een dakreiniging en een dakbehandeling zijn hetzelfde.", a: "Nee. Een dakreiniging haalt mos en vuil weg, maar geeft geen nieuwe bescherming. Op versleten betonpannen opent een reiniging de poriën zelfs verder, waardoor de pan nog meer water opneemt. Zonder behandeling achteraf verkort een reiniging de levensduur van je dak. Daarom reinigen we betonpannen nooit zonder ze daarna te behandelen." },
-  { q: "Een dakreiniging kost bijna evenveel als een behandeling.", a: "Nee. Een dakreiniging is de eerste stap en kost het minst. Een behandeling zoals een hydrofuge of dakcoating komt erbovenop. Na het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft, en niet wat het duurste is." },
   { q: "Hoe hoger de druk, hoe properder het dak.", a: "Met te hoge druk spuit je de toplaag van je pannen weg en duw je water onder het dak. Je dak ziet er even proper uit, maar wordt sneller weer groen. Wij werken met aangepaste druk." },
   { q: "Is het mos wegschrapen niet beter?", a: "Schrapen haalt het zichtbare mos weg, maar de sporen blijven zitten. Zonder reiniging en behandeling komt het mos snel terug." },
   { q: "Ik huur een hogedrukreiniger en doe het zelf.", a: "Dat kan, maar met een gewone hogedrukreiniger beschadig je makkelijk je pannen, en je staat op hoogte zonder beveiliging. Wij werken veilig gezekerd, met de juiste uitrusting." },
@@ -65,6 +63,8 @@ const faqs: { q: string; a: string; cta?: boolean }[] = [
 ];
 
 const REINIG_CSS = `
+  .dr-dc .dc-sectie { padding: 80px 0; border-top: 0; background: radial-gradient(640px 320px at 100% 0%, rgba(155,203,108,0.08), transparent 70%), #F7F8F6; }
+  @media (max-width: 480px) { .dr-dc .dc-sectie { padding: 64px 0; } }
   .dr-kop { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
   .dr-kop .do-p { max-width: 460px; }
   @media (max-width: 760px) { .dr-kop { flex-direction: column; align-items: flex-start; gap: 14px; } }
@@ -165,7 +165,7 @@ export default function DakontmossingPage() {
       </section>
 
       {/* Gratis dakinspectie */}
-      <SiteDakcheck />
+      <div className="dr-dc"><SiteDakcheck /></div>
 
       {/* Werkwijze */}
       <section className="do-sectie do-donker dc-mw">
