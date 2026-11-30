@@ -165,7 +165,7 @@ export default function DakontmossingPage() {
       </section>
 
       {/* Gratis dakinspectie */}
-      <div className="dr-dc"><SiteDakcheck /></div>
+      <div className="dr-dc"><SiteDakcheck bron="Dakreiniging gratis dakcontrole" /></div>
 
       {/* Werkwijze */}
       <section className="do-sectie do-donker dc-mw">

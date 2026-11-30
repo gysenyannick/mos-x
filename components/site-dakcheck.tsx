@@ -5,7 +5,7 @@ import { Check, ChevronRight } from "lucide-react";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 /** Homepage: gratis dakcheck. Donker tekstvlak links, foto van een dakcontrole rechts. */
-export default function SiteDakcheck() {
+export default function SiteDakcheck({ bron = "Homepage gratis dakcontrole" }: { bron?: string } = {}) {
   const [open, setOpen] = useState(false);
   return (
     <section id="dakcontrole" className="dc-sectie" aria-labelledby="dc-titel" style={{ scrollMarginTop: 110 }}>
@@ -86,7 +86,7 @@ export default function SiteDakcheck() {
           </div>
         </div>
       </div>
-      <PlaatsbezoekModal open={open} onClose={() => setOpen(false)} bron="Homepage gratis dakcontrole"
+      <PlaatsbezoekModal open={open} onClose={() => setOpen(false)} bron={bron}
         titel="Boek je gratis dakcontrole" subtitel="We bekijken je dak ter plaatse, vrijblijvend."
         voorbeeld="Bv. Ik wil graag weten in welke staat mijn dak is. Een bezoek op zaterdagvoormiddag past mij." />
     </section>
