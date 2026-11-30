@@ -22,11 +22,12 @@ const voordelen = [
   { Icoon: Sparkles, titel: "Een frisse uitstraling", tekst: "Een proper dak geeft je hele woning een verzorgde look. Dat valt meteen op in de straat en verhoogt de waarde van je woning als je ooit verkoopt." },
 ];
 
-const stappen = [
+const stappen: { titel: string; tekst: React.ReactNode }[] = [
   { titel: "Dakcontrole en voorbereiding", tekst: "We starten met een grondige controle van je dak en vervangen meteen eventuele gebroken pannen of leien." },
   { titel: "Professionele dakreiniging", tekst: "Mos, algen en vervuiling verwijderen we met een (stoom)hogedrukunit, aangevuld met een vuilfrees die ook de moeilijkste hoekjes bereikt. Zo blijft de druk laag en je dakbedekking veilig." },
   { titel: "Controle na de reiniging", tekst: "Na het reinigen controleren we het volledige dak opnieuw, zodat verborgen aandachtspunten zichtbaar worden." },
   { titel: "Antimosbehandeling", tekst: "We behandelen je dak met een preventief, biologisch afbreekbaar antimosmiddel, zodat mos minder snel terugkomt." },
+  { titel: "Optioneel: extra bescherming", tekst: (<>Wil je je dak nog beter beschermen? Dan kan er na de reiniging een <Link href="/diensten/hydrofuge">hydrofuge</Link> of een <Link href="/diensten/dakcoating">dakcoating</Link> bij. Een hydrofuge maakt nieuwere pannen waterafstotend, een dakcoating geeft oudere pannen een nieuwe beschermlaag. We zeggen je eerlijk of dat voor jouw dak zinvol is.</>) },
   { titel: "Alles netjes achtergelaten", tekst: "We maken muren, terras en dakgoten netjes op, zodat je meteen kan genieten van een volledig verzorgd resultaat." },
 ];
 
@@ -65,6 +66,9 @@ const faqs: { q: string; a: string; cta?: boolean }[] = [
 const REINIG_CSS = `
   .dr-dc .dc-sectie { padding: 80px 0; border-top: 0; background: radial-gradient(640px 320px at 100% 0%, rgba(155,203,108,0.08), transparent 70%), #F7F8F6; }
   @media (max-width: 480px) { .dr-dc .dc-sectie { padding: 64px 0; } }
+  .do-stap-tekst p a { color: #9BCB6C; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; transition: color .2s ease; }
+  .do-stap-tekst p a:hover { color: #FFFFFF; }
+  .do-stap-tekst p a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
   .dr-kop { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
   .dr-kop .do-p { max-width: 460px; }
   @media (max-width: 760px) { .dr-kop { flex-direction: column; align-items: flex-start; gap: 14px; } }
