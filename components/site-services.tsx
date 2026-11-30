@@ -23,7 +23,6 @@ const services = [
   },
   {
     id: "dak-coaten",
-    populair: true,
     title: "Dakcoating",
     imgSubtitle: "Bescherming en vernieuwing.",
     badge: "10 jaar garantie",
