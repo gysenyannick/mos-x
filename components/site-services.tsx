@@ -25,7 +25,7 @@ type Dienst = {
   label?: string;
   subtitel?: string;
   populair?: boolean;
-  sticker: { groot: string; klein: string };
+  sticker?: { groot: string; klein: string };
   href: string;
   img: string;
   alt: string;
@@ -34,7 +34,6 @@ type Dienst = {
   videoPosition?: string;
   Icon: Icoon;
   desc: string;
-  garantie: string;
   link: string;
 };
 
@@ -43,7 +42,6 @@ const services: Dienst[] = [
     id: "dak-reinigen",
     title: "Dakreiniging",
     subtitel: "Snel weer een proper dak",
-    sticker: { groot: "1", klein: "mosvrij" },
     href: "/dakreiniging",
     img: "/images/dakreiniging-dienst-poster.jpg",
     alt: "Dakreiniging door MOS-X",
@@ -51,8 +49,7 @@ const services: Dienst[] = [
     videoEinde: 0, // geen knippunt: het volledige filmpje speelt in een lus
     videoPosition: "60% center",
     Icon: Droplets,
-    desc: "Verwijdert mos, algen en aanslag. Inclusief anti‑mosbehandeling.",
-    garantie: "1 jaar mosvrij · 2 jaar met MOS‑X Shield",
+    desc: "Verwijder mos, algen en aanslag. Je dak krijgt zijn verzorgde uitstraling weer terug.",
     link: "Ontdek dakreiniging",
   },
   {
@@ -66,8 +63,7 @@ const services: Dienst[] = [
     alt: "Dakcoating wordt op het dak gespoten",
     video: "/videos/dakcoating-kaart.mp4",
     Icon: Shield,
-    desc: "Nieuwe beschermlaag en kleur. Je dak ziet er weer als nieuw uit.",
-    garantie: "10 jaar garantie · 15 jaar met MOS‑X Shield",
+    desc: "Een nieuwe, beschermende laag over je pannen. Je dak ziet er weer als nieuw uit.",
     link: "Ontdek de Diamant‑behandeling",
   },
   {
@@ -79,8 +75,7 @@ const services: Dienst[] = [
     img: "/images/mos-plus-kaart.webp",
     alt: "Regendruppels parelen af op dakpannen behandeld met een hydrofuge",
     Icon: DruppelSchild,
-    desc: "Onzichtbare bescherming. Regen parelt af, je dak houdt zijn natuurlijke uitzicht.",
-    garantie: "5 jaar garantie · 8 jaar met MOS‑X Shield",
+    desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
     link: "Ontdek de Kristal‑behandeling",
   },
 ];
@@ -88,7 +83,7 @@ const services: Dienst[] = [
 /** Naam met een niet-afbreekbaar koppelteken, zodat "Diamant-behandeling" nooit op het streepje breekt. */
 const heel = (t: string) => t.replace(/-/g, "‑");
 
-/** Breekt een regel alleen na het puntje: "10 jaar garantie ·" / "15 jaar met MOS-X Shield". */
+/** Breekt een regel alleen na het puntje: "Dakcoating ·" / "voor verweerde daken". */
 const knip = (t: string) => {
   const [a, b] = t.split(" · ");
   return b ? <><span style={{ whiteSpace: "nowrap" }}>{a} ·</span>{" "}<span style={{ whiteSpace: "nowrap" }}>{b}</span></> : t;
@@ -184,10 +179,6 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
             </div>
           </div>
           <p className="sv-desc">{s.desc}</p>
-          <p className="sv-garantie">
-            <ShieldCheck size={15} strokeWidth={2.25} color="#9BCB6C" aria-hidden="true" style={{ flexShrink: 0 }} />
-            <span>{knip(s.garantie)}</span>
-          </p>
           <span className="dk-link">
             {s.link}
             <ChevronRight size={15} strokeWidth={2.5} style={{ transform: hovered ? "translateX(3px)" : "none", transition: "transform 200ms ease" }} />
@@ -197,7 +188,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
     </Link>
 
     {/* Sticker over de rechterbovenhoek: cijfer + lint met de garantie */}
-    <div aria-label={`${s.sticker.groot} jaar ${s.sticker.klein}`} style={{
+    {s.sticker && <div aria-label={`${s.sticker.groot} jaar ${s.sticker.klein}`} style={{
       position: "absolute", top: "-18px", right: "-12px", zIndex: 20,
       width: "86px", height: "86px",
       transform: hovered ? "rotate(-3deg) scale(1.04)" : "rotate(-9deg)",
@@ -223,7 +214,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
       }}>
         {s.sticker.klein}
       </div>
-    </div>
+    </div>}
     </div>
   );
 }
@@ -359,7 +350,6 @@ export default function SiteServices() {
         .sv-titel-p { white-space: nowrap; margin: 0; font: 700 clamp(13px, calc(8.1cqi - 4px), 22px)/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; transition: color 200ms ease; }
         .sv-sub { margin: 3px 0 0; font: 600 13.5px/1.35 var(--font-montserrat), system-ui, sans-serif; color: #9BCB6C; }
         .sv-desc { margin: 12px 0 0; font: 400 15px/1.55 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.82); text-wrap: pretty; }
-        .sv-garantie { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); font: 600 13.5px/1.4 var(--font-inter), system-ui, sans-serif; color: #FFFFFF; }
         .dk-link { white-space: nowrap; margin-top: 14px; color: #9BCB6C; font: 700 clamp(12.5px, 5.1cqi, 14px) var(--font-montserrat), system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; }
         .service-card:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 4px; }
         .service-card:active { transform: scale(0.995); }
@@ -387,8 +377,6 @@ export default function SiteServices() {
         }
         @media (max-width: 520px) {
           .sv-label { letter-spacing: .12em; }
-          .sv-garantie { align-items: flex-start; }
-          .sv-garantie svg { margin-top: 2px; }
         }
         @media (max-width: 760px) {
           .sv-shield { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 22px; margin-bottom: 44px; }
