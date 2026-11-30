@@ -15,12 +15,11 @@ import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 
 const methode = [
-  { titel: "Grondige reiniging en voorbereiding", tekst: "Mos, algen en losse deeltjes worden volledig verwijderd. Hier gaan de meeste slechte behandelingen mis." },
-  { titel: "Controle van de dakpannen", tekst: "We controleren de pannen en het onderdak. Beschadigde pannen vervangen we vóór de behandeling." },
-  { titel: "Juiste primer en voorbehandeling", tekst: "Zorgvuldig gekozen producten, afgestemd op de pan en de staat ervan." },
-  { titel: "Aangebracht met professioneel materiaal", tekst: "Gelijkmatig aangebracht, in de juiste dikte, over het hele dak." },
-  { titel: "Controle van weer en vochtigheid", tekst: "Zijn de omstandigheden niet goed, dan wachten we." },
-  { titel: "Voldoende droogtijd tussen elke stap", tekst: "Elke laag droogt volledig voor de volgende wordt aangebracht." },
+  { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. Daarom reinigen we je dak eerst grondig en verwijderen we mos, algen en vuil, zonder hoge druk." },
+  { titel: "Afplakken en voorbereiding", tekst: "Ramen, zonnepanelen, veranda's, schouwen en andere onderdelen schermen we zorgvuldig af, zodat de werken veilig en netjes verlopen." },
+  { titel: "Eerste coatinglaag", tekst: "We brengen een eerste laag watergedragen dakcoating aan met een professionele airless spuitmachine, met een antimosprimer voor een optimale hechting." },
+  { titel: "Tweede coatinglaag", tekst: "Zodra de eerste laag volledig is uitgehard, brengen we een tweede laag aan in de gekozen kleur. Zo ontstaat een duurzame, egale beschermlaag." },
+  { titel: "Controle en afwerking", tekst: "We verwijderen alle beschermingsmaterialen en controleren het volledige dak, zodat alles netjes wordt achtergelaten." },
 ];
 
 const vervangen = [
@@ -215,8 +214,7 @@ export default function DakcoatingPage() {
           <img className="dc-mw-foto" src="/images/IMG_4581 achteraanzicht coating.JPEG" alt="Dak na een dakcoating door MOS-X, van bovenaf gezien" loading="lazy" decoding="async" />
           <div className="dc-mw-kader">
             <p className="do-oog">Onze werkwijze</p>
-            <h2 className="do-h2 dc-mw-titel">Het MOS&#8209;X <span>6&#8209;stappenplan.</span></h2>
-            <p className="do-p dc-mx-intro">We zagen waar het bij anderen misloopt: de voorbereiding, de producten, het aanbrengen of het weer. Daar nemen wij extra voorzorgsmaatregelen, met ons eigen MOS&#8209;X 6&#8209;stappenplan.</p>
+            <h2 className="do-h2 dc-mw-titel">Zo coaten we <span>jouw dak.</span></h2>
             <div className="do-stappen">
               {methode.map((s, i) => {
                 const open = openStap === i;
