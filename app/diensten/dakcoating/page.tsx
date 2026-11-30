@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, CalendarCheck, Check, Download, ChevronDown, ChevronRight, Loader2, Phone } from "lucide-react";
+import { AlertTriangle, CalendarCheck, Check, CheckCircle2, ChevronDown, ChevronRight, Download, Loader2, Phone, X } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
@@ -21,6 +21,20 @@ const methode = [
   { titel: "Aangebracht met professioneel materiaal", tekst: "Gelijkmatig aangebracht, in de juiste dikte, over het hele dak." },
   { titel: "Controle van weer en vochtigheid", tekst: "Zijn de omstandigheden niet goed, dan wachten we." },
   { titel: "Voldoende droogtijd tussen elke stap", tekst: "Elke laag droogt volledig voor de volgende wordt aangebracht." },
+];
+
+const vervangen = [
+  "Hoge investering",
+  "Volledig dak uitbreken",
+  "Weken wachten op materiaal",
+  "Lawaai, stof en containers",
+];
+
+const coaten = [
+  "Een fractie van de prijs",
+  "Je bestaande dak blijft",
+  "Meestal in 1 dag klaar",
+  "Geen afbraak of overlast",
 ];
 
 const redenen = [
@@ -73,6 +87,19 @@ function WhatsAppIcoon() {
   );
 }
 
+const VS_CSS = `
+  .dc-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .dc-kaart { padding: 32px; border-radius: 20px; border: 1px solid #E5E7EB; background: #FFFFFF; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+  .dc-kaart.goed { border-color: #CFE5B8; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 0 0 3px rgba(155,203,108,0.15); }
+  .dc-kaart h3 { margin: 0 0 18px; display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
+  .dc-label { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; background: #9BCB6C; color: #FFFFFF; }
+  .dc-kaart ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .dc-kaart li { display: flex; align-items: flex-start; gap: 12px; font-size: 15.5px; line-height: 1.5; color: #1A1A1A; font-family: var(--font-inter), system-ui, sans-serif; }
+  .dc-kaart li svg { flex: none; margin-top: 2px; }
+  .dc-kaart:not(.goed) li { color: #545454; }
+  @media (max-width: 960px) { .dc-vs { grid-template-columns: minmax(0, 1fr); gap: 16px; } .dc-kaart { padding: 24px; } }
+`;
+
 export default function DakcoatingPage() {
   const [openMv, setOpenMv] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -99,7 +126,7 @@ export default function DakcoatingPage() {
 
   return (
     <PageLayout>
-      <style>{DIENST_CSS + COATING_CSS}</style>
+      <style>{DIENST_CSS + COATING_CSS + VS_CSS}</style>
 
       {/* Hero */}
       <section className="do-hero dc-hero">
@@ -121,6 +148,177 @@ export default function DakcoatingPage() {
               <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
             </div>
             <HeroVertrouwen />
+          </div>
+        </div>
+      </section>
+
+      {/* Waarom */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap do-waarom">
+          <div className="do-slider">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img loading="lazy" src="/images/IMG_4584 Vooraanzicht dakcoating.JPEG" alt="Dak met een nieuwe coating in antraciet, van bovenaf gezien" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
+          </div>
+          <div>
+            <p className="do-oog">Waarom coaten?</p>
+            <h2 className="do-h2">Je dak opnieuw beschermd. <span style={{ display: "block" }}>En weer als nieuw.</span></h2>
+            <div className="do-uitleg">
+              <p className="do-p">Na jaren regen, zon en vorst verliezen dakpannen hun beschermlaag. Ze worden poreus, nemen meer vocht op, verkleuren en mos krijgt sneller vat.</p>
+              <p className="do-p">Een dakcoating sluit de poriën van je dakpannen af en voorziet ze van een nieuwe fabriekslaag. Je dakpannen krijgen opnieuw een mooie, egale kleur en je dak ziet er weer als nieuw uit. Zo gaat je dak jaren langer mee, zonder dat je het hoeft te vervangen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Garantie */}
+      <section className="do-sectie do-zacht">
+        <div className="do-wrap">
+          <div className="do-garantie">
+            <div className="do-zegel" aria-hidden="true"><div><b>10</b><small>jaar<span className="zg-x"> garantie</span></small></div></div>
+            <div>
+              <p className="do-oog">Onze garantie</p>
+              <h2>10&nbsp;jaar garantie <span>op de hechting.</span></h2>
+              <p className="do-p" style={{ maxWidth: 560 }}>De coating blijft 10&nbsp;jaar hechten aan je pannen en bladert niet af.</p>
+            </div>
+            <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Vervangen of coaten */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="do-kop">
+            <div>
+              <p className="do-oog">Vervangen of coaten?</p>
+              <h2 className="do-h2">Een vernieuwd dak, <span>zonder renovatie.</span></h2>
+            </div>
+            <p className="do-p">Is je dak nog gezond? Dan geeft een coating het een tweede leven.</p>
+          </div>
+          <div className="dc-vs">
+            <div className="dc-kaart">
+              <h3>Dak vervangen</h3>
+              <ul>{vervangen.map((t) => <li key={t}><X size={18} color="#8E8E89" aria-hidden="true" />{t}</li>)}</ul>
+            </div>
+            <div className="dc-kaart goed">
+              <h3>Dak coaten <span className="dc-label">Slimmer</span></h3>
+              <ul>{coaten.map((t) => <li key={t}><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />{t}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Werkwijze */}
+      <section className="do-sectie do-donker dc-mw">
+        <div className="do-wrap dc-mw-grid">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="dc-mw-foto" src="/images/IMG_4581 achteraanzicht coating.JPEG" alt="Dak na een dakcoating door MOS-X, van bovenaf gezien" loading="lazy" decoding="async" />
+          <div className="dc-mw-kader">
+            <p className="do-oog">Onze werkwijze</p>
+            <h2 className="do-h2 dc-mw-titel">Het MOS&#8209;X <span>6&#8209;stappenplan.</span></h2>
+            <p className="do-p dc-mx-intro">We zagen waar het bij anderen misloopt: de voorbereiding, de producten, het aanbrengen of het weer. Daar nemen wij extra voorzorgsmaatregelen, met ons eigen MOS&#8209;X 6&#8209;stappenplan.</p>
+            <div className="do-stappen">
+              {methode.map((s, i) => {
+                const open = openStap === i;
+                return (
+                  <div key={s.titel} className={open ? "do-stap open" : "do-stap"}>
+                    <button type="button" aria-expanded={open} onClick={() => setOpenStap(open ? null : i)}>
+                      <span className="do-stap-nr">{String(i + 1).padStart(2, "0")}</span>
+                      {s.titel}
+                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
+                    </button>
+                    <div className="do-stap-tekst"><div><p>{s.tekst}</p></div></div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="dc-knoppen">
+              <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+              <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Gratis plaatsbezoek</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Resultaten */}
+      <section className="do-sectie do-zacht">
+        <div className="do-wrap">
+          <div className="do-kop">
+            <div>
+              <p className="do-oog">Voor en na</p>
+              <h2 className="do-h2">Onze <span>resultaten.</span></h2>
+            </div>
+            <Link className="do-knop do-knop-licht" href="/realisaties">Bekijk alle realisaties<ChevronRight size={17} /></Link>
+          </div>
+          <div className="do-resultaten">
+            {resultaten.map((r) => (
+              <div key={r.voor} className="dc-res">
+                <BeforeAfterSlider beforeSrc={r.voor} afterSrc={r.na} borderRadius="0" aspectRatio="4/3" />
+              </div>
+            ))}
+          </div>
+          <div className="dc-knoppen dc-knoppen-midden">
+            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
+          </div>
+        </div>
+      </section>
+
+      {/* Dakkleur-tool */}
+      <div className="dc-dkb"><SiteDakkleurBanner /></div>
+
+      {/* Misverstanden */}
+      <section className="do-sectie do-zacht">
+        <div className="do-wrap">
+          <div className="dc-mv-kop">
+            <p className="do-oog">Veelgehoorde misverstanden</p>
+            <h2 className="do-h2">Wat we het <span>vaakst horen.</span></h2>
+          </div>
+          <div className="dc-mv">
+            {misverstanden.map((m, i) => {
+              const open = openMv === i;
+              return (
+                <div key={m.q} className={open ? "dc-mv-item open" : "dc-mv-item"}>
+                  <button type="button" aria-expanded={open} onClick={() => setOpenMv(open ? null : i)}>
+                    <span className="dc-mv-q"><i aria-hidden="true">«</i>{m.q}<i aria-hidden="true">»</i></span>
+                    <span className="dc-mv-plus" aria-hidden="true" />
+                  </button>
+                  <div className="dc-acc-tekst"><div><p>{m.a}</p></div></div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="dc-knoppen dc-knoppen-midden">
+            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
+          </div>
+        </div>
+      </section>
+
+      {/* Waarom nu */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="dc-nu-kop">
+            <h2 className="do-h2 dc-nu-titel">Waarom loont het om je dak <span>nu te behandelen?</span></h2>
+            <p className="do-p">Drie redenen waarom wachten meer kost dan iets doen.</p>
+          </div>
+          <div className="dc-nu">
+            {redenen.map((r, i) => (
+              <article key={r.titel} className={openNu === i ? "dc-nu-kaart open" : "dc-nu-kaart"}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={r.img} alt="" loading="lazy" decoding="async" width={800} height={540} style={{ objectPosition: r.pos }} />
+                <button type="button" className="dc-nu-knop" aria-expanded={openNu === i} onClick={() => setOpenNu(openNu === i ? null : i)}>
+                  <span className="dc-nu-nr">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{r.titel}</h3>
+                  <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
+                </button>
+                <div className="dc-acc-tekst"><div><p className="dc-nu-p">{r.tekst}</p></div></div>
+              </article>
+            ))}
+          </div>
+          <div className="dc-knoppen dc-knoppen-midden">
+            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
           </div>
         </div>
       </section>
@@ -184,124 +382,6 @@ export default function DakcoatingPage() {
         </div>
       </section>
 
-      {/* Werkwijze */}
-      <section className="do-sectie do-donker dc-mw">
-        <div className="do-wrap dc-mw-grid">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="dc-mw-foto" src="/images/IMG_4581 achteraanzicht coating.JPEG" alt="Dak na een dakcoating door MOS-X, van bovenaf gezien" loading="lazy" decoding="async" />
-          <div className="dc-mw-kader">
-            <p className="do-oog">Onze werkwijze</p>
-            <h2 className="do-h2 dc-mw-titel">Het MOS&#8209;X <span>6&#8209;stappenplan.</span></h2>
-            <p className="do-p dc-mx-intro">We zagen waar het bij anderen misloopt: de voorbereiding, de producten, het aanbrengen of het weer. Daar nemen wij extra voorzorgsmaatregelen, met ons eigen MOS&#8209;X 6&#8209;stappenplan.</p>
-            <div className="do-stappen">
-              {methode.map((s, i) => {
-                const open = openStap === i;
-                return (
-                  <div key={s.titel} className={open ? "do-stap open" : "do-stap"}>
-                    <button type="button" aria-expanded={open} onClick={() => setOpenStap(open ? null : i)}>
-                      <span className="do-stap-nr">{String(i + 1).padStart(2, "0")}</span>
-                      {s.titel}
-                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
-                    </button>
-                    <div className="do-stap-tekst"><div><p>{s.tekst}</p></div></div>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="dc-knoppen">
-              <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
-              <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Gratis plaatsbezoek</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Waarom nu */}
-      <section className="do-sectie do-zacht">
-        <div className="do-wrap">
-          <div className="dc-nu-kop">
-            <h2 className="do-h2 dc-nu-titel">Waarom loont het om je dak <span>nu te behandelen?</span></h2>
-            <p className="do-p">Drie redenen waarom wachten meer kost dan iets doen.</p>
-          </div>
-          <div className="dc-nu">
-            {redenen.map((r, i) => (
-              <article key={r.titel} className={openNu === i ? "dc-nu-kaart open" : "dc-nu-kaart"}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={r.img} alt="" loading="lazy" decoding="async" width={800} height={540} style={{ objectPosition: r.pos }} />
-                <button type="button" className="dc-nu-knop" aria-expanded={openNu === i} onClick={() => setOpenNu(openNu === i ? null : i)}>
-                  <span className="dc-nu-nr">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{r.titel}</h3>
-                  <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
-                </button>
-                <div className="dc-acc-tekst"><div><p className="dc-nu-p">{r.tekst}</p></div></div>
-              </article>
-            ))}
-          </div>
-          <div className="dc-knoppen dc-knoppen-midden">
-            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
-            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
-          </div>
-        </div>
-      </section>
-
-      {/* Dakkleur-tool */}
-      <div className="dc-dkb"><SiteDakkleurBanner /></div>
-
-      {/* Misverstanden */}
-      <section className="do-sectie do-zacht">
-        <div className="do-wrap">
-          <div className="dc-mv-kop">
-            <p className="do-oog">Veelgehoorde misverstanden</p>
-            <h2 className="do-h2">Wat we het <span>vaakst horen.</span></h2>
-          </div>
-          <div className="dc-mv">
-            {misverstanden.map((m, i) => {
-              const open = openMv === i;
-              return (
-                <div key={m.q} className={open ? "dc-mv-item open" : "dc-mv-item"}>
-                  <button type="button" aria-expanded={open} onClick={() => setOpenMv(open ? null : i)}>
-                    <span className="dc-mv-q"><i aria-hidden="true">«</i>{m.q}<i aria-hidden="true">»</i></span>
-                    <span className="dc-mv-plus" aria-hidden="true" />
-                  </button>
-                  <div className="dc-acc-tekst"><div><p>{m.a}</p></div></div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="dc-knoppen dc-knoppen-midden">
-            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
-            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
-          </div>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <SiteReviews />
-
-      {/* Resultaten */}
-      <section className="do-sectie do-zacht">
-        <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Voor en na</p>
-              <h2 className="do-h2">Onze <span>resultaten.</span></h2>
-            </div>
-            <Link className="do-knop do-knop-licht" href="/realisaties">Bekijk alle realisaties<ChevronRight size={17} /></Link>
-          </div>
-          <div className="do-resultaten">
-            {resultaten.map((r) => (
-              <div key={r.voor} className="dc-res">
-                <BeforeAfterSlider beforeSrc={r.voor} afterSrc={r.na} borderRadius="0" aspectRatio="4/3" />
-              </div>
-            ))}
-          </div>
-          <div className="dc-knoppen dc-knoppen-midden">
-            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
-            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="do-sectie do-wit">
         <div className="do-wrap">
@@ -332,6 +412,9 @@ export default function DakcoatingPage() {
           </div>
         </div>
       </section>
+
+      {/* Reviews */}
+      <SiteReviews />
 
       {/* Afsluiter: richtprijs */}
       <section className="do-sectie do-zacht dc-eind-sectie">
