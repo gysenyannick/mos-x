@@ -118,7 +118,7 @@ export default function DakcoatingPage() {
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
-              <a className="do-knop do-knop-d" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
+              <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
             </div>
             <HeroVertrouwen />
           </div>
@@ -190,9 +190,9 @@ export default function DakcoatingPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="dc-mw-foto" src="/images/IMG_4581 achteraanzicht coating.JPEG" alt="Dak na een dakcoating door MOS-X, van bovenaf gezien" loading="lazy" decoding="async" />
           <div className="dc-mw-kader">
-            <p className="do-oog">Onze eigen behandelingsmethode</p>
-            <h2 className="do-h2 dc-mw-titel">Zo werkt <span>onze dakcoating.</span></h2>
-            <p className="do-p dc-mx-intro">Onze werkwijze is gegroeid uit onze ervaring op het dak. We zagen waar dakbehandelingen mislopen: de voorbereiding, de producten, het aanbrengen of het weer. Daarom volgen we op elk dak dezelfde vaste stappen.</p>
+            <p className="do-oog">Onze werkwijze</p>
+            <h2 className="do-h2 dc-mw-titel">Het MOS&#8209;X <span>6&#8209;stappenplan.</span></h2>
+            <p className="do-p dc-mx-intro">We zagen waar het bij anderen misloopt: de voorbereiding, de producten, het aanbrengen of het weer. Daar nemen wij extra voorzorgsmaatregelen, met ons eigen MOS&#8209;X 6&#8209;stappenplan.</p>
             <div className="do-stappen">
               {methode.map((s, i) => {
                 const open = openStap === i;

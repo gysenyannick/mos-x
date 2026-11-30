@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, CalendarCheck, Check, ChevronDown, ChevronRight, CloudRain, Droplets, Leaf, Download, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertTriangle, CalendarCheck, Check, ChevronDown, ChevronRight, CloudRain, Droplets, Leaf, Download, ShieldCheck, Sparkles } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
@@ -124,7 +124,7 @@ export default function DakontmossingPage() {
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
-              <a className="do-knop do-knop-d" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
+              <button type="button" className="do-knop do-knop-d" onClick={openBezoek}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
             </div>
             <HeroVertrouwen />
           </div>
