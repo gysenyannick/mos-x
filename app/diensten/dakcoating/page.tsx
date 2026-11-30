@@ -87,7 +87,7 @@ export default function DakcoatingPage() {
     setBelStatus("sending");
     const fd = new FormData(e.currentTarget);
     fd.set("dienst", "dakcoating");
-    fd.set("bericht", "Aanvraag gratis dakinspectie (MOS-MAX dakcoating)");
+    fd.set("bericht", "Aanvraag gratis dakinspectie (dakcoating)");
     try {
       const res = await fetch("/api/contact", { method: "POST", body: fd });
       setBelStatus(res.ok ? "ok" : "error");
@@ -107,10 +107,10 @@ export default function DakcoatingPage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS-MAX</p>
-            <p className="do-oog">MOS-MAX® dakcoating</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakcoating</p>
+            <p className="do-oog">Dakcoating</p>
             <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
-            <p className="do-p">Vernieuw en bescherm je bestaande dak zonder onnodig je dakpannen te vervangen. Met de professionele MOS&#8209;MAX&#8209;behandeling geef je geschikte dakpannen een tweede leven.</p>
+            <p className="do-p">Vernieuw en bescherm je bestaande dak zonder onnodig je dakpannen te vervangen. Met een professionele dakcoating geef je geschikte dakpannen een tweede leven.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je dak ziet er weer als nieuw uit, en gaat jaren mee</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 10 jaar garantie op de coating</li>
@@ -184,15 +184,15 @@ export default function DakcoatingPage() {
         </div>
       </section>
 
-      {/* Werkwijze: de MOS-MAX-methode */}
+      {/* Werkwijze */}
       <section className="do-sectie do-donker dc-mw">
         <div className="do-wrap dc-mw-grid">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="dc-mw-foto" src="/images/IMG_4581 achteraanzicht coating.JPEG" alt="Dak na een dakcoating door MOS-X, van bovenaf gezien" loading="lazy" decoding="async" />
           <div className="dc-mw-kader">
             <p className="do-oog">Onze eigen behandelingsmethode</p>
-            <h2 className="do-h2 dc-mw-titel">Zo werkt de <span>MOS&#8209;MAX&#8209;methode.</span></h2>
-            <p className="do-p dc-mx-intro">MOS&#8209;MAX is onze eigen methode, gegroeid uit onze ervaring op het dak. We zagen waar dakbehandelingen mislopen: de voorbereiding, de producten, het aanbrengen of het weer. Daarom volgen we op elk dak dezelfde vaste stappen.</p>
+            <h2 className="do-h2 dc-mw-titel">Zo werkt <span>onze dakcoating.</span></h2>
+            <p className="do-p dc-mx-intro">Onze werkwijze is gegroeid uit onze ervaring op het dak. We zagen waar dakbehandelingen mislopen: de voorbereiding, de producten, het aanbrengen of het weer. Daarom volgen we op elk dak dezelfde vaste stappen.</p>
             <div className="do-stappen">
               {methode.map((s, i) => {
                 const open = openStap === i;

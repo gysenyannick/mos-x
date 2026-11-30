@@ -1,4 +1,4 @@
-/** Gedeelde opmaak voor de behandelingspagina's (MOS-MAX, MOS-PLUS). */
+/** Gedeelde opmaak voor de behandelingspagina's (dakcoating, hydrofuge). */
 export const COATING_CSS = `
   .dc-asbest-smal { flex-wrap: nowrap; gap: 16px; padding: 16px 16px 16px 20px; }
   .dc-asbest-smal > div:first-child { flex: 1 1 auto; min-width: 0; gap: 14px; }

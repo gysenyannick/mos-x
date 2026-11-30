@@ -24,11 +24,11 @@ const voordelen = [
 const uitleg: { q: string; a: React.ReactNode }[] = [
   { q: "Wat is een antimosbehandeling?", a: (<>
     <p>Een antimosbehandeling is een preventieve behandeling die nieuwe groei van mos en algen afremt. Na het reinigen brengen we een biologisch afbreekbaar middel aan op je dakpannen. Het doodt de laatste sporen die na de reiniging achterblijven, zodat je dak een stuk langer proper blijft.</p>
-    <p>Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend: daarvoor zijn <Link href="/diensten/hydrofuge">MOS-PLUS</Link> en <Link href="/diensten/dakcoating">MOS-MAX</Link> er. Bij onze dakreiniging is de antimosbehandeling altijd inbegrepen.</p>
+    <p>Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend: daarvoor is er een <Link href="/diensten/hydrofuge">hydrofuge</Link> of een <Link href="/diensten/dakcoating">dakcoating</Link>. Bij onze dakreiniging is de antimosbehandeling altijd inbegrepen.</p>
   </>) },
   { q: "Waarom is enkel reinigen niet genoeg?", a: (<>
     <p>Een dakreiniging verwijdert mos, algen en vuil, maar bouwt het beschermende oppervlak dat over vele jaren al is weggesleten niet opnieuw op. Daarom komt de vervuiling meestal na relatief korte tijd terug als het dak niet opnieuw behandeld wordt.</p>
-    <p>Betonpannen enkel reinigen is een veelgemaakte fout en verkort de levensduur van de pannen. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. <Link href="/diensten/dakcoating">MOS-MAX</Link> geeft op lange termijn de meeste waarde en laat je dak tot 15 jaar langer meegaan, terwijl <Link href="/diensten/hydrofuge">MOS-PLUS</Link> een goedkopere keuze is voor nieuwere daken waarvan de fabriekslaag nog intact is.</p>
+    <p>Betonpannen enkel reinigen is een veelgemaakte fout en verkort de levensduur van de pannen. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. Een <Link href="/diensten/dakcoating">dakcoating</Link> geeft op lange termijn de meeste waarde en laat je dak tot 15 jaar langer meegaan, terwijl een <Link href="/diensten/hydrofuge">hydrofuge</Link> een goedkopere keuze is voor nieuwere daken waarvan de fabriekslaag nog intact is.</p>
   </>) },
   { q: "Werken jullie met hoge druk, en is dat niet slecht voor je dak?", a: (<>
     <p>We stemmen de reiniging altijd af op het materiaal, de leeftijd en de staat van het dak. Betonpannen reinigen we nooit met hoge druk zonder het dak achteraf te behandelen, want de druk neemt het beschermende oppervlak weg en onbehandelde pannen raken beschadigd.</p>
@@ -37,10 +37,10 @@ const uitleg: { q: string; a: React.ReactNode }[] = [
 ];
 
 const advies = [
-  { q: "Keramische pannen", a: "Op gebakken pannen volstaat een grondige reiniging met een antimosbehandeling vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat goed tegen een reiniging kan. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan MOS-PLUS goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos." },
+  { q: "Keramische pannen", a: "Op gebakken pannen volstaat een grondige reiniging met een antimosbehandeling vaak. Keramische pannen zijn een heel duurzaam, natuurlijk materiaal dat goed tegen een reiniging kan. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan een hydrofuge goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos." },
   { q: "Betonpannen", a: "Hier ligt het anders. Het beschermende oppervlak slijt over de jaren geleidelijk weg, en een reiniging alleen geeft geen nieuwe bescherming. Integendeel, ze verkort de levensduur. Daarom reinigen we betonpannen nooit zonder het dak achteraf te behandelen." },
-  { q: "Tegelpannen", a: "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen zijn poreus en nemen een hydrofuge goed op. Daarom behandelen we ze na de reiniging met MOS-PLUS: de pannen worden waterafstotend en houden hun originele kleur. Zijn ze al wat ouder of in beton, dan is MOS-MAX de betere keuze." },
-  { q: "Kunstleien en natuurleien", a: "Leien reinigen we altijd voorzichtig, met lage druk, zodat ze niet beschadigen of verschuiven. Daarna voorzien we ze best van MOS-MAX: de coating geeft je leien opnieuw een dichte beschermlaag en een egale kleur. Kunstleien verliezen na zo'n vijftien jaar hun fabriekscoating, en net dan rekt een nieuwe coating hun levensduur. Kunstleien van vóór 1998 kunnen asbest bevatten, die controleren we altijd eerst." },
+  { q: "Tegelpannen", a: "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen zijn poreus en nemen een hydrofuge goed op. Daarom behandelen we ze na de reiniging met een hydrofuge: de pannen worden waterafstotend en houden hun originele kleur. Zijn ze al wat ouder of in beton, dan is een dakcoating de betere keuze." },
+  { q: "Kunstleien en natuurleien", a: "Leien reinigen we altijd voorzichtig, met lage druk, zodat ze niet beschadigen of verschuiven. Daarna voorzien we ze best van een dakcoating: de coating geeft je leien opnieuw een dichte beschermlaag en een egale kleur. Kunstleien verliezen na zo'n vijftien jaar hun fabriekscoating, en net dan rekt een nieuwe coating hun levensduur. Kunstleien van vóór 1998 kunnen asbest bevatten, die controleren we altijd eerst." },
   { q: "Metalen daken", a: "Stalen en plaatmetalen daken kunnen normaal veel beter tegen een reiniging dan betonpannen. Hier is een grondige wasbeurt op zich al goed onderhoud, en ze wordt vaak gebruikt als voorbehandeling voor het schilderen." },
 ];
 
@@ -63,7 +63,7 @@ const daktypes = [
 
 const misverstanden: { q: string; a: string }[] = [
   { q: "Een dakreiniging en een dakbehandeling zijn hetzelfde.", a: "Nee. Een dakreiniging haalt mos en vuil weg, maar geeft geen nieuwe bescherming. Op versleten betonpannen opent een reiniging de poriën zelfs verder, waardoor de pan nog meer water opneemt. Zonder behandeling achteraf verkort een reiniging de levensduur van je dak. Daarom reinigen we betonpannen nooit zonder ze daarna te behandelen." },
-  { q: "Een dakreiniging kost bijna evenveel als een behandeling.", a: "Nee. Een dakreiniging is de eerste stap en kost het minst. Een behandeling zoals MOS-PLUS of MOS-MAX komt erbovenop. Na het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft, en niet wat het duurste is." },
+  { q: "Een dakreiniging kost bijna evenveel als een behandeling.", a: "Nee. Een dakreiniging is de eerste stap en kost het minst. Een behandeling zoals een hydrofuge of dakcoating komt erbovenop. Na het plaatsbezoek zeggen we eerlijk wat je dak nodig heeft, en niet wat het duurste is." },
   { q: "Hoe hoger de druk, hoe properder het dak.", a: "Met te hoge druk spuit je de toplaag van je pannen weg en duw je water onder het dak. Je dak ziet er even proper uit, maar wordt sneller weer groen. Wij werken met aangepaste druk." },
   { q: "Is het mos wegschrapen niet beter?", a: "Schrapen haalt het zichtbare mos weg, maar de sporen blijven zitten. Zonder reiniging en behandeling komt het mos snel terug." },
   { q: "Ik huur een hogedrukreiniger en doe het zelf.", a: "Dat kan, maar met een gewone hogedrukreiniger beschadig je makkelijk je pannen, en je staat op hoogte zonder beveiliging. Wij werken veilig gezekerd, met de juiste uitrusting." },
@@ -174,7 +174,7 @@ export default function DakontmossingPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging</p>
             <p className="do-oog">Dakreiniging</p>
             <h1 className="do-h1 dc-h1 dr-h1"><b>Geef je dak opnieuw</b> <b><em>een verzorgde uitstraling.</em></b></h1>
-            <p className="do-p">Een dakreiniging haalt mos, algen en korstmos weg, en je dak ziet er meteen weer verzorgd uit. Na de reiniging krijgt je dak altijd een antimosbehandeling, die nieuwe mosgroei afremt. Wil je meer bescherming, dan kan dat met een MOS&#8209;PLUS- of MOS&#8209;MAX&#8209;behandeling.</p>
+            <p className="do-p">Een dakreiniging haalt mos, algen en korstmos weg, en je dak ziet er meteen weer verzorgd uit. Na de reiniging krijgt je dak altijd een antimosbehandeling, die nieuwe mosgroei afremt. Wil je meer bescherming, dan kan dat met een hydrofuge of een dakcoating.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling inbegrepen</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs na een gratis plaatsbezoek</li>
@@ -232,7 +232,7 @@ export default function DakontmossingPage() {
           <div>
             <p className="do-oog">Eerlijk advies</p>
             <h2 className="do-h2">Niet elk dak heeft <span style={{ display: "block" }}>dezelfde behandeling nodig.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Bij sommige daken volstaat een reiniging met een antimosbehandeling. Andere daken halen meer profijt uit MOS&#8209;PLUS of MOS&#8209;MAX. Daarom kijken we altijd eerst naar het materiaal, de leeftijd en de staat van je dak, en adviseren we de behandeling die je dak echt nodig heeft.</p>
+            <p className="do-p" style={{ marginTop: 16 }}>Bij sommige daken volstaat een reiniging met een antimosbehandeling. Andere daken halen meer profijt uit een hydrofuge of een dakcoating. Daarom kijken we altijd eerst naar het materiaal, de leeftijd en de staat van je dak, en adviseren we de behandeling die je dak echt nodig heeft.</p>
             <div className="dc-acc dr-acc">
               {uitleg.map((f, i) => {
                 const open = openUitleg === i;
@@ -311,7 +311,7 @@ export default function DakontmossingPage() {
               <p className="do-oog">Het juiste advies voor het juiste dak</p>
               <h2 className="do-h2">Wanneer is dakreiniging <span>een goede keuze?</span></h2>
               <p className="do-p">Dat hangt af van het type dak dat je hebt, daarom starten we altijd met een inspectie. We beoordelen het materiaal, de leeftijd en de staat van je dak, en raden de oplossing aan die het best bij jou past. Niet per se de duurste.</p>
-              <p className="do-p">Moet je dak daarna nog behandeld worden, lees dan meer over <Link href="/diensten/hydrofuge">MOS-PLUS</Link> en <Link href="/diensten/dakcoating">MOS-MAX</Link>. Wil je weten wat het werk kost voor je beslist, <Link href="/#calculator">bereken dan je richtprijs</Link>, en een <Link href="/#dakcontrole">gratis dakcontrole</Link> geeft je het antwoord voor jouw dak.</p>
+              <p className="do-p">Moet je dak daarna nog behandeld worden, lees dan meer over <Link href="/diensten/hydrofuge">hydrofuge</Link> en <Link href="/diensten/dakcoating">dakcoating</Link>. Wil je weten wat het werk kost voor je beslist, <Link href="/#calculator">bereken dan je richtprijs</Link>, en een <Link href="/#dakcontrole">gratis dakcontrole</Link> geeft je het antwoord voor jouw dak.</p>
             </div>
             <div className="dc-acc dr-acc dr-advies-acc">
               {advies.map((f, i) => {

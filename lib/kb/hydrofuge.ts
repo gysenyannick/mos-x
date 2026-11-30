@@ -58,7 +58,7 @@ export const HYDROFUGE: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Heb je een vrij nieuw dak met wat mos? Dan is een hydrofuge vaak de slimste keuze. Bij [MOS-PLUS](/diensten/hydrofuge) zit de dakreiniging erbij, je dak houdt zijn uitzicht en je krijgt 5 jaar garantie op de werking. Is je dak ouder, dan bekijken we bij het plaatsbezoek of een dakcoating ([MOS-MAX](/diensten/dakcoating)) meer waarde geeft.",
+          "Heb je een vrij nieuw dak met wat mos? Dan is een hydrofuge vaak de slimste keuze. Bij onze [hydrofuge](/diensten/hydrofuge) zit de dakreiniging erbij, je dak houdt zijn uitzicht en je krijgt 5 jaar garantie op de werking. Is je dak ouder, dan bekijken we bij het plaatsbezoek of een [dakcoating](/diensten/dakcoating) meer waarde geeft.",
         ],
       },
     ],
@@ -90,7 +90,7 @@ export const HYDROFUGE: Artikel[] = [
           "Werking: hydrofuge trekt in de pan, een coating vormt een nieuwe laag erop.",
           "Uitzicht: hydrofuge is kleurloos, een coating geeft een nieuwe kleur (zeven kleuren).",
           "Levensduur: hydrofuge gaat 5 à 7 jaar mee, een coating laat je dak tot 15 jaar langer meegaan.",
-          "Garantie bij ons: 5 jaar op de werking van [MOS-PLUS](/diensten/hydrofuge), 10 jaar op de hechting van [MOS-MAX](/diensten/dakcoating).",
+          "Garantie bij ons: 5 jaar op de werking van een [hydrofuge](/diensten/hydrofuge), 10 jaar op de hechting van een [dakcoating](/diensten/dakcoating).",
           "Prijs: een hydrofuge kost minder dan een coating op hetzelfde dak.",
           "Geschikt voor: hydrofuge voor pannen met een gezond oppervlak, een coating ook voor pannen waarvan de beschermlaag weg is.",
         ],
@@ -133,7 +133,7 @@ export const HYDROFUGE: Artikel[] = [
     seoTitel: "Wanneer heeft dakpannen impregneren geen zin?",
     omschrijving: "Impregneren is niet voor elk dak. In deze gevallen kies je beter iets anders.",
     intro: [
-      "Impregneren is een goede behandeling, maar geen wondermiddel. We zeggen vaker nee tegen onze hydrofuge [MOS-PLUS](/diensten/hydrofuge) dan mensen denken. Niet omdat we een duurdere behandeling willen verkopen, maar omdat een hydrofuge op het verkeerde dak gewoon niet werkt.",
+      "Impregneren is een goede behandeling, maar geen wondermiddel. We zeggen vaker nee tegen onze [hydrofuge](/diensten/hydrofuge) dan mensen denken. Niet omdat we een duurdere behandeling willen verkopen, maar omdat een hydrofuge op het verkeerde dak gewoon niet werkt.",
     ],
     kortAntwoord: "Impregneren heeft geen zin als het oppervlak van je pannen al versleten is: brokkelt het af tussen je vingers, dan is er geen stevig oppervlak meer om te beschermen. Ook bij veel gebarsten pannen, een slecht onderdak, zichtbare lekken of geglazuurde pannen helpt een hydrofuge niet.",
     beeld: "/images/waarom-2-barst.webp",
@@ -166,7 +166,7 @@ export const HYDROFUGE: Artikel[] = [
       {
         kop: "Wat dan wel?",
         tekst: [
-          "Is je dak ouder maar nog structureel gezond, dan is een dakcoating (bij ons [MOS-MAX](/diensten/dakcoating)) meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Zijn de pannen of het onderdak echt op, dan is een nieuw dak de eerlijke oplossing.",
+          "Is je dak ouder maar nog structureel gezond, dan is een [dakcoating](/diensten/dakcoating) meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Zijn de pannen of het onderdak echt op, dan is een nieuw dak de eerlijke oplossing.",
         ],
       },
       {
@@ -178,7 +178,7 @@ export const HYDROFUGE: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Laat je dak eerst bekijken. Bij het gratis plaatsbezoek kijken we of je pannen geschikt zijn voor [MOS-PLUS](/diensten/hydrofuge). Is het dat niet, dan weet je dat beter meteen, en zeggen we je welke behandeling wel zin heeft.",
+          "Laat je dak eerst bekijken. Bij het gratis plaatsbezoek kijken we of je pannen geschikt zijn voor onze [hydrofuge](/diensten/hydrofuge). Is het dat niet, dan weet je dat beter meteen, en zeggen we je welke behandeling wel zin heeft.",
         ],
       },
     ],
@@ -226,7 +226,7 @@ export const HYDROFUGE: Artikel[] = [
       {
         kop: "Wanneer herhaal je het, en wanneer niet?",
         tekst: [
-          "Zijn je pannen nog gezond, dan herhaal je de behandeling gewoon: reiniging, antimosbehandeling en een nieuwe laag hydrofuge. Is je dak intussen ouder geworden en is de beschermlaag van de pan versleten, dan is een dakcoating ([MOS-MAX](/diensten/dakcoating)) op dat moment de betere keuze.",
+          "Zijn je pannen nog gezond, dan herhaal je de behandeling gewoon: reiniging, antimosbehandeling en een nieuwe laag hydrofuge. Is je dak intussen ouder geworden en is de beschermlaag van de pan versleten, dan is een [dakcoating](/diensten/dakcoating) op dat moment de betere keuze.",
         ],
       },
       {
@@ -237,7 +237,7 @@ export const HYDROFUGE: Artikel[] = [
       },
     ],
     faq: [
-      { q: "Welke garantie krijg ik op een hydrofuge?", a: "Op [MOS-PLUS](/diensten/hydrofuge) krijg je 5 jaar garantie op de werking: je pannen blijven waterafstotend." },
+      { q: "Welke garantie krijg ik op een hydrofuge?", a: "Op onze [hydrofuge](/diensten/hydrofuge) krijg je 5 jaar garantie op de werking: je pannen blijven waterafstotend." },
       { q: "Moet het dak opnieuw gereinigd worden voor een nieuwe behandeling?", a: "Ja. Een hydrofuge brengen we enkel aan op een proper en volledig droog dak, dus er gaat altijd een reiniging aan vooraf." },
     ],
     verwant: ["wat-is-hydrofuge", "nadelen-van-hydrofuge", "hoelang-gaat-dakcoating-mee"],
@@ -282,7 +282,7 @@ export const HYDROFUGE: Artikel[] = [
       {
         kop: "Voor wie niet?",
         tekst: [
-          "Voor wie een ouder dak heeft met doffe, poreuze pannen, of zijn dak een nieuwe kleur wil geven. Daar geeft een dakcoating ([MOS-MAX](/diensten/dakcoating)) meer waarde.",
+          "Voor wie een ouder dak heeft met doffe, poreuze pannen, of zijn dak een nieuwe kleur wil geven. Daar geeft een [dakcoating](/diensten/dakcoating) meer waarde.",
         ],
       },
       {

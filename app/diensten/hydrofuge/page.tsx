@@ -19,20 +19,20 @@ const info: { q: string; a: React.ReactNode }[] = [
     <p>Betonpannen zijn poreus. Na verloop van tijd slijt de toplaag en begint de pan water op te nemen in plaats van het te laten aflopen. Een vochtige pan is een voedingsbodem voor mos, algen en korstmos, en in de winter bevriest het water en zet het uit in de poriën. Het is die vorst die de pan uiteindelijk voorgoed afbreekt. Impregneren legt een waterafstotende laag in de bovenste millimeters van de pan, zodat het water afparelt en de poriën de hele winter droog blijven.</p>
     <p>Het werk start altijd met een grondige <Link href="/diensten/dakontmossing">dakreiniging</Link>, waarbij we mos, vuil en losse deeltjes met lage druk verwijderen. Daarna brengen we de impregnatie in één laag aan op een volledig droge pan. Je dak behoudt zijn originele kleur. Twijfel je wat je dak echt nodig heeft, begin dan met een <Link href="/#dakcontrole">gratis dakcontrole</Link>.</p>
   </>) },
-  { q: "Wanneer je beter iets anders kiest dan MOS-PLUS", a: (<>
+  { q: "Wanneer je beter iets anders kiest dan een hydrofuge", a: (<>
     <p>We zeggen vaker nee dan mensen denken. Het impregneren van dakpannen gaat ervan uit dat de pan nog een stevig oppervlak heeft. Brokkelt het oppervlak af tussen je vingers, dan heeft de behandeling weinig zin, want dan is er geen stevig oppervlak meer om aan te hechten. Hetzelfde geldt voor daken met veel gebarsten pannen, een slecht onderdak of zichtbare lekken. Daar helpt geen enkele behandeling, en dan weet je dat beter meteen.</p>
-    <p>Is je dak ouder maar nog structureel gezond, dan is <Link href="/diensten/dakcoating">een MOS-MAX-dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder nieuw dak, dan kan MOS-PLUS volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan geïmpregneerd worden, anders blijven de poriën open. Hoe vocht en vorst bouwmaterialen na verloop van tijd afbreken, is goed gedocumenteerd, en die kennis is de basis voor hoe we elk dak beoordelen.</p>
+    <p>Is je dak ouder maar nog structureel gezond, dan is <Link href="/diensten/dakcoating">een dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder nieuw dak, dan kan een hydrofuge volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan geïmpregneerd worden, anders blijven de poriën open. Hoe vocht en vorst bouwmaterialen na verloop van tijd afbreken, is goed gedocumenteerd, en die kennis is de basis voor hoe we elk dak beoordelen.</p>
   </>) },
   { q: "Prijs, levensduur en wat het echt waard is", a: (<>
-    <p>De prijs van MOS-PLUS hangt af van de staat van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. De dakreiniging zit altijd in de prijs. MOS-PLUS kost minder dan een MOS-MAX-coating op hetzelfde dak. Een nieuw dak kost daarentegen al snel een veelvoud.</p>
+    <p>De prijs van een hydrofuge hangt af van de staat van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. De dakreiniging zit altijd in de prijs. Een hydrofuge kost minder dan een dakcoating op hetzelfde dak. Een nieuw dak kost daarentegen al snel een veelvoud.</p>
     <p>Zolang de structuur gezond is, is er weinig reden om een dak te vervangen dat er gewoon wat moe uitziet. Je <Link href="/#calculator">richtprijs bereken je in 60 seconden</Link>, en na het plaatsbezoek krijg je een vaste prijs.</p>
   </>) },
 ];
 
 const misverstanden: { q: string; a: string }[] = [
-  { q: "Hydrofuge en een coating zijn hetzelfde.", a: "Nee. Hydrofuge is een dun, kleurloos middel dat in de pan trekt en ze waterafstotend maakt. Het vormt geen nieuwe laag zoals een coating, en je pannen houden hun originele uitzicht en ruwe oppervlak. De bescherming gaat normaal 5 à 7 jaar mee. MOS-PLUS is daarom een eenvoudigere en goedkopere oplossing voor nieuwere daken in goede staat, maar gaat minder lang mee dan een coating.\n\nOmdat de behandeling kleurloos is, kies je MOS-PLUS ook als je het uitzicht van je dak wil behouden. Heb je meerkleurige pannen of een tint die je mooi vindt, dan blijft die zoals ze is. Een coating geeft je dak één egale kleur." },
-  { q: "Het kost bijna evenveel als een nieuw dak.", a: "Nee. Een nieuw dak betekent nieuwe pannen, latten, folie, stellingen en weken werk. MOS-PLUS kost maar een klein deel daarvan, en de dakreiniging zit er al in." },
-  { q: "Het houdt maar een paar jaar, dan is het mos terug.", a: "Op een dak in goede staat gaat MOS-PLUS 5 à 7 jaar mee. Omdat de pan droog blijft, krijgt mos veel minder kans om zich vast te zetten. En je krijgt 5 jaar garantie op de werking." },
+  { q: "Hydrofuge en een coating zijn hetzelfde.", a: "Nee. Hydrofuge is een dun, kleurloos middel dat in de pan trekt en ze waterafstotend maakt. Het vormt geen nieuwe laag zoals een coating, en je pannen houden hun originele uitzicht en ruwe oppervlak. De bescherming gaat normaal 5 à 7 jaar mee. Een hydrofuge is daarom een eenvoudigere en goedkopere oplossing voor nieuwere daken in goede staat, maar gaat minder lang mee dan een coating.\n\nOmdat de behandeling kleurloos is, kies je een hydrofuge ook als je het uitzicht van je dak wil behouden. Heb je meerkleurige pannen of een tint die je mooi vindt, dan blijft die zoals ze is. Een coating geeft je dak één egale kleur." },
+  { q: "Het kost bijna evenveel als een nieuw dak.", a: "Nee. Een nieuw dak betekent nieuwe pannen, latten, folie, stellingen en weken werk. Een hydrofuge kost maar een klein deel daarvan, en de dakreiniging zit er al in." },
+  { q: "Het houdt maar een paar jaar, dan is het mos terug.", a: "Op een dak in goede staat gaat een hydrofuge 5 à 7 jaar mee. Omdat de pan droog blijft, krijgt mos veel minder kans om zich vast te zetten. En je krijgt 5 jaar garantie op de werking." },
   { q: "Nieuwere dakpannen hebben niets nodig.", a: "Ook nieuwe pannen verliezen na enkele jaren hun beschermlaag van de fabriek. Net dan is hydrofuge het meest zinvol: de pan is nog gezond, en zo blijft ze langer droog en mosvrij." },
   { q: "Ik koop het middel en doe het zelf.", a: "Dat kan, maar het resultaat hangt af van de voorbereiding. Het dak moet eerst grondig gereinigd en volledig droog zijn, en het middel moet gelijkmatig aangebracht worden. Bovendien sta je op hoogte zonder beveiliging. Wij doen het met de juiste uitrusting, en je krijgt garantie." },
   { q: "Is het mos wegschrapen niet beter?", a: "Schrapen haalt het zichtbare mos weg, maar de sporen blijven zitten en de pan blijft water opnemen. Zonder behandeling erna komt het mos snel terug." },
@@ -46,17 +46,17 @@ const resultaten = [
 ];
 
 const faqs: { q: string; a: string; cta?: boolean }[] = [
-  { q: "Welke garantie krijg ik?", a: "Je krijgt 5 jaar garantie op de werking van MOS-PLUS: je pannen blijven waterafstotend." },
-  { q: "Voor welke daken is MOS-PLUS geschikt?", a: "Voor nieuwere daken, meestal vijf tot tien jaar oud, waarvan de pannen nog een stevig oppervlak hebben. Bij het plaatsbezoek kijken we of je dak geschikt is." },
+  { q: "Welke garantie krijg ik?", a: "Je krijgt 5 jaar garantie op de werking van de hydrofuge: je pannen blijven waterafstotend." },
+  { q: "Voor welke daken is een hydrofuge geschikt?", a: "Voor nieuwere daken, meestal vijf tot tien jaar oud, waarvan de pannen nog een stevig oppervlak hebben. Bij het plaatsbezoek kijken we of je dak geschikt is." },
   { q: "Verandert mijn dak van kleur?", a: "Nee. Het middel is kleurloos. Je dak houdt zijn originele kleur en uitzicht, ook als je meerkleurige pannen hebt." },
   { q: "Wordt het dak eerst gereinigd?", a: "Ja, de dakreiniging zit altijd inbegrepen. We brengen de hydrofuge pas aan als het dak volledig droog is." },
-  { q: "Hoelang gaat het mee?", a: "Op een dak in goede staat gaat MOS-PLUS 5 à 7 jaar mee. Daarna kan je de behandeling gewoon herhalen." },
-  { q: "Wat kost MOS-PLUS?", a: "De prijs hangt af van de oppervlakte, de bereikbaarheid en de staat van je dak. Bereken vrijblijvend je richtprijs, dan weet je meteen waar je aan toe bent.", cta: true },
+  { q: "Hoelang gaat het mee?", a: "Op een dak in goede staat gaat een hydrofuge 5 à 7 jaar mee. Daarna kan je de behandeling gewoon herhalen." },
+  { q: "Wat kost een hydrofuge?", a: "De prijs hangt af van de oppervlakte, de bereikbaarheid en de staat van je dak. Bereken vrijblijvend je richtprijs, dan weet je meteen waar je aan toe bent.", cta: true },
 ];
 
 const beeld = [
   { titel: "Bovenaan: onbehandeld", tekst: "Het water trekt in de dakpan, waardoor deze donker kleurt. Het opgenomen vocht creëert gunstige omstandigheden voor mos en algen en kan bij vriesweer bijdragen aan vorstschade." },
-  { titel: "Onderaan: met MOS-PLUS", tekst: "Het water parelt af en loopt van de dakpan. De pan neemt minder vocht op, waardoor mos en algen minder kans krijgen en het risico op vorstschade vermindert." },
+  { titel: "Onderaan: met hydrofuge", tekst: "Het water parelt af en loopt van de dakpan. De pan neemt minder vocht op, waardoor mos en algen minder kans krijgen en het risico op vorstschade vermindert." },
 ];
 
 const PLUS_CSS = `
@@ -102,7 +102,7 @@ export default function HydrofugePage() {
     setBelStatus("sending");
     const fd = new FormData(e.currentTarget);
     fd.set("dienst", "hydrofuge");
-    fd.set("bericht", "Aanvraag gratis dakinspectie (MOS-PLUS hydrofuge)");
+    fd.set("bericht", "Aanvraag gratis dakinspectie (hydrofuge)");
     try {
       const res = await fetch("/api/contact", { method: "POST", body: fd });
       setBelStatus(res.ok ? "ok" : "error");
@@ -122,10 +122,10 @@ export default function HydrofugePage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS-PLUS</p>
-            <p className="do-oog">MOS-PLUS · Hydrofuge</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Hydrofuge</p>
+            <p className="do-oog">Hydrofuge</p>
             <h1 className="do-h1 dc-h1"><b>Regen parelt af,</b> <b><em>mos krijgt geen kans.</em></b></h1>
-            <p className="do-p">MOS-PLUS is onze oplossing voor daken die nog in goede staat zijn en niet te oud. We verwijderen mos en algen en brengen een kleurloos middel aan dat diep in de pan trekt en ze waterafstotend maakt. Je dak verandert niet van uitzicht. Daarom is de behandeling ook geschikt voor meerkleurige pannen, waarbij je de originele look&nbsp;wil&nbsp;behouden.</p>
+            <p className="do-p">Een hydrofuge is onze oplossing voor daken die nog in goede staat zijn en niet te oud. We verwijderen mos en algen en brengen een kleurloos middel aan dat diep in de pan trekt en ze waterafstotend maakt. Je dak verandert niet van uitzicht. Daarom is de behandeling ook geschikt voor meerkleurige pannen, waarbij je de originele look&nbsp;wil&nbsp;behouden.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Met 5 jaar garantie op de werking</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Dakreiniging inbegrepen in de prijs</li>
@@ -149,7 +149,7 @@ export default function HydrofugePage() {
           <div>
             <p className="do-oog">Over de behandeling</p>
             <h2 className="do-h2">Wanneer loont impregneren, <span>en wanneer niet?</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>MOS-PLUS is de keuze als je dak vijf tot tien jaar oud is en de beschermende fabriekslaag op de pan nog intact is. De behandeling legt geen nieuwe laag óp je pannen, maar trekt erin en maakt je bestaande pannen waterafstotend. Ze is ook tijdelijk: binnen vijf à zeven jaar verdwijnt de impregnatie uit de pan. Hieronder lees je wat de behandeling doet, voor wie ze geschikt is en wat ze kost. Je krijgt 5 jaar garantie op de werking.</p>
+            <p className="do-p" style={{ marginTop: 16 }}>Een hydrofuge is de keuze als je dak vijf tot tien jaar oud is en de beschermende fabriekslaag op de pan nog intact is. De behandeling legt geen nieuwe laag óp je pannen, maar trekt erin en maakt je bestaande pannen waterafstotend. Ze is ook tijdelijk: binnen vijf à zeven jaar verdwijnt de impregnatie uit de pan. Hieronder lees je wat de behandeling doet, voor wie ze geschikt is en wat ze kost. Je krijgt 5 jaar garantie op de werking.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
@@ -194,10 +194,10 @@ export default function HydrofugePage() {
         <div className="do-wrap mp-beeld-grid">
           <div>
             <p className="do-oog">Het verschil in beeld</p>
-            <h2 className="do-h2">Zie zelf hoe <span>MOS&#8209;PLUS werkt.</span></h2>
+            <h2 className="do-h2">Zie zelf hoe <span>een hydrofuge werkt.</span></h2>
             <p className="do-p mp-beeld-intro">
               <span>In deze video gieten we water over één en dezelfde dakpan. </span>
-              <span>Alleen het onderste deel is behandeld met MOS&#8209;PLUS. </span>
+              <span>Alleen het onderste deel is behandeld met onze hydrofuge. </span>
               <span>Het verschil zie je meteen.</span>
             </p>
             <div className="do-stappen mp-stappen">
@@ -222,9 +222,9 @@ export default function HydrofugePage() {
             </div>
           </div>
           <div className="mp-beeld-video">
-            <video src="/videos/hydrofuge.mp4" poster="/images/hydrofuge-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Video: water trekt in het onbehandelde deel van een dakpan en parelt af van het deel met MOS-PLUS" />
+            <video src="/videos/hydrofuge.mp4" poster="/images/hydrofuge-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Video: water trekt in het onbehandelde deel van een dakpan en parelt af van het behandelde deel" />
             <span className="mp-tag mp-tag-boven">Onbehandeld</span>
-            <span className="mp-tag mp-tag-onder">Met MOS&#8209;PLUS</span>
+            <span className="mp-tag mp-tag-onder">Met hydrofuge</span>
           </div>
         </div>
       </section>
@@ -289,7 +289,7 @@ export default function HydrofugePage() {
         <div className="do-wrap">
           <div className="dc-mv-kop">
             <p className="do-oog">Veelgestelde vragen</p>
-            <h2 className="do-h2">Alles over <span>MOS&#8209;PLUS.</span></h2>
+            <h2 className="do-h2">Alles over <span>hydrofuge.</span></h2>
           </div>
           <div className="dc-mv">
             {faqs.map((f, i) => {
@@ -309,7 +309,7 @@ export default function HydrofugePage() {
             })}
             <div className="dc-faq-meer">
               <b>Staat je vraag er niet bij?</b>
-              <a className="do-knop do-knop-g" href="https://wa.me/32468352869?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20MOS-PLUS." target="_blank" rel="noopener noreferrer"><WhatsAppIcoon />Stel je vraag</a>
+              <a className="do-knop do-knop-g" href="https://wa.me/32468352869?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20hydrofuge." target="_blank" rel="noopener noreferrer"><WhatsAppIcoon />Stel je vraag</a>
             </div>
           </div>
         </div>
@@ -321,7 +321,7 @@ export default function HydrofugePage() {
           <div className="dc-eind">
             <div className="dc-eind-tekst">
               <p className="do-oog">Klaar in 60 seconden</p>
-              <h2>Wat kost MOS&#8209;PLUS <span>voor jouw dak?</span></h2>
+              <h2>Wat kost een hydrofuge <span>voor jouw dak?</span></h2>
               <p className="dc-eind-p">Bereken online meteen je richtprijs. Gratis en vrijblijvend.</p>
               <ul className="dc-eind-lijst">
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je ziet meteen je prijs, vrijblijvend</li>
@@ -341,7 +341,7 @@ export default function HydrofugePage() {
         </div>
       </section>
 
-      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="Dakreiniging" bron="MOS-PLUS pagina" />
+      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="Dakreiniging" bron="Hydrofuge pagina" />
     </PageLayout>
   );
 }

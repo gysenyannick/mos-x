@@ -25,7 +25,6 @@ const services = [
     id: "dak-coaten",
     populair: true,
     title: "Dakcoating",
-    pakket: "MOS-MAX",
     imgSubtitle: "Bescherming en vernieuwing.",
     badge: "10 jaar garantie",
     sticker: { groot: "10", klein: "garantie" },
@@ -39,7 +38,6 @@ const services = [
   {
     id: "hydrofuge",
     title: "Hydrofuge",
-    pakket: "MOS-PLUS",
     imgSubtitle: "Opfrisbeurt voor daken van 5 à 7 jaar.",
     badge: "5 jaar garantie",
     sticker: { groot: "5", klein: "garantie" },
@@ -47,7 +45,7 @@ const services = [
     img: "/images/mos-plus-kaart.webp",
     Icon: ShieldCheck,
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
-    link: "Ontdek MOS-PLUS",
+    link: "Ontdek hydrofuge",
   },
 ];
 
