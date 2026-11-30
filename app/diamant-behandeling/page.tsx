@@ -133,8 +133,8 @@ export default function DakcoatingPage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakcoating</p>
-            <p className="do-oog">Dakcoating</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Diamant-behandeling</p>
+            <p className="do-oog">Diamant-behandeling™ · Dakcoating</p>
             <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
             <p className="do-p">Vernieuw en bescherm je bestaande dak zonder onnodig je dakpannen te vervangen. Met een professionele dakcoating geef je geschikte dakpannen een tweede leven.</p>
             <ul className="dc-hero-vink">

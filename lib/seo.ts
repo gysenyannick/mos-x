@@ -69,8 +69,8 @@ export const bedrijfSchema = {
     "@type": "OfferCatalog",
     name: "Diensten",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/dakontmossing#dienst` } },
-      { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/dakcoating#dienst` } },
+      { "@type": "Offer", itemOffered: { "@id": `${SITE}/dakreiniging#dienst` } },
+      { "@type": "Offer", itemOffered: { "@id": `${SITE}/diamant-behandeling#dienst` } },
       { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/onderhoudsplan#dienst` } },
     ],
   },

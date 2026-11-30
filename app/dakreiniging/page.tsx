@@ -27,7 +27,7 @@ const stappen: { titel: string; tekst: React.ReactNode }[] = [
   { titel: "Professionele dakreiniging", tekst: "Mos, algen en vervuiling verwijderen we met een (stoom)hogedrukunit, aangevuld met een vuilfrees die ook de moeilijkste hoekjes bereikt. Zo blijft de druk laag en je dakbedekking veilig." },
   { titel: "Controle na de reiniging", tekst: "Na het reinigen controleren we het volledige dak opnieuw, zodat verborgen aandachtspunten zichtbaar worden." },
   { titel: "Antimosbehandeling", tekst: "We behandelen je dak met een preventief, biologisch afbreekbaar antimosmiddel, zodat mos minder snel terugkomt." },
-  { titel: "Optioneel: extra bescherming", tekst: (<>Wil je je dak nog beter beschermen? Dan kan er na de reiniging een <Link href="/diensten/hydrofuge">hydrofuge</Link> of een <Link href="/diensten/dakcoating">dakcoating</Link> bij. Een hydrofuge maakt nieuwere pannen waterafstotend, een dakcoating geeft oudere pannen een nieuwe beschermlaag. We zeggen je eerlijk of dat voor jouw dak zinvol is.</>) },
+  { titel: "Optioneel: extra bescherming", tekst: (<>Wil je je dak nog beter beschermen? Dan kan er na de reiniging een <Link href="/kristal-behandeling">hydrofuge</Link> of een <Link href="/diamant-behandeling">dakcoating</Link> bij. Een hydrofuge maakt nieuwere pannen waterafstotend, een dakcoating geeft oudere pannen een nieuwe beschermlaag. We zeggen je eerlijk of dat voor jouw dak zinvol is.</>) },
   { titel: "Alles netjes achtergelaten", tekst: "We maken muren, terras en dakgoten netjes op, zodat je meteen kan genieten van een volledig verzorgd resultaat." },
 ];
 
@@ -113,7 +113,7 @@ export default function DakontmossingPage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakontmossing</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging</p>
             <p className="do-oog">Dakontmossen</p>
             <h1 className="do-h1 dc-h1 dr-h1"><b>Geef je dak opnieuw</b> <b><em>een verzorgde uitstraling.</em></b></h1>
             <p className="do-p">Mos en vuil houden vocht vast en laten je dak sneller verouderen. We verwijderen ze veilig, zonder hoge druk, en beschermen je dak met een antimosbehandeling&nbsp;erna.</p>

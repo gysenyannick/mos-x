@@ -17,11 +17,11 @@ import { COATING_CSS } from "@/components/coating-stijl";
 const info: { q: string; a: React.ReactNode }[] = [
   { q: "Zo werkt het impregneren van dakpannen", a: (<>
     <p>Betonpannen zijn poreus. Na verloop van tijd slijt de toplaag en begint de pan water op te nemen in plaats van het te laten aflopen. Een vochtige pan is een voedingsbodem voor mos, algen en korstmos, en in de winter bevriest het water en zet het uit in de poriën. Het is die vorst die de pan uiteindelijk voorgoed afbreekt. Impregneren legt een waterafstotende laag in de bovenste millimeters van de pan, zodat het water afparelt en de poriën de hele winter droog blijven.</p>
-    <p>Het werk start altijd met een grondige <Link href="/diensten/dakontmossing">dakreiniging</Link>, waarbij we mos, vuil en losse deeltjes met lage druk verwijderen. Daarna brengen we de impregnatie in één laag aan op een volledig droge pan. Je dak behoudt zijn originele kleur. Twijfel je wat je dak echt nodig heeft, begin dan met een <Link href="/#dakcontrole">gratis dakcontrole</Link>.</p>
+    <p>Het werk start altijd met een grondige <Link href="/dakreiniging">dakreiniging</Link>, waarbij we mos, vuil en losse deeltjes met lage druk verwijderen. Daarna brengen we de impregnatie in één laag aan op een volledig droge pan. Je dak behoudt zijn originele kleur. Twijfel je wat je dak echt nodig heeft, begin dan met een <Link href="/#dakcontrole">gratis dakcontrole</Link>.</p>
   </>) },
   { q: "Wanneer je beter iets anders kiest dan een hydrofuge", a: (<>
     <p>We zeggen vaker nee dan mensen denken. Het impregneren van dakpannen gaat ervan uit dat de pan nog een stevig oppervlak heeft. Brokkelt het oppervlak af tussen je vingers, dan heeft de behandeling weinig zin, want dan is er geen stevig oppervlak meer om aan te hechten. Hetzelfde geldt voor daken met veel gebarsten pannen, een slecht onderdak of zichtbare lekken. Daar helpt geen enkele behandeling, en dan weet je dat beter meteen.</p>
-    <p>Is je dak ouder maar nog structureel gezond, dan is <Link href="/diensten/dakcoating">een dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder nieuw dak, dan kan een hydrofuge volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan geïmpregneerd worden, anders blijven de poriën open. Hoe vocht en vorst bouwmaterialen na verloop van tijd afbreken, is goed gedocumenteerd, en die kennis is de basis voor hoe we elk dak beoordelen.</p>
+    <p>Is je dak ouder maar nog structureel gezond, dan is <Link href="/diamant-behandeling">een dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder nieuw dak, dan kan een hydrofuge volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan geïmpregneerd worden, anders blijven de poriën open. Hoe vocht en vorst bouwmaterialen na verloop van tijd afbreken, is goed gedocumenteerd, en die kennis is de basis voor hoe we elk dak beoordelen.</p>
   </>) },
   { q: "Prijs, levensduur en wat het echt waard is", a: (<>
     <p>De prijs van een hydrofuge hangt af van de staat van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. De dakreiniging zit altijd in de prijs. Een hydrofuge kost minder dan een dakcoating op hetzelfde dak. Een nieuw dak kost daarentegen al snel een veelvoud.</p>
@@ -122,8 +122,8 @@ export default function HydrofugePage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Hydrofuge</p>
-            <p className="do-oog">Hydrofuge</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Kristal-behandeling</p>
+            <p className="do-oog">Kristal-behandeling™ · Hydrofuge</p>
             <h1 className="do-h1 dc-h1"><b>Regen parelt af,</b> <b><em>mos krijgt geen kans.</em></b></h1>
             <p className="do-p">Een hydrofuge is onze oplossing voor daken die nog in goede staat zijn en niet te oud. We verwijderen mos en algen en brengen een kleurloos middel aan dat diep in de pan trekt en ze waterafstotend maakt. Je dak verandert niet van uitzicht. Daarom is de behandeling ook geschikt voor meerkleurige pannen, waarbij je de originele look&nbsp;wil&nbsp;behouden.</p>
             <ul className="dc-hero-vink">

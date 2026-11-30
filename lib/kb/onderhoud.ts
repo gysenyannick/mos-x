@@ -38,8 +38,8 @@ export const ONDERHOUD: Artikel[] = [
         kop: "Hoe ver is het?",
         tekst: [],
         lijst: [
-          "Dof, maar water parelt nog af: je pannen zijn gezond. Een reiniging met antimosbehandeling of een [hydrofuge](/diensten/hydrofuge) houdt ze zo.",
-          "Dof en ze nemen water op, maar zijn nog stevig: de beschermlaag is weg. Een [dakcoating](/diensten/dakcoating) sluit ze opnieuw af.",
+          "Dof, maar water parelt nog af: je pannen zijn gezond. Een reiniging met antimosbehandeling of een [hydrofuge](/kristal-behandeling) houdt ze zo.",
+          "Dof en ze nemen water op, maar zijn nog stevig: de beschermlaag is weg. Een [dakcoating](/diamant-behandeling) sluit ze opnieuw af.",
           "Ze brokkelen af of veel pannen zijn gebarsten: daar valt weinig meer te redden. Dan is vervanging de eerlijke oplossing.",
         ],
       },
@@ -101,7 +101,7 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "Welk onderhoud past bij betonpannen?",
         tekst: [
-          "Betonpannen reinigen we nooit zonder het dak achteraf te behandelen, want een reiniging opent de poriën verder. Is de beschermlaag nog intact, dan houdt een [hydrofuge](/diensten/hydrofuge) ze droog. Is ze versleten, dan geeft een [dakcoating](/diensten/dakcoating) ze hun beschermlaag en kleur terug.",
+          "Betonpannen reinigen we nooit zonder het dak achteraf te behandelen, want een reiniging opent de poriën verder. Is de beschermlaag nog intact, dan houdt een [hydrofuge](/kristal-behandeling) ze droog. Is ze versleten, dan geeft een [dakcoating](/diamant-behandeling) ze hun beschermlaag en kleur terug.",
         ],
       },
       {
@@ -270,7 +270,7 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "2. Je pannen droog houden",
         tekst: [
-          "Mos groeit op vochtige pannen. Een [hydrofuge](/diensten/hydrofuge) maakt nieuwere pannen waterafstotend. Op oudere pannen waarvan de beschermlaag weg is, sluit een [coating](/diensten/dakcoating) het oppervlak opnieuw af. Een droge pan is de beste bescherming tegen mos.",
+          "Mos groeit op vochtige pannen. Een [hydrofuge](/kristal-behandeling) maakt nieuwere pannen waterafstotend. Op oudere pannen waarvan de beschermlaag weg is, sluit een [coating](/diamant-behandeling) het oppervlak opnieuw af. Een droge pan is de beste bescherming tegen mos.",
         ],
       },
       {

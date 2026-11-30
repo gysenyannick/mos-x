@@ -14,9 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     pagina("/", 1, "weekly"),
-    pagina("/diensten/dakontmossing", 0.9),
-    pagina("/diensten/dakcoating", 0.9),
-    pagina("/diensten/hydrofuge", 0.8),
+    pagina("/dakreiniging", 0.9),
+    pagina("/diamant-behandeling", 0.9),
+    pagina("/kristal-behandeling", 0.8),
     pagina("/diensten/onderhoudsplan", 0.8),
     pagina("/zakelijk", 0.7),
     pagina("/realisaties", 0.8, "weekly"),

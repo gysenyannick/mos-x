@@ -127,9 +127,9 @@ export default function SiteFooter() {
           {/* Col 2 — Diensten */}
           <div>
             <span style={colTitle}>Diensten</span>
-            <FLink href="/diensten/dakontmossing">Dakreiniging</FLink>
-            <FLink href="/diensten/dakcoating">Dakcoating</FLink>
-            <FLink href="/diensten/hydrofuge">Hydrofuge</FLink>
+            <FLink href="/dakreiniging">Dakreiniging</FLink>
+            <FLink href="/diamant-behandeling">Dakcoating</FLink>
+            <FLink href="/kristal-behandeling">Hydrofuge</FLink>
             <FLink href="/diensten/onderhoudsplan">Onderhoudsplan</FLink>
           </div>
 

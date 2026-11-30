@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
       { source: "/diensten/gevelreiniging", destination: "/diensten", permanent: true },
       // MOS-X Dakzorg heet nu Onderhoudsplan.
       { source: "/diensten/mos-x-dakzorg", destination: "/diensten/onderhoudsplan", permanent: true },
+      // Diensten kregen eigen namen en kortere adressen.
+      { source: "/diensten/dakontmossing", destination: "/dakreiniging", permanent: true },
+      { source: "/diensten/dakcoating", destination: "/diamant-behandeling", permanent: true },
+      { source: "/diensten/hydrofuge", destination: "/kristal-behandeling", permanent: true },
       // Oost-Vlaanderen hoort niet meer bij het werkgebied.
       { source: "/regio/oost-vlaanderen/:pad*", destination: "/", permanent: true },
     ];
