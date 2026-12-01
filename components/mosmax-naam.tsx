@@ -27,8 +27,8 @@ export default function MosmaxNaam() {
         .mn-regel { display: block; }
         .mn-naam { color: #9BCB6C; white-space: nowrap; }
         .mn-h2 > .mn-regel { color: #1A1A1A; white-space: nowrap; }
-        @media (min-width: 375px) { .mn-sub .mn-regel { white-space: nowrap; } }
-        @media (max-width: 479px) { .mn-tekst .mn-sub { font-size: clamp(14px, calc((100vw - 32px) / 24.6), 16.5px); } }
+        @media (min-width: 340px) { .mn-sub .mn-regel { white-space: nowrap; } }
+        @media (max-width: 479px) { .mn-tekst .mn-sub { font-size: clamp(14px, calc((100vw - 32px) / 22), 16.5px); } }
         .mn-tekst .do-p { margin-top: 20px; }
         .mn-tekst .do-knop { margin-top: 30px; }
         .mn-tekst .do-knop:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
@@ -67,7 +67,7 @@ export default function MosmaxNaam() {
         <div className="mn-tekst">
           <p className="do-oog">Over de naam</p>
           <h2 id="mn-titel" className="do-h2 mn-h2"><span className="mn-regel">Daarom heet onze</span> <span className="mn-regel">methode <span className="mn-naam">MOS&#8209;MAX<Tm t="™" /></span></span></h2>
-          <p className="do-p mn-sub"><span className="mn-regel">Een dakcoating betekent bij elke firma iets anders.</span> <span className="mn-regel">Onze naam zegt precies wat je koopt.</span></p>
+          <p className="do-p mn-sub"><span className="mn-regel">Een dakcoating betekent bij elke firma iets</span> <span className="mn-regel">anders. Onze naam zegt precies wat je koopt.</span></p>
           <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
         </div>
         <ol className="mn-raster">
