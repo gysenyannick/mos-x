@@ -15,35 +15,33 @@ import { useZweven } from "@/components/use-zweven";
 
 
 const stappen = [
-  { nr: "01", titel: "We bepalen je ritme", tekst: "Na je behandeling bepalen we hoe vaak je dak een beurt nodig heeft: elk jaar of om de twee jaar, afhankelijk van je pannen en de ligging van je dak." },
-  { nr: "02", titel: "We komen langs", tekst: "Je krijgt op tijd een herinnering en kiest een datum die je past. We controleren je volledige dak en doen het onderhoud." },
-  { nr: "03", titel: "Je krijgt een rapport", tekst: "Na elke beurt vind je een digitaal conditierapport met foto's en aanbevelingen in je klantenzone." },
+  { nr: "01", titel: "Na je behandeling", tekst: "Na je reiniging en je MOS\u2011MAX of MOS\u2011PRO behandeling start je onderhoudsplan. We spreken samen af wanneer we terugkomen." },
+  { nr: "02", titel: "We komen elk jaar langs", tekst: "We controleren je volledige dak en kijken of een preventieve antimosbehandeling nodig is. Is dat zo, dan brengen we ze meteen aan." },
+  { nr: "03", titel: "Je krijgt een rapport", tekst: "Na elke beurt vind je een fotorapport met aanbevelingen in je klantenzone. Zo weet je altijd hoe je dak ervoor staat." },
 ];
 
 const inbegrepen = [
-  "Volledige controle van de staat van je dak",
-  "Reiniging van goten en afvoeren, indien nodig",
-  "Vervanging van tot 5 beschadigde dakpannen",
-  "Kleine lekken dichten",
-  "Controle van nok, aansluitingen, dakramen en zinkwerk",
-  "Behandeling tegen nieuwe aangroei, waar nodig",
-  "Digitaal conditierapport met foto's en aanbevelingen",
-  "Voorrang in onze planning als er iets hersteld moet worden",
+  { titel: "Volledige dakcontrole", tekst: "We controleren je pannen, de nok, de aansluitingen, dakramen en het zinkwerk." },
+  { titel: "Preventieve antimos", tekst: "Waar nodig brengen we een antimosbehandeling aan. Zo komt het mos niet terug en is een volledige reiniging niet meer nodig." },
+  { titel: "Tot 5 pannen vervangen", tekst: "Kapotte of beschadigde pannen vervangen we meteen, tot 5 per beurt." },
+  { titel: "Kleine lekken dichten", tekst: "Kleine lekken pakken we meteen aan, nog voor ze schade geven." },
+  { titel: "Goten en afvoeren", tekst: "Waar nodig reinigen we je dakgoten en afvoeren, zodat het water goed wegloopt." },
+  { titel: "Fotorapport", tekst: "Na elke beurt een digitaal conditierapport met foto's en aanbevelingen in je klantenzone." },
 ];
 
 const vergelijk = [
-  { zonder: "Mos groeit ongemerkt terug", met: "Op tijd gecontroleerd en waar nodig behandeld" },
-  { zonder: "Kleine schade wordt grote schade", met: "Problemen worden vroeg opgelost" },
-  { zonder: "Goten raken verstopt", met: "Goten en afvoeren worden gereinigd" },
-  { zonder: "Onverwachte kosten", met: "Een vaste prijs per beurt" },
-  { zonder: "Je weet niet hoe je dak ervoor staat", met: "Na elke beurt een fotorapport" },
+  { zonder: "Mos groeit ongemerkt terug", met: "Preventief behandeld tegen mos" },
+  { zonder: "Kleine schade wordt grote schade", met: "Problemen vroeg opgelost" },
+  { zonder: "Goten raken verstopt", met: "Goten en afvoeren gereinigd" },
+  { zonder: "Opnieuw een volledige reiniging", met: "Je dak blijft levenslang proper" },
+  { zonder: "Je weet niet hoe je dak ervoor staat", met: "Elk jaar een fotorapport" },
 ];
 
 const faqs = [
-  { q: "Wat is het onderhoudsplan?", a: "Een vaste opvolging van je dak na je behandeling. We komen op vaste momenten terug om je dak te controleren en te onderhouden." },
-  { q: "Hoe vaak komen jullie langs?", a: "Elk jaar of om de twee jaar. Dat bepalen we per dak, afhankelijk van je pannen en de ligging. Een dak in de schaduw of onder bomen heeft meestal vaker een beurt nodig." },
-  { q: "Wat kost het?", a: "Vanaf €250 per beurt, afhankelijk van de grootte van je dak. Je kent de prijs altijd vooraf en betaalt per beurt." },
-  { q: "Zit ik ergens aan vast?", a: "Nee. Voor elke beurt krijg je een herinnering en beslis je zelf of je ze laat uitvoeren." },
+  { q: "Wat is het onderhoudsplan?", a: "Een jaarlijkse opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011PRO behandeling. We controleren je dak, brengen waar nodig een preventieve antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
+  { q: "Moet mijn dak dan nooit meer gereinigd worden?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
+  { q: "Wat kost het?", a: "Vanaf €250 per beurt, afhankelijk van de grootte van je dak. Je kent de prijs altijd vooraf." },
+  { q: "Zit ik ergens aan vast?", a: "Het onderhoudsplan is een jaarlijkse afspraak, maar je kunt ook een losse beurt aanvragen. Voor elke beurt krijg je op tijd een herinnering." },
   { q: "Wat gebeurt er als ik stop?", a: "Dan komen we niet meer langs. De garantie op je behandeling blijft gewoon geldig." },
   { q: "Wat met grotere herstellingen?", a: "Tot 5 pannen per beurt en kleine lekken zitten in je plan. Voor grotere werken krijg je eerst een aparte prijs, en je krijgt voorrang in onze planning." },
 ];
@@ -114,6 +112,7 @@ const DAKZORG_CSS = `
 
 export default function MosXDakzorgPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openStap, setOpenStap] = useState<number | null>(0);
   const [bezoekOpen, setBezoekOpen] = useState(false);
   useZweven();
 
@@ -131,11 +130,11 @@ export default function MosXDakzorgPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑CARE onderhoudsplan</p>
             <p className="do-oog">MOS‑CARE onderhoudsplan</p>
             <h1 className="do-h1">Je dak blijft verzorgd. <span>Jaar na jaar.</span></h1>
-            <p className="do-p">Na je behandeling komen we op vaste momenten terug om je dak te controleren en te onderhouden. Kleine problemen lossen we meteen op, nog voor ze groot&nbsp;worden.</p>
+            <p className="do-p">Na je reiniging en je MOS‑MAX of MOS‑PRO behandeling volgen we je dak elk jaar op. Zo blijft je dak levenslang&nbsp;mosvrij.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Elk jaar of om de twee jaar, afgestemd op jouw dak</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Nooit meer een volledige reiniging</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 5 pannen per beurt inbegrepen</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Je zit nergens aan vast, je betaalt per beurt</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Jaarlijks plan, of een losse beurt</li>
             </ul>
             <div className="do-hero-knoppen">
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
@@ -155,7 +154,7 @@ export default function MosXDakzorgPage() {
           <div>
             <p className="do-oog">Waarom een onderhoudsplan?</p>
             <h2 className="do-h2">Een proper dak blijft <span style={{ display: "block" }}>niet vanzelf proper.</span></h2>
-            <p className="do-p" style={{ marginTop: 18 }}>Mossporen waaien elk jaar opnieuw aan. Een losse pan of een verstopte goot zie je vanaf de grond niet. Bij een dak waar we op vaste momenten naar kijken, hebben we de tijd om kleine schade te herstellen voordat die groot&nbsp;wordt.</p>
+            <p className="do-p" style={{ marginTop: 18 }}>Mossporen waaien elk jaar opnieuw aan. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging niet meer nodig. Een losse pan of een verstopte goot zie je vanaf de grond niet. Wij wel, en we herstellen het voordat het groot&nbsp;wordt.</p>
           </div>
         </div>
       </section>
@@ -166,7 +165,7 @@ export default function MosXDakzorgPage() {
           <div className="do-kop">
             <div>
               <p className="do-oog">Zo werkt het</p>
-              <h2 className="do-h2">Op vaste momenten. <span>Wij doen de rest.</span></h2>
+              <h2 className="do-h2">Elk jaar opgevolgd. <span>Wij doen de rest.</span></h2>
             </div>
             <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
           </div>
@@ -187,9 +186,21 @@ export default function MosXDakzorgPage() {
           <div>
             <p className="do-oog">Wat zit erin?</p>
             <h2 className="do-h2">Alles in <span style={{ display: "block" }}>één onderhoudsbeurt.</span></h2>
-            <ul className="dz-in">
-              {inbegrepen.map((t) => <li key={t}><CheckCircle2 size={19} color="#9BCB6C" aria-hidden="true" />{t}</li>)}
-            </ul>
+            <div className="do-stappen">
+              {inbegrepen.map((s, i) => {
+                const open = openStap === i;
+                return (
+                  <div key={s.titel} className={open ? "do-stap open" : "do-stap"}>
+                    <button type="button" aria-expanded={open} onClick={() => setOpenStap(open ? null : i)}>
+                      <span className="do-stap-nr">{String(i + 1).padStart(2, "0")}</span>
+                      {s.titel}
+                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
+                    </button>
+                    <div className="do-stap-tekst"><div><p>{s.tekst}</p></div></div>
+                  </div>
+                );
+              })}
+            </div>
             <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}><CalendarCheck size={18} />Vraag je onderhoudsplan aan</button>
           </div>
         </div>
@@ -201,11 +212,11 @@ export default function MosXDakzorgPage() {
           <div>
             <p className="do-oog">Prijs</p>
             <h2 className="do-h2">Een vaste prijs, <span style={{ display: "block" }}>per beurt.</span></h2>
-            <p className="do-p" style={{ marginTop: 18 }}>De prijs hangt af van de grootte van je dak en ligt vooraf vast. Geen abonnement en geen maandbedrag: je betaalt alleen per beurt. Grotere herstellingen bespreken we altijd eerst met jou, met een aparte&nbsp;prijs.</p>
+            <p className="do-p" style={{ marginTop: 18 }}>De prijs hangt af van de grootte van je dak en ligt vooraf vast. Je kiest voor een jaarlijkse opvolging, of je vraagt een losse beurt aan. Grotere herstellingen bespreken we eerst, met een aparte&nbsp;prijs.</p>
             <ul className="dz-zekerheden">
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Geen abonnement, geen maandbedrag</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Tot 5 pannen per beurt inbegrepen</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Fotorapport na elke beurt</li>
+              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Jaarlijks plan of losse beurt</li>
+              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Prijs vooraf vast</li>
+              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Voorrang bij herstellingen</li>
             </ul>
           </div>
           <div className="dz-plan">
@@ -214,10 +225,10 @@ export default function MosXDakzorgPage() {
               <span className="dz-plan-label">Op maat</span>
             </div>
             <div className="dz-plan-prijs"><small>vanaf</small><b>€250</b><span>per beurt</span></div>
-            <p className="dz-plan-ritme">Elk jaar of om de twee jaar, afgestemd op jouw dak.</p>
+            <p className="dz-plan-ritme">Jaarlijks, of als losse beurt.</p>
             <p className="dz-plan-kies">Inbegrepen</p>
             <ul>
-              {inbegrepen.map((t) => <li key={t}><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />{t}</li>)}
+              {inbegrepen.map((i) => <li key={i.titel}><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />{i.titel}</li>)}
             </ul>
             <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
             <p className="dz-plan-noot">Grotere herstellingen met een aparte prijs</p>
@@ -233,7 +244,7 @@ export default function MosXDakzorgPage() {
               <p className="do-oog">Het verschil</p>
               <h2 className="do-h2">Met of zonder <span>onderhoudsplan.</span></h2>
             </div>
-            <p className="do-p">Wat je merkt als iemand je dak op vaste momenten opvolgt.</p>
+            <p className="do-p">Wat je merkt als we je dak elk jaar&nbsp;opvolgen.</p>
           </div>
           <div className="dz-vgl">
             <div className="dz-vgl-kop"><span>Zonder onderhoudsplan</span><span>Met onderhoudsplan</span></div>
@@ -279,7 +290,7 @@ export default function MosXDakzorgPage() {
           <div className="do-cta">
             <div>
               <h2>Klaar voor een <span style={{ whiteSpace: "nowrap" }}>zorgeloos dak?</span></h2>
-              <p>Onderhoud op vaste momenten, een vaste prijs en een dak dat in topvorm&nbsp;blijft.</p>
+              <p>Elk jaar opgevolgd, een vaste prijs en een dak dat levenslang mosvrij&nbsp;blijft.</p>
               <GoogleScore donker />
             </div>
             <div className="do-cta-knoppen">
