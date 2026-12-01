@@ -35,14 +35,16 @@ const services = [
     title: "MOS‑PRO™ hydrofuge",
     sticker: { groot: "5", klein: "garantie" },
     href: "/kristal-behandeling",
-    img: "/images/mos-plus-kaart.webp",
+    img: "/images/hydrofuge-kaart-poster.webp",
+    video: "/videos/hydrofuge.mp4",
+    videoHeel: true, // staand filmpje: volledig tonen (uitgezoomd), met een vervaagde achtergrond
     Icon: ShieldCheck,
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
     link: "Ontdek MOS‑PRO",
   },
 ];
 
-type Dienst = (typeof services)[number] & { populair?: boolean; pakket?: string; sticker?: { groot: string; klein: string }; videoEinde?: number; videoPosition?: string };
+type Dienst = (typeof services)[number] & { populair?: boolean; pakket?: string; sticker?: { groot: string; klein: string }; videoEinde?: number; videoPosition?: string; videoHeel?: boolean };
 
 function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; onMount: (id: string, el: HTMLDivElement | null) => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -103,6 +105,10 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
             style={{ transition: "transform 400ms ease" }}
           />
         )}
+        {s.video && s.videoHeel && (
+          <img aria-hidden="true" alt="" src={s.img} decoding="async" loading="lazy"
+            style={{ position: "absolute", inset: "-24px", width: "calc(100% + 48px)", height: "calc(100% + 48px)", objectFit: "cover", filter: "blur(22px) brightness(0.55)" }} />
+        )}
         {s.video && (
           <video
             ref={videoRef}
@@ -111,7 +117,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
             loop
             playsInline
             preload="none"
-            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: s.videoPosition ?? "center 65%", opacity: 1 }}
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: s.videoHeel ? "contain" : "cover", objectPosition: s.videoPosition ?? "center 65%", opacity: 1 }}
           />
         )}
         <div style={{
