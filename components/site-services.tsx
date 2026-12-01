@@ -24,7 +24,7 @@ const services = [
     title: "MOS‑MAX™ dakcoating",
     sticker: { groot: "10", klein: "garantie" },
     href: "/diamant-behandeling",
-    img: "/images/IMG_4468 (2).JPEG",
+    img: "/images/dakcoating-kaart-poster.webp",
     video: "/videos/dakcoating-kaart.mp4",
     Icon: Shield,
     desc: "Een nieuwe, beschermende laag over je pannen. Je dak ziet er weer als nieuw uit.",
