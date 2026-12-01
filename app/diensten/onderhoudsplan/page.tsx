@@ -93,6 +93,7 @@ const DAKZORG_CSS = `
 
   .do-hero-tekst:has(.mm-h1) { max-width: 680px; }
   .do-hero .mm-h1 { max-width: 680px; }
+  .dz-slot { margin: 18px 0 0; font: 700 17px/1.4 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; color: #1A1A1A; }
   .dz-in { margin: 22px 0 30px; padding: 0; list-style: none; display: grid; gap: 14px; }
   .dz-in li { display: flex; align-items: flex-start; gap: 12px; font: 400 16px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.88); }
   .dz-in li svg { flex: none; margin-top: 2px; }
@@ -157,7 +158,9 @@ export default function MosXDakzorgPage() {
           <div>
             <p className="do-oog">Waarom een onderhoudsplan?</p>
             <h2 className="do-h2">Een proper dak blijft <span style={{ display: "block" }}>niet vanzelf proper.</span></h2>
-            <p className="do-p" style={{ marginTop: 18 }}>Mossporen waaien elk jaar opnieuw aan. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging niet meer nodig. Een losse pan of een verstopte goot zie je vanaf de grond niet. Wij wel, en we herstellen het voordat het groot&nbsp;wordt.</p>
+            <p className="do-p" style={{ marginTop: 18 }}>Elk jaar waaien nieuwe mossporen op je dak. Met een preventieve antimosbehandeling pakken we mosgroei aan vóór die een probleem&nbsp;wordt.</p>
+            <p className="do-p" style={{ marginTop: 14 }}>Tijdens het onderhoud controleren we ook je dakpannen en dakgoten. Kleine gebreken die je vanaf de grond niet ziet, sporen wij vroegtijdig op en pakken we aan voordat ze uitgroeien tot dure&nbsp;problemen.</p>
+            <p className="dz-slot">Voorkomen is goedkoper dan herstellen.</p>
           </div>
         </div>
       </section>
