@@ -18,7 +18,7 @@ import { Tm } from "@/components/tm";
 const methode = [
   { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. Daarom reinigen we je dak eerst grondig en verwijderen we mos, algen en vuil, zonder hoge druk." },
   { titel: "Afplakken en voorbereiding", tekst: "Ramen, zonnepanelen, veranda's, schouwen en andere onderdelen schermen we zorgvuldig af, zodat de werken veilig en netjes verlopen." },
-  { titel: "Eerste coatinglaag", tekst: "We brengen een eerste laag watergedragen dakcoating aan met een professionele airless spuitmachine, met een antimosprimer voor een optimale hechting." },
+  { titel: "Eerste coatinglaag", tekst: "Met een professionele airless spuitmachine brengen we een eerste laag MOS‑MAX aan, onze watergedragen dakcoating met antimosprimer. Zo hecht ze optimaal." },
   { titel: "Tweede coatinglaag", tekst: "Zodra de eerste laag volledig is uitgehard, brengen we een tweede laag aan in de gekozen kleur. Zo ontstaat een duurzame, egale beschermlaag." },
   { titel: "Controle en afwerking", tekst: "We verwijderen alle beschermingsmaterialen en controleren het volledige dak, zodat alles netjes wordt achtergelaten." },
 ];
@@ -44,7 +44,7 @@ const redenen = [
 ];
 
 const info: { q: string; a: string; cta?: boolean }[] = [
-  { q: "Wat is een dakcoating?", a: "Bij een dakcoating krijgen je dakpannen een nieuwe, dichte beschermlaag. Een onbehandeld dak neemt water op. In de winter bevriest dat water, zet het uit en beschadigt het de pannen van binnenuit. Zo worden pannen poreus, krijgt mos vat en kan je dak op termijn gaan lekken.\n\nMet een coating loopt het water af in plaats van in de pan te trekken. Je dak blijft langer proper, kan beter tegen vorst en ziet er jaren als nieuw uit." },
+  { q: "Wat is een dakcoating?", a: "Met onze MOS‑MAX dakcoating krijgen je dakpannen een nieuwe, dichte beschermlaag. Een onbehandeld dak neemt water op. In de winter bevriest dat water, zet het uit en beschadigt het de pannen van binnenuit. Zo worden pannen poreus, krijgt mos vat en kan je dak op termijn gaan lekken.\n\nMet een coating loopt het water af in plaats van in de pan te trekken. Je dak blijft langer proper, kan beter tegen vorst en ziet er jaren als nieuw uit." },
   { q: "Waarom is dat nodig in België?", a: "In België regent het vaak en schommelt de temperatuur in de winter rond het vriespunt. Je pannen worden telkens nat, bevriezen en ontdooien weer. Net dat maakt ze na verloop van tijd poreus.\n\nEen coating beschermt je dak precies daartegen: het water krijgt geen kans meer om in de pan te trekken." },
   { q: "Hoe pakken we het aan?", a: "We starten altijd met een grondige controle van je dak: de pannen, de nokken en de goten. Is je dak geschikt, dan reinigen we het eerst onder aangepaste druk, herstellen we kleine schade en brengen we daarna twee lagen coating aan.\n\nDe juiste druk, het juiste materiaal en een goede voorbereiding maken het verschil tussen een coating die jaren meegaat en een die na een paar seizoenen afbladert. Heeft je dak enkel een opfrisbeurt nodig? Dan volstaat soms een dakreiniging. We raden altijd aan wat echt nodig is, niet het duurste." },
   { q: "Wat kost een dakcoating?", a: "De prijs hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er eerst weg moet. Na het plaatsbezoek krijg je een vaste prijs: offerte = factuur, geen uurloon en geen meerwerk achteraf.\n\nWil je nu al weten in welke orde van grootte je moet denken? Bereken je richtprijs in 60 seconden.", cta: true },
@@ -70,7 +70,7 @@ const misverstanden: { q: string; a: string }[] = [
 ];
 
 const faqs: { q: string; a: string; cta?: boolean }[] = [
-  { q: "Welke garantie krijg ik?", a: "Je krijgt 10 jaar garantie op de hechting van de coating. Dat wil zeggen dat de coating aan je pannen blijft hechten en niet afbladert. Een kleur die door zon en weer wat verbleekt, valt daar niet onder." },
+  { q: "Welke garantie krijg ik?", a: "Je krijgt 10 jaar garantie op de hechting van MOS‑MAX. Dat wil zeggen dat de coating aan je pannen blijft hechten en niet afbladert. Een kleur die door zon en weer wat verbleekt, valt daar niet onder." },
   { q: "Wanneer is dakcoating nodig?", a: "Wanneer betonpannen of kunstleien poreus geworden zijn en hun beschermlaag verloren hebben. Tijdens het plaatsbezoek bekijken we de staat van je dak en geven we eerlijk advies." },
   { q: "Welke daken kan je coaten?", a: "Dakcoating gebruiken we vooral op betonpannen en kunstleien. Voor andere daktypes volstaat meestal een professionele reiniging met een antimosbehandeling." },
   { q: "Wordt het dak eerst gereinigd?", a: "Ja. Voor een goede hechting reinigen we het dak eerst grondig. Pas daarna brengen we de coating aan." },
@@ -137,7 +137,7 @@ export default function DakcoatingPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑MAX dakcoating</p>
             <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
             <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
-            <p className="do-p">Vernieuw en bescherm je bestaande dak zonder onnodig je dakpannen te vervangen. Met een professionele dakcoating geef je geschikte dakpannen een tweede leven.</p>
+            <p className="do-p">MOS‑MAX is onze eigen dakcoating. Ze vernieuwt en beschermt je bestaande dak, zonder dat je dakpannen moet vervangen. Zo geef je geschikte dakpannen een tweede&nbsp;leven.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je dak ziet er weer als nieuw uit, en gaat jaren mee</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 10 jaar garantie op de coating</li>
@@ -167,7 +167,7 @@ export default function DakcoatingPage() {
             <h2 className="do-h2">Je dak opnieuw beschermd. <span style={{ display: "block" }}>En weer als nieuw.</span></h2>
             <div className="do-uitleg">
               <p className="do-p">Na jaren regen, zon en vorst verliezen dakpannen hun beschermlaag. Ze worden poreus, nemen meer vocht op, verkleuren en mos krijgt sneller vat.</p>
-              <p className="do-p">Een dakcoating sluit de poriën van je dakpannen af en voorziet ze van een nieuwe fabriekslaag. Je dakpannen krijgen opnieuw een mooie, egale kleur en je dak ziet er weer als nieuw uit. Zo gaat je dak jaren langer mee, zonder dat je het hoeft te vervangen.</p>
+              <p className="do-p">Onze MOS‑MAX dakcoating sluit de poriën van je dakpannen af en voorziet ze van een nieuwe fabriekslaag. Je dakpannen krijgen opnieuw een mooie, egale kleur en je dak ziet er weer als nieuw uit. Zo gaat je dak jaren langer mee, zonder dat je het hoeft te vervangen.</p>
             </div>
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function DakcoatingPage() {
             <div>
               <p className="do-oog">Onze garantie</p>
               <h2>10&nbsp;jaar garantie <span>op de hechting.</span></h2>
-              <p className="do-p" style={{ maxWidth: 560 }}>De coating blijft 10&nbsp;jaar hechten aan je pannen en bladert niet af.</p>
+              <p className="do-p" style={{ maxWidth: 560 }}>MOS‑MAX blijft 10&nbsp;jaar hechten aan je pannen en bladert niet af.</p>
             </div>
             <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
           </div>
@@ -196,7 +196,7 @@ export default function DakcoatingPage() {
               <p className="do-oog">Vervangen of coaten?</p>
               <h2 className="do-h2">Een vernieuwd dak, <span>zonder renovatie.</span></h2>
             </div>
-            <p className="do-p">Is je dak nog gezond? Dan geeft een coating het een tweede leven.</p>
+            <p className="do-p">Is je dak nog gezond? Dan geeft MOS‑MAX het een tweede&nbsp;leven.</p>
           </div>
           <div className="dc-vs">
             <div className="dc-kaart">
@@ -331,7 +331,7 @@ export default function DakcoatingPage() {
           <div>
             <p className="do-oog">Gemaakt voor het Belgische weer</p>
             <h2 className="do-h2">Onze MOS‑MAX<Tm t="™" /> dakcoating <span>kan tegen ons klimaat.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Daarin onderscheiden we ons: onze MOS‑MAX<Tm t="™" /> dakcoating geeft je dak een nieuwe beschermlaag tegen regen, vorst en mos. Je dakpannen krijgen opnieuw een egale kleur en je dak gaat jaren langer mee.</p>
+            <p className="do-p" style={{ marginTop: 16 }}>Daarin onderscheiden we ons: onze MOS‑MAX dakcoating geeft je dak een nieuwe beschermlaag tegen regen, vorst en mos. Je dakpannen krijgen opnieuw een egale kleur en je dak gaat jaren langer mee.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
