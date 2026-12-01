@@ -24,23 +24,18 @@ export default function SiteAboutYannick() {
 
           {/* ── LINKS: foto ── */}
           <div className="about-yannick-photo-wrap" style={{ flex: "0 0 45%", position: "relative" }}>
-            {/* Groene blob achter de foto */}
             <style>{`
               .ay-naam { position: absolute; z-index: 2; left: 14px; bottom: 40px; padding: 7px 12px; border-radius: 10px;
                 background: rgba(11,15,12,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
                 box-shadow: 0 12px 28px -12px rgba(0,0,0,0.5); }
               .ay-naam-n { margin: 0; color: #FFFFFF; font: 700 13.5px/1.2 var(--font-montserrat), system-ui, sans-serif; }
               .ay-naam-r { margin: 1px 0 0; color: #9BCB6C; font: 500 11px/1.2 var(--font-inter), system-ui, sans-serif; white-space: nowrap; }
-              .ay-blob { position: absolute; z-index: 0; inset: 28px -26px -26px 30px; background: #9BCB6C;
-                border-radius: 60% 40% 42% 58% / 44% 56% 44% 56%; }
-              .ay-blob::after { content: ""; position: absolute; inset: -18px 24px auto auto; width: 70px; height: 70px; border-radius: 50%; background: rgba(155,203,108,0.28); }
               @media (min-width: 1024px) {
                 .about-yannick-photo-wrap { flex: 0 0 38% !important; margin-right: 56px; align-self: center; }
                 .about-yannick-photo-inner { min-height: 420px !important; }
               }
-              @media (max-width: 1023px) { .ay-blob { inset: 18px -12px -14px 16px; } .ay-blob::after { display: none; } .about-yannick-photo-wrap { margin: 0 12px 14px 0; } .about-yannick-photo-inner { min-height: 340px !important; } }
+              @media (max-width: 1023px) {  .about-yannick-photo-inner { min-height: 340px !important; } }
             `}</style>
-            <span className="ay-blob" aria-hidden="true" />
             {/* Naamlabel */}
             <div className="ay-naam">
               <p className="ay-naam-n">Yannick</p>
