@@ -1,5 +1,6 @@
 "use client";
 
+import { Tm } from "@/components/tm";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -443,7 +444,7 @@ export default function SiteNav() {
               {mobieleDiensten.map((d, i) => (
                 <Link key={d.href} href={d.href} onClick={() => setMobileOpen(false)} className={`mm-dienst mm-in${pathname === d.href ? " actief" : ""}`} style={{ animationDelay: `${70 + i * 45}ms` }}>
                   <i><d.Icoon size={20} /></i>
-                  <span><b>{d.label}</b>{d.sub && <small>{d.sub}</small>}</span>
+                  <span><b><Tm t={d.label} /></b>{d.sub && <small>{d.sub}</small>}</span>
                   <ChevronRight size={18} />
                 </Link>
               ))}
@@ -510,7 +511,7 @@ function MegaMenu({ items, uit, sluit }: { items: MegaItem[]; uit: Uitgelicht; s
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={d.img} alt="" loading="lazy" decoding="async" width={560} height={370} />
               </span>
-              <span className="nav-mk-naam">{d.naam}{d.dienst && <small>{d.dienst}</small>}</span>
+              <span className="nav-mk-naam"><Tm t={d.naam} />{d.dienst && <small>{d.dienst}</small>}</span>
             </Link>
           ))}
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { Droplets, Shield, ShieldCheck, CalendarCheck, ChevronRight, Star } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
+import { Tm } from "@/components/tm";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 const services = [
@@ -140,7 +141,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
               style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", color: hovered ? "#9BCB6C" : "#FFFFFF", transition: "color 200ms ease", letterSpacing: "-0.02em" }}>
               <span className="sv-titel">
                 {s.pakket && <span className="sv-dienst">{s.title}</span>}
-                <span>{s.pakket ?? s.title}</span>
+                <span><Tm t={s.pakket ?? s.title} /></span>
               </span>
             </p>
           </div>
