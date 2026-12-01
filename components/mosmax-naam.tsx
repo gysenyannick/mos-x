@@ -19,7 +19,7 @@ export default function MosmaxNaam() {
   const [open, setOpen] = useState<number[]>([]);
   const wissel = (i: number) => setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]));
   return (
-    <section className="do-sectie do-wit mn-sectie" aria-labelledby="mn-titel">
+    <section className="do-sectie do-zacht mn-sectie" aria-labelledby="mn-titel">
       <style>{`
         .mn-sectie::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(620px 420px at 12% 40%, rgba(155,203,108,0.06), transparent 70%); }
         .mn-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
