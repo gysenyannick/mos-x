@@ -1,8 +1,8 @@
 import { Check, X } from "lucide-react";
 import { Tm } from "@/components/tm";
 
-const nieuw = ["Afbraak en afval", "Nieuwe materialen en transport", "Weken werk en stellingen", "Grote CO₂-voetafdruk"];
-const mosmax = ["Je houdt je bestaande dak", "Meestal in 1 dag klaar", "10 jaar garantie op de hechting", "Een fractie van de prijs en de uitstoot"];
+const nieuw = ["Afbraak en afval", "Weken werk en stellingen", "Veel lawaai", "Nieuwe materialen en transport"];
+const mosmax = ["Je houdt je bestaande dak", "Meestal in 2 dagen klaar", "10 jaar garantie", "Een fractie van de prijs"];
 
 /** Dakcoating-pagina: nieuw dak tegenover MOS-MAX, met orde van grootte per m². */
 export default function RenovatieOfNieuw() {
@@ -36,7 +36,7 @@ export default function RenovatieOfNieuw() {
       <div className="rn-wrap">
         <p className="do-oog">De grote vraag</p>
         <h2 id="rn-titel" className="do-h2">Dakrenovatie of een nieuw dak: <span>wat&nbsp;loont?</span></h2>
-        <p className="do-p">Veel mensen denken dat een versleten dak vervangen moet worden. Zijn je dakpannen en de draagstructuur nog in goede staat, dan is renoveren een heel ander verhaal. De bedragen hieronder geven een orde van grootte per m² dakoppervlak, geen&nbsp;offerte.</p>
+        <p className="do-p">Een versleten dak moet niet altijd vervangen worden. Zijn je pannen nog goed, dan kan het ook veel goedkoper. De prijzen zijn een richtlijn per&nbsp;m².</p>
         <div className="rn-duo">
           <div className="rn-kaart">
             <span className="rn-chip">Nieuw dak</span>
@@ -53,7 +53,7 @@ export default function RenovatieOfNieuw() {
             </ul>
           </div>
         </div>
-        <p className="rn-noot">Dit geldt als je dak echt geschikt is om te renoveren. Zijn de pannen doorgevroren, is het onderdak rot of de draagstructuur verzwakt, dan helpt geen enkele behandeling. Dan zeggen we dat eerlijk na de inspectie en raden we een nieuw dak aan, ook al verdienen we daar zelf niets&nbsp;aan.</p>
+        <p className="rn-noot">Is je dak niet meer te redden, dan zeggen we dat eerlijk. Ook als we er zelf niets aan&nbsp;verdienen.</p>
       </div>
     </section>
   );
