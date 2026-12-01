@@ -20,11 +20,12 @@ import GarantieBlok from "@/components/garantie-blok";
 import KbTekst from "@/components/kennisbank-tekst";
 
 const methode = [
-  { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. We verwijderen mos, algen en vuil volledig, zonder hoge druk. Hier gaan de meeste slechte behandelingen al mis." },
-  { titel: "Controle van je pannen", tekst: "We bekijken de pannen en het onderdak. Beschadigde pannen vervangen we nog voor de behandeling." },
-  { titel: "Afplakken en voorbereiding", tekst: "Ramen, zonnepanelen, veranda's, schouwen en andere onderdelen schermen we zorgvuldig af, zodat de werken veilig en netjes verlopen." },
-  { titel: "Eerste coatinglaag", tekst: "Met een professionele airless spuitmachine brengen we een eerste laag MOS\u2011MAX aan, met antimosprimer. Kloppen het weer, de temperatuur of de vochtigheid niet, dan wachten we." },
-  { titel: "Tweede coatinglaag", tekst: "Pas als de eerste laag volledig droog is, brengen we de tweede laag aan in de gekozen kleur. Zo ontstaat een egale, sterke beschermlaag." },
+  { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. We verwijderen mos, algen en vuil volledig, met een druk die aangepast is aan je dak. Hier gaan de meeste slechte behandelingen al mis." },
+  { titel: "Controle van je pannen", tekst: "We bekijken de pannen en het onderdak. Kapotte of beschadigde pannen vervangen we nog voor de behandeling." },
+  { titel: "Afplakken en beschermen", tekst: "Ramen, zonnepanelen, veranda's, schouwen en andere onderdelen schermen we zorgvuldig af tegen spuitnevel." },
+  { titel: "De juiste primer", tekst: "We kiezen een primer die past bij je pannen en hun staat. Die zorgt dat de coating goed hecht." },
+  { titel: "Eerste coatinglaag", tekst: "Met een professionele airless spuitmachine brengen we de eerste coatinglaag aan, gemengd met de primer. Kloppen het weer, de temperatuur of de vochtigheid niet, dan wachten we." },
+  { titel: "Tweede coatinglaag", tekst: "Elke laag krijgt de tijd om volledig te drogen. Pas daarna brengen we de tweede laag aan in de gekozen kleur. Zo ontstaat een egale, sterke beschermlaag." },
   { titel: "Controle en afwerking", tekst: "We verwijderen alle beschermingsmaterialen en controleren het volledige dak, zodat alles netjes wordt achtergelaten." },
 ];
 
@@ -60,7 +61,7 @@ const misverstanden: { q: string; a: string }[] = [
 ];
 
 const faqs: { q: string; a: string; cta?: boolean }[] = [
-  { q: "Welke garantie krijg ik?", a: "Je krijgt 10 jaar garantie op de hechting van MOS‑MAX. Dat wil zeggen dat de coating aan je pannen blijft hechten en niet afbladert. Een kleur die door zon en weer wat verbleekt, valt daar niet onder." },
+  { q: "Welke garantie krijg ik?", a: "Bij een MOS‑MAX behandeling krijg je 10 jaar garantie op de hechting van de coating. Dat wil zeggen dat de coating aan je pannen blijft hechten en niet afbladert. Een kleur die door zon en weer wat verbleekt, valt daar niet onder." },
   { q: "Wanneer is dakcoating nodig?", a: "Wanneer betonpannen of kunstleien poreus geworden zijn en hun beschermlaag verloren hebben. Tijdens het plaatsbezoek bekijken we de staat van je dak en geven we eerlijk advies." },
   { q: "Welke daken kan je coaten?", a: "Dakcoating gebruiken we vooral op betonpannen en kunstleien. Voor andere daktypes volstaat meestal een professionele reiniging met een antimosbehandeling." },
   { q: "Wordt het dak eerst gereinigd?", a: "Ja. Voor een goede hechting reinigen we het dak eerst grondig. Pas daarna brengen we de coating aan." },
@@ -127,7 +128,7 @@ export default function DakcoatingPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑MAX dakcoating</p>
             <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
             <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
-            <p className="do-p">MOS‑MAX is onze eigen dakcoating. Ze vernieuwt en beschermt je bestaande dak, zonder dat je dakpannen moet vervangen. Zo geef je geschikte dakpannen een tweede&nbsp;leven.</p>
+            <p className="do-p">MOS‑MAX is onze eigen behandeling. Met een dakcoating vernieuwen en beschermen we je bestaande dak, zonder dat je dakpannen moet vervangen. Zo geef je geschikte dakpannen een tweede&nbsp;leven.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je dak ziet er weer als nieuw uit, en gaat jaren mee</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 10 jaar garantie op de coating</li>
