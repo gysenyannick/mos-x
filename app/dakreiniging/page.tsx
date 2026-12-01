@@ -119,8 +119,8 @@ export default function DakontmossingPage() {
             <p className="do-p">Mos en vuil houden vocht vast en laten je dak sneller verouderen. We verwijderen ze veilig, zonder hoge druk, en beschermen je dak met een antimosbehandeling&nbsp;erna.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Zonder hoge druk, veilig voor je pannen</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling altijd inbegrepen</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs vooraf, geen verrassingen</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling altijd inbegrepen</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>

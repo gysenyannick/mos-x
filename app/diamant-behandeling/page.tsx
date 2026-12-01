@@ -13,6 +13,7 @@ import SiteDakkleurBanner from "@/components/site-dakkleur-banner";
 import SiteReviews from "@/components/site-reviews";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
+import { Tm } from "@/components/tm";
 
 const methode = [
   { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. Daarom reinigen we je dak eerst grondig en verwijderen we mos, algen en vuil, zonder hoge druk." },
@@ -133,8 +134,8 @@ export default function DakcoatingPage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Diamant-behandeling</p>
-            <p className="do-oog">Diamant-behandeling™ · Dakcoating</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑MAX dakcoating</p>
+            <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
             <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
             <p className="do-p">Vernieuw en bescherm je bestaande dak zonder onnodig je dakpannen te vervangen. Met een professionele dakcoating geef je geschikte dakpannen een tweede leven.</p>
             <ul className="dc-hero-vink">
@@ -150,6 +151,9 @@ export default function DakcoatingPage() {
           </div>
         </div>
       </section>
+
+      {/* Werkgebied */}
+      <WerkgebiedCheck />
 
       {/* Waarom */}
       <section className="do-sectie do-wit">
@@ -238,6 +242,34 @@ export default function DakcoatingPage() {
         </div>
       </section>
 
+      {/* Waarom nu */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="dc-nu-kop">
+            <h2 className="do-h2 dc-nu-titel">Waarom loont het om je dak <span>nu te behandelen?</span></h2>
+            <p className="do-p">Drie redenen waarom wachten meer kost dan iets doen.</p>
+          </div>
+          <div className="dc-nu">
+            {redenen.map((r, i) => (
+              <article key={r.titel} className={openNu === i ? "dc-nu-kaart open" : "dc-nu-kaart"}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={r.img} alt="" loading="lazy" decoding="async" width={800} height={540} style={{ objectPosition: r.pos }} />
+                <button type="button" className="dc-nu-knop" aria-expanded={openNu === i} onClick={() => setOpenNu(openNu === i ? null : i)}>
+                  <span className="dc-nu-nr">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{r.titel}</h3>
+                  <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
+                </button>
+                <div className="dc-acc-tekst"><div><p className="dc-nu-p">{r.tekst}</p></div></div>
+              </article>
+            ))}
+          </div>
+          <div className="dc-knoppen dc-knoppen-midden">
+            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
+          </div>
+        </div>
+      </section>
+
       {/* Resultaten */}
       <section className="do-sectie do-zacht">
         <div className="do-wrap">
@@ -293,44 +325,13 @@ export default function DakcoatingPage() {
         </div>
       </section>
 
-      {/* Waarom nu */}
-      <section className="do-sectie do-wit">
-        <div className="do-wrap">
-          <div className="dc-nu-kop">
-            <h2 className="do-h2 dc-nu-titel">Waarom loont het om je dak <span>nu te behandelen?</span></h2>
-            <p className="do-p">Drie redenen waarom wachten meer kost dan iets doen.</p>
-          </div>
-          <div className="dc-nu">
-            {redenen.map((r, i) => (
-              <article key={r.titel} className={openNu === i ? "dc-nu-kaart open" : "dc-nu-kaart"}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={r.img} alt="" loading="lazy" decoding="async" width={800} height={540} style={{ objectPosition: r.pos }} />
-                <button type="button" className="dc-nu-knop" aria-expanded={openNu === i} onClick={() => setOpenNu(openNu === i ? null : i)}>
-                  <span className="dc-nu-nr">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{r.titel}</h3>
-                  <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
-                </button>
-                <div className="dc-acc-tekst"><div><p className="dc-nu-p">{r.tekst}</p></div></div>
-              </article>
-            ))}
-          </div>
-          <div className="dc-knoppen dc-knoppen-midden">
-            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
-            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
-          </div>
-        </div>
-      </section>
-
-      {/* Werkgebied */}
-      <WerkgebiedCheck />
-
       {/* Uitleg + terugbelkaart */}
       <section className="do-sectie do-wit">
         <div className="do-wrap dc-info">
           <div>
             <p className="do-oog">Gemaakt voor het Belgische weer</p>
-            <h2 className="do-h2">Een dakcoating die <span>tegen ons klimaat kan.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Een professionele coating geeft je dak een nieuwe beschermlaag tegen regen, vorst en mos. Je dakpannen krijgen opnieuw een egale kleur en je dak gaat jaren langer mee.</p>
+            <h2 className="do-h2">Onze MOS‑MAX<Tm t="™" /> dakcoating <span>kan tegen ons klimaat.</span></h2>
+            <p className="do-p" style={{ marginTop: 16 }}>Daarin onderscheiden we ons: onze MOS‑MAX<Tm t="™" /> dakcoating geeft je dak een nieuwe beschermlaag tegen regen, vorst en mos. Je dakpannen krijgen opnieuw een egale kleur en je dak gaat jaren langer mee.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
@@ -359,7 +360,7 @@ export default function DakcoatingPage() {
 
           <aside className="dc-bel" aria-label="Vraag een gratis dakinspectie aan">
             <p className="dc-bel-oog">Gratis dakinspectie</p>
-            <h3>Komt mijn dak in aanmerking?</h3>
+            <h3 className="dc-bel-titel">Komt mijn dak in&nbsp;aanmerking?</h3>
             <p className="dc-bel-sub">We bekijken gratis of je dak geschikt is en je krijgt meteen een vaste prijs. Laat je naam en nummer achter, dan bellen we je.</p>
             {belStatus === "ok" ? (
               <p className="dc-bel-ok" role="status">Bedankt! We bellen je snel om je gratis dakinspectie in te plannen.</p>
@@ -385,7 +386,7 @@ export default function DakcoatingPage() {
         <div className="do-wrap">
           <div className="dc-mv-kop">
             <p className="do-oog">Veelgestelde vragen</p>
-            <h2 className="do-h2">Alles over <span>dakcoating.</span></h2>
+            <h2 className="do-h2">Alles over <span>MOS‑MAX<Tm t="™" /> dakcoating.</span></h2>
           </div>
           <div className="dc-mv">
             {faqs.map((f, i) => {
