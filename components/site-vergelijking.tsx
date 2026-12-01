@@ -1,14 +1,14 @@
 import { Check, X } from "lucide-react";
 
 const rijen = [
-  { ja: "Richtprijs binnen 60 seconden", jaSub: "Bereken online meteen wat je dak ongeveer kost.|Meteen online je richtprijs.", nee: "Weken wachten, zonder idee van een prijs.|Weken wachten op een prijs." },
-  { ja: "Snel en flexibel ingepland", jaSub: "Ook in het hoogseizoen zoeken we snel een moment dat past.|Ook in het hoogseizoen snel ingepland.", nee: "Vaak lange wachtlijsten voor je aan de beurt bent.|Lange wachtlijsten." },
-  { ja: "Prijsvaste offerte", jaSub: "Offerte = factuur. Geen meerwerk achteraf.", nee: "De prijs wijzigt achteraf door meerwerk." },
-  { ja: "Tot 10 jaar garantie op de coating", jaSub: "Schriftelijk garantiebewijs, zwart op wit.", nee: "Weinig of geen garantie." },
-  { ja: "Dakwerkers, geen schoonmakers", jaSub: "We weten hoe een dak in elkaar zit, en kunnen het ook herstellen.|We kennen daken en herstellen ze ook.", nee: "Schoonmakers zonder dakkennis." },
-  { ja: "Ook kleine herstellingen", jaSub: "Een losse pan vervangen we meteen, andere herstellingen in overleg.|Losse pan? Meteen vervangen.", nee: "Voor herstellingen bel je een tweede firma.|Herstellingen? Bel een tweede firma." },
-  { ja: "VCA-gecertificeerd", jaSub: "Veilig werken op hoogte, met de juiste uitrusting.|Veilig werken op hoogte.", nee: "Geen veiligheidsattest voor werken op hoogte.|Geen veiligheidsattest." },
-  { ja: "Eén vast aanspreekpunt", jaSub: "Geen tussenpersonen. Direct contact via WhatsApp.|Direct contact via WhatsApp.", nee: "Telkens een andere contactpersoon." },
+  { ja: "Richtprijs binnen 60 seconden", nee: "Weken wachten, zonder idee van een prijs.|Weken wachten op een prijs." },
+  { ja: "Snel ingepland, ook in het hoogseizoen|Snel ingepland, ook in hoogseizoen", nee: "Vaak lange wachtlijsten.|Lange wachtlijsten." },
+  { ja: "Prijsvaste offerte", nee: "De prijs wijzigt achteraf door meerwerk.|Meerwerk achteraf." },
+  { ja: "Tot 10 jaar garantie", nee: "Weinig of geen garantie." },
+  { ja: "Dakwerkers, geen schoonmakers", nee: "Schoonmakers zonder dakkennis." },
+  { ja: "VCA‑gecertificeerd bedrijf", nee: "Werken onveilig op je dak." },
+  { ja: "Eén vast aanspreekpunt", nee: "Telkens een andere contactpersoon.|Telkens iemand anders." },
+  { ja: "Kleine herstellingen doen we meteen mee|Kleine herstellingen meteen mee", nee: "Voor herstellingen bel je een tweede firma.|Herstellingen? Een tweede firma." },
 ];
 
 function T({ t }: { t: string }) {
@@ -36,21 +36,23 @@ export default function SiteVergelijking() {
         .vg-rechts { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; background: #0B0F0C; border-top: 4px solid #9BCB6C;
           box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -36px rgba(11,15,12,0.65); }
 
-        .vg-rij { display: flex; align-items: center; gap: 14px; min-height: 78px; padding: 0 28px; border-bottom: 1px solid #E5E7EB; }
+        .vg-rij { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 28px; border-bottom: 1px solid #E5E7EB; }
         .vg-rij:last-child { border-bottom: 0; }
+        .vg-rechts .vg-rij:not(.vg-hoofd) { transition: background-color 200ms ease; }
+        .vg-rechts .vg-rij:not(.vg-hoofd):hover { background: rgba(155,203,108,0.07); }
         .vg-rechts .vg-rij { border-bottom-color: rgba(255,255,255,0.08); padding: 0 32px; }
-        .vg-hoofd { min-height: 86px !important; }
+        .vg-hoofd { min-height: 76px !important; }
         .vg-hoofd b { font: 800 21px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; }
         .vg-links .vg-hoofd b { color: #545454; }
         .vg-rechts .vg-hoofd b { color: #FFFFFF; }
+        @media (min-width: 861px) { .vg-rechts .vg-hoofd { min-height: 102px !important; padding-top: 14px; } .vg-rechts .vg-rij { padding-left: 52px; } }
         .vg-rechts .vg-hoofd b em { font-style: normal; color: #9BCB6C; }
 
         .vg-ja, .vg-nee { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
         .vg-ja { background: #9BCB6C; color: #FFFFFF; }
         .vg-nee { background: #FFFFFF; color: #A3A79E; border: 1px solid #E5E7EB; }
         .vg-tekst { min-width: 0; }
-        .vg-tekst b { display: block; font: 700 15.5px/1.3 var(--font-montserrat), system-ui, sans-serif; color: #FFFFFF; white-space: nowrap; }
-        .vg-tekst small { display: block; margin-top: 3px; font: 400 13.5px/1.4 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.66); white-space: nowrap; }
+        .vg-tekst b { display: block; font: 700 16px/1.3 var(--font-montserrat), system-ui, sans-serif; color: #FFFFFF; white-space: nowrap; }
         .vg-nee-tekst { font: 400 14.5px/1.4 var(--font-inter), system-ui, sans-serif; color: #545454; white-space: nowrap; }
 
         .vg-vs { position: absolute; z-index: 3; top: 50%; left: calc(41% - 30px); transform: translateY(-50%); width: 60px; height: 60px; border-radius: 50%;
@@ -59,20 +61,19 @@ export default function SiteVergelijking() {
 
         .vg-k { display: none; }
         @media (max-width: 1080px) and (min-width: 861px) {
-          .vg-tekst small, .vg-nee-tekst { font-size: 12.5px; }
+          .vg-nee-tekst { font-size: 12.5px; }
           .vg-tekst b { font-size: 14px; }
         }
         @media (max-width: 640px) {
           .vg-l { display: none; } .vg-k { display: inline; }
-          .vg-tekst small { font-size: 12.5px !important; }
           .vg-nee-tekst { font-size: 13px !important; }
           .vg-tekst b { font-size: 14px !important; }
         }
         @media (max-width: 380px) {
           .vg-rij { padding-left: 14px !important; padding-right: 10px !important; gap: 10px; }
-          .vg-tekst small { font-size: 11.5px !important; }
           .vg-nee-tekst { font-size: 12px !important; }
           .vg-tekst b { font-size: 13.5px !important; }
+          .vg-tekst b, .vg-nee-tekst { white-space: normal; text-wrap: balance; }
         }
         @media (max-width: 860px) {
           .vg-sectie { padding: 72px 14px; }
@@ -83,13 +84,12 @@ export default function SiteVergelijking() {
           .vg-vs { position: relative; top: auto; left: auto; transform: none; order: 0; margin: -30px auto -30px; }
           .vg-links { order: 1; }
           .vg-rechts { padding-bottom: 28px; }
-          .vg-nee-tekst, .vg-tekst small { text-wrap: pretty; }
-          .vg-rij { min-height: 64px; padding: 12px 20px !important; }
-          .vg-hoofd { min-height: 70px !important; }
+          .vg-nee-tekst { text-wrap: pretty; }
+          .vg-rij { min-height: 54px; padding: 10px 20px !important; }
+          .vg-hoofd { min-height: 64px !important; }
           .vg-links .vg-hoofd { padding-top: 34px !important; }
           .vg-hoofd b { font-size: 18px; }
           .vg-tekst b { font-size: 14.5px; }
-          .vg-tekst small { font-size: 13px; }
           .vg-nee-tekst { font-size: 13.5px; }
         }
       `}</style>
@@ -115,7 +115,7 @@ export default function SiteVergelijking() {
             {rijen.map((r) => (
               <div key={r.ja} className="vg-rij">
                 <span className="vg-ja" aria-hidden="true"><Check size={15} strokeWidth={3} /></span>
-                <div className="vg-tekst"><b>{r.ja}</b><small><T t={r.jaSub} /></small></div>
+                <div className="vg-tekst"><b><T t={r.ja} /></b></div>
               </div>
             ))}
           </div>
