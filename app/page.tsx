@@ -7,6 +7,7 @@ import SiteRealisatiesPreview   from "@/components/site-realisaties-preview";
 import SiteAboutYannick         from "@/components/site-about-yannick";
 import SiteReviews         from "@/components/site-reviews";
 import SiteWerkwijze       from "@/components/site-werkwijze";
+import SiteKlantenzone from "@/components/site-klantenzone";
 import SiteDakcheck        from "@/components/site-dakcheck";
 import SiteVergelijking    from "@/components/site-vergelijking";
 import SiteFaq             from "@/components/site-faq";
@@ -51,6 +52,9 @@ export default function HomePage() {
 
         {/* 8 · Zo werken we */}
         <SiteWerkwijze />
+
+        {/* Klantenzone: volg je dak online */}
+        <SiteKlantenzone />
 
 
         {/* 9 · Voor/na realisaties: bewijs */}
