@@ -8,7 +8,6 @@ import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
-import GoogleScore from "@/components/google-score";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 import { MM_CSS } from "@/components/mosmax-sfeer";
@@ -24,10 +23,11 @@ const stappen = [
 const inbegrepen = [
   { titel: "Volledige dakcontrole", tekst: "We controleren je pannen, de nok, de aansluitingen, dakramen en het zinkwerk." },
   { titel: "Preventieve antimos", tekst: "Waar nodig brengen we een antimosbehandeling aan. Zo komt het mos niet terug en is een volledige reiniging niet meer nodig." },
-  { titel: "Tot 5 pannen vervangen", tekst: "Kapotte of beschadigde pannen vervangen we meteen, tot 5 per beurt." },
   { titel: "Kleine lekken dichten", tekst: "Kleine lekken pakken we meteen aan, nog voor ze schade geven." },
   { titel: "Goten en afvoeren", tekst: "Waar nodig reinigen we je dakgoten en afvoeren, zodat het water goed wegloopt." },
   { titel: "Fotorapport", tekst: "Na elke beurt een digitaal conditierapport met foto's en aanbevelingen in je klantenzone." },
+
+  { titel: "Tot 5 pannen vervangen", tekst: "Kapotte of beschadigde pannen vervangen we meteen, tot 5 per beurt." },
 ];
 
 const vergelijk = [
@@ -42,7 +42,7 @@ const faqs = [
   { q: "Wat is het onderhoudsplan?", a: "Een jaarlijkse opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011PRO behandeling. We controleren je dak, brengen waar nodig een preventieve antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
   { q: "Moet mijn dak dan nooit meer gereinigd worden?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
   { q: "Wat kost het?", a: "Vanaf €250 per beurt, afhankelijk van de grootte van je dak. Je kent de prijs altijd vooraf." },
-  { q: "Zit ik ergens aan vast?", a: "Het onderhoudsplan is een jaarlijkse afspraak, maar je kunt ook een losse beurt aanvragen. Voor elke beurt krijg je op tijd een herinnering." },
+  { q: "Zit ik ergens aan vast?", a: "Nee. Je kiest voor periodiek onderhoud of een losse beurt. Voor elke beurt krijg je op tijd een herinnering en beslis je zelf of je ze laat uitvoeren." },
   { q: "Wat gebeurt er als ik stop?", a: "Dan komen we niet meer langs. De garantie op je behandeling blijft gewoon geldig." },
   { q: "Wat met grotere herstellingen?", a: "Tot 5 pannen per beurt en kleine lekken zitten in je plan. Voor grotere werken krijg je eerst een aparte prijs, en je krijgt voorrang in onze planning." },
 ];
@@ -94,6 +94,10 @@ const DAKZORG_CSS = `
   .do-hero-tekst:has(.mm-h1) { max-width: 680px; }
   .do-hero .mm-h1 { max-width: 680px; }
   .dz-slot { margin: 18px 0 0; font: 700 17px/1.4 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; color: #1A1A1A; }
+  .dz-alles { white-space: nowrap; }
+  .dz-alles span { display: inline !important; }
+  .do-werk > div:has(.dz-alles) { container-type: inline-size; min-width: 0; }
+  .dz-alles { font-size: min(2.6rem, calc(100cqi / 16.2)) !important; }
   .dz-in { margin: 22px 0 30px; padding: 0; list-style: none; display: grid; gap: 14px; }
   .dz-in li { display: flex; align-items: flex-start; gap: 12px; font: 400 16px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.88); }
   .dz-in li svg { flex: none; margin-top: 2px; }
@@ -115,7 +119,7 @@ const DAKZORG_CSS = `
 `;
 
 export default function MosXDakzorgPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [openStap, setOpenStap] = useState<number | null>(0);
   const [bezoekOpen, setBezoekOpen] = useState(false);
   useZweven();
@@ -191,7 +195,7 @@ export default function MosXDakzorgPage() {
           </div>
           <div>
             <p className="do-oog">Wat zit erin?</p>
-            <h2 className="do-h2">Alles in <span style={{ display: "block" }}>één onderhoudsbeurt.</span></h2>
+            <h2 className="do-h2 dz-alles">Alles in <span>één onderhoudsbeurt.</span></h2>
             <div className="do-stappen">
               {inbegrepen.map((s, i) => {
                 const open = openStap === i;
@@ -218,11 +222,11 @@ export default function MosXDakzorgPage() {
           <div>
             <p className="do-oog">Prijs</p>
             <h2 className="do-h2">Een vaste prijs, <span style={{ display: "block" }}>per beurt.</span></h2>
-            <p className="do-p" style={{ marginTop: 18 }}>De prijs hangt af van de grootte van je dak en ligt vooraf vast. Je kiest voor een jaarlijkse opvolging, of je vraagt een losse beurt aan. Grotere herstellingen bespreken we eerst, met een aparte&nbsp;prijs.</p>
+            <p className="do-p" style={{ marginTop: 18 }}>De prijs van je onderhoudsbeurt wordt bepaald op basis van je dakoppervlakte. Je betaalt enkel wanneer we langskomen. Zijn er grotere herstellingen nodig? Dan bespreken we die altijd&nbsp;vooraf.</p>
             <ul className="dz-zekerheden">
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Jaarlijks plan of losse beurt</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Prijs vooraf vast</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Voorrang bij herstellingen</li>
+              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Periodiek onderhoud of een losse beurt</li>
+              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Vaste prijs per onderhoudsbeurt</li>
+              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Geen contractuele verplichtingen</li>
             </ul>
           </div>
           <div className="dz-plan">
@@ -231,7 +235,7 @@ export default function MosXDakzorgPage() {
               <span className="dz-plan-label">Op maat</span>
             </div>
             <div className="dz-plan-prijs"><small>vanaf</small><b>€250</b><span>per beurt</span></div>
-            <p className="dz-plan-ritme">Jaarlijks, of als losse beurt.</p>
+            <p className="dz-plan-ritme">Periodiek, of als losse beurt.</p>
             <p className="dz-plan-kies">Inbegrepen</p>
             <ul>
               {inbegrepen.map((i) => <li key={i.titel}><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />{i.titel}</li>)}
@@ -267,22 +271,20 @@ export default function MosXDakzorgPage() {
       {/* FAQ */}
       <section className="do-sectie do-wit">
         <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Veelgestelde vragen</p>
-              <h2 className="do-h2">Alles over het <span>onderhoudsplan.</span></h2>
-            </div>
+          <div className="dc-mv-kop">
+            <p className="do-oog">Veelgestelde vragen</p>
+            <h2 className="do-h2">Alles over het <span>MOS&#8209;CARE<Tm t="™" /> onderhoudsplan.</span></h2>
           </div>
-          <div className="do-faq">
+          <div className="dc-mv">
             {faqs.map((f, i) => {
               const open = openFaq === i;
               return (
-                <div key={f.q} className={open ? "do-vraag open" : "do-vraag"}>
+                <div key={f.q} className={open ? "dc-mv-item open" : "dc-mv-item"}>
                   <button type="button" aria-expanded={open} onClick={() => setOpenFaq(open ? null : i)}>
-                    {f.q}
-                    <ChevronDown size={19} aria-hidden="true" />
+                    <span className="dc-mv-q">{f.q}</span>
+                    <span className="dc-mv-plus" aria-hidden="true" />
                   </button>
-                  {open && <div className="do-antwoord"><p>{f.a}</p></div>}
+                  <div className="dc-acc-tekst"><div><p className="dc-faq-p">{f.a}</p></div></div>
                 </div>
               );
             })}
@@ -291,13 +293,11 @@ export default function MosXDakzorgPage() {
       </section>
 
       {/* Afsluiter */}
-      <section className="do-sectie do-wit" style={{ paddingTop: 0 }}>
+      <section className="do-sectie do-zacht">
         <div className="do-wrap">
           <div className="do-cta">
             <div>
               <h2>Klaar voor een <span style={{ whiteSpace: "nowrap" }}>zorgeloos dak?</span></h2>
-              <p>Elk jaar opgevolgd, een vaste prijs en een dak dat levenslang mosvrij&nbsp;blijft.</p>
-              <GoogleScore donker />
             </div>
             <div className="do-cta-knoppen">
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
