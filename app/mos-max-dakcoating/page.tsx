@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Check, CheckCircle2, ChevronDown, ChevronRight, Loader2, Phone, X } from "lucide-react";
+import { CalendarCheck, Check, ChevronDown, ChevronRight, Loader2, Phone } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
@@ -24,20 +24,6 @@ const methode = [
   { titel: "Eerste coatinglaag", tekst: "Met een professionele airless spuitmachine brengen we een eerste laag MOS‑MAX aan, onze watergedragen dakcoating met antimosprimer. Zo hecht ze optimaal." },
   { titel: "Tweede coatinglaag", tekst: "Zodra de eerste laag volledig is uitgehard, brengen we een tweede laag aan in de gekozen kleur. Zo ontstaat een duurzame, egale beschermlaag." },
   { titel: "Controle en afwerking", tekst: "We verwijderen alle beschermingsmaterialen en controleren het volledige dak, zodat alles netjes wordt achtergelaten." },
-];
-
-const vervangen = [
-  "Hoge investering",
-  "Volledig dak uitbreken",
-  "Weken wachten op materiaal",
-  "Lawaai, stof en containers",
-];
-
-const coaten = [
-  "Een fractie van de prijs",
-  "Je bestaande dak blijft",
-  "Meestal in 1 dag klaar",
-  "Geen afbraak of overlast",
 ];
 
 const redenen = [
@@ -163,8 +149,7 @@ export default function DakcoatingPage() {
           <div>
             <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
             <h2 className="do-h2">Dakcoating gemaakt voor <span>het Belgische weer.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Een professionele dakcoating geeft je dak nieuw leven en betere bescherming tegen vocht, vorst en aangroei, aangepast aan het klimaat dat we in België echt&nbsp;hebben.</p>
-            <p className="do-p" style={{ marginTop: 12 }}>Na jaren regen, zon en vorst verliezen dakpannen hun beschermlaag. Onze MOS‑MAX behandeling sluit de poren opnieuw af en geeft je pannen een mooie, egale&nbsp;kleur.</p>
+            <p className="do-p" style={{ marginTop: 16 }}>Een professionele dakcoating beschermt je dak tegen vocht, vorst en mos. Onze MOS‑MAX behandeling sluit de poren opnieuw af en geeft je pannen een mooie, egale&nbsp;kleur.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
@@ -218,29 +203,6 @@ export default function DakcoatingPage() {
               <p className="do-p" style={{ maxWidth: 560 }}>MOS‑MAX blijft 10&nbsp;jaar hechten aan je pannen en bladert niet af.</p>
             </div>
             <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Vervangen of coaten */}
-      <section className="do-sectie do-wit">
-        <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Vervangen of coaten?</p>
-              <h2 className="do-h2">Een vernieuwd dak, <span>zonder renovatie.</span></h2>
-            </div>
-            <p className="do-p">Is je dak nog gezond? Dan geeft MOS‑MAX het een tweede&nbsp;leven.</p>
-          </div>
-          <div className="dc-vs">
-            <div className="dc-kaart">
-              <h3>Dak vervangen</h3>
-              <ul>{vervangen.map((t) => <li key={t}><X size={18} color="#8E8E89" aria-hidden="true" />{t}</li>)}</ul>
-            </div>
-            <div className="dc-kaart goed">
-              <h3>Dak coaten <span className="dc-label">Slimmer</span></h3>
-              <ul>{coaten.map((t) => <li key={t}><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />{t}</li>)}</ul>
-            </div>
           </div>
         </div>
       </section>
