@@ -152,6 +152,7 @@ export const COATING_CSS = `
   .dc-bel h3 { margin: 0 0 10px; text-wrap: balance; font: 800 clamp(17px, 1.55vw, 21px)/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.025em; }
   @media (max-width: 960px) { .dc-bel h3 { font-size: clamp(16px, 5.2vw, 21px); } }
   .dc-bel { container-type: inline-size; }
+  .dc-mw-intro { margin: 14px 0 22px !important; max-width: 520px; text-wrap: pretty; }
   .dc-acc-tekst p, .do-p { text-wrap: pretty; }
   .dc-faq-p { text-wrap: pretty; }
   @media (min-width: 1100px) { .dc-acc-tekst p, .dc-faq-p { text-wrap: balance; } }

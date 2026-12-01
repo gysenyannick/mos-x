@@ -20,10 +20,11 @@ import GarantieBlok from "@/components/garantie-blok";
 import KbTekst from "@/components/kennisbank-tekst";
 
 const methode = [
-  { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. Daarom reinigen we je dak eerst grondig en verwijderen we mos, algen en vuil, zonder hoge druk." },
+  { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. We verwijderen mos, algen en vuil volledig, zonder hoge druk. Hier gaan de meeste slechte behandelingen al mis." },
+  { titel: "Controle van je pannen", tekst: "We bekijken de pannen en het onderdak. Beschadigde pannen vervangen we nog voor de behandeling." },
   { titel: "Afplakken en voorbereiding", tekst: "Ramen, zonnepanelen, veranda's, schouwen en andere onderdelen schermen we zorgvuldig af, zodat de werken veilig en netjes verlopen." },
-  { titel: "Eerste coatinglaag", tekst: "Met een professionele airless spuitmachine brengen we een eerste laag MOS‑MAX aan, onze watergedragen dakcoating met antimosprimer. Zo hecht ze optimaal." },
-  { titel: "Tweede coatinglaag", tekst: "Zodra de eerste laag volledig is uitgehard, brengen we een tweede laag aan in de gekozen kleur. Zo ontstaat een duurzame, egale beschermlaag." },
+  { titel: "Eerste coatinglaag", tekst: "Met een professionele airless spuitmachine brengen we een eerste laag MOS\u2011MAX aan, met antimosprimer. Kloppen het weer, de temperatuur of de vochtigheid niet, dan wachten we." },
+  { titel: "Tweede coatinglaag", tekst: "Pas als de eerste laag volledig droog is, brengen we de tweede laag aan in de gekozen kleur. Zo ontstaat een egale, sterke beschermlaag." },
   { titel: "Controle en afwerking", tekst: "We verwijderen alle beschermingsmaterialen en controleren het volledige dak, zodat alles netjes wordt achtergelaten." },
 ];
 
@@ -207,6 +208,7 @@ export default function DakcoatingPage() {
           <div className="dc-mw-kader">
             <p className="do-oog">Onze werkwijze</p>
             <h2 className="do-h2 dc-mw-titel">Zo coaten we <span>jouw dak.</span></h2>
+            <p className="do-p dc-mw-intro">De meeste mislukte dakbehandelingen liggen aan de voorbereiding, de producten, het aanbrengen of het weer. Daarom volgt MOS‑MAX op elk dak dezelfde&nbsp;werkwijze.</p>
             <div className="do-stappen">
               {methode.map((s, i) => {
                 const open = openStap === i;
