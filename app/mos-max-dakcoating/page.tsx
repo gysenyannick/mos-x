@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Check, ChevronDown, ChevronRight, Loader2, Phone } from "lucide-react";
 import BackLink from "@/components/back-link";
@@ -17,6 +17,7 @@ import { Tm } from "@/components/tm";
 import MosmaxNaam from "@/components/mosmax-naam";
 import RenovatieOfNieuw from "@/components/renovatie-of-nieuw";
 import KbTekst from "@/components/kennisbank-tekst";
+import { MM_CSS, MM_ZWEVEN } from "@/components/mosmax-sfeer";
 
 const methode = [
   { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. We verwijderen mos, algen en vuil volledig, met een druk die aangepast is aan je dak. Hier gaan de meeste slechte behandelingen al mis." },
@@ -99,6 +100,25 @@ export default function DakcoatingPage() {
   const [openStap, setOpenStap] = useState<number | null>(null);
   const [belStatus, setBelStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
+  // Titels, kaarten en stappen zweven zacht in beeld bij het scrollen.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>(`.mm-pagina :is(${MM_ZWEVEN})`))
+      .filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
+    const klaar = (el: HTMLElement) => (e: TransitionEvent) => { if (e.target !== el) return; el.classList.remove("mm-uit", "mm-in"); el.style.transitionDelay = ""; };
+    els.forEach((el) => {
+      const broers = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+      el.style.transitionDelay = `${Math.min(broers, 5) * 70}ms`;
+      el.classList.add("mm-uit");
+      el.addEventListener("transitionend", klaar(el));
+    });
+    const io = new IntersectionObserver((items) => {
+      items.forEach((it) => { if (it.isIntersecting) { it.target.classList.add("mm-in"); io.unobserve(it.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => { io.disconnect(); els.forEach((el) => el.classList.remove("mm-uit", "mm-in")); };
+  }, []);
+
   async function belMij(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBelStatus("sending");
@@ -116,7 +136,8 @@ export default function DakcoatingPage() {
 
   return (
     <PageLayout>
-      <style>{DIENST_CSS + COATING_CSS + VS_CSS}</style>
+      <style>{DIENST_CSS + COATING_CSS + VS_CSS + MM_CSS}</style>
+      <div className="mm-pagina">
 
       {/* Hero */}
       <section className="do-hero dc-hero">
@@ -126,11 +147,11 @@ export default function DakcoatingPage() {
             <BackLink href="/#diensten" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑MAX dakcoating</p>
             <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
-            <h1 className="do-h1 dc-h1"><b>Je dak gaat tot</b> <b><em>15 jaar langer mee.</em></b></h1>
-            <p className="do-p">MOS‑MAX is onze eigen behandeling. Met een dakcoating vernieuwen en beschermen we je bestaande dak, zonder dat je dakpannen moet vervangen. Zo geef je geschikte dakpannen een tweede&nbsp;leven.</p>
+            <h1 className="do-h1 dc-h1"><b>Je dak weer als nieuw,</b> <b><em>zonder nieuw dak.</em></b></h1>
+            <p className="do-p">De MOS‑MAX behandeling is onze professionele dakcoating. Je dak krijgt een nieuwe beschermlaag en kleur, voor een fractie van de prijs van een nieuw&nbsp;dak.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Je dak ziet er weer als nieuw uit, en gaat jaren mee</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 10 jaar garantie op de coating</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Je dak ziet er weer als nieuw uit</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>10 jaar garantie op onze MOS‑MAX behandeling</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je stelt een nieuw dak uit, of vermijdt het helemaal</li>
             </ul>
             <div className="do-hero-knoppen">
@@ -389,6 +410,8 @@ export default function DakcoatingPage() {
           </div>
         </div>
       </section>
+
+      </div>
 
       <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="Dakcoating" bron="Dakcoating pagina" />
     </PageLayout>
