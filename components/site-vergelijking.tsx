@@ -97,7 +97,7 @@ export default function SiteVergelijking() {
         <div className="vg-kop">
           <p className="vg-oog">Het verschil</p>
           <h2 id="vg-titel" className="vg-titel">Een dakspecialist, <span>geen schoonmaakfirma.</span></h2>
-          <p className="vg-sub">Wij komen uit de dakwerken en kennen de opbouw van je dak. Daarom reinigen we niet alleen, we zien ook wat er hersteld moet worden, en doen dat&nbsp;meteen.</p>
+          <p className="vg-sub">Met onze achtergrond in dakwerken kennen we de opbouw van je dak. Daarom reinigen we niet alleen, we zien ook wat er hersteld moet worden, en doen dat&nbsp;meteen.</p>
         </div>
 
         <div className="vg-duo">
