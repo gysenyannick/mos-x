@@ -158,6 +158,9 @@ export const COATING_CSS = `
   .dc-bel h3 { margin: 0 0 10px; text-wrap: balance; font: 800 clamp(17px, 1.55vw, 21px)/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.025em; }
   @media (max-width: 960px) { .dc-bel h3 { font-size: clamp(16px, 5.2vw, 21px); } }
   .dc-bel { container-type: inline-size; }
+  .dc-acc-tekst p a { color: #5E9A3A; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(155,203,108,0.6); text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease; }
+  .dc-acc-tekst p a:hover { color: #1A1A1A; text-decoration-color: #9BCB6C; }
+  .dc-acc-tekst p a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 3px; }
   .dc-bel h3.dc-bel-titel { white-space: nowrap; font-size: min(21px, calc(100cqi / 16.4)); }
   .dc-bel-sub { margin: 0 0 22px; font: 400 14px/1.6 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.7); }
   .dc-bel input { width: 100%; box-sizing: border-box; height: 48px; margin-bottom: 10px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);

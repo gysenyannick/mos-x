@@ -15,6 +15,7 @@ import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 import { Tm } from "@/components/tm";
 import MosmaxNaam from "@/components/mosmax-naam";
+import KbTekst from "@/components/kennisbank-tekst";
 
 const methode = [
   { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. Daarom reinigen we je dak eerst grondig en verwijderen we mos, algen en vuil, zonder hoge druk." },
@@ -45,11 +46,10 @@ const redenen = [
 ];
 
 const info: { q: string; a: string; cta?: boolean }[] = [
-  { q: "Wat is een dakcoating?", a: "Met onze MOS‑MAX dakcoating krijgen je dakpannen een nieuwe, dichte beschermlaag. Een onbehandeld dak neemt water op. In de winter bevriest dat water, zet het uit en beschadigt het de pannen van binnenuit. Zo worden pannen poreus, krijgt mos vat en kan je dak op termijn gaan lekken.\n\nMet een coating loopt het water af in plaats van in de pan te trekken. Je dak blijft langer proper, kan beter tegen vorst en ziet er jaren als nieuw uit." },
-  { q: "Waarom is dat nodig in België?", a: "In België regent het vaak en schommelt de temperatuur in de winter rond het vriespunt. Je pannen worden telkens nat, bevriezen en ontdooien weer. Net dat maakt ze na verloop van tijd poreus.\n\nEen coating beschermt je dak precies daartegen: het water krijgt geen kans meer om in de pan te trekken." },
-  { q: "Hoe pakken we het aan?", a: "We starten altijd met een grondige controle van je dak: de pannen, de nokken en de goten. Is je dak geschikt, dan reinigen we het eerst onder aangepaste druk, herstellen we kleine schade en brengen we daarna twee lagen coating aan.\n\nDe juiste druk, het juiste materiaal en een goede voorbereiding maken het verschil tussen een coating die jaren meegaat en een die na een paar seizoenen afbladert. Heeft je dak enkel een opfrisbeurt nodig? Dan volstaat soms een dakreiniging. We raden altijd aan wat echt nodig is, niet het duurste." },
-  { q: "Wat kost een dakcoating?", a: "De prijs hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er eerst weg moet. Na het plaatsbezoek krijg je een vaste prijs: offerte = factuur, geen uurloon en geen meerwerk achteraf.\n\nWil je nu al weten in welke orde van grootte je moet denken? Bereken je richtprijs in 60 seconden.", cta: true },
-  { q: "Dakcoating of een nieuw dak?", a: "Een nieuw dak kost al snel een veelvoud van een coating, met afbraak, containers en weken werk. Zijn je pannen nog stevig en is het onderdak in orde, dan geeft een coating je dak een tweede leven voor een fractie van de prijs.\n\nBovendien spaar je het milieu: geen nieuwe materialen, geen transport en geen berg bouwafval." },
+  { q: "Wat is dakcoating?", a: "Dakcoating betekent dat het dakoppervlak een dichte coating over de steen krijgt, zodat het minder vocht opneemt. Een onbehandeld dak neemt water op. Bevriest dat water in de winter, dan zet het uit en breekt het het oppervlak van binnenuit af. Na verloop van tijd geeft dat poreuze dakpannen, mos en in het ergste geval lekken.\n\nHet is de meest uitgebreide dakbehandeling die wij uitvoeren. Met een professionele coating krijgt het oppervlak een beschermende laag waar water van afloopt, in plaats van in de steen te trekken. Je dak blijft langer proper, kan beter tegen vorst en ziet er nog vele jaren als nieuw uit." },
+  { q: "Hoe wij dakcoating uitvoeren", a: "Het werk begint altijd met een grondige dakcheck, waarbij we de dakpannen, het onderdak en de draagstructuur beoordelen. Is je dak geschikt, dan verwijderen we mos en algen, herstellen we eventuele schade en brengen we daarna de coating aan met speciaal aangepaste apparatuur.\n\nDe juiste druk, sproeikoppen en manier van aanbrengen zijn cruciaal om een coating te laten hechten en standhouden. Precies daar ligt het verschil tussen een resultaat dat vele jaren meegaat en een dat na één seizoen afbladdert.\n\nHeeft je dak alleen een opfrisbeurt nodig, dan kan een [dakreiniging](/dakreiniging) of [MOS\u2011PRO hydrofuge](/kristal-behandeling) volstaan. We raden altijd aan wat echt loont voor je dak, niet het duurste." },
+  { q: "Hoeveel kost dakcoating?", a: "De prijs hangt af van de oppervlakte van je dak, de hellingshoek, de bereikbaarheid en hoeveel mos er eerst weg moet. Bereken je richtprijs in onze [prijscalculator](/#calculator). Na de inspectie krijg je een vaste prijs, geen uurtarief.\n\nOok de prijs voor een [dakreiniging](/dakreiniging) of [MOS\u2011PRO hydrofuge](/kristal-behandeling) vind je in onze prijscalculator.", cta: true },
+  { q: "MOS\u2011MAX of een nieuw dak?", a: "Een volledig nieuw dak kost doorgaans €175 tot €350 per m². Zijn je dakpannen structureel in goede staat en is het onderdak intact, dan geeft een dakcoating je veel van dezelfde jaren voor een fractie van de prijs.\n\nJe spaart het milieu ook de productie van nieuwe materialen, het transport en een hoop bouwafval. Bekijk wat je dak zal kosten in onze [prijscalculator](/#calculator), of lees meer over [mos van je dak verwijderen](/dakreiniging).\n\nOverweeg je meerdere energiemaatregelen tegelijk? Ga dan na welke werken in aanmerking komen voor [Mijn VerbouwPremie](https://www.vlaanderen.be/premies-voor-renovatie/mijn-verbouwpremie) van de Vlaamse overheid. Neutraal advies over onderhoud en bouwtechniek vind je ook bij [Buildwise](https://www.buildwise.be) (het vroegere WTCB) en bij het Energiehuis van je gemeente." },
 ];
 
 const resultaten = [
@@ -333,9 +333,9 @@ export default function DakcoatingPage() {
       <section className="do-sectie do-wit">
         <div className="do-wrap dc-info">
           <div>
-            <p className="do-oog">Gemaakt voor het Belgische weer</p>
-            <h2 className="do-h2">Onze MOS‑MAX<Tm t="™" /> dakcoating <span>kan tegen ons klimaat.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Daarin onderscheiden we ons: onze MOS‑MAX dakcoating geeft je dak een nieuwe beschermlaag tegen regen, vorst en mos. Je dakpannen krijgen opnieuw een egale kleur en je dak gaat jaren langer mee.</p>
+            <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
+            <h2 className="do-h2">Dakcoating gemaakt voor <span>het Belgische weer.</span></h2>
+            <p className="do-p" style={{ marginTop: 16 }}>Een professionele dakcoating geeft je dak nieuw leven en betere bescherming tegen vocht, vorst en aangroei, aangepast aan het klimaat dat we in België echt&nbsp;hebben.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
@@ -346,7 +346,7 @@ export default function DakcoatingPage() {
                       <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
                     </button>
                     <div className="dc-acc-tekst"><div>
-                      {f.a.split("\n\n").map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
+                      {f.a.split("\n\n").map((t) => <p key={t.slice(0, 24)}><KbTekst t={t} /></p>)}
                       {f.cta && <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>}
                     </div></div>
                   </div>
