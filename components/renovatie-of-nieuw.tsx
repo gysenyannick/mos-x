@@ -41,6 +41,7 @@ export default function RenovatieOfNieuw() {
         .rn-ico { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
         .rn-ico-nee { background: #F7F8F6; border: 1px solid #E5E7EB; color: #545454; }
         .rn-ico-ja { background: #9BCB6C; color: #FFFFFF; }
+        @media (min-width: 760px) { .rn-noot { white-space: nowrap; max-width: none !important; } }
         .rn-noot { margin: 28px auto 0; max-width: 560px; font: 400 14px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
         @media (prefers-reduced-motion: reduce) { .rn-kaart, .rn-kaart:hover { transition: none; transform: none; } }
         @media (max-width: 720px) {
