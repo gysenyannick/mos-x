@@ -7,7 +7,7 @@ const mosmax = ["Je houdt je bestaande dak", "Meestal in 2 dagen klaar", "10 jaa
 /** Dakcoating-pagina: nieuw dak tegenover MOS-MAX, met een richtprijs per m². */
 export default function RenovatieOfNieuw() {
   return (
-    <section className="do-sectie do-wit rn-sectie" aria-labelledby="rn-titel">
+    <section className="do-sectie do-zacht rn-sectie" aria-labelledby="rn-titel">
       <style>{`
         .rn-sectie::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
           background:
@@ -18,7 +18,8 @@ export default function RenovatieOfNieuw() {
           mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%); }
         .rn-wrap { max-width: 880px; margin: 0 auto; text-align: center; }
         .rn-wrap .do-h2 { margin: 0 auto; text-wrap: balance; }
-        @media (min-width: 900px) { .rn-wrap .do-h2 { white-space: nowrap; font-size: min(3.6vw, 38px); } }
+        .rn-wrap .do-h2 .rn-zwart { color: #1A1A1A; }
+        @media (min-width: 640px) { .rn-wrap .do-h2 > .rn-zwart { display: block; white-space: nowrap; } }
         .rn-wrap > .do-p { margin: 18px auto 0; max-width: 660px; text-wrap: balance; }
         .rn-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; align-items: center; text-align: left; }
         .rn-kaart { padding: 28px 28px 30px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07);
@@ -52,7 +53,7 @@ export default function RenovatieOfNieuw() {
       `}</style>
       <div className="rn-wrap">
         <p className="do-oog">De grote vraag</p>
-        <h2 id="rn-titel" className="do-h2">Dakrenovatie of een nieuw dak: <span>wat&nbsp;loont?</span></h2>
+        <h2 id="rn-titel" className="do-h2"><span className="rn-zwart">MOS&#8209;MAX<Tm t="™" /> behandeling of</span> <span className="rn-zwart">een nieuw dak: <span>wat&nbsp;loont?</span></span></h2>
         <p className="do-p">Een versleten dak moet niet altijd vervangen worden. Zijn je pannen nog goed, dan kan het ook veel goedkoper. De prijzen zijn een richtlijn per&nbsp;m².</p>
         <div className="rn-duo">
           <div className="rn-kaart rn-nieuw">
@@ -63,7 +64,7 @@ export default function RenovatieOfNieuw() {
             </ul>
           </div>
           <div className="rn-kaart rn-mm">
-            <span className="rn-chip">MOS&#8209;MAX<Tm t="™" />&nbsp;dakcoating</span>
+            <span className="rn-chip">MOS&#8209;MAX<Tm t="™" />&nbsp;behandeling</span>
             <p className="rn-prijs">ca. €28 – €40 <small>per m²</small></p>
             <ul className="rn-lijst">
               {mosmax.map((t) => <li key={t}><span className="rn-ico rn-ico-ja" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>{t}</li>)}

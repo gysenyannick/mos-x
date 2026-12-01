@@ -16,7 +16,6 @@ import { COATING_CSS } from "@/components/coating-stijl";
 import { Tm } from "@/components/tm";
 import MosmaxNaam from "@/components/mosmax-naam";
 import RenovatieOfNieuw from "@/components/renovatie-of-nieuw";
-import GarantieBlok from "@/components/garantie-blok";
 import KbTekst from "@/components/kennisbank-tekst";
 
 const methode = [
@@ -195,12 +194,6 @@ export default function DakcoatingPage() {
         </div>
       </section>
 
-      {/* Garantie */}
-      <GarantieBlok />
-
-      {/* Nieuw dak of MOS-MAX */}
-      <RenovatieOfNieuw />
-
       {/* Werkwijze */}
       <section className="do-sectie do-donker dc-mw">
         <div className="do-wrap dc-mw-grid">
@@ -209,7 +202,7 @@ export default function DakcoatingPage() {
           <div className="dc-mw-kader">
             <p className="do-oog">Onze werkwijze</p>
             <h2 className="do-h2 dc-mw-titel">Zo coaten we <span>jouw dak.</span></h2>
-            <p className="do-p dc-mw-intro">De meeste mislukte dakbehandelingen liggen aan de voorbereiding, de producten, het aanbrengen of het weer. Daarom volgt MOS‑MAX op elk dak dezelfde&nbsp;werkwijze.</p>
+            <p className="do-p dc-mw-intro">Een dakbehandeling mislukt bijna altijd door de voorbereiding, de producten, het aanbrengen of het weer. Bij een MOS‑MAX behandeling werken we daarom altijd in dezelfde vaste&nbsp;volgorde.</p>
             <div className="do-stappen">
               {methode.map((s, i) => {
                 const open = openStap === i;
@@ -233,8 +226,26 @@ export default function DakcoatingPage() {
         </div>
       </section>
 
+      {/* Garantie */}
+      <section className="do-sectie do-zacht">
+        <div className="do-wrap">
+          <div className="do-garantie">
+            <div className="do-zegel" aria-hidden="true"><div><b>10</b><small>jaar<span className="zg-x"> garantie</span></small></div></div>
+            <div>
+              <p className="do-oog">Onze garantie</p>
+              <h2>Wij dragen het risico, <span>niet&nbsp;jij.</span></h2>
+              <p className="do-p" style={{ maxWidth: 560 }}>Op de MOS‑MAX behandeling krijg je 10&nbsp;jaar garantie.</p>
+            </div>
+            <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
+          </div>
+        </div>
+      </section>
+
       {/* Over de naam MOS-MAX */}
       <MosmaxNaam />
+
+      {/* Nieuw dak of MOS-MAX */}
+      <RenovatieOfNieuw />
 
       {/* Waarom nu */}
       <section className="do-sectie do-wit">
@@ -324,7 +335,7 @@ export default function DakcoatingPage() {
         <div className="do-wrap">
           <div className="dc-mv-kop">
             <p className="do-oog">Veelgestelde vragen</p>
-            <h2 className="do-h2">Alles over <span>MOS‑MAX<Tm t="™" /> dakcoating.</span></h2>
+            <h2 className="do-h2">Alles over de <span>MOS‑MAX<Tm t="™" /> behandeling.</span></h2>
           </div>
           <div className="dc-mv">
             {faqs.map((f, i) => {
