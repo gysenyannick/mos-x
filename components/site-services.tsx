@@ -10,8 +10,6 @@ const services = [
   {
     id: "dak-reinigen",
     title: "Dakreiniging",
-    imgSubtitle: "Verwijderen van mos, algen en vuil.",
-    badge: "Dakreiniging",
     href: "/dakreiniging",
     img: "/images/dakreiniging-dienst-poster.jpg",
     video: "/videos/dakreiniging-dienst.mp4",
@@ -24,8 +22,6 @@ const services = [
   {
     id: "dak-coaten",
     title: "MOS‑MAX behandeling™",
-    imgSubtitle: "Bescherming en vernieuwing.",
-    badge: "10 jaar garantie",
     sticker: { groot: "10", klein: "garantie" },
     href: "/diamant-behandeling",
     img: "/images/IMG_4468 (2).JPEG",
@@ -37,8 +33,6 @@ const services = [
   {
     id: "hydrofuge",
     title: "MOS‑PLUS behandeling™",
-    imgSubtitle: "Opfrisbeurt voor daken van 5 à 7 jaar.",
-    badge: "5 jaar garantie",
     sticker: { groot: "5", klein: "garantie" },
     href: "/kristal-behandeling",
     img: "/images/mos-plus-kaart.webp",
