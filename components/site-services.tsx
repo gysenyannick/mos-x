@@ -39,7 +39,7 @@ const services = [
     img: "/images/hydrofuge-kaart.webp",
     imgPosition: "46% center",
     Icon: ShieldCheck,
-    desc: "Onze kleurloze hydrofuge beschermt je pannen tegen vocht, vorst en mos.",
+    desc: "Onze kleurloze hydrofuge beschermt je dakpannen tegen vocht, vorst en mosgroei.",
     link: "Ontdek MOS‑PRO",
   },
 ];
