@@ -28,7 +28,7 @@ export default function SiteVergelijking() {
         .vg-oog { margin: 0 0 12px; font: 700 12.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #7AB54E; }
         .vg-titel { margin: 0; font: 800 clamp(1.75rem, 3.4vw, 2.5rem)/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; }
         .vg-titel span { color: #9BCB6C; }
-        .vg-sub { margin: 14px 0 0; font: 400 16px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .vg-sub { margin: 14px auto 0; max-width: 640px; font: 400 16px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
 
         .vg-duo { position: relative; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: stretch; }
         .vg-paneel { display: flex; flex-direction: column; }
@@ -97,7 +97,7 @@ export default function SiteVergelijking() {
         <div className="vg-kop">
           <p className="vg-oog">Het verschil</p>
           <h2 id="vg-titel" className="vg-titel">Een dakspecialist, <span>geen schoonmaakfirma.</span></h2>
-          <p className="vg-sub">Zo verschillen we van een gewone schoonmaakfirma.</p>
+          <p className="vg-sub">Wij komen uit de dakwerken en kennen de opbouw van je dak. Daarom reinigen we niet alleen, we zien ook wat er hersteld moet worden, en doen dat&nbsp;meteen.</p>
         </div>
 
         <div className="vg-duo">
