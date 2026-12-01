@@ -265,6 +265,9 @@ export default function DakcoatingPage() {
       {/* Over de naam MOS-MAX */}
       <MosmaxNaam />
 
+      {/* Reviews */}
+      <SiteReviews />
+
       {/* Nieuw dak of MOS-MAX */}
       <RenovatieOfNieuw />
 
@@ -381,9 +384,6 @@ export default function DakcoatingPage() {
           </div>
         </div>
       </section>
-
-      {/* Reviews */}
-      <SiteReviews />
 
       {/* Afsluiter: richtprijs */}
       <section className="do-sectie do-zacht dc-eind-sectie">
