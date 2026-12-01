@@ -36,16 +36,15 @@ const services = [
     title: "MOS‑PRO™ hydrofuge",
     sticker: { groot: "5", klein: "garantie" },
     href: "/kristal-behandeling",
-    img: "/images/hydrofuge-kaart-poster.webp",
-    video: "/videos/hydrofuge.mp4",
-    videoPosition: "center 15%", // vult de kaart; bovenaan blijft de fles met het afparelende water in beeld
+    img: "/images/hydrofuge-kaart.webp",
+    imgPosition: "46% center",
     Icon: ShieldCheck,
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
     link: "Ontdek MOS‑PRO",
   },
 ];
 
-type Dienst = (typeof services)[number] & { populair?: boolean; pakket?: string; sticker?: { groot: string; klein: string }; videoEinde?: number; videoPosition?: string };
+type Dienst = (typeof services)[number] & { populair?: boolean; pakket?: string; sticker?: { groot: string; klein: string }; videoEinde?: number; videoPosition?: string; imgPosition?: string };
 
 function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; onMount: (id: string, el: HTMLDivElement | null) => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -101,9 +100,9 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         {!s.video && (
           <img loading="lazy" decoding="async"
             src={s.img}
-            alt={s.id === "hydrofuge" ? "Regendruppels parelen af op dakpannen behandeld met een hydrofuge" : s.title}
+            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.title}
             className="absolute inset-0 w-full h-full object-cover"
-            style={{ transition: "transform 400ms ease" }}
+            style={{ objectPosition: s.imgPosition ?? "center", transition: "transform 400ms ease" }}
           />
         )}
         {s.video && (
