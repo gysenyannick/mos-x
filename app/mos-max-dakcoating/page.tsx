@@ -156,21 +156,60 @@ export default function DakcoatingPage() {
       {/* Werkgebied */}
       <WerkgebiedCheck />
 
-      {/* Waarom */}
+      {/* Uitleg + terugbelkaart */}
       <section className="do-sectie do-wit">
-        <div className="do-wrap do-waarom">
-          <div className="do-slider">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" src="/images/IMG_4584 Vooraanzicht dakcoating.JPEG" alt="Dak met een nieuwe coating in antraciet, van bovenaf gezien" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
-          </div>
+        <div className="do-wrap dc-info">
           <div>
-            <p className="do-oog">Waarom coaten?</p>
-            <h2 className="do-h2">Je dak opnieuw beschermd. <span style={{ display: "block" }}>En weer als nieuw.</span></h2>
-            <div className="do-uitleg">
-              <p className="do-p">Na jaren regen, zon en vorst verliezen dakpannen hun beschermlaag. Ze worden poreus, nemen meer vocht op, verkleuren en mos krijgt sneller vat.</p>
-              <p className="do-p">Onze MOS‑MAX dakcoating sluit de poriën van je dakpannen af en voorziet ze van een nieuwe fabriekslaag. Je dakpannen krijgen opnieuw een mooie, egale kleur en je dak ziet er weer als nieuw uit. Zo gaat je dak jaren langer mee, zonder dat je het hoeft te vervangen.</p>
+            <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
+            <h2 className="do-h2">Dakcoating gemaakt voor <span>het Belgische weer.</span></h2>
+            <p className="do-p" style={{ marginTop: 16 }}>Een professionele dakcoating geeft je dak nieuw leven en betere bescherming tegen vocht, vorst en aangroei, aangepast aan het klimaat dat we in België echt&nbsp;hebben.</p>
+            <p className="do-p" style={{ marginTop: 12 }}>Na jaren regen, zon en vorst verliezen dakpannen hun beschermlaag. Onze MOS‑MAX dakcoating sluit de poriën opnieuw af en geeft je pannen een mooie, egale&nbsp;kleur.</p>
+            <div className="dc-acc">
+              {info.map((f, i) => {
+                const open = openInfo === i;
+                return (
+                  <div key={f.q} className={open ? "dc-acc-item open" : "dc-acc-item"}>
+                    <button type="button" aria-expanded={open} onClick={() => setOpenInfo(open ? null : i)}>
+                      {f.q}
+                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
+                    </button>
+                    <div className="dc-acc-tekst"><div>
+                      {f.a.split("\n\n").map((t) => <p key={t.slice(0, 24)}><KbTekst t={t} /></p>)}
+                      {f.cta && <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>}
+                    </div></div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="do-asbest dc-asbest-smal">
+              <div>
+                <i><AlertTriangle size={20} color="#9BCB6C" /></i>
+                <span><b>Oudere kunstleien?</b><small>Die kunnen asbest bevatten. Check het gratis.</small></span>
+              </div>
+              <a className="do-knop do-knop-g" style={{ height: 46 }} href="/downloads/MOS-X-asbestchecklist.pdf" download><Download size={17} />Download de checklist</a>
             </div>
           </div>
+
+          <aside className="dc-bel" aria-label="Vraag een gratis dakinspectie aan">
+            <p className="dc-bel-oog">Gratis dakinspectie</p>
+            <h3 className="dc-bel-titel">Komt mijn dak in&nbsp;aanmerking?</h3>
+            <p className="dc-bel-sub">We bekijken gratis of je dak geschikt is en je krijgt meteen een vaste prijs. Laat je naam en nummer achter, dan bellen we je.</p>
+            {belStatus === "ok" ? (
+              <p className="dc-bel-ok" role="status">Bedankt! We bellen je snel om je gratis dakinspectie in te plannen.</p>
+            ) : (
+              <form onSubmit={belMij}>
+                <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
+                <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
+                <button type="submit" className="do-knop do-knop-g" disabled={belStatus === "sending"}>
+                  {belStatus === "sending" ? <Loader2 size={17} className="zk-spin" /> : <CalendarCheck size={17} />}Vraag gratis inspectie aan
+                </button>
+                {belStatus === "error" && <p className="dc-bel-of" role="alert">Er ging iets mis. Bel ons gerust even.</p>}
+              </form>
+            )}
+            <p className="dc-bel-of">of</p>
+            <Link className="do-knop do-knop-d" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>
+            <a className="dc-bel-tel" href="tel:+32468352869"><Phone size={15} />+32 468 35 28 69</a>
+          </aside>
         </div>
       </section>
 
@@ -326,62 +365,6 @@ export default function DakcoatingPage() {
             <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
             <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
           </div>
-        </div>
-      </section>
-
-      {/* Uitleg + terugbelkaart */}
-      <section className="do-sectie do-wit">
-        <div className="do-wrap dc-info">
-          <div>
-            <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
-            <h2 className="do-h2">Dakcoating gemaakt voor <span>het Belgische weer.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Een professionele dakcoating geeft je dak nieuw leven en betere bescherming tegen vocht, vorst en aangroei, aangepast aan het klimaat dat we in België echt&nbsp;hebben.</p>
-            <div className="dc-acc">
-              {info.map((f, i) => {
-                const open = openInfo === i;
-                return (
-                  <div key={f.q} className={open ? "dc-acc-item open" : "dc-acc-item"}>
-                    <button type="button" aria-expanded={open} onClick={() => setOpenInfo(open ? null : i)}>
-                      {f.q}
-                      <ChevronDown size={20} className="do-pijl" aria-hidden="true" />
-                    </button>
-                    <div className="dc-acc-tekst"><div>
-                      {f.a.split("\n\n").map((t) => <p key={t.slice(0, 24)}><KbTekst t={t} /></p>)}
-                      {f.cta && <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>}
-                    </div></div>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="do-asbest dc-asbest-smal">
-              <div>
-                <i><AlertTriangle size={20} color="#9BCB6C" /></i>
-                <span><b>Oudere kunstleien?</b><small>Die kunnen asbest bevatten. Check het gratis.</small></span>
-              </div>
-              <a className="do-knop do-knop-g" style={{ height: 46 }} href="/downloads/MOS-X-asbestchecklist.pdf" download><Download size={17} />Download de checklist</a>
-            </div>
-          </div>
-
-          <aside className="dc-bel" aria-label="Vraag een gratis dakinspectie aan">
-            <p className="dc-bel-oog">Gratis dakinspectie</p>
-            <h3 className="dc-bel-titel">Komt mijn dak in&nbsp;aanmerking?</h3>
-            <p className="dc-bel-sub">We bekijken gratis of je dak geschikt is en je krijgt meteen een vaste prijs. Laat je naam en nummer achter, dan bellen we je.</p>
-            {belStatus === "ok" ? (
-              <p className="dc-bel-ok" role="status">Bedankt! We bellen je snel om je gratis dakinspectie in te plannen.</p>
-            ) : (
-              <form onSubmit={belMij}>
-                <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
-                <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
-                <button type="submit" className="do-knop do-knop-g" disabled={belStatus === "sending"}>
-                  {belStatus === "sending" ? <Loader2 size={17} className="zk-spin" /> : <CalendarCheck size={17} />}Vraag gratis inspectie aan
-                </button>
-                {belStatus === "error" && <p className="dc-bel-of" role="alert">Er ging iets mis. Bel ons gerust even.</p>}
-              </form>
-            )}
-            <p className="dc-bel-of">of</p>
-            <Link className="do-knop do-knop-d" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>
-            <a className="dc-bel-tel" href="tel:+32468352869"><Phone size={15} />+32 468 35 28 69</a>
-          </aside>
         </div>
       </section>
 

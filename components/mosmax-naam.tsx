@@ -3,12 +3,12 @@ import { ChevronRight } from "lucide-react";
 import { Tm } from "@/components/tm";
 
 const punten = [
-  { titel: "Werkwijze", tekst: "Vaste stappen in een vaste volgorde. Niet wat die dag het best uitkomt." },
-  { titel: "Kwaliteitseisen", tekst: "Dezelfde eisen voor de uitvoering, op elk dak dat we doen." },
-  { titel: "Materialen", tekst: "Producten gekozen op de ondergrond waar ze op komen." },
-  { titel: "Documentatie", tekst: "De staat van je dak en het uitgevoerde werk, met foto’s voor en na." },
-  { titel: "Garantie", tekst: "Zwart op wit in de offerte, met de duur en wat eronder valt." },
-  { titel: "Uitvoering", tekst: "Yannick doet het werk zelf. Geen onderaannemers." },
+  { titel: "Werkwijze", tekst: "Vaste stappen in een vaste volgorde, niet wat die dag het best uitkomt." },
+  { titel: "Kwaliteitseisen", tekst: "Dezelfde strenge eisen voor de uitvoering, op elk dak dat we behandelen." },
+  { titel: "Materialen", tekst: "Producten die we kiezen volgens de ondergrond waarop ze terechtkomen." },
+  { titel: "Documentatie", tekst: "De staat van je dak en het uitgevoerde werk, met foto’s van voor en na." },
+  { titel: "Garantie", tekst: "Zwart op wit in je offerte, met de looptijd en alles wat eronder valt." },
+  { titel: "Uitvoering", tekst: "Yannick is je vaste aanspreekpunt en volgt je dak van begin tot eind op." },
 ];
 
 /** Dakcoating-pagina: waarom de methode MOS-MAX heet (tekst links, raster van 6 punten rechts). */
@@ -29,25 +29,17 @@ export default function MosmaxNaam() {
         .mn-punt:nth-child(n + 4) { border-top: 1px solid #E5E7EB; }
         .mn-nr { display: block; font: 700 11px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .08em; color: #9BCB6C; }
         .mn-punt h3 { margin: 18px 0 8px; font: 700 15.5px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; color: #1A1A1A; }
-        .mn-punt p { margin: 0; font: 400 14px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
-        @media (max-width: 1000px) {
+        .mn-punt p { margin: 0; font: 400 14px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
+        @media (max-width: 1140px) {
           .mn-wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; }
           .mn-tekst .do-h2, .mn-tekst .do-p { max-width: 560px; }
         }
         @media (max-width: 640px) {
-          .mn-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .mn-punt { padding: 22px 16px 24px; border-left: 1px solid #E5E7EB; border-top: 0; }
-          .mn-punt:nth-child(3n + 1) { padding-left: 16px; border-left: 1px solid #E5E7EB; }
-          .mn-punt:nth-child(odd) { border-left: 0; padding-left: 0; }
-          .mn-punt:nth-child(n + 3) { border-top: 1px solid #E5E7EB; }
-          .mn-punt h3 { margin-top: 12px; font-size: 15px; }
-          .mn-punt p { font-size: 13.5px; }
-        }
-        @media (max-width: 360px) {
-          .mn-punt { padding-right: 10px; }
-          .mn-punt:nth-child(even) { padding-left: 12px; }
-          .mn-punt h3 { font-size: 13.5px; }
-          .mn-punt p { font-size: 13px; }
+          .mn-raster { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+          .mn-punt, .mn-punt:nth-child(3n + 1) { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; padding: 20px 0; border-left: 0; border-top: 0; border-bottom: 1px solid #E5E7EB; }
+          .mn-nr { grid-row: span 2; padding-top: 3px; }
+          .mn-punt h3 { margin: 0 0 4px; font-size: 15px; }
+          .mn-punt p { font-size: 14px; text-wrap: pretty; }
         }
       `}</style>
       <div className="do-wrap mn-wrap">
