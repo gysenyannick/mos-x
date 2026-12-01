@@ -299,33 +299,6 @@ export default function DakcoatingPage() {
         </div>
       </section>
 
-      {/* Resultaten */}
-      <section className="do-sectie do-zacht">
-        <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Voor en na</p>
-              <h2 className="do-h2">Onze <span>resultaten.</span></h2>
-            </div>
-            <Link className="do-knop do-knop-licht" href="/realisaties">Bekijk alle realisaties<ChevronRight size={17} /></Link>
-          </div>
-          <div className="do-resultaten">
-            {resultaten.map((r) => (
-              <div key={r.voor} className="dc-res">
-                <BeforeAfterSlider beforeSrc={r.voor} afterSrc={r.na} borderRadius="0" aspectRatio="4/3" />
-              </div>
-            ))}
-          </div>
-          <div className="dc-knoppen dc-knoppen-midden">
-            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
-            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
-          </div>
-        </div>
-      </section>
-
-      {/* Dakkleur-tool */}
-      <div className="dc-dkb"><SiteDakkleurBanner /></div>
-
       {/* Misverstanden */}
       <section className="do-sectie do-zacht">
         <div className="do-wrap">
@@ -384,6 +357,33 @@ export default function DakcoatingPage() {
           </div>
         </div>
       </section>
+
+      {/* Resultaten */}
+      <section className="do-sectie do-zacht">
+        <div className="do-wrap">
+          <div className="do-kop">
+            <div>
+              <p className="do-oog">Voor en na</p>
+              <h2 className="do-h2">Onze <span>resultaten.</span></h2>
+            </div>
+            <Link className="do-knop do-knop-licht" href="/realisaties">Bekijk alle realisaties<ChevronRight size={17} /></Link>
+          </div>
+          <div className="do-resultaten">
+            {resultaten.map((r) => (
+              <div key={r.voor} className="dc-res">
+                <BeforeAfterSlider beforeSrc={r.voor} afterSrc={r.na} borderRadius="0" aspectRatio="4/3" />
+              </div>
+            ))}
+          </div>
+          <div className="dc-knoppen dc-knoppen-midden">
+            <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={17} /></Link>
+            <button type="button" className="do-knop do-knop-licht" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Plan een gratis plaatsbezoek</button>
+          </div>
+        </div>
+      </section>
+
+      {/* Dakkleur-tool */}
+      <div className="dc-dkb"><SiteDakkleurBanner /></div>
 
       {/* Afsluiter: richtprijs */}
       <section className="do-sectie do-zacht dc-eind-sectie">
