@@ -79,7 +79,7 @@ const PLUS_CSS = `
   .mp-acc a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
   .mp-hero-foto { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; object-position: 40% center; z-index: -2; }
   @media (max-width: 960px) { .mp-hero-foto { width: 100%; } }
-  @media (max-width: 640px) { .mp-hero .dc-h1 { font-size: 7.9vw; } }
+  @media (max-width: 640px) { .mp-hero .dc-h1 { font-size: calc((100vw - 32px) / 12.2); } }
 `;
 
 function WhatsAppIcoon() {
@@ -125,8 +125,8 @@ export default function HydrofugePage() {
             <BackLink href="/#diensten" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑PRO hydrofuge</p>
             <p className="do-oog">MOS‑PRO<Tm t="™" /> hydrofuge</p>
-            <h1 className="do-h1 dc-h1"><b>Regen parelt af,</b> <b><em>mos krijgt geen kans.</em></b></h1>
-            <p className="do-p">Een hydrofuge is onze oplossing voor daken die nog in goede staat zijn en niet te oud. We verwijderen mos en algen en brengen een kleurloos middel aan dat diep in de pan trekt en ze waterafstotend maakt. Je dak verandert niet van uitzicht. Daarom is de behandeling ook geschikt voor meerkleurige pannen, waarbij je de originele look&nbsp;wil&nbsp;behouden.</p>
+            <h1 className="do-h1 dc-h1"><b>Bescherm je dak tegen</b> <b><em>vocht, mos en vorst.</em></b></h1>
+            <p className="do-p">MOS&#8209;PRO<Tm t="™" /> is onze kleurloze bescherming voor je dak. We reinigen je dak grondig, behandelen het tegen mos en brengen daarna een middel aan dat diep in de pan trekt en ze waterafstotend maakt. Je dak houdt zijn eigen kleur en look. Ideaal voor poreuze pannen die nog niet verkleurd of verweerd zijn, meestal tot zo&rsquo;n 10&nbsp;jaar&nbsp;oud.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Met 5 jaar garantie op de werking</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Dakreiniging inbegrepen in de prijs</li>
