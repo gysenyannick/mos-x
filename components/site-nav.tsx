@@ -13,7 +13,7 @@ type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; im
 const diensten: MegaItem[] = [
   { naam: "Dakreiniging", tekst: "Mos, algen en vuil weg. Je dak ziet er weer verzorgd uit.", href: "/dakreiniging", img: "/images/menu-dakreiniging-drone.webp" },
   { naam: "MOS‑MAX™ dakcoating", tekst: "Nieuwe beschermlaag en kleur, met 10 jaar garantie.", href: "/mos-max-dakcoating", img: "/images/menu-mosmax.webp" },
-  { naam: "MOS‑PRO™ hydrofuge", tekst: "Onzichtbare bescherming. Regen parelt af, met 5 jaar garantie.", href: "/mos-pro-hydrofuge", img: "/images/menu-mosplus.webp" },
+  { naam: "MOS‑PRO™ hydrofuge", tekst: "Onzichtbare bescherming. Regen parelt af, met 5 jaar garantie.", href: "/mos-pro-hydrofuge", img: "/images/hydrofuge-kaart.webp" },
   { naam: "MOS-CARE", dienst: "Onderhoudsplan", tekst: "We volgen je dak op en houden het jaar na jaar verzorgd.", href: "/diensten/onderhoudsplan", img: "/images/menu-moscare.webp" },
 ];
 
@@ -511,7 +511,7 @@ function MegaMenu({ items, uit, sluit }: { items: MegaItem[]; uit: Uitgelicht; s
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={d.img} alt="" loading="lazy" decoding="async" width={560} height={370} />
               </span>
-              <span className="nav-mk-naam"><Tm t={d.naam} />{d.dienst && <small>{d.dienst}</small>}</span>
+              <span className="nav-mk-naam"><span><Tm t={d.naam} /></span>{d.dienst && <small>{d.dienst}</small>}</span>
             </Link>
           ))}
         </div>
