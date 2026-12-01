@@ -39,7 +39,7 @@ const services = [
     img: "/images/hydrofuge-kaart.webp",
     imgPosition: "46% center",
     Icon: ShieldCheck,
-    desc: "Onze hydrofuge laat regen van je pannen afparelen, zodat mos minder kans krijgt.",
+    desc: "Onze kleurloze hydrofuge maakt je pannen waterafstotend en beschermt ze.",
     link: "Ontdek MOS‑PRO",
   },
 ];
