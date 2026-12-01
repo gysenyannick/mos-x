@@ -169,7 +169,8 @@ export default function SiteNav() {
         .nav-uit span { margin-top: 6px; font: 400 13.5px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); }
         .nav-uit em { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 14px; height: 38px; padding: 0 16px; border-radius: 9px; font: 700 13.5px var(--font-montserrat), system-ui, sans-serif; font-style: normal; background: #9BCB6C; color: #FFFFFF; transition: background-color .2s ease, box-shadow .2s ease; }
         .nav-uit:hover em { background: #7AB54E; box-shadow: 0 8px 18px -8px rgba(122,181,78,0.8); }
-        @media (max-width: 1180px) { .nav-mega-in { grid-template-columns: minmax(0, 1fr) 220px; } .nav-mk-naam small { display: none; } }
+        @media (max-width: 1180px) { .nav-mega-in { grid-template-columns: minmax(0, 1fr) 220px; } }
+        @media (max-width: 1279px) { .nav-mk-naam small { display: none; } }
       `}</style>
       {/* ── Floating glassmorphism navbar ── */}
       <header
