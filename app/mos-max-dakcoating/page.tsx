@@ -16,6 +16,7 @@ import { COATING_CSS } from "@/components/coating-stijl";
 import { Tm } from "@/components/tm";
 import MosmaxNaam from "@/components/mosmax-naam";
 import RenovatieOfNieuw from "@/components/renovatie-of-nieuw";
+import GarantieBlok from "@/components/garantie-blok";
 import KbTekst from "@/components/kennisbank-tekst";
 
 const methode = [
@@ -193,19 +194,7 @@ export default function DakcoatingPage() {
       </section>
 
       {/* Garantie */}
-      <section className="do-sectie do-zacht">
-        <div className="do-wrap">
-          <div className="do-garantie">
-            <div className="do-zegel" aria-hidden="true"><div><b>10</b><small>jaar<span className="zg-x"> garantie</span></small></div></div>
-            <div>
-              <p className="do-oog">Onze garantie</p>
-              <h2>10&nbsp;jaar garantie <span>op de hechting.</span></h2>
-              <p className="do-p" style={{ maxWidth: 560 }}>MOS‑MAX blijft 10&nbsp;jaar hechten aan je pannen en bladert niet af.</p>
-            </div>
-            <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
-          </div>
-        </div>
-      </section>
+      <GarantieBlok />
 
       {/* Nieuw dak of MOS-MAX */}
       <RenovatieOfNieuw />
