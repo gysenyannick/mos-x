@@ -31,6 +31,10 @@ export const MM_CSS = `
       radial-gradient(700px 480px at 100% 100%, rgba(155,203,108,0.18), transparent 62%),
       linear-gradient(160deg, #1E3324 0%, #0B0F0C 70%); }
 
+  /* Hero-titel: langere zin, mooi verdeeld over de regels */
+  .mm-pagina .mm-h1 { max-width: 760px; font-size: clamp(2rem, 3.1vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
+  @media (max-width: 640px) { .mm-pagina .mm-h1 { font-size: clamp(1.75rem, 8.2vw, 2.4rem); } }
+
   /* Garantie: het zegel zweeft zacht */
   .mm-pagina .do-zegel { animation: mm-zweef 6s ease-in-out infinite; }
 
