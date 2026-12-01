@@ -39,7 +39,7 @@ export const DAKCOATING: Artikel[] = [
           "Veel pannen zijn gebarsten of brokkelen af: een coating plakt geen kapotte pannen aan elkaar.",
           "Het dak lekt op meerdere plaatsen of het onderdak is versleten.",
           "Je wilt je dak isoleren of de structuur aanpassen: dan moet het dak toch open.",
-          "Je dak is nog vrij nieuw: dan is een [hydrofuge](/kristal-behandeling) vaak voldoende, en goedkoper.",
+          "Je dak is nog vrij nieuw: dan is een [hydrofuge](/mos-pro-hydrofuge) vaak voldoende, en goedkoper.",
           "Je dak bevat asbest: dat mag niet gereinigd of gecoat worden.",
         ],
       },
@@ -53,14 +53,14 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Laat je dak eerst bekijken. Bij de gratis dakinspectie zeggen we eerlijk of coaten nog zin heeft, of dat een reiniging of een [hydrofuge](/kristal-behandeling) volstaat. We raden aan wat echt nodig is, niet het duurste.",
+          "Laat je dak eerst bekijken. Bij de gratis dakinspectie zeggen we eerlijk of coaten nog zin heeft, of dat een reiniging of een [hydrofuge](/mos-pro-hydrofuge) volstaat. We raden aan wat echt nodig is, niet het duurste.",
           "Benieuwd hoe je dak eruitziet in een nieuwe kleur? Met de [dakkleur-tool](/#dakkleur) op onze homepage zie je het op een foto van je eigen woning.",
         ],
       },
     ],
     faq: [
       { q: "Hoe lang duurt een dakcoating?", a: "Voor een gemiddelde woning zijn we meestal in 1 dag klaar, afhankelijk van de grootte van het dak en het weer." },
-      { q: "Welke garantie krijg ik op een coating?", a: "Op onze [dakcoating](/diamant-behandeling) krijg je 10 jaar garantie op de hechting: de coating blijft aan je pannen hechten en bladert niet af. Verbleking van de kleur door zon en weer valt daar niet onder." },
+      { q: "Welke garantie krijg ik op een coating?", a: "Op onze [dakcoating](/mos-max-dakcoating) krijg je 10 jaar garantie op de hechting: de coating blijft aan je pannen hechten en bladert niet af. Verbleking van de kleur door zon en weer valt daar niet onder." },
       { q: "Stijgt de waarde van mijn woning door een coating?", a: "Een verzorgd dak maakt een betere indruk bij een verkoop. Hoeveel dat in euro's oplevert, kan niemand je eerlijk beloven." },
     ],
     verwant: ["dakcoating-of-nieuwe-dakpannen", "hoelang-gaat-dakcoating-mee", "wat-kost-een-dakcoating"],
@@ -100,7 +100,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Wat de garantie wel en niet dekt",
         tekst: [
-          "De 10 jaar garantie op onze [coating](/diamant-behandeling) gaat over de hechting: de coating blijft aan je pannen hechten en bladert niet af. Een kleur die door zon en weer wat verbleekt, valt daar niet onder. Dat is normale veroudering, net zoals bij elk buitenmateriaal. Ook schade door storm, vallende takken of het betreden van het dak valt erbuiten.",
+          "De 10 jaar garantie op onze [coating](/mos-max-dakcoating) gaat over de hechting: de coating blijft aan je pannen hechten en bladert niet af. Een kleur die door zon en weer wat verbleekt, valt daar niet onder. Dat is normale veroudering, net zoals bij elk buitenmateriaal. Ook schade door storm, vallende takken of het betreden van het dak valt erbuiten.",
         ],
       },
       {
@@ -112,7 +112,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Coat op het juiste moment: wanneer je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Wacht je te lang, dan valt er minder te redden. Coat je te vroeg, op een dak dat nog in goede staat is, dan is een [hydrofuge](/kristal-behandeling) vaak de betere en goedkopere keuze.",
+          "Coat op het juiste moment: wanneer je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Wacht je te lang, dan valt er minder te redden. Coat je te vroeg, op een dak dat nog in goede staat is, dan is een [hydrofuge](/mos-pro-hydrofuge) vaak de betere en goedkopere keuze.",
         ],
       },
     ],
@@ -163,7 +163,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "En als het toch gebeurt?",
         tekst: [
-          "Op onze [dakcoating](/diamant-behandeling) krijg je 10 jaar garantie op de hechting. Bladert de coating af door de werken, dan valt dat onder de garantie. Schade door storm, vallende takken, het betreden van het dak of vocht van onder het dak valt daar niet onder.",
+          "Op onze [dakcoating](/mos-max-dakcoating) krijg je 10 jaar garantie op de hechting. Bladert de coating af door de werken, dan valt dat onder de garantie. Schade door storm, vallende takken, het betreden van het dak of vocht van onder het dak valt daar niet onder.",
         ],
       },
       {
@@ -272,8 +272,8 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Keramische pannen en tegelpannen",
         tekst: [
-          "Gebakken pannen zijn een duurzaam materiaal dat goed tegen een reiniging kan. Daar volstaat een grondige reiniging met antimosbehandeling vaak. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan een [hydrofuge](/kristal-behandeling) goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos.",
-          "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen behandelen we met een [hydrofuge](/kristal-behandeling). Zijn ze al wat ouder of in beton, dan is een [coating](/diamant-behandeling) de betere keuze.",
+          "Gebakken pannen zijn een duurzaam materiaal dat goed tegen een reiniging kan. Daar volstaat een grondige reiniging met antimosbehandeling vaak. Wil je extra bescherming, dan neemt een ongeglazuurde keramische pan een [hydrofuge](/mos-pro-hydrofuge) goed op. Geglazuurde pannen nemen niets op, daar blijft het bij antimos.",
+          "Tegelpannen zijn vlakke pannen, meestal in gebakken klei, soms in beton. Ongeglazuurde tegelpannen behandelen we met een [hydrofuge](/mos-pro-hydrofuge). Zijn ze al wat ouder of in beton, dan is een [coating](/mos-max-dakcoating) de betere keuze.",
         ],
       },
       {

@@ -70,7 +70,7 @@ export const bedrijfSchema = {
     name: "Diensten",
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@id": `${SITE}/dakreiniging#dienst` } },
-      { "@type": "Offer", itemOffered: { "@id": `${SITE}/diamant-behandeling#dienst` } },
+      { "@type": "Offer", itemOffered: { "@id": `${SITE}/mos-max-dakcoating#dienst` } },
       { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/onderhoudsplan#dienst` } },
     ],
   },

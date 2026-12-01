@@ -20,8 +20,8 @@ export const KENNISBANK_DATUM = "2026-11-29";
 
 export const CATEGORIEEN: { id: Categorie; naam: string; dienst: { naam: string; href: string; tekst: string } }[] = [
   { id: "dakreiniging", naam: "Dakreiniging", dienst: { naam: "dakreiniging", href: "/dakreiniging", tekst: "Mos, algen en vuil weg, met een antimosbehandeling inbegrepen." } },
-  { id: "dakcoating", naam: "Dakcoating", dienst: { naam: "dakcoating", href: "/diamant-behandeling", tekst: "Een nieuwe beschermlaag en kleur voor je dak, met tot 10 jaar garantie." } },
-  { id: "hydrofuge", naam: "Hydrofuge", dienst: { naam: "hydrofuge", href: "/kristal-behandeling", tekst: "Kleurloos en waterafstotend, voor nieuwere daken in goede staat." } },
+  { id: "dakcoating", naam: "Dakcoating", dienst: { naam: "dakcoating", href: "/mos-max-dakcoating", tekst: "Een nieuwe beschermlaag en kleur voor je dak, met tot 10 jaar garantie." } },
+  { id: "hydrofuge", naam: "Hydrofuge", dienst: { naam: "hydrofuge", href: "/mos-pro-hydrofuge", tekst: "Kleurloos en waterafstotend, voor nieuwere daken in goede staat." } },
   { id: "onderhoud", naam: "Dakonderhoud", dienst: { naam: "MOS‑CARE onderhoudsplan", href: "/diensten/onderhoudsplan", tekst: "We volgen je dak op en houden het jaar na jaar verzorgd." } },
   { id: "prijzen", naam: "Prijzen", dienst: { naam: "Bereken je richtprijs", href: "/#calculator", tekst: "In 60 seconden weet je in welke orde van grootte je moet denken." } },
 ];

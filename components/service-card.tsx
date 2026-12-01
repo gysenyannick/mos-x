@@ -45,7 +45,7 @@ export const serviceCards: ServiceCardData[] = [
     title: "Dakcoating",
     imgSubtitle: "Bescherming en vernieuwing.",
     badge: "10 jaar garantie",
-    href: "/diamant-behandeling",
+    href: "/mos-max-dakcoating",
     img: "/images/IMG_4468 (2).JPEG",
     video: "/videos/Dakcoating.mp4",
     Icon: Shield,
