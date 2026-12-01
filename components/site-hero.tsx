@@ -75,6 +75,11 @@ export default function SiteHero() {
         .hv-kaart:focus-visible { outline: 3px solid #9BCB6C; outline-offset: 4px; }
         .hv-kaart video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
         .hv-kaart:hover video { transform: scale(1.04); }
+        .hv-vtm { position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 11px; border-radius: 999px;
+          background: rgba(255,255,255,0.94); box-shadow: 0 8px 20px -8px rgba(0,0,0,0.55); pointer-events: none; }
+        .hv-vtm small { font: 600 11.5px var(--font-inter), system-ui, sans-serif; color: #545454; white-space: nowrap; }
+        .hv-vtm img { display: block; width: 52px; height: auto; }
+        @media (max-width: 640px) { .hv-vtm { left: 10px; top: 10px; padding: 5px 10px 5px 9px; gap: 6px; } .hv-vtm small { font-size: 10.5px; } .hv-vtm img { width: 44px; } }
         .hv-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: #9BCB6C; color: #fff; display: grid; place-items: center;
           box-shadow: 0 14px 30px -10px rgba(122,181,78,0.9); transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .2s ease; }
         .hv-play::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); animation: hv-puls 2.4s cubic-bezier(.22,1,.36,1) infinite; }
@@ -208,6 +213,11 @@ export default function SiteHero() {
             <button type="button" className="hv-kaart" onClick={() => setVideoOpen(true)} aria-label="Bekijk de video van Yannick aan het werk">
               <video src="/videos/yannick-hero.mp4" poster="/images/yannick-hero-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
               <span className="hv-play"><Play size={30} fill="currentColor" style={{ marginLeft: "4px" }} /></span>
+              <span className="hv-vtm">
+                <small>Bekend van</small>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/vtm-logo.png" alt="VTM" width={60} height={21} />
+              </span>
             </button>
           </div>
         </div>
