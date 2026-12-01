@@ -11,8 +11,8 @@ type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; im
 
 const diensten: MegaItem[] = [
   { naam: "Dakreiniging", tekst: "Mos, algen en vuil weg. Je dak ziet er weer verzorgd uit.", href: "/dakreiniging", img: "/images/menu-dakreiniging-drone.webp" },
-  { naam: "Diamant-behandeling™", dienst: "Dakcoating", tekst: "Nieuwe beschermlaag en kleur, met 10 jaar garantie.", href: "/diamant-behandeling", img: "/images/menu-mosmax.webp" },
-  { naam: "Kristal-behandeling™", dienst: "Hydrofuge", tekst: "Onzichtbare bescherming. Regen parelt af, met 5 jaar garantie.", href: "/kristal-behandeling", img: "/images/menu-mosplus.webp" },
+  { naam: "MOS‑MAX™ dakcoating", tekst: "Nieuwe beschermlaag en kleur, met 10 jaar garantie.", href: "/diamant-behandeling", img: "/images/menu-mosmax.webp" },
+  { naam: "MOS‑PRO™ hydrofuge", tekst: "Onzichtbare bescherming. Regen parelt af, met 5 jaar garantie.", href: "/kristal-behandeling", img: "/images/menu-mosplus.webp" },
   { naam: "MOS-CARE", dienst: "Onderhoudsplan", tekst: "We volgen je dak op en houden het jaar na jaar verzorgd.", href: "/diensten/onderhoudsplan", img: "/images/menu-moscare.webp" },
 ];
 
@@ -28,8 +28,8 @@ const overOns = [
 
 const mobieleDiensten = [
   { label: "Dakreiniging", sub: "Mos, algen en vuil weg", href: "/dakreiniging", Icoon: Droplets },
-  { label: "Diamant-behandeling™", sub: "Dakcoating · nieuwe beschermlaag en kleur", href: "/diamant-behandeling", Icoon: Paintbrush },
-  { label: "Kristal-behandeling™", sub: "Hydrofuge · waterafstotend, kleurloos", href: "/kristal-behandeling", Icoon: CloudRain },
+  { label: "MOS‑MAX™ dakcoating", sub: "Nieuwe beschermlaag en kleur", href: "/diamant-behandeling", Icoon: Paintbrush },
+  { label: "MOS‑PRO™ hydrofuge", sub: "Waterafstotend, kleurloos", href: "/kristal-behandeling", Icoon: CloudRain },
   { label: "MOS-CARE", sub: "Onderhoudsplan", href: "/diensten/onderhoudsplan", Icoon: CalendarCheck },
 ];
 
