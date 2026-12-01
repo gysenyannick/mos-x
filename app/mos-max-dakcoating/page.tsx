@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Check, ChevronDown, ChevronRight, Loader2, Phone } from "lucide-react";
 import BackLink from "@/components/back-link";
@@ -17,7 +17,8 @@ import { Tm } from "@/components/tm";
 import MosmaxNaam from "@/components/mosmax-naam";
 import RenovatieOfNieuw from "@/components/renovatie-of-nieuw";
 import KbTekst from "@/components/kennisbank-tekst";
-import { MM_CSS, MM_ZWEVEN } from "@/components/mosmax-sfeer";
+import { MM_CSS } from "@/components/mosmax-sfeer";
+import { useZweven } from "@/components/use-zweven";
 
 const methode = [
   { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. We verwijderen mos, algen en vuil volledig, met een druk die aangepast is aan je dak. Hier gaan de meeste slechte behandelingen al mis." },
@@ -100,24 +101,7 @@ export default function DakcoatingPage() {
   const [openStap, setOpenStap] = useState<number | null>(null);
   const [belStatus, setBelStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
-  // Titels, kaarten en stappen zweven zacht in beeld bij het scrollen.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = Array.from(document.querySelectorAll<HTMLElement>(`.mm-pagina :is(${MM_ZWEVEN})`))
-      .filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
-    const klaar = (el: HTMLElement) => (e: TransitionEvent) => { if (e.target !== el) return; el.classList.remove("mm-uit", "mm-in"); el.style.transitionDelay = ""; };
-    els.forEach((el) => {
-      const broers = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
-      el.style.transitionDelay = `${Math.min(broers, 5) * 70}ms`;
-      el.classList.add("mm-uit");
-      el.addEventListener("transitionend", klaar(el));
-    });
-    const io = new IntersectionObserver((items) => {
-      items.forEach((it) => { if (it.isIntersecting) { it.target.classList.add("mm-in"); io.unobserve(it.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    els.forEach((el) => io.observe(el));
-    return () => { io.disconnect(); els.forEach((el) => el.classList.remove("mm-uit", "mm-in")); };
-  }, []);
+  useZweven();
 
   async function belMij(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
