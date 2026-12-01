@@ -16,9 +16,9 @@ import { useZweven } from "@/components/use-zweven";
 
 
 const stappen = [
-  { nr: "01", titel: "Na je behandeling", tekst: "Na je reiniging en je MOS\u2011MAX of MOS\u2011PRO behandeling start je onderhoudsplan. We spreken samen af wanneer we terugkomen." },
-  { nr: "02", titel: "We komen elk jaar langs", tekst: "We controleren je volledige dak en kijken of een preventieve antimosbehandeling nodig is. Is dat zo, dan brengen we ze meteen aan." },
-  { nr: "03", titel: "Je krijgt een rapport", tekst: "Na elke beurt vind je een fotorapport met aanbevelingen in je klantenzone. Zo weet je altijd hoe je dak ervoor staat." },
+  { nr: "01", titel: "Na je dakbehandeling", tekst: "We spreken samen af wanneer we terugkomen, afgestemd op jouw dak." },
+  { nr: "02", titel: "Wij onderhouden je dak", tekst: "We controleren je dak, reinigen de goten, herstellen kleine gebreken en behandelen tegen mos indien nodig." },
+  { nr: "03", titel: "Jij behoudt het overzicht", tekst: "Na elke onderhoudsbeurt ontvang je een fotorapport met aanbevelingen." },
 ];
 
 const inbegrepen = [
