@@ -1,6 +1,5 @@
 "use client";
 
-import { Tm } from "@/components/tm";
 import { ChevronRight, Play, X } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 import { useEffect, useState } from "react";
@@ -158,7 +157,7 @@ export default function SiteHero() {
               className="hero-desc leading-relaxed mb-8"
               style={{ color: "rgba(255,255,255,0.68)", fontSize: "18px", maxWidth: "600px" }}
             >
-              Een dak zonder mos is een dak zonder zorgen. <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> reinigt je dak, beschermt het met <span style={{ whiteSpace: "nowrap" }}>MOS&#8209;MAX<Tm t="™" /></span>{" "}dakcoating of <span style={{ whiteSpace: "nowrap" }}>MOS&#8209;PRO<Tm t="™" /></span>{" "}hydrofuge, en houdt het levenslang mosvrij met ons&nbsp;onderhoudsplan.
+              Een dak zonder mos is een dak zonder zorgen. <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> reinigt en coat je dak, en houdt het levenslang mosvrij met ons unieke onderhoudsplan.
             </p>
 
             {/* CTAs */}

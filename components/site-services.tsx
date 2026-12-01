@@ -22,7 +22,7 @@ const services = [
   },
   {
     id: "dak-coaten",
-    title: "MOS‑MAX™ behandeling",
+    title: "MOS‑MAX™ dakcoating",
     sticker: { groot: "10", klein: "garantie" },
     href: "/mos-max-dakcoating",
     img: "/images/dakcoating-kaart-poster.webp",
@@ -33,7 +33,7 @@ const services = [
   },
   {
     id: "hydrofuge",
-    title: "MOS‑PRO™ behandeling",
+    title: "MOS‑PRO™ hydrofuge",
     sticker: { groot: "5", klein: "garantie" },
     href: "/mos-pro-hydrofuge",
     img: "/images/hydrofuge-kaart.webp",
