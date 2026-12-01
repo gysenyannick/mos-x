@@ -63,6 +63,7 @@ const hoofdstukken: Hoofdstuk[] = [
     alt: "Woning met een gereinigd dak, de bestelwagen van MOS-X en het bord 'Weer een dak ontmost'",
     tekst: [
       "Zo ontstond MOS‑X: een specialist in dakonderhoud. Daken reinigen, beschermen en onderhouden. Dat is ons vak, en daar gaan we volledig voor.",
+      "Voor elk type dak werkten we een eigen behandelingsmethode uit: een dakreiniging met antimosbehandeling, MOS‑PRO hydrofuge voor nieuwere daken, MOS‑MAX dakcoating voor daken die een nieuwe beschermlaag nodig hebben, en MOS‑CARE om je dak daarna verzorgd te houden.",
       "Wat ons drijft, is eenvoudig. Eerlijk advies, ook als je minder nodig hebt dan je dacht. Een prijs die vooraf vastligt. En afspraken die we nakomen, tot de laatste pan.",
     ],
   },
@@ -114,11 +115,10 @@ const CSS = `
   .ol-hero { padding-bottom: 120px; }
   .ol-hero::after { display: none !important; }
   .ol-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(640px 420px at 88% 30%, rgba(155,203,108,0.22), transparent 70%), radial-gradient(520px 380px at 8% 100%, rgba(155,203,108,0.10), transparent 70%),
-      linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.94) 45%, rgba(11,15,12,0.55) 100%), url("/images/dak-antraciet-bestelwagen.webp") right center / cover no-repeat; }
+    background: linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.94) 45%, rgba(11,15,12,0.55) 100%), url("/images/dak-antraciet-bestelwagen.webp") right center / cover no-repeat; }
   .ol-hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,203,108,0.6), transparent); }
   .ol-hero-grid { display: block; }
-  @media (max-width: 1024px) { .ol-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/dak-antraciet-bestelwagen.webp") center / cover no-repeat; } }
+  @media (max-width: 1024px) { .ol-hero-bg { background: linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/dak-antraciet-bestelwagen.webp") center / cover no-repeat; } }
   .ol-hero .do-hero-tekst { max-width: 680px; }
   .ol-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
   .ol-h1 span { display: block; color: #9BCB6C; }

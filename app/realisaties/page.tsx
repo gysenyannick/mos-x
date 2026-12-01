@@ -58,16 +58,28 @@ export default function RealisatiesPage() {
         .rz-knop-l { background: #FFFFFF; color: #1A1A1A; border: 1px solid #CFE5B8; }
         .rz-knop-l:hover { background: #F2F8EC; border-color: #9BCB6C; }
 
+        /* Meer op Instagram, onder de projecten */
+        .rz-meer { margin: 32px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; text-align: center; font: 400 15.5px/1.5 var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .rz-meer a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #1A1A1A; font: 700 14px var(--font-montserrat), system-ui, sans-serif; text-decoration: none; transition: border-color .2s ease, color .2s ease, box-shadow .2s ease; }
+        .rz-meer a:hover { border-color: #9BCB6C; color: #7AB54E; box-shadow: 0 8px 20px -10px rgba(122,181,78,0.6); }
+        .rz-meer a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
+        .rz-meer a:active { transform: translateY(1px); }
+        /* Afsluiter: titel en zin elk op één regel */
+        .dc-eind-tekst:has(.rz-eind-titel) { container-type: inline-size; }
+        .dc-eind h2.rz-eind-titel { white-space: nowrap; font-size: min(2.4rem, 6cqi); }
+        .dc-eind h2.rz-eind-titel span { display: inline; white-space: nowrap; }
+        @media (min-width: 640px) { .dc-eind-p.rz-eind-p { max-width: none; white-space: nowrap; font-size: min(16.5px, 3.4cqi); } }
+
         /* Hero */
         .rz-hero { padding-bottom: 120px; }
         .rz-hero::after { display: none !important; }
         .rz-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-          background: radial-gradient(640px 420px at 88% 30%, rgba(155,203,108,0.2), transparent 70%), linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.92) 45%, rgba(11,15,12,0.5) 100%), url("/images/FullSizeRender.JPEG") right 55% / cover no-repeat; }
+          background: linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.92) 45%, rgba(11,15,12,0.5) 100%), url("/images/FullSizeRender.JPEG") right 55% / cover no-repeat; }
         .rz-hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,203,108,0.6), transparent); }
         .rz-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
         .rz-h1 span { display: block; color: #9BCB6C; }
         .rz-hero .do-p { max-width: 540px; text-wrap: balance; }
-        @media (max-width: 1024px) { .rz-hero-bg { background: radial-gradient(520px 380px at 90% 10%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/FullSizeRender.JPEG") center 55% / cover no-repeat; } }
+        @media (max-width: 1024px) { .rz-hero-bg { background: linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/FullSizeRender.JPEG") center 55% / cover no-repeat; } }
 
         .rz-bewijs { margin-top: 28px; padding-top: 24px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
         .rz-bewijs b { color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
@@ -138,6 +150,7 @@ export default function RealisatiesPage() {
               </div>
             ))}
           </div>
+          <p className="rz-meer">Nog meer realisaties zie je op Instagram. <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><InstaIcoon />Bekijk ze op @mosx.be</a></p>
         </div>
       </section>
 
@@ -176,8 +189,8 @@ export default function RealisatiesPage() {
           <div className="dc-eind">
             <div className="dc-eind-tekst">
               <p className="do-oog">Jouw dak</p>
-              <h2>Wordt jouw dak <span>het volgende?</span></h2>
-              <p className="dc-eind-p">Bereken in 60 seconden je richtprijs. Gratis en vrijblijvend.</p>
+              <h2 className="rz-eind-titel">Wordt jouw dak <span>het volgende?</span></h2>
+              <p className="dc-eind-p rz-eind-p">Bereken in 60 seconden je richtprijs. Gratis en vrijblijvend.</p>
               <ul className="dc-eind-lijst">
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je ziet meteen je prijs, vrijblijvend</li>
                 <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je bespaart tijd én geld</li>

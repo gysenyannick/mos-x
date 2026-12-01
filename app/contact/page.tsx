@@ -19,7 +19,7 @@ function WhatsAppIcoon() {
 }
 
 const CONTACT_CSS = `
-  .ct-hero { padding: 132px 24px 72px; background: radial-gradient(700px 420px at 100% 0%, rgba(155,203,108,0.10), transparent 65%), #F7F8F6; }
+  .ct-hero { padding: 132px 24px 72px; background: #F7F8F6; }
   .ct-kruimel { margin: 14px 0 22px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
   .ct-kruimel a { color: #1A1A1A; text-decoration: none; transition: color .2s ease; }
   .ct-kruimel a:hover { color: #7AB54E; }
@@ -170,9 +170,11 @@ export default function ContactPage() {
                       <label htmlFor="dienst">Interesse in <span>*</span></label>
                       <select id="dienst" name="dienst" required value={velden.dienst} onChange={zet("dienst")}>
                         <option value="" disabled>Kies een dienst</option>
-                        <option value="Dakreiniging">Dakontmossen</option>
-                        <option value="Dakcoating">Dakcoaten</option>
-                        <option value="MOS-X Onderhoudsplan">MOS-X Onderhoudsplan</option>
+                        <option value="Dakreiniging">Dakreiniging</option>
+                        <option value="MOS-MAX dakcoating">MOS‑MAX™ dakcoating</option>
+                        <option value="MOS-PRO hydrofuge">MOS‑PRO™ hydrofuge</option>
+                        <option value="MOS-X Onderhoudsplan">MOS‑CARE onderhoudsplan</option>
+                        <option value="Gratis dakcontrole">Gratis dakcontrole</option>
                         <option value="Andere">Andere vraag</option>
                       </select>
                     </div>
