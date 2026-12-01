@@ -23,7 +23,7 @@ const services = [
   },
   {
     id: "dak-coaten",
-    title: "Dakcoating",
+    title: "MOS‑MAX behandeling™",
     imgSubtitle: "Bescherming en vernieuwing.",
     badge: "10 jaar garantie",
     sticker: { groot: "10", klein: "garantie" },
@@ -32,11 +32,11 @@ const services = [
     video: "/videos/dakcoating-kaart.mp4",
     Icon: Shield,
     desc: "Een nieuwe, beschermende laag over je pannen. Je dak ziet er weer als nieuw uit.",
-    link: "Ontdek dakcoating",
+    link: "Ontdek MOS‑MAX",
   },
   {
     id: "hydrofuge",
-    title: "Hydrofuge",
+    title: "MOS‑PLUS behandeling™",
     imgSubtitle: "Opfrisbeurt voor daken van 5 à 7 jaar.",
     badge: "5 jaar garantie",
     sticker: { groot: "5", klein: "garantie" },
@@ -44,7 +44,7 @@ const services = [
     img: "/images/mos-plus-kaart.webp",
     Icon: ShieldCheck,
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
-    link: "Ontdek hydrofuge",
+    link: "Ontdek MOS‑PLUS",
   },
 ];
 
@@ -128,7 +128,8 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         }} />
         <div className="absolute bottom-0 left-0 right-0 z-10 service-card-tekst" style={{ padding: "24px" }}>
           <style>{`
-            .sv-titel-p { font-size: 22px !important; }
+            .sv-titel-p { font-size: 22px !important; text-wrap: balance; }
+            @media (min-width: 1280px) { .sv-titel-p { font-size: 19.5px !important; } }
             .sv-titel { display: flex; flex-direction: column; gap: 4px; }
             .sv-dienst { font: 700 11.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #9BCB6C; }
           `}</style>
@@ -143,7 +144,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
               style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", color: hovered ? "#9BCB6C" : "#FFFFFF", transition: "color 200ms ease", letterSpacing: "-0.02em" }}>
               <span className="sv-titel">
                 {s.pakket && <span className="sv-dienst">{s.title}</span>}
-                <span style={{ whiteSpace: "nowrap" }}>{s.pakket ?? s.title}</span>
+                <span>{s.pakket ?? s.title}</span>
               </span>
             </p>
           </div>
