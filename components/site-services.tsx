@@ -148,13 +148,11 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
           }}>
             {s.desc}
           </p>
-          <span className="dk-link" style={{
-            marginTop: "16px", color: "#9BCB6C", fontSize: "14px", fontWeight: 700,
-            fontFamily: "var(--font-montserrat), system-ui, sans-serif",
-            display: "inline-flex", alignItems: "center", gap: "6px",
-          }}>
-            {s.pakket ? `Ontdek ${s.pakket}` : s.link}
-            <ChevronRight size={15} strokeWidth={2.5} style={{ transform: hovered ? "translateX(3px)" : "none", transition: "transform 200ms ease" }} />
+          <span className="dk-link">
+            <span>{s.pakket ? `Ontdek ${s.pakket}` : s.link}</span>
+            <span className="dk-pijl" aria-hidden="true">
+              <ChevronRight size={16} strokeWidth={2.75} style={{ transform: hovered ? "translateX(2px)" : "none", transition: "transform 200ms ease" }} />
+            </span>
           </span>
         </div>
       </div>
@@ -322,7 +320,19 @@ export default function SiteServices() {
         @media (max-width: 1023px) { .sv-populair { margin-top: 14px; } }
       `}</style>
 
-      <style>{`@media (max-width: 1023px) { .services-grid { row-gap: 40px !important; } .diensten-kop { margin-bottom: 48px !important; } .diensten-kop h2 { line-height: 1.22 !important; } .diensten-kop p { margin-top: 18px !important; line-height: 1.65 !important; } .diensten-kop .dk-regel { display: block; } } @media (max-width: 400px) { .diensten-kop p { font-size: clamp(14.5px, 4.35vw, 16px) !important; } .dk-link { font-size: clamp(12.5px, 3.9vw, 14px) !important; white-space: nowrap; } }`}</style>
+      <style>{`@media (max-width: 1023px) { .services-grid { row-gap: 40px !important; } .diensten-kop { margin-bottom: 48px !important; } .diensten-kop h2 { line-height: 1.22 !important; } .diensten-kop p { margin-top: 18px !important; line-height: 1.65 !important; } .diensten-kop .dk-regel { display: block; } } @media (max-width: 400px) { .diensten-kop p { font-size: clamp(14.5px, 4.35vw, 16px) !important; } }
+        .dk-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12);
+          color: #9BCB6C; font: 700 14px var(--font-montserrat), system-ui, sans-serif; white-space: nowrap; transition: color 200ms ease; }
+        .dk-pijl { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #9BCB6C; color: #0B0F0C;
+          box-shadow: 0 6px 16px -8px rgba(122,181,78,0.9); transition: background-color 200ms ease, box-shadow 200ms ease; }
+        .service-card:hover .dk-pijl { background: #7AB54E; box-shadow: 0 8px 20px -8px rgba(122,181,78,1); }
+        .service-card:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 4px; }
+        .service-card:active .dk-pijl { transform: scale(0.94); }
+        @media (max-width: 520px) {
+          .services-grid { margin-left: -20px !important; margin-right: -20px !important; }
+          .services-grid .service-card-tekst { padding: 18px 16px !important; }
+          .services-grid .service-card-tekst > p:not(.sv-titel-p) { font-size: 14.5px !important; }
+        }`}</style>
 
       <div className="site-wrap" style={{ position: "relative", zIndex: 4 }}>
 
