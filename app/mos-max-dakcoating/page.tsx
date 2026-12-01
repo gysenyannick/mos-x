@@ -15,6 +15,7 @@ import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 import { Tm } from "@/components/tm";
 import MosmaxNaam from "@/components/mosmax-naam";
+import RenovatieOfNieuw from "@/components/renovatie-of-nieuw";
 import KbTekst from "@/components/kennisbank-tekst";
 
 const methode = [
@@ -243,6 +244,9 @@ export default function DakcoatingPage() {
           </div>
         </div>
       </section>
+
+      {/* Nieuw dak of MOS-MAX */}
+      <RenovatieOfNieuw />
 
       {/* Werkwijze */}
       <section className="do-sectie do-donker dc-mw">
