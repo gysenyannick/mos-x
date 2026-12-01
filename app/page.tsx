@@ -39,14 +39,14 @@ export default function HomePage() {
         {/* 5 · Wie is Yannick? */}
         <SiteAboutYannick />
 
-        {/* Vergelijking: MOS-X tegenover een gewone dakreiniger */}
-        <SiteVergelijking />
-
         {/* 6 · Diensten */}
         <SiteServices />
 
         {/* Gratis dakcontrole: voor wie niet zeker is wat zijn dak nodig heeft */}
         <SiteDakcheck />
+
+        {/* Vergelijking: MOS-X tegenover een gewone dakreiniger */}
+        <SiteVergelijking />
 
 
         {/* 8 · Zo werken we */}
