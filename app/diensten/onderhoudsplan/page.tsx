@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Tm } from "@/components/tm";
 import { CalendarCheck, Check, CheckCircle2, ChevronDown, ChevronRight, Phone, X } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
@@ -90,6 +91,8 @@ const DAKZORG_CSS = `
   .dz-plan .do-knop:focus-visible { outline-color: #FFFFFF; }
   .dz-plan-noot { margin: 12px 0 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.55); font-family: var(--font-inter), system-ui, sans-serif; }
 
+  .do-hero-tekst:has(.mm-h1) { max-width: 680px; }
+  .do-hero .mm-h1 { max-width: 680px; }
   .dz-in { margin: 22px 0 30px; padding: 0; list-style: none; display: grid; gap: 14px; }
   .dz-in li { display: flex; align-items: flex-start; gap: 12px; font: 400 16px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.88); }
   .dz-in li svg { flex: none; margin-top: 2px; }
@@ -129,12 +132,12 @@ export default function MosXDakzorgPage() {
             <BackLink href="/#diensten" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑CARE onderhoudsplan</p>
             <p className="do-oog">MOS‑CARE onderhoudsplan</p>
-            <h1 className="do-h1">Je dak blijft verzorgd. <span>Jaar na jaar.</span></h1>
-            <p className="do-p">Na je reiniging en je MOS‑MAX of MOS‑PRO behandeling volgen we je dak elk jaar op. Zo blijft je dak levenslang&nbsp;mosvrij.</p>
+            <h1 className="do-h1 dc-h1 mm-h1">MOS&#8209;CARE<Tm t="™" /> is het onderhoudsplan dat je dak <em>jaar na jaar verzorgd&nbsp;houdt.</em></h1>
+            <p className="do-p">Met MOS&#8209;CARE<Tm t="™" /> komen we op vaste momenten terug. We controleren je dak, houden mos en goten onder controle en herstellen kleine schade meteen. Zelf hoef je er nooit meer naar om te&nbsp;kijken.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Nooit meer een volledige reiniging</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 5 pannen per beurt inbegrepen</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Jaarlijks plan, of een losse beurt</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Elk jaar of om de twee jaar, afgestemd op jouw dak</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Kleine herstellingen en tot 5 nieuwe pannen per beurt inbegrepen</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Je betaalt per beurt en zit nergens aan vast</li>
             </ul>
             <div className="do-hero-knoppen">
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
