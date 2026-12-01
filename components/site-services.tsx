@@ -21,7 +21,7 @@ const services = [
   },
   {
     id: "dak-coaten",
-    title: "MOS‑MAX behandeling™",
+    title: "MOS‑MAX™ dakcoating",
     sticker: { groot: "10", klein: "garantie" },
     href: "/diamant-behandeling",
     img: "/images/IMG_4468 (2).JPEG",
@@ -32,13 +32,13 @@ const services = [
   },
   {
     id: "hydrofuge",
-    title: "MOS‑PLUS behandeling™",
+    title: "MOS‑PRO™ hydrofuge",
     sticker: { groot: "5", klein: "garantie" },
     href: "/kristal-behandeling",
     img: "/images/mos-plus-kaart.webp",
     Icon: ShieldCheck,
     desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
-    link: "Ontdek MOS‑PLUS",
+    link: "Ontdek MOS‑PRO",
   },
 ];
 
