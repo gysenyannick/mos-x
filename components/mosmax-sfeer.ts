@@ -45,7 +45,6 @@ export const MM_CSS = `
     .mm-pagina .do-wit::before, .mm-pagina .do-zacht::before, .mm-pagina .do-zegel { animation: none; }
     .mm-pagina .mm-uit { opacity: 1; transform: none; transition: none; }
   }
-  @media (max-width: 640px) { .mm-pagina .dc-h1 { font-size: calc((100vw - 32px) / 11.7); } }
   @media (max-width: 767px) {
     .mm-pagina .do-wit::before { width: 620px; height: 620px; right: -260px; top: -200px; }
     .mm-pagina .do-zacht::before { width: 640px; height: 640px; }
