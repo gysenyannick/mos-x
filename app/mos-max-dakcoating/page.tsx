@@ -223,7 +223,7 @@ export default function DakcoatingPage() {
           <div className="dc-mw-kader">
             <p className="do-oog">Onze werkwijze</p>
             <h2 className="do-h2 dc-mw-titel">Zo coaten we <span>jouw dak.</span></h2>
-            <p className="do-p dc-mw-intro">Een dakbehandeling mislukt bijna altijd door de voorbereiding, de producten, het aanbrengen of het weer. Bij een MOS‑MAX behandeling werken we daarom altijd in dezelfde vaste&nbsp;volgorde.</p>
+            <p className="do-p dc-mw-intro">De meeste mislukte dakbehandelingen liggen aan de voorbereiding, de producten, het aanbrengen of het weer. Daarom volgt MOS‑MAX op elk dak dezelfde&nbsp;werkwijze.</p>
             <div className="do-stappen">
               {methode.map((s, i) => {
                 const open = openStap === i;
