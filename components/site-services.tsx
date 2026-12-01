@@ -39,7 +39,7 @@ const services = [
     img: "/images/hydrofuge-kaart.webp",
     imgPosition: "46% center",
     Icon: ShieldCheck,
-    desc: "Onze kleurloze hydrofuge beschermt je dakpannen tegen vocht, vorst en mosgroei.",
+    desc: "Onze kleurloze hydrofuge beschermt|je pannen tegen vocht, vorst en mos.",
     link: "Ontdek MOS‑PRO",
   },
 ];
@@ -148,7 +148,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
             margin: "12px 0 0", fontSize: "15px", lineHeight: 1.55, color: "rgba(255,255,255,0.82)",
             fontFamily: "var(--font-inter), system-ui, sans-serif", textWrap: "pretty",
           }}>
-            {s.desc}
+            {s.desc.includes("|") ? s.desc.split("|").map((r) => <span key={r} className="sv-regel">{r}</span>) : s.desc}
           </p>
           <span className="dk-link">
             <span>{s.pakket ? `Ontdek ${s.pakket}` : s.link}</span>
@@ -312,6 +312,8 @@ export default function SiteServices() {
 
       <style>{`
         .sv-populair { isolation: isolate; }
+        .service-card-tekst { container-type: inline-size; }
+        .sv-regel { display: block; white-space: nowrap; font-size: min(15px, 5.6cqi); }
         .sv-gloed { position: absolute; inset: -40px; z-index: 0; border-radius: 40px; pointer-events: none;
           background: radial-gradient(closest-side, rgba(155,203,108,0.5) 0%, rgba(155,203,108,0.2) 55%, rgba(155,203,108,0) 100%); filter: blur(20px); animation: sv-gloed 3.2s ease-in-out infinite; }
         @keyframes sv-gloed { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
@@ -334,6 +336,7 @@ export default function SiteServices() {
           .services-grid { margin-left: -20px !important; margin-right: -20px !important; }
           .services-grid .service-card-tekst { padding: 18px 16px !important; }
           .services-grid .service-card-tekst > p:not(.sv-titel-p) { font-size: 14.5px !important; }
+          .services-grid .service-card-tekst > p .sv-regel { font-size: min(14.5px, 5.6cqi); }
         }`}</style>
 
       <div className="site-wrap" style={{ position: "relative", zIndex: 4 }}>
