@@ -14,6 +14,7 @@ import SiteReviews from "@/components/site-reviews";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 import { Tm } from "@/components/tm";
+import MosmaxNaam from "@/components/mosmax-naam";
 
 const methode = [
   { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. Daarom reinigen we je dak eerst grondig en verwijderen we mos, algen en vuil, zonder hoge druk." },
@@ -241,6 +242,9 @@ export default function DakcoatingPage() {
           </div>
         </div>
       </section>
+
+      {/* Over de naam MOS-MAX */}
+      <MosmaxNaam />
 
       {/* Waarom nu */}
       <section className="do-sectie do-wit">
