@@ -25,10 +25,11 @@ export default function MosmaxNaam() {
         .mn-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
         .mn-tekst .do-h2 { max-width: none; }
         .mn-regel { display: block; }
-        .mn-h2 .mn-regel:first-child { color: #1A1A1A; }
         .mn-naam { color: #9BCB6C; white-space: nowrap; }
-        @media (min-width: 1141px) { .mn-h2 { font-size: min(2.35vw, 29px); } .mn-regel:first-child { white-space: nowrap; } }
-        .mn-tekst .do-p { margin-top: 20px; max-width: 400px; }
+        .mn-h2 > .mn-regel { color: #1A1A1A; white-space: nowrap; }
+        @media (min-width: 375px) { .mn-sub .mn-regel { white-space: nowrap; } }
+        @media (max-width: 479px) { .mn-tekst .mn-sub { font-size: clamp(14px, calc((100vw - 32px) / 24.6), 16.5px); } }
+        .mn-tekst .do-p { margin-top: 20px; }
         .mn-tekst .do-knop { margin-top: 30px; }
         .mn-tekst .do-knop:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
         .mn-tekst .do-knop:active { transform: scale(0.98); }
@@ -52,7 +53,6 @@ export default function MosmaxNaam() {
         @media (prefers-reduced-motion: reduce) { .mn-paneel, .mn-pijl { transition: none; } }
         @media (max-width: 1140px) {
           .mn-wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-          .mn-tekst .do-h2, .mn-tekst .do-p { max-width: 560px; }
         }
         @media (max-width: 640px) {
           .mn-raster { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
@@ -66,8 +66,8 @@ export default function MosmaxNaam() {
       <div className="do-wrap mn-wrap">
         <div className="mn-tekst">
           <p className="do-oog">Over de naam</p>
-          <h2 id="mn-titel" className="do-h2 mn-h2"><span className="mn-regel">Daarom heet onze methode</span> <span className="mn-regel mn-naam">MOS&#8209;MAX<Tm t="™" /></span></h2>
-          <p className="do-p">Een dakcoating betekent bij elke firma iets anders. Onze naam zegt precies wat je&nbsp;koopt.</p>
+          <h2 id="mn-titel" className="do-h2 mn-h2"><span className="mn-regel">Daarom heet onze</span> <span className="mn-regel">methode <span className="mn-naam">MOS&#8209;MAX<Tm t="™" /></span></span></h2>
+          <p className="do-p mn-sub"><span className="mn-regel">Een dakcoating betekent bij elke firma iets anders.</span> <span className="mn-regel">Onze naam zegt precies wat je koopt.</span></p>
           <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
         </div>
         <ol className="mn-raster">
