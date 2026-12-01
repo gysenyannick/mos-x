@@ -27,7 +27,7 @@ const services = [
     img: "/images/IMG_4468 (2).JPEG",
     video: "/videos/dakcoating-kaart.mp4",
     Icon: Shield,
-    desc: "Een nieuwe, beschermende laag over je pannen. Je dak ziet er weer als nieuw uit.",
+    desc: "Een nieuwe dakcoating over je pannen. Je dak ziet er weer als nieuw uit.",
     link: "Ontdek MOS‑MAX",
   },
   {
@@ -37,7 +37,7 @@ const services = [
     href: "/kristal-behandeling",
     img: "/images/mos-plus-kaart.webp",
     Icon: ShieldCheck,
-    desc: "Een onzichtbare, waterafstotende laag. Regen parelt af en mos krijgt minder kans.",
+    desc: "Een kleurloze hydrofuge: je dak wordt waterafstotend en mos krijgt minder kans.",
     link: "Ontdek MOS‑PRO",
   },
 ];
