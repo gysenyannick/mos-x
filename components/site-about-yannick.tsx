@@ -25,12 +25,13 @@ export default function SiteAboutYannick() {
           {/* ── LINKS: foto ── */}
           <div className="about-yannick-photo-wrap" style={{ flex: "0 0 45%", position: "relative" }}>
             <style>{`
-              .ay-naam { position: absolute; z-index: 2; right: 6px; bottom: -78px; display: flex; align-items: flex-start; gap: 6px; pointer-events: none; }
-              .ay-pijl { flex: none; width: 58px; height: 52px; margin-top: -30px; color: #9BCB6C; }
-              .ay-naam-n { margin: 0; color: #1A1A1A; font: 800 17px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; }
-              .ay-naam-r { margin: 3px 0 0; color: #545454; font: 500 13px/1.3 var(--font-inter), system-ui, sans-serif; white-space: nowrap; }
-              .about-yannick-photo-wrap { margin-bottom: 84px; }
-              @media (max-width: 1023px) { .ay-naam { right: 2px; bottom: -70px; } .ay-naam-n { font-size: 16px; } .about-yannick-photo-wrap { margin-bottom: 76px; } }
+              .ay-naam { position: absolute; z-index: 3; left: 22px; bottom: 24px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+              .ay-naam-n { margin: 0; color: #FFFFFF; font: 800 18px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+              .ay-naam-r { margin: 3px 0 0; color: rgba(255,255,255,0.88); font: 500 13px/1.3 var(--font-inter), system-ui, sans-serif; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+              .ay-pijl { flex: none; width: 54px; height: 50px; margin-bottom: 18px; color: #9BCB6C; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+              .ay-schaduw { position: absolute; inset: auto 0 0 0; height: 45%; z-index: 2; pointer-events: none; border-radius: 0 0 16px 16px;
+                background: linear-gradient(to top, rgba(11,15,12,0.72), rgba(11,15,12,0) 100%); }
+              @media (max-width: 1023px) { .ay-naam { left: 16px; bottom: 18px; } .ay-naam-n { font-size: 16.5px; } }
               @media (min-width: 1024px) {
                 .about-yannick-photo-wrap { flex: 0 0 38% !important; margin-right: 56px; align-self: center; }
                 .about-yannick-photo-inner { min-height: 420px !important; }
@@ -38,15 +39,16 @@ export default function SiteAboutYannick() {
               @media (max-width: 1023px) {  .about-yannick-photo-inner { min-height: 340px !important; } }
             `}</style>
             {/* Naamlabel */}
+            <span className="ay-schaduw" aria-hidden="true" />
             <div className="ay-naam">
-              <svg className="ay-pijl" viewBox="0 0 58 52" fill="none" aria-hidden="true">
-                <path d="M54 44C40 44 22 38 12 14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-                <path d="M5.5 20.5L11.5 12.5L19.5 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
               <div>
                 <p className="ay-naam-n">Yannick</p>
                 <p className="ay-naam-r">Oprichter &amp; zaakvoerder</p>
               </div>
+              <svg className="ay-pijl" viewBox="0 0 54 50" fill="none" aria-hidden="true">
+                <path d="M4 44C22 42 38 32 44 10" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                <path d="M36.5 15.5L44 7.5L50 16.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </div>
             <div className="about-yannick-photo-inner" style={{
               position: "relative",
