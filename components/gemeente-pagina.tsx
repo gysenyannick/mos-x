@@ -31,8 +31,14 @@ export type GemeenteInhoud = {
 };
 
 const GEM_CSS = `
-  /* Titel in drie korte regels, zodat hij op elke breedte past naast de foto */
-  .rg-h1.gp-h1 span { display: block; }
+  /* Titel op twee regels; de grootte schaalt mee met de kolom zodat regel 1 altijd past naast de foto */
+  .gp-hero-tekst { container-type: inline-size; min-width: 0; }
+  main h1.rg-h1.gp-h1 { font-size: min(2.875rem, 6.25cqi) !important; line-height: 1.1 !important; }
+  .rg-h1.gp-h1 span { display: block; white-space: nowrap; }
+  @media (max-width: 640px) {
+    main h1.rg-h1.gp-h1 { font-size: min(1.75rem, 7.6cqi) !important; }
+    .rg-h1.gp-h1 span, .rg-h1.gp-h1 em { display: inline; white-space: normal; }
+  }
   /* Intro: regels even lang verdeeld, geen los woord op het einde */
   .rg-intro.gp-intro-tekst { max-width: none; font-size: 16px; line-height: 1.65; }
   .rg-intro.gp-intro-tekst { text-wrap: balance; }
@@ -73,7 +79,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
       {/* 1 · Hero */}
       <section className="rg-hero">
         <div className="do-wrap rg-hero-grid">
-          <div>
+          <div className="gp-hero-tekst">
             <BackLink href={r.provincie.href} />
             <p className="do-kruimel" style={{ marginTop: 16 }}>
               <Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />
@@ -81,7 +87,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
               {r.naam}
             </p>
             <p className="rg-oog">{plaatsen}</p>
-            <h1 className="rg-h1 gp-h1"><span>Dakontmossing</span> <span>en dakcoating</span> <em>in {r.naam}.</em></h1>
+            <h1 className="rg-h1 gp-h1"><span>Dakontmossing en dakcoating</span> <em>in {r.naam}.</em></h1>
             <p className="rg-intro gp-intro-tekst"><span>Is je dak vervuild, begroeid met mos of toe aan een nieuwe uitstraling?</span> <span>MOS&#8209;X is gespecialiseerd in dakreiniging, dakontmossing, hydrofuge en dakcoating in&nbsp;{r.naam}.</span> <span>We geven je dak een tweede leven met een behandeling op&nbsp;maat.</span></p>
             <ul className="rg-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i><span>10 jaar garantie op MOS&#8209;MAX<Tm t="™" /> dakcoating</span></li>
