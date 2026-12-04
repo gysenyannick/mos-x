@@ -203,7 +203,7 @@ export default function ContactPage() {
               <div className="ct-info">
                 <ul>
                   <li><i><Mail size={18} color="#9BCB6C" /></i><div><b>E-mail</b><a href="mailto:info@mos-x.be">info@mos-x.be</a></div></li>
-                  <li><i><MapPin size={18} color="#9BCB6C" /></i><div><b>Onze vestigingen</b><span className="ct-vest">Pastorijstraat 47, 2590 Berlaar</span><span className="ct-vest">Bovenpad 100, 2280 Grobbendonk</span></div></li>
+                  <li><i><MapPin size={18} color="#9BCB6C" /></i><div><b>Onze vestigingen</b><span role="list" aria-label="Onze vestigingen"><span role="listitem" className="ct-vest">Pastorijstraat 47, 2590 Berlaar</span><span role="listitem" className="ct-vest">Bovenpad 100, 2280 Grobbendonk</span></span></div></li>
                   <li><i><Clock size={18} color="#9BCB6C" /></i><div><b>Openingsuren</b><span>Ma - za: 08:00 - 17:00</span><span>Zo: gesloten</span></div></li>
                 </ul>
                 <div className="ct-kaart">
