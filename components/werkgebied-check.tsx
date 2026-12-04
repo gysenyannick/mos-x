@@ -263,7 +263,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
         .wg-uitslag a:hover { color: #B9DE95; text-decoration: underline; }
         @keyframes wg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-        .wg-met-paneel { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 0; padding: 0 !important; overflow: hidden; }
+        .wg-met-paneel { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 0; padding: 0 !important; overflow: hidden; }
         .wg-met-paneel .wg-links { padding: 14px; }
         .wg-paneel { padding: 22px 18px; border-left: 1px solid #E5E7EB; display: flex; flex-direction: column; justify-content: flex-end; }
         .wg-paneel-oog { margin: 0 0 auto; font: 700 11px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8E8E89; }
@@ -272,7 +272,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
         .wg-paneel li { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid #E5E7EB; font: 400 14px var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
         .wg-paneel li b { font-family: var(--font-montserrat), system-ui, sans-serif; }
         .wg-paneel-leg { display: grid; gap: 8px; margin-top: 18px; }
-        .wg-paneel-leg span { display: flex; align-items: center; gap: 8px; font: 400 12.5px var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .wg-paneel-leg span { display: flex; align-items: center; gap: 8px; white-space: nowrap; font: 400 12.5px var(--font-inter), system-ui, sans-serif; color: #545454; }
         .wg-paneel-leg i { flex: none; width: 13px; height: 13px; border-radius: 4px; }
         .wg-met-paneel .wg-legende { display: none; }
         @media (max-width: 620px) { .wg-met-paneel { grid-template-columns: minmax(0, 1fr); } .wg-paneel { border-left: 0; border-top: 1px solid #E5E7EB; } .wg-met-paneel .wg-links { padding: 8px; } }
