@@ -2,19 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Building2, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Factory, FileText, Handshake, KeyRound, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
+import { CalendarClock, CheckCircle2, ChevronRight, ClipboardList, FileText, Handshake, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
 import PageLayout from "@/components/page-layout";
-import HeroVertrouwen from "@/components/hero-vertrouwen";
 import GoogleScore from "@/components/google-score";
 import { FotoKiezer } from "@/components/foto-kiezer";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import SiteServices from "@/components/site-services";
-
-const doelgroepen = [
-  { Icoon: Factory, titel: "Bedrijven & KMO's", img: "/images/coolroofing-kaart.webp", pos: "12% 40%", gebouw: "Bedrijfspand", alt: "Bedrijfsgebouw met plat dak en parking, van bovenaf" },
-  { Icoon: Building2, titel: "Syndici & VME's", img: "/images/Rijtjes.png", pos: "50% 55%", gebouw: "Appartementsgebouw", alt: "Rij woningen met gelijke daken" },
-  { Icoon: KeyRound, titel: "Vastgoed & verhuur", img: "/images/halfopen.png", pos: "50% 50%", gebouw: "Meerdere woningen", alt: "Halfopen woning met pannendak" },
-];
 
 const voordelen = [
   { Icoon: FileText, titel: "Offerte per gebouw" },
@@ -33,25 +26,8 @@ const stappen = [
 ];
 
 const ZAKELIJK_CSS = `
-  .zk-dg-kop { text-align: center; margin-bottom: 44px; }
-  .zk-dg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .zk-dg-kaart { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-  .zk-dg-kaart:hover { transform: translateY(-3px); border-color: #CFE5B8; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 24px 48px -28px rgba(30,51,36,0.4); }
-  .zk-dg-foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #F7F8F6; }
-  .zk-dg-foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
-  .zk-dg-kaart:hover .zk-dg-foto img { transform: scale(1.04); }
-  .zk-dg-body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 26px 26px; }
-  .zk-dg-titel { display: flex; align-items: center; gap: 12px; margin: 0; font: 800 20px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; color: #1A1A1A; white-space: nowrap; }
-  .zk-dg-titel i { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: #F2F8EC; color: #7AB54E; }
-  .zk-dg-knop { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 18px 0 20px; border: 0; border-radius: 999px; cursor: pointer;
-    background: #9BCB6C; color: #FFFFFF; font: 700 14px var(--font-montserrat), system-ui, sans-serif;
-    box-shadow: 0 8px 18px -10px rgba(122,181,78,0.9); transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease; }
-  .zk-dg-knop:hover { background: #7AB54E; box-shadow: 0 10px 22px -10px rgba(122,181,78,1); }
-  .zk-dg-knop:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
-  .zk-dg-knop:active { transform: translateY(1px); }
-    border-radius: 16px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-    transition: transform .25s ease, box-shadow .25s ease; }
+  /* Hero loopt hier over in de donkere dienstensectie: geen witte golf */
+  .do-hero::after { display: none; }
   .do-hero > img { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; z-index: -2; }
   .do-hero .do-p, .zk-kaart p, .zk-stap p { text-wrap: balance; }
   .zk-kaarten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -94,19 +70,12 @@ const ZAKELIJK_CSS = `
   @keyframes zk-spin { to { transform: rotate(360deg); } }
 
   @media (max-width: 960px) {
-    .zk-dg { gap: 16px; }
-    .zk-dg-body { padding: 20px 18px 20px; }
-    .zk-dg-titel { font-size: 17px; gap: 10px; }
-    .zk-dg-titel i { width: 36px; height: 36px; }
     .do-hero > img { width: 100%; }
     .zk-kaarten, .zk-offerte { grid-template-columns: minmax(0, 1fr); }
     .zk-offerte { gap: 36px; }
     .zk-stappen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .zk-dg { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; }
-    .zk-dg-foto { aspect-ratio: 16 / 9; }
-    .zk-dg-kop { margin-bottom: 32px; }
     .zk-stappen, .zk-velden { grid-template-columns: minmax(0, 1fr); }
     .zk-form { padding: 26px 20px; }
   }
@@ -146,34 +115,12 @@ export default function ZakelijkPage() {
           <div className="do-hero-tekst">
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />B2B</p>
             <p className="do-oog">MOS-X B2B</p>
-            <h1 className="do-h1">Professioneel dakbeheer. <span>Zonder zorgen.</span></h1>
-            <p className="do-p">Van dakreiniging en coating tot coolroofing en planmatig onderhoud. Eén partner voor bedrijfsgebouwen, appartementsgebouwen en vastgoed.</p>
+            <h1 className="do-h1">Dakonderhoud voor <span>bedrijven en vastgoed.</span></h1>
+            <p className="do-p">Voor bedrijven, KMO&apos;s, syndici, VME&apos;s, vastgoed en&nbsp;verhuur.</p>
             <div className="do-hero-knoppen">
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => naarOfferte()}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
               <a className="do-knop do-knop-d" href="#b2b-diensten">Ontdek onze diensten</a>
             </div>
-            <HeroVertrouwen />
-          </div>
-        </div>
-      </section>
-
-      {/* Voor wie */}
-      <section className="do-sectie do-wit">
-        <div className="do-wrap">
-          <div className="zk-dg-kop">
-            <p className="do-oog">MOS-X voor</p>
-            <h2 className="do-h2">Elk gebouw, <span>één aanspreekpunt.</span></h2>
-          </div>
-          <div className="zk-dg">
-            {doelgroepen.map(({ Icoon, titel, img, pos, gebouw, alt }) => (
-              <article key={titel} className="zk-dg-kaart">
-                <div className="zk-dg-foto"><img src={img} alt={alt} loading="lazy" style={{ objectPosition: pos }} /></div>
-                <div className="zk-dg-body">
-                  <h3 className="zk-dg-titel"><i><Icoon size={22} strokeWidth={1.8} aria-hidden="true" /></i>{titel}</h3>
-                  <button type="button" className="zk-dg-knop" onClick={() => naarOfferte(gebouw)}>Vraag een offerte aan<ChevronRight size={16} aria-hidden="true" /></button>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>
