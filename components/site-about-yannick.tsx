@@ -104,8 +104,8 @@ export default function SiteAboutYannick() {
               fontFamily: "var(--font-inter), system-ui, sans-serif",
               marginBottom: "40px", maxWidth: "560px", textWrap: "balance",
             }}>
-              Een dak reinigen is één ding. Een bedrijf kiezen waarop je kunt vertrouwen, is minstens even belangrijk. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> duidelijke afspraken, heldere communicatie en goede service centraal.
-              <span style={{ display: "block", marginTop: "14px" }}>We doen niets anders dan daken. Met al die ervaring hebben we onze werkwijze tot in de puntjes verfijnd, en ontwikkelden we onze eigen behandelingen: <span style={{ whiteSpace: "nowrap" }}>MOS‑MAX</span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑PRO</span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE</span>.</span>
+              Een dak reinigen vraagt vakmanschap. Een zorgeloze ervaring vraagt meer. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> kwaliteit, duidelijke afspraken en persoonlijke service centraal. Je weet vooraf waar je aan toe bent en kunt rekenen op een professionele uitvoering.
+              <span style={{ display: "block", marginTop: "14px" }}>Bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> doen we één ding, en dat doen we goed: daken behandelen. Vanuit onze praktijkervaring hebben we onze werkwijze verfijnd en drie eigen behandelingen ontwikkeld: <span style={{ whiteSpace: "nowrap" }}>MOS‑MAX</span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑PRO</span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE</span>. Elk met een specifieke aanpak, afgestemd op wat jouw dak écht nodig heeft.</span>
             </p>
 
             {/* USPs */}
