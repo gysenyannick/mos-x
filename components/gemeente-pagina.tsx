@@ -33,6 +33,11 @@ export type GemeenteInhoud = {
 const GEM_CSS = `
   /* Titel in drie korte regels, zodat hij op elke breedte past naast de foto */
   .rg-h1.gp-h1 span { display: block; }
+  /* Intro: regels even lang verdeeld, geen los woord op het einde */
+  .rg-intro.gp-intro-tekst { max-width: none; font-size: 16px; line-height: 1.65; }
+  .rg-intro.gp-intro-tekst { text-wrap: balance; }
+  @media (max-width: 640px) { .rg-intro.gp-intro-tekst { font-size: 15.5px; } }
+  @media (max-width: 360px) { .rg-intro.gp-intro-tekst { font-size: 14.5px; line-height: 1.6; } }
   .rg-h1.gp-h1 em { overflow-wrap: anywhere; }
   .gp-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 72px; align-items: center; }
   .gp-intro .do-p { margin-top: 16px; }
@@ -77,7 +82,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
             </p>
             <p className="rg-oog">{plaatsen}</p>
             <h1 className="rg-h1 gp-h1"><span>Dakontmossing</span> <span>en dakcoating</span> <em>in {r.naam}.</em></h1>
-            <p className="rg-intro">Is je dak vervuild, begroeid met mos of toe aan een nieuwe uitstraling? MOS&#8209;X is gespecialiseerd in dakreiniging, dakontmossing, hydrofuge en dakcoating in {r.naam}. We geven je dak een tweede leven met een behandeling op&nbsp;maat.</p>
+            <p className="rg-intro gp-intro-tekst"><span>Is je dak vervuild, begroeid met mos of toe aan een nieuwe uitstraling?</span> <span>MOS&#8209;X is gespecialiseerd in dakreiniging, dakontmossing, hydrofuge en dakcoating in&nbsp;{r.naam}.</span> <span>We geven je dak een tweede leven met een behandeling op&nbsp;maat.</span></p>
             <ul className="rg-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i><span>10 jaar garantie op MOS&#8209;MAX<Tm t="™" /> dakcoating</span></li>
               <li><i><Check size={14} strokeWidth={3.2} /></i><span>Gratis plaatsbezoek, vaste prijs vooraf</span></li>
