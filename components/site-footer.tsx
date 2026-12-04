@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Tm } from "@/components/tm";
 
 const GREEN = "#9BCB6C";
 
@@ -108,7 +109,7 @@ export default function SiteFooter() {
               marginBottom: "28px",
               maxWidth: "260px",
             }}>
-              Voor een proper, beschermd en verzorgd dak.
+              <span className="ft-regel">Voor een proper, beschermd</span> <span className="ft-regel">en verzorgd dak.</span>
             </p>
             <div style={{ display: "flex", gap: "10px" }}>
               <SocialBtn href="https://www.facebook.com/profile.php?id=61551512872835" label="Facebook">
@@ -128,9 +129,10 @@ export default function SiteFooter() {
           <div>
             <span style={colTitle}>Diensten</span>
             <FLink href="/dakreiniging">Dakreiniging</FLink>
-            <FLink href="/mos-max-dakcoating">Dakcoating</FLink>
-            <FLink href="/mos-select-hydrofuge">Hydrofuge</FLink>
-            <FLink href="/diensten/onderhoudsplan">Onderhoudsplan</FLink>
+            <FLink href="/mos-max-dakcoating"><span className="ft-nw">MOS&#8209;MAX<Tm t="™" /> dakcoating</span></FLink>
+            <FLink href="/mos-select-hydrofuge"><span className="ft-nw">MOS&#8209;SELECT<Tm t="™" /> hydrofuge</span></FLink>
+            <FLink href="/diensten/onderhoudsplan"><span className="ft-nw">MOS&#8209;CARE<Tm t="™" /> onderhoudsplan</span></FLink>
+            <FLink href="/zakelijk">Voor bedrijven</FLink>
           </div>
 
           {/* Col 3 — Regio's */}
@@ -138,8 +140,7 @@ export default function SiteFooter() {
             <span style={colTitle}>Regio&apos;s</span>
             <FLink href="/regio/antwerpen">Antwerpen</FLink>
             <FLink href="/regio/limburg">Limburg</FLink>
-
-            <FLink href="/regio/vlaams-brabant">Vlaams-Brabant</FLink>
+            <FLink href="/regio/vlaams-brabant">Vlaams&#8209;Brabant</FLink>
           </div>
 
           {/* Col 4 — Navigatie */}
@@ -159,7 +160,7 @@ export default function SiteFooter() {
             <span style={colTitle}>Contact</span>
             <ALink href="tel:+32468352869">+32 468 35 28 69</ALink>
             <ALink href="mailto:info@mos-x.be">info@mos-x.be</ALink>
-            <span style={{ ...linkStyle, cursor: "default", marginTop: "6px" }}>
+            <span style={{ ...linkStyle, cursor: "default", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid rgba(255,255,255,0.12)", maxWidth: "190px" }} className="ft-adres2">
               Pastorijstraat 47<br />2590 Berlaar
             </span>
             <span style={{ ...linkStyle, cursor: "default", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid rgba(255,255,255,0.12)", maxWidth: "190px" }} className="ft-adres2">
