@@ -15,27 +15,24 @@ const PRIJS = {
   drempel: 100,                    // m² inbegrepen in de basisprijs
   perM2: 1,                        // € per m² boven de drempel
   maxM2: 250,                      // daarboven: prijs op maat
-  paneel: 5,                       // € per zonnepaneel
+  paneel: { los: 5, plan: 4 },     // € per zonnepaneel; in het plan voordeliger: we staan toch al op je dak
 };
 
-const PLAN = [
+/** Wat bij elke beurt zit. */
+const BASIS = [
   "Volledige dakinspectie",
   "Preventieve antimosbehandeling",
   "Dakgoten reinigen",
-  "Kleine herstellingen",
-  "Tot 5 nieuwe dakpannen per beurt",
+  "Tot 5 dakpannen vervangen",
+  "Kleine herstellingen tot €150",
   "Digitaal fotorapport",
-  "Voorrang bij herstellingen",
-  "10% korting op grotere herstellingen",
-  "Automatisch ingepland",
 ];
-const LOS = [
-  "Volledige dakinspectie",
-  "Preventieve antimosbehandeling",
-  "Dakgoten reinigen",
-  "Kleine herstellingen",
-  "Tot 5 nieuwe dakpannen",
-  "Digitaal fotorapport",
+/** Wat het onderhoudsplan daar bovenop geeft. */
+const PLAN = [
+  "Automatisch ingepland",
+  "Voorrang na storm of schade",
+  "10% korting op grotere herstellingen",
+  "Zonnepanelen 20% voordeliger",
 ];
 
 type Ritme = "jaar" | "twee";
@@ -52,8 +49,7 @@ export default function CarePlannen() {
 
   const opMaat = m2 >= PRIJS.maxM2;
   const extraM2 = Math.max(0, m2 - PRIJS.drempel) * PRIJS.perM2;
-  const zonPrijs = panelen * PRIJS.paneel;
-  const prijs = (k: Keuze) => (k === "plan" ? PRIJS.plan[ritme] : PRIJS.los) + extraM2 + (zon[k] ? zonPrijs : 0);
+  const prijs = (k: Keuze) => (k === "plan" ? PRIJS.plan[ritme] : PRIJS.los) + extraM2 + (zon[k] ? panelen * PRIJS.paneel[k] : 0);
   const voordeel = PRIJS.plan.twee - PRIJS.plan.jaar;
   const procent = Math.round((voordeel / PRIJS.plan.twee) * 100);
   const maanden = ritme === "jaar" ? 12 : 24;
@@ -66,7 +62,7 @@ export default function CarePlannen() {
       <p className="cq-label">Optionele extra&rsquo;s:</p>
       <label className="cq-check">
         <input type="checkbox" checked={zon[k]} onChange={(e) => setZon((z) => ({ ...z, [k]: e.target.checked }))} />
-        <span>Zonnepanelen reinigen <small>(€{PRIJS.paneel} per paneel)</small></span>
+        <span>Zonnepanelen reinigen</span>
       </label>
       {zon[k] && (
         <div className="cq-pan">
@@ -186,7 +182,7 @@ export default function CarePlannen() {
               <p className="cq-prijs"><b>{opMaat ? "vanaf " : ""}{euro(prijs("plan"))}</b><span>per beurt</span></p>
               <p className="cq-klein">Omgerekend {euro(prijs("plan") / maanden)} per maand, zonder maandbedrag</p>
               <div className="cq-lijn" />
-              <p className="cq-label">Wat je krijgt:</p>
+              <p className="cq-label">Alles van een losse beurt, plus:</p>
               <ul className="cq-lijst">{PLAN.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
               {extra("plan")}
               <div className="cq-ruimte" />
@@ -203,7 +199,7 @@ export default function CarePlannen() {
               <p className="cq-klein">Eenmalige betaling</p>
               <div className="cq-lijn" />
               <p className="cq-label">Wat je krijgt:</p>
-              <ul className="cq-lijst">{LOS.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
+              <ul className="cq-lijst">{BASIS.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
               {extra("los")}
               <div className="cq-ruimte" />
               <button type="button" className="cq-knop cq-knop-l" onClick={() => setAanvraag("los")}>Boek een losse beurt</button>
