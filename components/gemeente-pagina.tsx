@@ -77,7 +77,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
             </p>
             <p className="rg-oog">{plaatsen}</p>
             <h1 className="rg-h1 gp-h1"><span>Dakontmossing</span> <span>en dakcoating</span> <em>in {r.naam}.</em></h1>
-            <p className="rg-intro">Op zoek naar een betrouwbare dakspecialist in {r.naam}? MOS&#8209;X reinigt, beschermt en vernieuwt je dak, met de behandeling die bij jouw dak&nbsp;past.</p>
+            <p className="rg-intro">Is je dak vervuild, begroeid met mos of toe aan een nieuwe uitstraling? MOS&#8209;X is gespecialiseerd in dakreiniging, dakontmossing, hydrofuge en dakcoating in {r.naam}. We geven je dak een tweede leven met een behandeling op&nbsp;maat.</p>
             <ul className="rg-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i><span>10 jaar garantie op MOS&#8209;MAX<Tm t="™" /> dakcoating</span></li>
               <li><i><Check size={14} strokeWidth={3.2} /></i><span>Gratis plaatsbezoek, vaste prijs vooraf</span></li>
