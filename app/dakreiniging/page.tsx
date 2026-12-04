@@ -41,10 +41,12 @@ const daktypes = [
 ];
 
 const misverstanden: { q: string; a: string }[] = [
+  { q: "Ik huur een hogedrukreiniger en doe het op zaterdag zelf.", a: "Een nat dak op hoogte is net waar de meeste dakongevallen gebeuren. Bovendien beschadig je met een gewone hogedrukreiniger makkelijk je pannen, en spuit je water onder het dak zonder het te merken.\n\nWij komen met valbeveiliging, een verzekering en mensen die dit elke dag doen. En we reinigen met een druk die past bij jouw pannen." },
+  { q: "Reinigen maakt je dakpannen kapot.", a: "De verkeerde methode wel, de juiste niet. Wij reinigen met lage, aangepaste druk. Is je dak al zo poreus dat reinigen meer kwaad dan goed doet, dan zeggen we je dat bij de inspectie, en raden we een behandeling aan in plaats van een reiniging." },
+  { q: "Wat is soft wash?", a: "Soft wash is een chemische behandeling die met lage druk op het dak gespoten wordt. Het middel doodt mos, algen en ander organisch materiaal.\n\nWij gebruiken het niet. Die middelen zijn schadelijk voor het milieu en lopen via je goten mee weg. Verkeerd gebruikt doen ze bovendien meer schade aan je dak en je tuin dan het mos zelf." },
+  { q: "Is het mos wegschrapen niet beter?", a: "Mos op betonpannen is vaak een teken dat de gladde fabriekslaag al versleten is. Schrapen haalt het zichtbare mos weg, maar bouwt die beschermlaag niet opnieuw op. De pan blijft ruw en poreus en trekt water aan. Het is een redelijke noodoplossing voor het uitzicht, geen blijvend onderhoud." },
+  { q: "Hoge druk is het beste, zo wordt het dak echt proper.", a: "Hoge druk spuit de beschermende toplaag van betonpannen weg. Gebakken pannen en metalen daken kunnen wel met druk gereinigd worden, maar met de juiste spuitkop en een druk aangepast aan het materiaal.\n\nBetonpannen hou je beter proper met een middel tegen mos en algen zodra de aangroei begint. Is de fabriekslaag versleten, dan reinig en behandel je het dak in dezelfde beurt." },
   { q: "Hoe hoger de druk, hoe properder het dak.", a: "Met te hoge druk spuit je de toplaag van je pannen weg en duw je water onder het dak. Je dak ziet er even proper uit, maar wordt sneller weer groen. Wij werken met aangepaste druk." },
-  { q: "Is het mos wegschrapen niet beter?", a: "Schrapen haalt het zichtbare mos weg, maar de sporen blijven zitten. Zonder reiniging en behandeling komt het mos snel terug." },
-  { q: "Ik huur een hogedrukreiniger en doe het zelf.", a: "Dat kan, maar met een gewone hogedrukreiniger beschadig je makkelijk je pannen, en je staat op hoogte zonder beveiliging. Wij werken veilig gezekerd, met de juiste uitrusting." },
-  { q: "Een dakreiniging maakt je pannen kapot.", a: "Niet als het goed gebeurt. Met de juiste druk, de juiste spuitkop en de juiste techniek voor jouw dak blijven je pannen heel. Gebroken pannen vervangen we meteen." },
 ];
 
 const resultaten = [
@@ -113,14 +115,14 @@ export default function DakontmossingPage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging</p>
-            <p className="do-oog">Dakontmossen</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />Dakreiniging / dakontmossing</p>
+            <p className="do-oog">Dakreiniging / dakontmossing</p>
             <h1 className="do-h1 dc-h1 dr-h1"><b>Geef je dak opnieuw</b> <b><em>een verzorgde uitstraling.</em></b></h1>
             <p className="do-p">Mos en vuil houden vocht vast en laten je dak sneller verouderen. We verwijderen ze veilig, zonder hoge druk, en beschermen je dak met een antimosbehandeling&nbsp;erna.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Zonder hoge druk, veilig voor je pannen</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Vaste prijs vooraf, geen verrassingen</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Antimosbehandeling altijd inbegrepen</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Zonder hoge druk, veilig voor je pannen</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
@@ -244,7 +246,7 @@ export default function DakontmossingPage() {
                     <span className="dc-mv-q"><i aria-hidden="true">«</i>{m.q}<i aria-hidden="true">»</i></span>
                     <span className="dc-mv-plus" aria-hidden="true" />
                   </button>
-                  <div className="dc-acc-tekst"><div><p>{m.a}</p></div></div>
+                  <div className="dc-acc-tekst"><div>{m.a.split("\n\n").map((t) => <p key={t.slice(0, 24)}>{t}</p>)}</div></div>
                 </div>
               );
             })}
