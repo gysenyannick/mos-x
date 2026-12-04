@@ -505,7 +505,7 @@ export default function SitePricing() {
   const extraOpties = [
     { id: "geen", title: "Dak reinigen", subtitle: "Proper dak, met antimosbehandeling.", merk: "Dakreiniging", badge: "Vaste prijs", info: "Volstaat als je pannen nog in goede staat zijn.", bullets: [] as string[], img: "/images/calc-antimos-schuim.webp" },
     { id: "hydrofuge", title: "Reinigen en beschermen", subtitle: "Kleurloos, voor een jonger dak.", merk: "MOS‑SELECT™ hydrofuge", badge: "5 jaar garantie", info: "Ideaal voor daken tot zo'n 10 jaar oud. Je pannen worden waterafstotend.", bullets: [] as string[], img: "/images/hydrofuge-kaart.webp" },
-    { id: "coating", title: "Maximale bescherming", subtitle: "Reinigen, beschermen én nieuwe kleur.", merk: "MOS‑MAX™ dakcoating", badge: "10 jaar garantie", info: "Onze sterkste behandeling. Je dak krijgt een nieuwe beschermlaag en kleur, ook als het al ouder is.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
+    { id: "coating", title: "Maximale bescherming", subtitle: "Je dak ziet er weer als nieuw uit.", merk: "MOS‑MAX™ dakcoating", badge: "10 jaar garantie", info: "Onze sterkste behandeling. Je dak krijgt een nieuwe beschermlaag en zijn kleur terug, ook als het al ouder is.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
   ];
 
   return (
@@ -526,11 +526,11 @@ export default function SitePricing() {
           .calc-zin { display: block; white-space: nowrap; font-size: clamp(12px, 3.6vw, 14px); }
         }
         @media (max-width: 640px) { .extra-foto { height: 120px; } .extra-foto.leeg { display: none; } .extra-grid > button > p { font-size: 12.5px !important; } }
-        /* Smallere kaarten: uitleg mag over twee regels lopen, netjes verdeeld */
-        @media (max-width: 1279px) and (min-width: 641px) {
-          .extra-grid > button > p { white-space: normal; text-wrap: balance; }
-          .extra-grid > button > span[style] { text-wrap: balance; }
-        }
+        /* Titel en uitleg altijd op één regel: de letter schaalt mee met de kaartbreedte */
+        .extra-grid > button { container-type: inline-size; }
+        .extra-grid .extra-titel { white-space: nowrap; font-size: clamp(11.5px, 6.9cqi, 14px) !important; }
+        .extra-grid > button > p { font-size: clamp(9px, 5.15cqi, 11px) !important; }
+        @media (max-width: 640px) { .extra-grid > button > p { font-size: clamp(11px, 5.15cqi, 12.5px) !important; } }
         /* Productnaam klein onder de uitleg */
         .extra-merk { display: block; margin-top: 8px; font: 700 11px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: .02em; color: #7AB54E; white-space: nowrap; }
         /* Twijfel-keuze onder de drie behandelingen */
@@ -1232,7 +1232,7 @@ export default function SitePricing() {
                             {o.img ? <img src={o.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: o.id === "geen" ? "center 45%" : "center 60%" }} /> : <HelpCircle size={30} strokeWidth={1.8} />}
                           </span>
                           {/* Title */}
-                          <span style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "14px", color: "#111", lineHeight: 1.35, marginBottom: "6px" }}>
+                          <span className="extra-titel" style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "14px", color: "#111", lineHeight: 1.35, marginBottom: "6px" }}>
                             <Tm t={o.title} />
                             {o.info && (
                               <span className="calc-info" tabIndex={0} aria-label={o.info} onClick={e => e.stopPropagation()}>

@@ -28,7 +28,7 @@ const services = [
     img: "/images/dakcoating-kaart-poster.webp",
     video: "/videos/dakcoating-kaart.mp4",
     Icon: Shield,
-    desc: "Onze dakcoating: nieuwe bescherming en kleur. Je dak ziet er weer als nieuw uit.",
+    desc: "Maximale bescherming en kleur.|Je dak ziet er weer als nieuw uit.",
     link: "Ontdek MOS‑MAX",
   },
   {
