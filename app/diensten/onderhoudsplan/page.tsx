@@ -138,7 +138,7 @@ export default function MosXDakzorgPage() {
       <section className="do-sectie do-wit">
         <div className="do-wrap do-waarom">
           <div className="do-slider">
-            <img src="/images/7.JPEG" alt="Verzorgde pannendaken na onderhoud" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
+            <img src="/images/7.JPEG" alt="Verzorgde pannendaken na onderhoud" loading="lazy" decoding="async" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
           </div>
           <div>
             <p className="do-oog">Waarom een onderhoudsplan?</p>
@@ -172,7 +172,7 @@ export default function MosXDakzorgPage() {
       <section className="do-donker">
         <div className="do-wrap do-werk">
           <div className="do-werk-foto">
-            <img src="/images/4.jpg" alt="Hoogwerker van MOS-X bij een woning voor een onderhoudsbeurt" style={{ objectPosition: "45% center" }} />
+            <img src="/images/4.jpg" alt="Hoogwerker van MOS-X bij een woning voor een onderhoudsbeurt" loading="lazy" decoding="async" style={{ objectPosition: "45% center" }} />
           </div>
           <div>
             <p className="do-oog">Wat zit erin?</p>
