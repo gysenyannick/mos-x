@@ -25,6 +25,10 @@ export default function SiteAboutYannick() {
           {/* ── LINKS: foto ── */}
           <div className="about-yannick-photo-wrap" style={{ flex: "0 0 45%", position: "relative" }}>
             <style>{`
+              .ay-body { margin-bottom: 40px; max-width: 540px; }
+              .ay-body p { margin: 0; font: 400 16px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
+              .ay-body p + p { margin-top: 14px; }
+              .ay-body b { font-weight: 600; color: #1A1A1A; }
               .ay-naam { position: absolute; z-index: 3; left: 22px; bottom: 24px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
               .ay-naam-n { margin: 0; color: #FFFFFF; font: 800 18px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
               .ay-naam-r { margin: 3px 0 0; color: rgba(255,255,255,0.88); font: 500 13px/1.3 var(--font-inter), system-ui, sans-serif; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
@@ -99,14 +103,10 @@ export default function SiteAboutYannick() {
             <div style={{ width: "48px", height: "3px", background: "#9BCB6C", borderRadius: "2px", marginBottom: "20px" }} />
 
             {/* Body */}
-            <p style={{
-              fontSize: "16px", lineHeight: 1.7, color: "#545454",
-              fontFamily: "var(--font-inter), system-ui, sans-serif",
-              marginBottom: "40px", maxWidth: "560px", textWrap: "balance",
-            }}>
-              Een dak reinigen vraagt vakmanschap. Een zorgeloze ervaring vraagt meer. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> kwaliteit, duidelijke afspraken en persoonlijke service centraal. Je weet vooraf waar je aan toe bent en kunt rekenen op een professionele uitvoering.
-              <span style={{ display: "block", marginTop: "14px" }}>Bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> doen we één ding, en dat doen we goed: daken behandelen. Vanuit onze praktijkervaring hebben we onze werkwijze verfijnd en drie eigen behandelingen ontwikkeld: <span style={{ whiteSpace: "nowrap" }}>MOS‑MAX</span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑PRO</span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE</span>. Elk met een specifieke aanpak, afgestemd op wat jouw dak écht nodig heeft.</span>
-            </p>
+            <div className="ay-body">
+              <p>Een dak reinigen vraagt vakmanschap. Een zorgeloze ervaring vraagt meer. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> <b>kwaliteit, duidelijke afspraken en persoonlijke service</b> centraal. Je weet vooraf waar je aan toe&nbsp;bent.</p>
+              <p>We doen één ding, en dat doen we goed: daken behandelen. Daarom ontwikkelden we drie eigen behandelingen: <b><span style={{ whiteSpace: "nowrap" }}>MOS‑MAX</span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑PRO</span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE</span></b>, afgestemd op wat jouw dak écht nodig&nbsp;heeft.</p>
+            </div>
 
             {/* USPs */}
             <p style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "clamp(14px, 3.9vw, 15px)", color: "#1A1A1A", marginBottom: "12px" }}>
