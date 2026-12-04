@@ -1,40 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, CheckCircle2, ChevronRight, Clock, Factory, Layers, Phone, ShieldCheck, Sparkles, Warehouse } from "lucide-react";
+import { Building, Building2, CheckCircle2, ChevronRight, Clock, Cylinder, Factory, Fuel, Layers, PanelsTopLeft, Phone, ShieldCheck, Sparkles, Warehouse } from "lucide-react";
 import PageLayout from "@/components/page-layout";
 import JsonLd from "@/components/json-ld";
 import { kruimelSchema } from "@/lib/seo";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 
 export const metadata: Metadata = {
-  title: "Industriële coatings voor bedrijfsdaken",
+  title: "Industriële coatings voor daken, gevels en silo's",
   description:
-    "MOS-X coat metalen daken, golfplaten, sandwichpanelen en platte daken van bedrijfsgebouwen, loodsen en hallen. Gratis dakinspectie en een duidelijke prijs vooraf.",
+    "MOS-X coat metalen daken, golfplaten, sandwichpanelen, platte bedrijfsdaken, metalen gevels, silo's, tanks en schoorstenen. Gratis inspectie en een duidelijke prijs vooraf.",
   alternates: { canonical: "/zakelijk/industriele-coatings" },
   openGraph: {
     title: "Industriële coatings | MOS-X",
-    description: "Dakcoating voor bedrijfsgebouwen, loodsen en hallen. Gratis dakinspectie en een duidelijke prijs vooraf.",
+    description: "Coating voor daken, gevels, silo's, tanks en schoorstenen. Gratis inspectie en een duidelijke prijs vooraf.",
     url: "/zakelijk/industriele-coatings",
   },
 };
 
 const daken = [
   { Icoon: Layers, titel: "Metalen daken en golfplaten" },
-  { Icoon: Building2, titel: "Sandwichpanelen" },
+  { Icoon: Building2, titel: "Sandwich\u00ADpanelen" },
   { Icoon: Warehouse, titel: "Loodsen en hallen" },
-  { Icoon: Factory, titel: "Platte bedrijfsdaken" },
+  { Icoon: Building, titel: "Platte bedrijfsdaken" },
+  { Icoon: PanelsTopLeft, titel: "Metalen gevels" },
+  { Icoon: Cylinder, titel: "Silo's" },
+  { Icoon: Fuel, titel: "Tanks" },
+  { Icoon: Factory, titel: "Schoorstenen" },
 ];
 
 const stappen = [
-  { nr: "01", titel: "Dakinspectie", tekst: "We bekijken je dak ter plaatse en zeggen eerlijk wat nodig is." },
+  { nr: "01", titel: "Inspectie", tekst: "We bekijken alles ter plaatse en zeggen eerlijk wat nodig is." },
   { nr: "02", titel: "Reinigen", tekst: "Vuil, mos en losse deeltjes gaan eraf, zodat de coating goed hecht." },
   { nr: "03", titel: "Herstellen", tekst: "Roestplekken, naden en schroeven pakken we eerst aan." },
   { nr: "04", titel: "Coaten", tekst: "We spuiten de coating in lagen. Dat gaat vlot en geeft een egale afwerking." },
 ];
 
 const voordelen = [
-  { Icoon: ShieldCheck, titel: "Beschermd dak", tekst: "Een nieuwe laag beschermt tegen roest, lekken en vervuiling." },
-  { Icoon: CheckCircle2, titel: "Goedkoper dan vervangen", tekst: "Coaten kost veel minder dan een nieuw dak of nieuwe platen." },
+  { Icoon: ShieldCheck, titel: "Goed beschermd", tekst: "Een nieuwe laag beschermt tegen roest, lekken en vervuiling." },
+  { Icoon: CheckCircle2, titel: "Goedkoper dan vervangen", tekst: "Coaten kost veel minder dan vervangen of herstellen." },
   { Icoon: Clock, titel: "Weinig hinder", tekst: "We plannen in overleg, zodat je bedrijf gewoon kan blijven draaien." },
   { Icoon: Sparkles, titel: "Verzorgde uitstraling", tekst: "Een fris gebouw maakt een betere indruk op klanten en personeel." },
 ];
@@ -65,8 +69,13 @@ const CSS = `
     .ic-twee { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   }
   @media (max-width: 560px) {
-    .ic-daken, .ic-kaarten { grid-template-columns: minmax(0, 1fr); }
-    .ic-daken li { padding: 14px 16px; }
+    .ic-kaarten { grid-template-columns: minmax(0, 1fr); }
+    .ic-daken { gap: 10px; }
+    .ic-daken li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; font-size: 14px; }
+    .ic-daken i { width: 38px; height: 38px; border-radius: 10px; }
+  }
+  @media (max-width: 360px) {
+    .ic-daken li { padding: 12px; font-size: 13px; }
   }
 `;
 
@@ -83,8 +92,8 @@ export default function IndustrieleCoatingsPage() {
           <div className="do-hero-tekst">
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/zakelijk">B2B</Link><ChevronRight size={13} color="#9BCB6C" />Industriële coatings</p>
             <p className="do-oog">Industriële coatings</p>
-            <h1 className="do-h1">Dakcoating voor <span>industriële daken.</span></h1>
-            <p className="do-p">Weer, uv-licht en vervuiling tasten de beschermlaag van je bedrijfsdak aan. Met een nieuwe coating geven we het een tweede&nbsp;leven.</p>
+            <h1 className="do-h1">Coating voor <span>industriële gebouwen.</span></h1>
+            <p className="do-p">Weer, uv-licht en vervuiling tasten de beschermlaag van je dak, gevel of silo aan. Met een nieuwe coating geven we het een tweede&nbsp;leven.</p>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/zakelijk#offerte">Vraag een offerte aan<ChevronRight size={17} /></Link>
               <a className="do-knop do-knop-d" href="tel:+32468352869"><Phone size={16} />Bel ons</a>
@@ -98,8 +107,8 @@ export default function IndustrieleCoatingsPage() {
         <div className="do-wrap ic-twee">
           <div>
             <p className="do-oog">Wat we coaten</p>
-            <h2 className="do-h2">Grote daken, <span>één aanpak.</span></h2>
-            <p className="do-p">Op een industrieel dak komt veel samen: regen, vorst, uv-licht en vuil uit de omgeving. Na jaren verliest de oorspronkelijke laag zijn bescherming. Dan dreigen roest en&nbsp;lekken.</p>
+            <h2 className="do-h2">Van dak <span>tot silo.</span></h2>
+            <p className="do-p">Industriële gebouwen krijgen veel te verduren: regen, vorst, uv-licht en vuil uit de omgeving. Na jaren verliest de oorspronkelijke laag zijn bescherming. Dan dreigen roest en&nbsp;lekken.</p>
           </div>
           <ul className="ic-daken">
             {daken.map(({ Icoon, titel }) => (
@@ -148,8 +157,8 @@ export default function IndustrieleCoatingsPage() {
         <div className="do-wrap">
           <div className="do-cta">
             <div>
-              <h2>Benieuwd wat je <span style={{ whiteSpace: "nowrap" }}>dak nodig heeft?</span></h2>
-              <p>Gratis dakinspectie en een duidelijke prijs&nbsp;vooraf.</p>
+              <h2>Benieuwd wat je <span style={{ whiteSpace: "nowrap" }}>gebouw nodig heeft?</span></h2>
+              <p>Gratis inspectie en een duidelijke prijs&nbsp;vooraf.</p>
             </div>
             <div className="do-cta-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/zakelijk#offerte">Vraag een offerte aan<ChevronRight size={17} /></Link>

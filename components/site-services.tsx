@@ -83,7 +83,7 @@ export const ZAKELIJKE_DIENSTEN: Dienst[] = [
     img: "/images/industrie-coating-kaart.webp",
     imgPosition: "62% 45%",
     Icon: PaintRoller,
-    desc: "Een beschermende coating voor|metalen en platte bedrijfsdaken.",
+    desc: "Voor daken, gevels, silo's,|tanks en schoorstenen.",
     link: "Ontdek meer",
   },
 ];
