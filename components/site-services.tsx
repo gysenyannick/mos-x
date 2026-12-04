@@ -79,12 +79,12 @@ export const ZAKELIJKE_DIENSTEN: Dienst[] = [
   {
     id: "industriele-coatings",
     title: "Industriële coatings",
-    href: "#offerte",
+    href: "/zakelijk/industriele-coatings",
     img: "/images/industrie-coating-kaart.webp",
     imgPosition: "62% 45%",
     Icon: PaintRoller,
     desc: "Een beschermende coating voor|metalen en platte bedrijfsdaken.",
-    link: "Vraag een offerte aan",
+    link: "Ontdek meer",
   },
 ];
 
