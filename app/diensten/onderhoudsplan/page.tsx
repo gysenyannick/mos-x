@@ -50,12 +50,7 @@ const faqs = [
 
 const DAKZORG_CSS = `
   .do-hero > img { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; z-index: -2; }
-  .dz-stappen { margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .dz-stap { padding: 26px 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
-  .dz-stap span { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 11px; background: #9BCB6C; color: #FFFFFF; font-size: 14px; font-weight: 800; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-stap b { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-stap p { margin: 0; font-size: 15px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: pretty; }
-  .do-hero .do-p, .dz-stap p, .do-antwoord p, .do-cta p { text-wrap: balance; }
+  .do-hero .do-p, .do-antwoord p, .do-cta p { text-wrap: balance; }
 
   .dz-vgl { max-width: 860px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
   .dz-vgl-kop, .dz-vgl-rij { display: grid; grid-template-columns: 1fr 1fr; }
@@ -81,13 +76,15 @@ const DAKZORG_CSS = `
   .dz-alles span { display: inline !important; }
   .do-werk > div:has(.dz-alles) { container-type: inline-size; min-width: 0; }
   .dz-alles { font-size: min(2.6rem, calc(100cqi / 16.2)) !important; }
+  .dz-zw { margin-top: 8px; }
+  .dz-zw-nr { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 12px; border-radius: 9px; background: #9BCB6C; color: #FFFFFF; font: 800 13px var(--font-montserrat), system-ui, sans-serif; vertical-align: middle; }
   .dz-in { margin: 22px 0 30px; padding: 0; list-style: none; display: grid; gap: 14px; }
   .dz-in li { display: flex; align-items: flex-start; gap: 12px; font: 400 16px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.88); }
   .dz-in li svg { flex: none; margin-top: 2px; }
   .dz-vgl-rij span { white-space: normal !important; }
   @media (max-width: 960px) {
     .do-hero > img { width: 100%; }
-    .dz-stappen, .dc-vs { grid-template-columns: minmax(0, 1fr); }
+    .dc-vs { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
     .dz-vgl-kop { display: none; }
@@ -101,7 +98,8 @@ const DAKZORG_CSS = `
 
 export default function MosXDakzorgPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [openStap, setOpenStap] = useState<number | null>(0);
+  const [openStap, setOpenStap] = useState<number | null>(null);
+  const [openZw, setOpenZw] = useState<number | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
   useZweven();
 
@@ -119,7 +117,7 @@ export default function MosXDakzorgPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑CARE onderhoudsplan</p>
             <p className="do-oog">MOS‑CARE onderhoudsplan</p>
             <h1 className="do-h1 dc-h1 mm-h1">MOS&#8209;CARE<Tm t="™" /> is het onderhoudsplan dat je dak <em>jaar na jaar verzorgd&nbsp;houdt.</em></h1>
-            <p className="do-p">Met MOS&#8209;CARE<Tm t="™" /> komen we op vaste momenten terug. We controleren je dak, behandelen het preventief tegen mos en pakken kleine schade aan voor ze groot wordt. Zo ben jij gerust, en blijft je dak proper en verzorgd, zonder dat je er zelf nog aan moet&nbsp;denken.</p>
+            <p className="do-p">We komen op vaste momenten terug en houden je dak preventief mosvrij. Zo ben jij altijd&nbsp;gerust.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Elk jaar of om de twee jaar, afgestemd op jouw dak</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je betaalt per beurt en zit nergens aan vast</li>
@@ -160,10 +158,19 @@ export default function MosXDakzorgPage() {
             </div>
             <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
           </div>
-          <div className="dz-stappen">
-            {stappen.map((s) => (
-              <div key={s.nr} className="dz-stap"><span>{s.nr}</span><b>{s.titel}</b><p>{s.tekst}</p></div>
-            ))}
+          <div className="dc-mv dz-zw">
+            {stappen.map((s, i) => {
+              const open = openZw === i;
+              return (
+                <div key={s.nr} className={open ? "dc-mv-item open" : "dc-mv-item"}>
+                  <button type="button" aria-expanded={open} onClick={() => setOpenZw(open ? null : i)}>
+                    <span className="dc-mv-q"><span className="dz-zw-nr">{s.nr}</span>{s.titel}</span>
+                    <span className="dc-mv-plus" aria-hidden="true" />
+                  </button>
+                  <div className="dc-acc-tekst"><div><p className="dc-faq-p">{s.tekst}</p></div></div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
