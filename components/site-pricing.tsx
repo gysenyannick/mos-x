@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { trackBeavr } from "@/lib/beavr-track";
-import { ChevronLeft, ChevronRight, Info, ShieldCheck, Lock, HelpCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShieldCheck, Lock, HelpCircle } from "lucide-react";
 import GoogleScore from "@/components/google-score";
 import { Tm } from "@/components/tm";
 
@@ -502,48 +502,63 @@ export default function SitePricing() {
     { label: "Metalen daken",     img: "/images/Metalen daken.jpg" },
     { label: "Ik weet het niet",  img: undefined },
   ];
+  // De klant kiest een resultaat; intern hangt elk resultaat aan een behandeling (geen = reiniging, hydrofuge = MOS-SELECT, coating = MOS-MAX).
   const extraOpties = [
-    { id: "geen", title: "Dak reinigen", subtitle: "Proper dak, met antimosbehandeling.", merk: "Dakreiniging", badge: "Vaste prijs", info: "Volstaat als je pannen nog in goede staat zijn.", bullets: [] as string[], img: "/images/calc-antimos-schuim.webp" },
-    { id: "hydrofuge", title: "Reinigen en beschermen", subtitle: "Kleurloos, voor een jonger dak.", merk: "MOS‑SELECT™ hydrofuge", badge: "5 jaar garantie", info: "Ideaal voor daken tot zo'n 10 jaar oud. Je pannen worden waterafstotend.", bullets: [] as string[], img: "/images/hydrofuge-kaart.webp" },
-    { id: "coating", title: "Maximale bescherming", subtitle: "Je dak ziet er weer als nieuw uit.", merk: "MOS‑MAX™ dakcoating", badge: "10 jaar garantie", info: "Onze sterkste behandeling. Je dak krijgt een nieuwe beschermlaag en zijn kleur terug. Liever een andere kleur? Dat kan ook.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
+    { id: "geen", title: "Mijn dak opnieuw proper maken", subtitle: "Mos en vuil verwijderen en nieuwe mosgroei tegengaan.", img: "/images/calc-antimos-schuim.webp", pos: "center 45%" },
+    { id: "hydrofuge", title: "Mijn dak reinigen en extra beschermen", subtitle: "Langdurige bescherming met behoud van de natuurlijke uitstraling.", img: "/images/hydrofuge-kaart.webp", pos: "center 40%" },
+    { id: "coating", title: "Mijn dak er weer als nieuw laten uitzien", subtitle: "Een vernieuwde kleur en maximale bescherming met dakcoating.", img: "/images/calc-coating-spuiten.webp", pos: "center 60%" },
   ];
 
   return (
     <section ref={sectionRef} id="calculator" className="site-pricing-section" style={{ background: "transparent", padding: "0 clamp(12px, 4vw, 40px) 60px", marginTop: "-69px", position: "relative", zIndex: 10, scrollMarginTop: "130px" }}>
       <style>{`
-        /* Foto bovenaan de keuzes in stap 4 */
-        .extra-foto { display: flex; align-items: center; justify-content: center; margin: -20px -12px 12px; width: calc(100% + 24px); height: 150px; border-radius: 14px 14px 0 0; overflow: hidden; background: #F4FBF0; color: #9BCB6C; flex-shrink: 0; }
-        .extra-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        /* Compacte kaart: rondje rechtsboven op de foto, tekst op één regel, weinig wit onderaan */
-        .extra-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
-        .extra-grid > button { padding: 20px 12px 14px !important; }
-        .extra-grid > button > div:last-child { position: absolute; top: 10px; right: 10px; width: auto !important; padding: 2px !important; margin: 0 !important; background: #FFFFFF; border-radius: 50%; box-shadow: 0 1px 6px rgba(0,0,0,0.18); z-index: 2; }
-        .extra-grid > button > p { white-space: nowrap; font-size: 11px !important; letter-spacing: -0.01em; }
-        .extra-grid { column-gap: 16px !important; }
+        /* Stap 4: gewenst resultaat, als rustige lijst met foto links */
+        .res-sub { margin: -12px 0 20px; font: 400 14px/1.5 var(--font-inter), system-ui, sans-serif; color: #666; }
+        .res-lijst { display: grid; gap: 10px; margin: 0 0 28px; }
+        .res-optie { display: flex; align-items: center; gap: 16px; width: 100%; padding: 10px 16px 10px 10px; border: 2px solid #E5E7EB; border-radius: 16px; background: #FFFFFF; text-align: left; cursor: pointer;
+          box-shadow: 0 1px 4px rgba(0,0,0,0.05); transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .14s ease; }
+        .res-optie:hover { border-color: #9BCB6C; box-shadow: 0 0 0 3px rgba(155,203,108,0.15); }
+        .res-optie:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
+        .res-optie:active { transform: scale(0.99); }
+        .res-optie.aan { border-color: #9BCB6C; background: rgba(155,203,108,0.06); box-shadow: 0 0 0 3px rgba(155,203,108,0.12); }
+        .res-foto { flex: none; width: 96px; height: 68px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: #F4FBF0; color: #9BCB6C; }
+        .res-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .res-tekst { flex: 1; min-width: 0; display: grid; gap: 3px; }
+        .res-titel { font: 700 15px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; color: #111; text-wrap: balance; }
+        .res-uitleg { font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; color: #666; text-wrap: balance; }
+        .res-rond { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D1D5DB; display: grid; place-items: center; transition: background-color .18s ease, border-color .18s ease; }
+        .res-optie.aan .res-rond { border-color: #9BCB6C; background: #9BCB6C; }
+        .res-twijfel { border-style: dashed; box-shadow: none; }
+        .res-twijfel .res-foto { height: 48px; background: #F7F8F6; }
         @media (max-width: 640px) {
-          .extra-grid { row-gap: 30px !important; }
+          .res-sub { margin-top: -10px; font-size: 13.5px; }
+          .res-optie { gap: 12px; padding: 8px 12px 8px 8px; }
+          .res-foto { width: 72px; height: 64px; }
+          .res-twijfel .res-foto { height: 44px; }
+          .res-titel { font-size: 14px; }
+          .res-uitleg { font-size: 12.5px; }
+        }
+        /* Tabbladen: op kleinere laptops dichter bij elkaar, zodat alle vijf passen */
+        @media (max-width: 1180px) {
+          .calc-tabs { gap: 6px !important; justify-content: space-between !important; }
+          .calc-tabs > button { padding: 10px 6px 8px !important; font-size: 12.5px !important; }
+        }
+        /* Middelgrote schermen: kleinere foto zodat de uitleg op één regel blijft */
+        @media (min-width: 641px) and (max-width: 1180px) {
+          .res-foto { width: 64px; height: 52px; }
+          .res-twijfel .res-foto { height: 44px; }
+          .res-optie { gap: 12px; padding-right: 14px; }
+          .res-uitleg { font-size: 12.5px; }
+        }
+        @media (max-width: 480px) {
+          .res-sub span { display: block; }
+          .res-foto { display: none; }
+          .res-optie { padding: 12px 14px 12px 16px; }
+        }
+        @media (max-width: 640px) {
           .calc-een-regel { white-space: nowrap; font-size: clamp(12px, 3.6vw, 14px) !important; }
           .calc-zin { display: block; white-space: nowrap; font-size: clamp(12px, 3.6vw, 14px); }
         }
-        @media (max-width: 640px) { .extra-foto { height: 120px; } .extra-foto.leeg { display: none; } .extra-grid > button > p { font-size: 12.5px !important; } }
-        /* Titel en uitleg altijd op één regel: de letter schaalt mee met de kaartbreedte */
-        .extra-grid > button { container-type: inline-size; }
-        .extra-grid .extra-titel { white-space: nowrap; font-size: clamp(11.5px, 6.9cqi, 14px) !important; }
-        .extra-grid .calc-info-tip { white-space: normal; text-wrap: pretty; }
-        .extra-grid > button > p { font-size: clamp(9px, 5.15cqi, 11px) !important; }
-        @media (max-width: 640px) { .extra-grid > button > p { font-size: clamp(11px, 5.15cqi, 12.5px) !important; } }
-        /* Productnaam klein onder de uitleg */
-        .extra-merk { display: block; margin-top: 8px; font: 700 11px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: .02em; color: #7AB54E; white-space: nowrap; }
-        /* Twijfel-keuze onder de drie behandelingen */
-        .calc-twijfel { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 28px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #D1D5DB; background: #FFFFFF; cursor: pointer; text-align: left; color: #9BCB6C; font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; transition: border-color .18s ease, background-color .18s ease; }
-        .calc-twijfel span:nth-of-type(1) { flex: 1; min-width: 0; color: #545454; }
-        .calc-twijfel b { font-family: var(--font-montserrat), system-ui, sans-serif; font-weight: 700; color: #1A1A1A; }
-        .calc-twijfel:hover { border-color: #9BCB6C; background: rgba(155,203,108,0.05); }
-        .calc-twijfel:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
-        .calc-twijfel:active { transform: scale(0.99); }
-        .calc-twijfel.aan { border-style: solid; border-color: #9BCB6C; background: rgba(155,203,108,0.06); }
-        .calc-twijfel-rond { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D1D5DB; display: grid; place-items: center; }
-        .calc-twijfel.aan .calc-twijfel-rond { border: 0; background: #9BCB6C; }
         /* MOS-CARE-vinkje in de laatste stap */
         .calc-care { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 14px; padding: 11px 13px; border-radius: 10px; background: #F7F8F6; border: 1px solid #E5E7EB; cursor: pointer; font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; color: #545454; }
         .calc-care input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: #7AB54E; cursor: pointer; }
@@ -556,18 +571,6 @@ export default function SitePricing() {
         .calc-slot-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(0,0,0,0.10); font-family: var(--font-montserrat), system-ui, sans-serif; font-weight: 700; font-size: 13px; color: #1A1A1A; white-space: nowrap; }
         .calc-slot-label svg { color: #4A8A2A; flex-shrink: 0; }
         @media (max-width: 380px) { .calc-slot-label { font-size: 12px; padding: 6px 12px; } .calc-slot-prijs { font-size: 28px; } }
-        /* Info-bolletje met uitleg bij een keuze */
-        .calc-info { position: relative; display: inline-flex; vertical-align: -2px; margin-left: 6px; color: #9BCB6C; cursor: help; outline: none; }
-        .calc-info:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 50%; }
-        .calc-info-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: 210px; padding: 9px 12px; border-radius: 10px; background: #1A1A1A; color: #FFFFFF; font-family: var(--font-inter), system-ui, sans-serif; font-size: 12.5px; font-weight: 500; line-height: 1.45; text-align: left; box-shadow: 0 10px 24px -10px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: opacity .18s ease; z-index: 20; }
-        .calc-info-tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: #1A1A1A; }
-        .calc-info:hover .calc-info-tip, .calc-info:focus .calc-info-tip { opacity: 1; }
-        /* Mobiel: uitleg over de volle kaartbreedte, net boven de titel (op de foto), zodat ze nooit buiten beeld valt */
-        @media (max-width: 640px) {
-          .extra-grid .calc-info { position: static; }
-          .extra-grid .calc-info-tip { left: 12px; right: 12px; width: auto; bottom: calc(100% - 112px); transform: none; }
-          .extra-grid .calc-info-tip::after { display: none; }
-        }
         /* ── Calculator animations ── */
         @keyframes calc-check-pop {
           from { opacity: 0; transform: scale(0.55); }
@@ -640,10 +643,6 @@ export default function SitePricing() {
 
           .calc-terug { padding: 10px 14px !important; }
           .calc-volgende { font-size: 14.5px !important; padding: 14px 10px !important; }
-          /* Stap 4 coating-keuze: 1 kolom op mobile */
-          .extra-grid {
-            grid-template-columns: 1fr !important;
-          }
           /* Jouw keuzes: 2 kolommen op mobile */
           .keuzes-grid {
             grid-template-columns: repeat(2, 1fr) !important;
@@ -785,7 +784,7 @@ export default function SitePricing() {
             </div>
 
             {/* ── RECHTS: tabs + stap content ── */}
-            <div style={{ flex: "1 1 0" }}>
+            <div style={{ flex: "1 1 0", minWidth: 0 }}>
 
               {/* Titel — mobile only */}
               {phase === 'form' && (
@@ -807,7 +806,7 @@ export default function SitePricing() {
 
               {/* Tab navigatie — desktop only */}
               {phase === 'form' && (
-                <div className="hidden lg:flex" style={{ justifyContent: "center", marginBottom: "28px", gap: "24px", overflowX: "auto", WebkitOverflowScrolling: "touch" as const }}>
+                <div className="hidden lg:flex calc-tabs" style={{ justifyContent: "center", marginBottom: "28px", gap: "24px", overflowX: "auto", WebkitOverflowScrolling: "touch" as const }}>
                   {tabLabels.map((label, i) => {
                     const tabStep = i + 1;
                     const isActive = step === tabStep;
@@ -889,7 +888,7 @@ export default function SitePricing() {
 
               {/* Subtekst */}
               <p className="calc-r3" style={{ fontSize: "13px", color: "#888", lineHeight: 1.55, fontFamily: "var(--font-inter), system-ui, sans-serif", marginBottom: "10px", textAlign: "center" }}>
-                Op basis van jouw gegevens. De exacte prijs bepalen we na controle van je dak.
+                Op basis van jouw gegevens. Na een controle van je dak adviseren we de juiste behandeling en krijg je een vaste prijs.
               </p>
 
               {/* E-mailbevestiging — statusbalk */}
@@ -1194,98 +1193,35 @@ export default function SitePricing() {
               {step === 4 && (
                 <div>
                   <h3 style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "18px", color: "#111", marginBottom: "20px" }}>
-                    Welke behandeling past bij jouw dak?
+                    Wat wil je met je dak bereiken?
                   </h3>
-                  <div className="extra-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px", alignItems: "stretch", marginTop: "44px", marginBottom: "14px" }}>
+                  <p className="res-sub"><span>Kies je gewenste resultaat.</span> <span>Wij adviseren de juiste behandeling.</span></p>
+                  <div className="res-lijst" role="radiogroup" aria-label="Gewenst resultaat">
                     {extraOpties.map(o => {
-                      const selected = extra === o.id;
+                      const aan = extra === o.id;
                       return (
-                        <button
-                          key={o.id}
-                          onClick={() => { setExtra(o.id); setTimeout(next, 220); }}
-                          onPointerDown={e => { const el = e.currentTarget; el.style.transform = 'scale(0.98)'; setTimeout(() => { el.style.transform = ''; }, 140); }}
-                          style={{
-                            display: "flex", flexDirection: "column", alignItems: "flex-start",
-                            padding: "20px 16px 16px", borderRadius: "16px", cursor: "pointer",
-                            position: "relative",
-                            border: selected ? `2px solid ${GREEN}` : "2px solid #E5E7EB",
-                            background: selected ? "rgba(155,203,108,0.06)" : "#FFFFFF",
-                            boxShadow: selected ? "0 0 0 3px rgba(155,203,108,0.12)" : "0 1px 4px rgba(0,0,0,0.05)",
-                            transition: "border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease",
-                            textAlign: "left", width: "100%",
-                          }}
-                          onMouseEnter={e => { if (!selected) { e.currentTarget.style.borderColor = GREEN; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(155,203,108,0.15)"; } }}
-                          onMouseLeave={e => { if (!selected) { e.currentTarget.style.borderColor = "#E5E7EB"; e.currentTarget.style.boxShadow = "0 1px 4px rgba(0,0,0,0.05)"; } }}
-                        >
-                          {/* Badge — zit IN de border */}
-                          {o.badge && (
-                            <span style={{
-                              position: "absolute", top: "-14px", left: "50%", transform: "translateX(-50%)", zIndex: 2,
-                              background: "#F4FBF0",
-                              color: "#4A8A2A",
-                              fontWeight: 700, fontSize: "10px",
-                              letterSpacing: "0.04em",
-                              padding: "3px 10px", borderRadius: "20px",
-                              border: "1.5px solid rgba(155,203,108,0.35)",
-                              fontFamily: "var(--font-montserrat), system-ui, sans-serif",
-                              whiteSpace: "nowrap",
-                            }}>
-                              {o.badge}
-                            </span>
-                          )}
-                          {/* Foto van de behandeling (bij "Ik twijfel nog" een rustig vlak met een vraagteken) */}
-                          <span className={`extra-foto${o.img ? "" : " leeg"}`} aria-hidden="true">
-                            {o.img ? <img src={o.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: o.id === "geen" ? "center 45%" : "center 60%" }} /> : <HelpCircle size={30} strokeWidth={1.8} />}
+                        <button key={o.id} type="button" role="radio" aria-checked={aan} className={`res-optie${aan ? " aan" : ""}`}
+                          onClick={() => { setExtra(o.id); setTimeout(next, 220); }}>
+                          <span className="res-foto" aria-hidden="true"><img src={o.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: o.pos }} /></span>
+                          <span className="res-tekst">
+                            <span className="res-titel">{o.title}</span>
+                            <span className="res-uitleg">{o.subtitle}</span>
                           </span>
-                          {/* Title */}
-                          <span className="extra-titel" style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "14px", color: "#111", lineHeight: 1.35, marginBottom: "6px" }}>
-                            <Tm t={o.title} />
-                            {o.info && (
-                              <span className="calc-info" tabIndex={0} aria-label={o.info} onClick={e => e.stopPropagation()}>
-                                <Info size={14} strokeWidth={2.4} aria-hidden="true" />
-                                <span className="calc-info-tip" role="tooltip">{o.info}</span>
-                              </span>
-                            )}
-                          </span>
-                          {/* Subtitle */}
-                          <p style={{ fontSize: "12px", color: "#777", lineHeight: 1.5, marginBottom: o.bullets.length ? "10px" : "0", fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
-                            {o.subtitle}
-                          </p>
-                          <span className="extra-merk"><Tm t={o.merk} /></span>
-                          {/* Bullets */}
-                          {o.bullets.length > 0 && (
-                            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                              {o.bullets.map(b => (
-                                <div key={b} style={{ display: "flex", gap: "6px", fontSize: "12px", color: "#555", lineHeight: 1.4 }}>
-                                  <span style={{ color: GREEN, fontWeight: 700, flexShrink: 0, marginTop: "1px" }}>✓</span>
-                                  <span>{b}</span>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                          {/* Selectie-indicator — onderaan gecentreerd */}
-                          <div style={{ marginTop: "auto", paddingTop: "16px", width: "100%", display: "flex", justifyContent: "center" }}>
-                            <div style={{
-                              width: "22px", height: "22px", borderRadius: "50%",
-                              border: selected ? "none" : "2px solid #D1D5DB",
-                              background: selected ? GREEN : "transparent",
-                              display: "flex", alignItems: "center", justifyContent: "center",
-                              transition: "all 0.18s ease",
-                            }}>
-                              {selected && <svg key={`s4-check-${o.id}`} className="calc-check" width="10" height="10" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>}
-                            </div>
-                          </div>
+                          <span className="res-rond" aria-hidden="true">{aan && <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>}</span>
                         </button>
                       );
                     })}
+                    {/* Weet de klant het nog niet, dan kijkt Yannick het na bij het plaatsbezoek */}
+                    <button type="button" role="radio" aria-checked={extra === "advies"} className={`res-optie res-twijfel${extra === "advies" ? " aan" : ""}`}
+                      onClick={() => { setExtra("advies"); setTimeout(next, 220); }}>
+                      <span className="res-foto" aria-hidden="true"><HelpCircle size={22} strokeWidth={2} /></span>
+                      <span className="res-tekst">
+                        <span className="res-titel">Ik weet het nog niet</span>
+                        <span className="res-uitleg">Yannick bekijkt samen met jou wat je dak nodig heeft.</span>
+                      </span>
+                      <span className="res-rond" aria-hidden="true">{extra === "advies" && <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>}</span>
+                    </button>
                   </div>
-                  {/* Twijfel je? Dan kiest Yannick samen met jou bij het plaatsbezoek */}
-                  <button type="button" className={`calc-twijfel${extra === "advies" ? " aan" : ""}`} aria-pressed={extra === "advies"}
-                    onClick={() => { setExtra("advies"); setTimeout(next, 220); }}>
-                    <HelpCircle size={18} strokeWidth={2.2} aria-hidden="true" />
-                    <span><b>Ik twijfel nog.</b> Yannick adviseert je bij het gratis plaatsbezoek.</span>
-                    <span className="calc-twijfel-rond" aria-hidden="true">{extra === "advies" && <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>}</span>
-                  </button>
                   {/* Terug links, Ga verder rechts */}
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "16px" }}>
                     <button onClick={prev} className="calc-terug" style={{
