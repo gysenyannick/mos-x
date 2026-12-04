@@ -50,8 +50,8 @@ export const ZAKELIJKE_DIENSTEN: Dienst[] = [
     id: "coolroofing",
     title: "Coolroofing",
     href: "#offerte",
-    img: "/images/16.JPEG",
-    imgPosition: "50% 50%",
+    img: "/images/coolroofing-kaart.webp",
+    imgPosition: "38% 50%",
     Icon: Sun,
     desc: "Een reflecterende coating houdt|de hitte buiten en bespaart energie.",
     link: "Vraag een offerte aan",
@@ -134,7 +134,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         {!s.video && (
           <img loading="lazy" decoding="async"
             src={s.img}
-            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.title}
+            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.id === "coolroofing" ? "Plat bedrijfsdak, half behandeld met een witte coolroofing-coating" : s.title}
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: s.imgPosition ?? "center", transition: "transform 400ms ease" }}
           />
