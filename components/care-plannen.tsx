@@ -15,24 +15,23 @@ const PRIJS = {
   drempel: 100,                    // m² inbegrepen in de basisprijs
   perM2: 1,                        // € per m² boven de drempel
   maxM2: 250,                      // daarboven: prijs op maat
-  paneel: { los: 5, plan: 4 },     // € per zonnepaneel; in het plan voordeliger: we staan toch al op je dak
+  paneel: 5,                       // € per zonnepaneel
 };
 
-/** Wat bij elke beurt zit. */
+/** Wat bij elke beurt zit, van kort naar lang. */
 const BASIS = [
-  "Volledige dakinspectie",
-  "Preventieve antimosbehandeling",
   "Dakgoten reinigen",
+  "Digitaal fotorapport",
+  "Volledige dakinspectie",
   "Tot 5 dakpannen vervangen",
   "Kleine herstellingen tot €150",
-  "Digitaal fotorapport",
+  "Preventieve antimosbehandeling",
 ];
-/** Wat het onderhoudsplan daar bovenop geeft. */
+/** Wat het onderhoudsplan daar bovenop geeft, van kort naar lang. */
 const PLAN = [
   "Automatisch ingepland",
   "Voorrang na storm of schade",
   "10% korting op grotere herstellingen",
-  "Zonnepanelen 20% voordeliger",
 ];
 
 type Ritme = "jaar" | "twee";
@@ -49,7 +48,7 @@ export default function CarePlannen() {
 
   const opMaat = m2 >= PRIJS.maxM2;
   const extraM2 = Math.max(0, m2 - PRIJS.drempel) * PRIJS.perM2;
-  const prijs = (k: Keuze) => (k === "plan" ? PRIJS.plan[ritme] : PRIJS.los) + extraM2 + (zon[k] ? panelen * PRIJS.paneel[k] : 0);
+  const prijs = (k: Keuze) => (k === "plan" ? PRIJS.plan[ritme] : PRIJS.los) + extraM2 + (zon[k] ? panelen * PRIJS.paneel : 0);
   const voordeel = PRIJS.plan.twee - PRIJS.plan.jaar;
   const procent = Math.round((voordeel / PRIJS.plan.twee) * 100);
   const maanden = ritme === "jaar" ? 12 : 24;
@@ -121,6 +120,8 @@ export default function CarePlannen() {
         .cq-lijst { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
         .cq-lijst li { display: flex; align-items: center; gap: 10px; font: 400 14.5px/1.4 var(--font-inter), system-ui, sans-serif; }
         .cq-lijst svg { flex: none; color: #9BCB6C; }
+        .cq-label-plus { margin-top: 18px; color: #9BCB6C !important; font-weight: 700 !important; }
+        .cq-plus li { font-weight: 600; }
         .cq-extra { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.14); }
         .cq-los .cq-extra { border-top-color: #E5E7EB; }
         .cq-check { display: flex; align-items: center; gap: 10px; cursor: pointer; font: 500 14.5px var(--font-inter), system-ui, sans-serif; }
@@ -182,8 +183,10 @@ export default function CarePlannen() {
               <p className="cq-prijs"><b>{opMaat ? "vanaf " : ""}{euro(prijs("plan"))}</b><span>per beurt</span></p>
               <p className="cq-klein">Omgerekend {euro(prijs("plan") / maanden)} per maand, zonder maandbedrag</p>
               <div className="cq-lijn" />
-              <p className="cq-label">Alles van een losse beurt, plus:</p>
-              <ul className="cq-lijst">{PLAN.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
+              <p className="cq-label">Wat je krijgt:</p>
+              <ul className="cq-lijst">{BASIS.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
+              <p className="cq-label cq-label-plus">Enkel met het onderhoudsplan:</p>
+              <ul className="cq-lijst cq-plus">{PLAN.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
               {extra("plan")}
               <div className="cq-ruimte" />
               <button type="button" className="cq-knop cq-knop-g" onClick={() => setAanvraag("plan")}>Kies dit plan<ChevronRight size={17} /></button>
