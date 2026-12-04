@@ -131,7 +131,7 @@ export default function HydrofugePage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑PRO hydrofuge</p>
             <p className="do-oog">MOS‑PRO<Tm t="™" /> hydrofuge</p>
             <h1 className="do-h1 dc-h1"><b>Bescherm je dak tegen</b> <b><em>vocht, mos en vorst.</em></b></h1>
-            <p className="do-p">Met MOS&#8209;PRO<Tm t="™" /> krijgt je dak een onzichtbare bescherming. Na een grondige reiniging maakt een kleurloos middel je pannen waterafstotend. Ideaal voor daken tot zo&rsquo;n 10&nbsp;jaar&nbsp;oud.</p>
+            <p className="do-p">MOS&#8209;PRO<Tm t="™" /> is een kleurloos beschermingsproduct. Na een grondige reiniging brengen we het aan op je pannen: ze worden waterafstotend en zijn beschermd tegen vocht, mos en vorst. Ideaal voor daken tot zo&rsquo;n 10&nbsp;jaar&nbsp;oud.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>5 jaar garantie op onze MOS‑PRO behandeling</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Kleurloos, ook voor meerkleurige pannen</li>
