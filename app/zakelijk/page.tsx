@@ -110,7 +110,7 @@ export default function ZakelijkPage() {
 
       {/* Hero */}
       <section className="do-hero">
-        <img src="/images/14.JPEG" alt="" aria-hidden="true" />
+        <img src="/images/coolroofing-kaart.webp" alt="" aria-hidden="true" />
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />B2B</p>
