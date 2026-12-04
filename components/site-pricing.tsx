@@ -504,9 +504,9 @@ export default function SitePricing() {
   ];
   // De klant kiest een resultaat; intern hangt elk resultaat aan een behandeling (geen = reiniging, hydrofuge = MOS-SELECT, coating = MOS-MAX).
   const extraOpties = [
-    { id: "geen", title: "Mijn dak opnieuw proper maken", subtitle: "Mos en vuil verwijderen en nieuwe mosgroei tegengaan.", img: "/images/calc-antimos-schuim.webp", pos: "center 45%" },
-    { id: "hydrofuge", title: "Mijn dak reinigen en extra beschermen", subtitle: "Langdurige bescherming met behoud van de natuurlijke uitstraling.", img: "/images/hydrofuge-kaart.webp", pos: "center 40%" },
-    { id: "coating", title: "Mijn dak er weer als nieuw laten uitzien", subtitle: "Een vernieuwde kleur en maximale bescherming met dakcoating.", img: "/images/calc-coating-spuiten.webp", pos: "center 60%" },
+    { id: "geen", title: "Opnieuw een proper dak", subtitle: "Reinigen en nieuwe mosgroei tegengaan.", badge: "Vaste prijs", img: "/images/calc-antimos-schuim.webp", pos: "center 45%" },
+    { id: "hydrofuge", title: "Een proper en waterafstotend dak", subtitle: "Kleurloze bescherming tegen vocht, mos en vorst.", badge: "5 jaar garantie", img: "/images/hydrofuge-kaart.webp", pos: "center 40%" },
+    { id: "coating", title: "Een dak als nieuw", subtitle: "Kleurherstel, maximale bescherming.", badge: "10 jaar garantie", img: "/images/calc-coating-spuiten.webp", pos: "center 60%" },
   ];
 
   return (
@@ -523,7 +523,8 @@ export default function SitePricing() {
         .res-optie.aan { border-color: #9BCB6C; background: rgba(155,203,108,0.06); box-shadow: 0 0 0 3px rgba(155,203,108,0.12); }
         .res-foto { flex: none; width: 96px; height: 68px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: #F4FBF0; color: #9BCB6C; }
         .res-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .res-tekst { flex: 1; min-width: 0; display: grid; gap: 3px; }
+        .res-tekst { flex: 1; min-width: 0; display: grid; gap: 3px; justify-items: start; }
+        .res-badge { margin-bottom: 3px; padding: 2px 9px; border-radius: 999px; background: #F4FBF0; border: 1.5px solid rgba(155,203,108,0.35); color: #4A8A2A; font: 700 10px/1.4 var(--font-montserrat), system-ui, sans-serif; letter-spacing: .04em; white-space: nowrap; }
         .res-titel { font: 700 15px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; color: #111; text-wrap: balance; }
         .res-uitleg { font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; color: #666; text-wrap: balance; }
         .res-rond { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D1D5DB; display: grid; place-items: center; transition: background-color .18s ease, border-color .18s ease; }
@@ -1204,6 +1205,7 @@ export default function SitePricing() {
                           onClick={() => { setExtra(o.id); setTimeout(next, 220); }}>
                           <span className="res-foto" aria-hidden="true"><img src={o.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: o.pos }} /></span>
                           <span className="res-tekst">
+                            <span className="res-badge">{o.badge}</span>
                             <span className="res-titel">{o.title}</span>
                             <span className="res-uitleg">{o.subtitle}</span>
                           </span>
