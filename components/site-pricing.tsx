@@ -521,7 +521,7 @@ export default function SitePricing() {
         .res-optie:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
         .res-optie:active { transform: scale(0.99); }
         .res-optie.aan { border-color: #9BCB6C; background: rgba(155,203,108,0.06); box-shadow: 0 0 0 3px rgba(155,203,108,0.12); }
-        .res-foto { flex: none; width: 96px; height: 68px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: #F4FBF0; color: #9BCB6C; }
+        .res-foto { flex: none; width: 156px; height: 104px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: #F4FBF0; color: #9BCB6C; }
         .res-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .res-tekst { flex: 1; min-width: 0; display: grid; gap: 3px; justify-items: start; }
         .res-badge { margin-bottom: 3px; padding: 2px 9px; border-radius: 999px; background: #F4FBF0; border: 1.5px solid rgba(155,203,108,0.35); color: #4A8A2A; font: 700 10px/1.4 var(--font-montserrat), system-ui, sans-serif; letter-spacing: .04em; white-space: nowrap; }
@@ -535,12 +535,12 @@ export default function SitePricing() {
         .res-rond { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D1D5DB; display: grid; place-items: center; transition: background-color .18s ease, border-color .18s ease; }
         .res-optie.aan .res-rond { border-color: #9BCB6C; background: #9BCB6C; }
         .res-twijfel { border-style: dashed; box-shadow: none; }
-        .res-twijfel .res-foto { height: 48px; background: #F7F8F6; }
+        .res-twijfel .res-foto { height: 60px; background: #F7F8F6; }
         @media (max-width: 640px) {
           .res-sub { margin-top: -10px; font-size: 13.5px; }
           .res-optie { gap: 12px; padding: 8px 12px 8px 8px; }
-          .res-foto { width: 72px; height: 64px; }
-          .res-twijfel .res-foto { height: 44px; }
+          .res-foto { width: 96px; height: 72px; }
+          .res-twijfel .res-foto { height: 48px; }
           .res-titel { font-size: 14px; }
           .res-uitleg { font-size: 12.5px; }
         }
@@ -551,8 +551,8 @@ export default function SitePricing() {
         }
         /* Middelgrote schermen: kleinere foto zodat de uitleg op één regel blijft */
         @media (min-width: 641px) and (max-width: 1180px) {
-          .res-foto { width: 64px; height: 52px; }
-          .res-twijfel .res-foto { height: 44px; }
+          .res-foto { width: 92px; height: 68px; }
+          .res-twijfel .res-foto { height: 48px; }
           .res-optie { gap: 12px; padding-right: 14px; }
           .res-uitleg { font-size: 12.5px; }
         }
@@ -560,13 +560,21 @@ export default function SitePricing() {
           .res-badge { font-size: 9.5px; padding: 2px 7px; letter-spacing: .02em; }
           .res-labels { gap: 5px; }
           .res-sub span { display: block; }
-          .res-foto { display: none; }
-          .res-optie { padding: 12px 14px 12px 16px; }
+          /* Gsm: labels over de volle breedte bovenaan, foto links naast titel en uitleg */
+          .res-optie { display: grid; grid-template-columns: 60px minmax(0, 1fr) 22px; column-gap: 10px; row-gap: 0; align-items: center; padding: 10px 12px 10px 10px; }
+          .res-tekst { display: contents; }
+          .res-labels { grid-column: 1 / -1; grid-row: 1; margin-bottom: 8px; }
+          .res-foto { grid-column: 1; grid-row: 2 / span 2; width: 60px; height: 60px; align-self: center; }
+          .res-titel { grid-column: 2; grid-row: 2; align-self: end; }
+          .res-uitleg { grid-column: 2; grid-row: 3; align-self: start; margin-top: 3px; font-size: 12px; text-wrap: pretty; }
+          .res-rond { grid-column: 3; grid-row: 2 / span 2; }
+          .res-twijfel .res-foto { height: 48px; }
         }
         @media (max-width: 640px) {
           .calc-een-regel { white-space: nowrap; font-size: clamp(12px, 3.6vw, 14px) !important; }
           .calc-zin { display: block; white-space: nowrap; font-size: clamp(12px, 3.6vw, 14px); }
         }
+        @media (max-width: 359px) { .res-foto { display: none; } .res-optie { grid-template-columns: minmax(0, 1fr) 22px; padding: 12px 12px 12px 14px; } .res-titel, .res-uitleg { grid-column: 1; } .res-rond { grid-column: 2; } }
         /* MOS-CARE-vinkje in de laatste stap */
         .calc-care { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 14px; padding: 11px 13px; border-radius: 10px; background: #F7F8F6; border: 1px solid #E5E7EB; cursor: pointer; font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; color: #545454; }
         .calc-care input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: #7AB54E; cursor: pointer; }
@@ -633,6 +641,7 @@ export default function SitePricing() {
           .dak-grid {
             grid-template-columns: repeat(2, 1fr) !important;
           }
+          .dak-grid .cc-img { height: 112px !important; }
           /* Stap 3 oppervlakte-presets: 2 × 2 op mobile.
              min-width:0 is nodig omdat de nowrap-tekst anders de kolommen
              oprekt tot max-content en de vierde kaart buiten beeld duwt. */
@@ -1086,7 +1095,7 @@ export default function SitePricing() {
                   </h3>
                   <div className="dak-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", marginBottom: "10px" }}>
                     {dakTypes.filter(d => d.label !== "Ik weet het niet").map(d => (
-                      <ChoiceCard key={d.label} label={d.label} imgSrc={d.img} imgHeight={93} selected={dak === d.label} onClick={() => { setDak(d.label); setTimeout(next, 220); }} />
+                      <ChoiceCard key={d.label} label={d.label} imgSrc={d.img} imgHeight={124} selected={dak === d.label} onClick={() => { setDak(d.label); setTimeout(next, 220); }} />
                     ))}
                   </div>
                   <ChoiceRow key="ik-weet-het-niet" label="Ik weet het niet" selected={dak === "Ik weet het niet"} onClick={() => { setDak("Ik weet het niet"); setTimeout(next, 220); }} />
