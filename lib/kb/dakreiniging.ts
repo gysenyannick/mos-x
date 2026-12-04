@@ -57,7 +57,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat adviseren wij?",
         tekst: [
           "Wacht niet tot er schade is. Hoe vroeger je ingrijpt, hoe kleiner de kans dat de pannen zelf aangetast raken, en hoe goedkoper de oplossing. Een dakreiniging haalt het mos weg, en de antimosbehandeling die erbij inbegrepen is, remt nieuwe groei af.",
-          "Bij een gratis plaatsbezoek kijken we ook of je dak daarna nog een extra bescherming nodig heeft. Op een nieuwer dak kan dat een [hydrofuge](/mos-pro-hydrofuge) zijn, op een ouder dak met versleten pannen een [dakcoating](/mos-max-dakcoating). Volstaat een reiniging, dan zeggen we dat ook gewoon.",
+          "Bij een gratis plaatsbezoek kijken we ook of je dak daarna nog een extra bescherming nodig heeft. Op een nieuwer dak kan dat een [hydrofuge](/mos-select-hydrofuge) zijn, op een ouder dak met versleten pannen een [dakcoating](/mos-max-dakcoating). Volstaat een reiniging, dan zeggen we dat ook gewoon.",
         ],
       },
     ],
@@ -218,7 +218,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat het niet doet",
         tekst: [
           "Het middel is kleurloos, dus je dak verandert niet van uitzicht. Het maakt je pannen wel niet waterafstotend en geeft geen nieuwe beschermlaag. Een poreuze pan blijft dus water opnemen.",
-          "Wil je dat je pannen droog blijven, dan is er een extra stap nodig: een kleurloze [hydrofuge](/mos-pro-hydrofuge) voor nieuwere daken, of een [dakcoating](/mos-max-dakcoating) die een nieuwe beschermlaag op oudere pannen legt.",
+          "Wil je dat je pannen droog blijven, dan is er een extra stap nodig: een kleurloze [hydrofuge](/mos-select-hydrofuge) voor nieuwere daken, of een [dakcoating](/mos-max-dakcoating) die een nieuwe beschermlaag op oudere pannen legt.",
         ],
       },
       {

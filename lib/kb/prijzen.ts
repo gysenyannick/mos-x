@@ -107,7 +107,7 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Wanneer is de prijs het waard?",
         tekst: [
-          "Als je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Dan stel je met een coating een nieuw dak uit, of vermijd je het helemaal. Is je dak nog nieuw, dan is een [hydrofuge](/mos-pro-hydrofuge) goedkoper en vaak voldoende. Is het echt op, dan is een coating weggegooid geld.",
+          "Als je pannen hun beschermlaag verloren hebben, maar nog stevig zijn. Dan stel je met een coating een nieuw dak uit, of vermijd je het helemaal. Is je dak nog nieuw, dan is een [hydrofuge](/mos-select-hydrofuge) goedkoper en vaak voldoende. Is het echt op, dan is een coating weggegooid geld.",
         ],
       },
       {
@@ -175,13 +175,13 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "[Bereken vrijblijvend je richtprijs](/#calculator). Na het plaatsbezoek krijg je een vaste prijs, en zeggen we eerlijk of je dak geschikt is voor onze [hydrofuge](/mos-pro-hydrofuge).",
+          "[Bereken vrijblijvend je richtprijs](/#calculator). Na het plaatsbezoek krijg je een vaste prijs, en zeggen we eerlijk of je dak geschikt is voor onze [hydrofuge](/mos-select-hydrofuge).",
         ],
       },
     ],
     faq: [
       { q: "Is een hydrofuge goedkoper dan een dakcoating?", a: "Ja. Een hydrofuge kost minder dan een coating op hetzelfde dak, maar gaat ook minder lang mee: 5 à 7 jaar." },
-      { q: "Zit de reiniging in de prijs?", a: "Ja. Bij onze [hydrofuge](/mos-pro-hydrofuge) zitten de dakreiniging en de antimosbehandeling altijd in de prijs." },
+      { q: "Zit de reiniging in de prijs?", a: "Ja. Bij onze [hydrofuge](/mos-select-hydrofuge) zitten de dakreiniging en de antimosbehandeling altijd in de prijs." },
     ],
     verwant: ["hydrofuge-of-dakcoating", "wat-is-hydrofuge", "wat-kost-dakontmossing-per-m2"],
     bronnen: [BRON.bobexOntmossen, BRON.trustupPrijs],
@@ -278,7 +278,7 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Reiniging en behandeling horen samen",
         tekst: [
-          "Een dakreiniging haalt mos en vuil weg, maar geeft geen nieuwe bescherming. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. Een reiniging is het goedkoopste deel. Een behandeling zoals een [hydrofuge](/mos-pro-hydrofuge) of een [dakcoating](/mos-max-dakcoating) komt erbovenop, en net die zorgt dat je dak jaren goed blijft.",
+          "Een dakreiniging haalt mos en vuil weg, maar geeft geen nieuwe bescherming. Daarom is reinigen altijd de eerste stap, en wordt het dak daarna behandeld. Een reiniging is het goedkoopste deel. Een behandeling zoals een [hydrofuge](/mos-select-hydrofuge) of een [dakcoating](/mos-max-dakcoating) komt erbovenop, en net die zorgt dat je dak jaren goed blijft.",
         ],
       },
       {

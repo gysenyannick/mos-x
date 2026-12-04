@@ -129,7 +129,7 @@ export default function SiteFooter() {
             <span style={colTitle}>Diensten</span>
             <FLink href="/dakreiniging">Dakreiniging</FLink>
             <FLink href="/mos-max-dakcoating">Dakcoating</FLink>
-            <FLink href="/mos-pro-hydrofuge">Hydrofuge</FLink>
+            <FLink href="/mos-select-hydrofuge">Hydrofuge</FLink>
             <FLink href="/diensten/onderhoudsplan">Onderhoudsplan</FLink>
           </div>
 

@@ -27,7 +27,7 @@ const stappen: { titel: string; tekst: React.ReactNode }[] = [
   { titel: "Professionele dakreiniging", tekst: "Mos, algen en vervuiling verwijderen we met een (stoom)hogedrukunit, aangevuld met een vuilfrees die ook de moeilijkste hoekjes bereikt. Zo blijft de druk laag en je dakbedekking veilig." },
   { titel: "Controle na de reiniging", tekst: "Na het reinigen controleren we het volledige dak opnieuw, zodat verborgen aandachtspunten zichtbaar worden." },
   { titel: "Antimosbehandeling", tekst: "We behandelen je dak met een preventief, biologisch afbreekbaar antimosmiddel, zodat mos minder snel terugkomt." },
-  { titel: "Optioneel: extra bescherming", tekst: (<>Wil je je dak nog beter beschermen? Dan kan er na de reiniging een <Link href="/mos-pro-hydrofuge">hydrofuge</Link> of een <Link href="/mos-max-dakcoating">dakcoating</Link> bij. Een hydrofuge maakt nieuwere pannen waterafstotend, een dakcoating geeft oudere pannen een nieuwe beschermlaag. We zeggen je eerlijk of dat voor jouw dak zinvol is.</>) },
+  { titel: "Optioneel: extra bescherming", tekst: (<>Wil je je dak nog beter beschermen? Dan kan er na de reiniging een <Link href="/mos-select-hydrofuge">hydrofuge</Link> of een <Link href="/mos-max-dakcoating">dakcoating</Link> bij. Een hydrofuge maakt nieuwere pannen waterafstotend, een dakcoating geeft oudere pannen een nieuwe beschermlaag. We zeggen je eerlijk of dat voor jouw dak zinvol is.</>) },
   { titel: "Alles netjes achtergelaten", tekst: "We maken muren, terras en dakgoten netjes op, zodat je meteen kan genieten van een volledig verzorgd resultaat." },
 ];
 

@@ -38,7 +38,7 @@ export const ONDERHOUD: Artikel[] = [
         kop: "Hoe ver is het?",
         tekst: [],
         lijst: [
-          "Dof, maar water parelt nog af: je pannen zijn gezond. Een reiniging met antimosbehandeling of een [hydrofuge](/mos-pro-hydrofuge) houdt ze zo.",
+          "Dof, maar water parelt nog af: je pannen zijn gezond. Een reiniging met antimosbehandeling of een [hydrofuge](/mos-select-hydrofuge) houdt ze zo.",
           "Dof en ze nemen water op, maar zijn nog stevig: de beschermlaag is weg. Een [dakcoating](/mos-max-dakcoating) sluit ze opnieuw af.",
           "Ze brokkelen af of veel pannen zijn gebarsten: daar valt weinig meer te redden. Dan is vervanging de eerlijke oplossing.",
         ],
@@ -101,7 +101,7 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "Welk onderhoud past bij betonpannen?",
         tekst: [
-          "Betonpannen reinigen we nooit zonder het dak achteraf te behandelen, want een reiniging opent de poriën verder. Is de beschermlaag nog intact, dan houdt een [hydrofuge](/mos-pro-hydrofuge) ze droog. Is ze versleten, dan geeft een [dakcoating](/mos-max-dakcoating) ze hun beschermlaag en kleur terug.",
+          "Betonpannen reinigen we nooit zonder het dak achteraf te behandelen, want een reiniging opent de poriën verder. Is de beschermlaag nog intact, dan houdt een [hydrofuge](/mos-select-hydrofuge) ze droog. Is ze versleten, dan geeft een [dakcoating](/mos-max-dakcoating) ze hun beschermlaag en kleur terug.",
         ],
       },
       {
@@ -270,7 +270,7 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "2. Je pannen droog houden",
         tekst: [
-          "Mos groeit op vochtige pannen. Een [hydrofuge](/mos-pro-hydrofuge) maakt nieuwere pannen waterafstotend. Op oudere pannen waarvan de beschermlaag weg is, sluit een [coating](/mos-max-dakcoating) het oppervlak opnieuw af. Een droge pan is de beste bescherming tegen mos.",
+          "Mos groeit op vochtige pannen. Een [hydrofuge](/mos-select-hydrofuge) maakt nieuwere pannen waterafstotend. Op oudere pannen waarvan de beschermlaag weg is, sluit een [coating](/mos-max-dakcoating) het oppervlak opnieuw af. Een droge pan is de beste bescherming tegen mos.",
         ],
       },
       {

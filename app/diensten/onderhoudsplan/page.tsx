@@ -41,7 +41,7 @@ const vergelijk = [
 ];
 
 const faqs = [
-  { q: "Wat is het onderhoudsplan?", a: "Een vaste opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011PRO behandeling. We controleren je dak, brengen preventief een antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
+  { q: "Wat is het onderhoudsplan?", a: "Een vaste opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011SELECT behandeling. We controleren je dak, brengen preventief een antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
   { q: "Moet mijn dak dan nooit meer gereinigd worden?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
   { q: "Wat kost het?", a: "Met het MOS\u2011CARE onderhoudsplan betaal je vanaf €2,50 per m² bij jaarlijks onderhoud, incl. btw en verplaatsing. Hoe groter je dak, hoe voordeliger per m². Met de calculator hierboven zie je meteen jouw prijs, en we nemen altijd contact op om ze te bevestigen." },
   { q: "Zit ik ergens aan vast?", a: "Nee. Je kiest voor periodiek onderhoud of een losse beurt. Voor elke beurt krijg je op tijd een herinnering en beslis je zelf of je ze laat uitvoeren." },
@@ -74,23 +74,6 @@ const DAKZORG_CSS = `
   .dz-stap span { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 11px; background: #9BCB6C; color: #FFFFFF; font-size: 14px; font-weight: 800; font-family: var(--font-montserrat), system-ui, sans-serif; }
   .dz-stap b { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
   .dz-stap p { margin: 0; font-size: 15px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: pretty; }
-  .dz-stappen { align-items: start; }
-  .dz-stap { padding: 0 !important; transition: border-color .2s ease, box-shadow .2s ease; }
-  .dz-stap.open { border-color: #9BCB6C; }
-  .dz-stap-knop { width: 100%; display: flex; align-items: center; gap: 14px; padding: 20px 22px; border: 0; background: none; cursor: pointer; text-align: left; color: #1A1A1A; }
-  .dz-stap-knop:hover b { color: #7AB54E; }
-  .dz-stap-knop:focus-visible { outline: 2px solid #9BCB6C; outline-offset: -2px; border-radius: 18px; }
-  .dz-stap .dz-stap-knop span { margin-bottom: 0 !important; flex: none; }
-  .dz-stap .dz-stap-knop b { flex: 1; margin: 0 !important; transition: color .2s ease; }
-  .dz-plus { position: relative; flex: none; width: 16px; height: 16px; }
-  .dz-plus::before, .dz-plus::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; border-radius: 2px; background: #1A1A1A; transition: transform .25s ease; }
-  .dz-plus::after { transform: rotate(90deg); }
-  .dz-stap.open .dz-plus::after { transform: rotate(0deg); }
-  .dz-stap-paneel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
-  .dz-stap.open .dz-stap-paneel { grid-template-rows: 1fr; }
-  .dz-stap-paneel > div { overflow: hidden; }
-  .dz-stap-paneel p { padding: 0 22px 22px 76px !important; }
-  @media (prefers-reduced-motion: reduce) { .dz-stap-paneel, .dz-plus::after { transition: none; } }
   .dr-dc .dc-sectie { padding: 80px 0; border-top: 0; background: radial-gradient(640px 320px at 100% 0%, rgba(155,203,108,0.08), transparent 70%), #F7F8F6; }
   @media (max-width: 480px) { .dr-dc .dc-sectie { padding: 64px 0; } }
   .dz-in { margin: 22px 0 30px; padding: 0; list-style: none; display: grid; gap: 14px; }
@@ -114,7 +97,6 @@ export default function MosXDakzorgPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [openStap, setOpenStap] = useState<number | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
-  const [openZw, setOpenZw] = useState<number | null>(null);
   useZweven();
 
   return (
@@ -173,17 +155,9 @@ export default function MosXDakzorgPage() {
             <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
           </div>
           <div className="dz-stappen">
-            {stappen.map((s, i) => {
-              const open = openZw === i;
-              return (
-                <div key={s.nr} className={open ? "dz-stap open" : "dz-stap"}>
-                  <button type="button" className="dz-stap-knop" aria-expanded={open} aria-controls={`dz-stap-${i}`} onClick={() => setOpenZw(open ? null : i)}>
-                    <span>{s.nr}</span><b>{s.titel}</b><i className="dz-plus" aria-hidden="true" />
-                  </button>
-                  <div className="dz-stap-paneel" id={`dz-stap-${i}`}><div><p>{s.tekst}</p></div></div>
-                </div>
-              );
-            })}
+            {stappen.map((s) => (
+              <div key={s.nr} className="dz-stap"><span>{s.nr}</span><b>{s.titel}</b><p>{s.tekst}</p></div>
+            ))}
           </div>
         </div>
       </section>

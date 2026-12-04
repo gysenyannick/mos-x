@@ -33,14 +33,14 @@ const services = [
   },
   {
     id: "hydrofuge",
-    title: "MOS‑PRO™ hydrofuge",
+    title: "MOS‑SELECT™ hydrofuge",
     sticker: { groot: "5", klein: "garantie" },
-    href: "/mos-pro-hydrofuge",
+    href: "/mos-select-hydrofuge",
     img: "/images/hydrofuge-kaart.webp",
     imgPosition: "46% center",
     Icon: ShieldCheck,
     desc: "Onze kleurloze hydrofuge beschermt|je pannen tegen vocht, vorst en mos.",
-    link: "Ontdek MOS‑PRO",
+    link: "Ontdek MOS‑SELECT",
   },
 ];
 

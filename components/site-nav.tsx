@@ -13,7 +13,7 @@ type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; im
 const diensten: MegaItem[] = [
   { naam: "Dakreiniging", tekst: "Mos, algen en vuil weg. Je dak ziet er weer verzorgd uit.", href: "/dakreiniging", img: "/images/menu-dakreiniging-drone.webp" },
   { naam: "MOS‑MAX™ dakcoating", tekst: "Nieuwe beschermlaag en kleur, met 10 jaar garantie.", href: "/mos-max-dakcoating", img: "/images/menu-mosmax.webp" },
-  { naam: "MOS‑PRO™ hydrofuge", tekst: "Onzichtbare bescherming. Regen parelt af, met 5 jaar garantie.", href: "/mos-pro-hydrofuge", img: "/images/hydrofuge-kaart.webp" },
+  { naam: "MOS‑SELECT™ hydrofuge", tekst: "Onzichtbare bescherming. Regen parelt af, met 5 jaar garantie.", href: "/mos-select-hydrofuge", img: "/images/hydrofuge-kaart.webp" },
   { naam: "MOS‑CARE™", dienst: "Onderhoudsplan", tekst: "We volgen je dak op en houden het jaar na jaar verzorgd.", href: "/diensten/onderhoudsplan", img: "/images/menu-moscare.webp" },
 ];
 
@@ -30,7 +30,7 @@ const overOns = [
 const mobieleDiensten = [
   { label: "Dakreiniging", sub: "Mos, algen en vuil weg", href: "/dakreiniging", Icoon: Droplets },
   { label: "MOS‑MAX™ dakcoating", sub: "Nieuwe beschermlaag en kleur", href: "/mos-max-dakcoating", Icoon: Paintbrush },
-  { label: "MOS‑PRO™ hydrofuge", sub: "Waterafstotend, kleurloos", href: "/mos-pro-hydrofuge", Icoon: CloudRain },
+  { label: "MOS‑SELECT™ hydrofuge", sub: "Waterafstotend, kleurloos", href: "/mos-select-hydrofuge", Icoon: CloudRain },
   { label: "MOS‑CARE™ onderhoudsplan", sub: "Je dak jaar na jaar verzorgd", href: "/diensten/onderhoudsplan", Icoon: CalendarCheck },
 ];
 

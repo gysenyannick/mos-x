@@ -63,7 +63,7 @@ const hoofdstukken: Hoofdstuk[] = [
     alt: "Woning met een gereinigd dak, de bestelwagen van MOS-X en het bord 'Weer een dak ontmost'",
     tekst: [
       "Zo ontstond MOS‑X: een specialist in dakonderhoud. Daken reinigen, beschermen en onderhouden. Dat is ons vak, en daar gaan we volledig voor.",
-      "Met al onze ervaring werkten we voor elk type dak een eigen behandelingsmethode uit: de MOS‑PRO en MOS‑MAX behandeling. Met ons uniek onderhoudsplan houden we je dak daarna ook mosvrij, jaar na jaar.",
+      "Met al onze ervaring werkten we voor elk type dak een eigen behandelingsmethode uit: de MOS‑SELECT en MOS‑MAX behandeling. Met ons uniek onderhoudsplan houden we je dak daarna ook mosvrij, jaar na jaar.",
       "Wat ons drijft, is eenvoudig. Eerlijk advies, ook als je minder nodig hebt dan je dacht. Een prijs die vooraf vastligt. En afspraken die we nakomen, tot de laatste pan.",
     ],
   },

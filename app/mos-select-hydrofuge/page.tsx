@@ -18,17 +18,17 @@ import { useZweven } from "@/components/use-zweven";
 
 
 const info: { q: string; a: React.ReactNode }[] = [
-  { q: "Zo werkt de MOS\u2011PRO behandeling", a: (<>
-    <p>Betonpannen zijn poreus. Na verloop van tijd slijt de toplaag en begint de pan water op te nemen in plaats van het te laten aflopen. Een vochtige pan is een voedingsbodem voor mos, algen en korstmos, en in de winter bevriest het water en zet het uit in de poriën. Het is die vorst die de pan uiteindelijk voorgoed afbreekt. MOS\u2011PRO trekt in de bovenste millimeters van de pan en maakt ze waterafstotend, zodat het water afparelt en de poriën de hele winter droog blijven.</p>
+  { q: "Zo werkt de MOS\u2011SELECT behandeling", a: (<>
+    <p>Betonpannen zijn poreus. Na verloop van tijd slijt de toplaag en begint de pan water op te nemen in plaats van het te laten aflopen. Een vochtige pan is een voedingsbodem voor mos, algen en korstmos, en in de winter bevriest het water en zet het uit in de poriën. Het is die vorst die de pan uiteindelijk voorgoed afbreekt. MOS\u2011SELECT trekt in de bovenste millimeters van de pan en maakt ze waterafstotend, zodat het water afparelt en de poriën de hele winter droog blijven.</p>
     <p>Het werk start altijd met een grondige <Link href="/dakreiniging">dakreiniging</Link>, met een druk die aangepast is aan je dak, en een antimosbehandeling. Daarna brengen we het middel in één laag aan op een volledig droge pan. Je dak houdt zijn eigen kleur en look. Twijfel je wat je dak echt nodig heeft, begin dan met een <Link href="/#dakcontrole">gratis dakcontrole</Link>.</p>
   </>) },
   { q: "Wanneer je beter iets anders kiest", a: (<>
-    <p>We zeggen vaker nee dan mensen denken. MOS\u2011PRO gaat ervan uit dat de pan nog een stevig oppervlak heeft. Brokkelt het oppervlak af tussen je vingers, dan heeft de behandeling weinig zin. Hetzelfde geldt voor daken met veel gebarsten pannen, een slecht onderdak of zichtbare lekken. Daar helpt geen enkele behandeling, en dan weet je dat beter meteen.</p>
+    <p>We zeggen vaker nee dan mensen denken. MOS\u2011SELECT gaat ervan uit dat de pan nog een stevig oppervlak heeft. Brokkelt het oppervlak af tussen je vingers, dan heeft de behandeling weinig zin. Hetzelfde geldt voor daken met veel gebarsten pannen, een slecht onderdak of zichtbare lekken. Daar helpt geen enkele behandeling, en dan weet je dat beter meteen.</p>
     <p>Ook het soort pan telt. Het middel moet in de pan kunnen trekken. Geglazuurde of heel gladde pannen nemen niets op, en natuurleien hebben het niet nodig. Dan heeft een hydrofuge geen zin, en zeggen we je dat ook.</p>
-    <p>Is je dak ouder of verweerd, maar nog structureel gezond, dan is de <Link href="/mos-max-dakcoating">MOS\u2011MAX dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder jong dak, dan kan MOS\u2011PRO volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan beschermd worden, anders blijven de poriën open.</p>
+    <p>Is je dak ouder of verweerd, maar nog structureel gezond, dan is de <Link href="/mos-max-dakcoating">MOS\u2011MAX dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder jong dak, dan kan MOS\u2011SELECT volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan beschermd worden, anders blijven de poriën open.</p>
   </>) },
   { q: "Prijs, levensduur en wat het echt waard is", a: (<>
-    <p>De prijs hangt af van de staat van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. De dakreiniging zit altijd in de prijs. MOS\u2011PRO kost minder dan een dakcoating op hetzelfde dak, en een nieuw dak kost al snel een veelvoud.</p>
+    <p>De prijs hangt af van de staat van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. De dakreiniging zit altijd in de prijs. MOS\u2011SELECT kost minder dan een dakcoating op hetzelfde dak, en een nieuw dak kost al snel een veelvoud.</p>
     <p>Op een dak in goede staat werkt de behandeling 5 à 7 jaar, en je krijgt 5 jaar garantie op de werking. Daarna kan je ze gewoon herhalen. Zolang de structuur gezond is, is er weinig reden om een dak te vervangen dat er gewoon wat moe uitziet. Je <Link href="/#calculator">richtprijs bereken je in 60 seconden</Link>, en na het plaatsbezoek krijg je een vaste prijs.</p>
   </>) },
 ];
@@ -50,7 +50,7 @@ const resultaten = [
 ];
 
 const faqs: { q: string; a: string; cta?: boolean }[] = [
-  { q: "Welke garantie krijg ik?", a: "Je krijgt 5 jaar garantie op de werking van de MOS‑PRO behandeling: je pannen blijven waterafstotend." },
+  { q: "Welke garantie krijg ik?", a: "Je krijgt 5 jaar garantie op de werking van de MOS‑SELECT behandeling: je pannen blijven waterafstotend." },
   { q: "Voor welke daken is een hydrofuge geschikt?", a: "Voor daken met poreuze pannen die nog niet verkleurd of verweerd zijn, meestal tot zo’n 10 jaar oud. Geglazuurde of heel gladde pannen nemen het middel niet op. Bij het plaatsbezoek kijken we of je dak geschikt is." },
   { q: "Verandert mijn dak van kleur?", a: "Nee. Het middel is kleurloos. Je dak houdt zijn originele kleur en uitzicht, ook als je meerkleurige pannen hebt." },
   { q: "Wordt het dak eerst gereinigd?", a: "Ja, de dakreiniging zit altijd inbegrepen. We brengen de hydrofuge pas aan als het dak volledig droog is." },
@@ -60,7 +60,7 @@ const faqs: { q: string; a: string; cta?: boolean }[] = [
 
 const beeld = [
   { titel: "Bovenaan: onbehandeld", tekst: "Het water trekt in de dakpan, waardoor deze donker kleurt. Het opgenomen vocht creëert gunstige omstandigheden voor mos en algen en kan bij vriesweer bijdragen aan vorstschade." },
-  { titel: "Onderaan: met MOS‑PRO", tekst: "Het water parelt af en loopt van de dakpan. De pan neemt minder vocht op, waardoor mos en algen minder kans krijgen en het risico op vorstschade vermindert." },
+  { titel: "Onderaan: met MOS‑SELECT", tekst: "Het water parelt af en loopt van de dakpan. De pan neemt minder vocht op, waardoor mos en algen minder kans krijgen en het risico op vorstschade vermindert." },
 ];
 
 const PLUS_CSS = `
@@ -128,12 +128,12 @@ export default function HydrofugePage() {
         <div className="do-wrap">
           <div className="do-hero-tekst">
             <BackLink href="/#diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑PRO hydrofuge</p>
-            <p className="do-oog">MOS‑PRO<Tm t="™" /> hydrofuge</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑SELECT hydrofuge</p>
+            <p className="do-oog">MOS‑SELECT<Tm t="™" /> hydrofuge</p>
             <h1 className="do-h1 dc-h1"><b>Bescherm je dak tegen</b> <b><em>vocht, mos en vorst.</em></b></h1>
-            <p className="do-p">MOS&#8209;PRO<Tm t="™" /> is een kleurloos beschermingsproduct. Na een grondige reiniging brengen we het aan op je pannen: ze worden waterafstotend en zijn beschermd tegen vocht, mos en vorst. Ideaal voor daken tot zo&rsquo;n 10&nbsp;jaar&nbsp;oud.</p>
+            <p className="do-p">MOS&#8209;SELECT<Tm t="™" /> is een kleurloos beschermingsproduct. Na een grondige reiniging brengen we het aan op je pannen: ze worden waterafstotend en zijn beschermd tegen vocht, mos en vorst. Ideaal voor daken tot zo&rsquo;n 10&nbsp;jaar&nbsp;oud.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>5 jaar garantie op onze MOS‑PRO behandeling</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>5 jaar garantie op onze MOS‑SELECT behandeling</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Kleurloos, ook voor meerkleurige pannen</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>De tussenstap tussen een reiniging en een coating</li>
             </ul>
@@ -153,9 +153,9 @@ export default function HydrofugePage() {
       <section className="do-sectie do-wit">
         <div className="do-wrap dc-info">
           <div>
-            <p className="do-oog">MOS‑PRO<Tm t="™" /> hydrofuge</p>
-            <h2 className="do-h2">Wanneer loont MOS‑PRO, <span>en wanneer niet?</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>MOS‑PRO is de juiste keuze als je dak vijf tot tien jaar oud is: je pannen zijn poreus, maar nog niet verkleurd of verweerd, en de beschermende fabriekslaag is nog intact. Het middel legt geen nieuwe laag óp je pannen, maar trekt erin en maakt ze waterafstotend. De bescherming is niet blijvend: na vijf à zeven jaar is ze uitgewerkt en kan je de behandeling herhalen. Hieronder lees je wat MOS‑PRO doet, voor welke daken het geschikt is en wat het&nbsp;kost.</p>
+            <p className="do-oog">MOS‑SELECT<Tm t="™" /> hydrofuge</p>
+            <h2 className="do-h2">Wanneer loont MOS‑SELECT, <span>en wanneer niet?</span></h2>
+            <p className="do-p" style={{ marginTop: 16 }}>MOS‑SELECT is de juiste keuze als je dak vijf tot tien jaar oud is: je pannen zijn poreus, maar nog niet verkleurd of verweerd, en de beschermende fabriekslaag is nog intact. Het middel legt geen nieuwe laag óp je pannen, maar trekt erin en maakt ze waterafstotend. De bescherming is niet blijvend: na vijf à zeven jaar is ze uitgewerkt en kan je de behandeling herhalen. Hieronder lees je wat MOS‑SELECT doet, voor welke daken het geschikt is en wat het&nbsp;kost.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
@@ -203,7 +203,7 @@ export default function HydrofugePage() {
             <div>
               <p className="do-oog">Onze garantie</p>
               <h2>Wij dragen het risico, <span>niet&nbsp;jij.</span></h2>
-              <p className="do-p" style={{ maxWidth: 560 }}>Op de MOS‑PRO behandeling krijg je 5&nbsp;jaar garantie op de werking.</p>
+              <p className="do-p" style={{ maxWidth: 560 }}>Op de MOS‑SELECT behandeling krijg je 5&nbsp;jaar garantie op de werking.</p>
             </div>
             <Link className="do-knop do-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
           </div>
@@ -215,10 +215,10 @@ export default function HydrofugePage() {
         <div className="do-wrap mp-beeld-grid">
           <div>
             <p className="do-oog">Het verschil in beeld</p>
-            <h2 className="do-h2">Zie zelf hoe <span>MOS‑PRO werkt.</span></h2>
+            <h2 className="do-h2">Zie zelf hoe <span>MOS‑SELECT werkt.</span></h2>
             <p className="do-p mp-beeld-intro">
               <span>In deze video gieten we water over één en dezelfde dakpan. </span>
-              <span>Alleen het onderste deel is behandeld met MOS‑PRO. </span>
+              <span>Alleen het onderste deel is behandeld met MOS‑SELECT. </span>
               <span>Het verschil zie je meteen.</span>
             </p>
             <div className="do-stappen mp-stappen">
@@ -245,7 +245,7 @@ export default function HydrofugePage() {
           <div className="mp-beeld-video">
             <video src="/videos/hydrofuge.mp4" poster="/images/hydrofuge-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Video: water trekt in het onbehandelde deel van een dakpan en parelt af van het behandelde deel" />
             <span className="mp-tag mp-tag-boven">Onbehandeld</span>
-            <span className="mp-tag mp-tag-onder">Met MOS&#8209;PRO</span>
+            <span className="mp-tag mp-tag-onder">Met MOS&#8209;SELECT</span>
           </div>
         </div>
       </section>
@@ -310,7 +310,7 @@ export default function HydrofugePage() {
         <div className="do-wrap">
           <div className="dc-mv-kop">
             <p className="do-oog">Veelgestelde vragen</p>
-            <h2 className="do-h2">Alles over de <span>MOS‑PRO<Tm t="™" /> behandeling.</span></h2>
+            <h2 className="do-h2">Alles over de <span>MOS‑SELECT<Tm t="™" /> behandeling.</span></h2>
           </div>
           <div className="dc-mv">
             {faqs.map((f, i) => {

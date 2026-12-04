@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pagina("/", 1, "weekly"),
     pagina("/dakreiniging", 0.9),
     pagina("/mos-max-dakcoating", 0.9),
-    pagina("/mos-pro-hydrofuge", 0.8),
+    pagina("/mos-select-hydrofuge", 0.8),
     pagina("/diensten/onderhoudsplan", 0.8),
     pagina("/zakelijk", 0.7),
     pagina("/realisaties", 0.8, "weekly"),
