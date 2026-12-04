@@ -1,4 +1,5 @@
-import { Check, X } from "lucide-react";
+import Link from "next/link";
+import { Check, ChevronRight, X } from "lucide-react";
 
 const rijen = [
   { ja: "Richtprijs binnen 60 seconden", nee: "Weken wachten, zonder idee van een prijs.|Weken wachten op een prijs." },
@@ -62,6 +63,15 @@ export default function SiteVergelijking() {
           display: grid; place-items: center; background: #9BCB6C; color: #FFFFFF; border: 4px solid #FFFFFF;
           font: 800 17px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; box-shadow: 0 10px 24px -8px rgba(122,181,78,0.8); }
 
+        .vg-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
+        .vg-knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 10px; font: 700 15px var(--font-montserrat), system-ui, sans-serif; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease; }
+        .vg-knop-g { background: #9BCB6C; color: #FFFFFF; box-shadow: 0 10px 24px -12px rgba(122,181,78,0.9); }
+        .vg-knop-g:hover { background: #7AB54E; }
+        .vg-knop-l { background: #FFFFFF; color: #1A1A1A; border: 1px solid #E5E7EB; }
+        .vg-knop-l:hover { border-color: #9BCB6C; color: #7AB54E; box-shadow: 0 8px 20px -10px rgba(122,181,78,0.5); }
+        .vg-knop:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
+        .vg-knop:active { transform: translateY(1px); }
+        @media (max-width: 560px) { .vg-cta { flex-direction: column; margin-top: 36px; } .vg-knop { width: 100%; } }
         .vg-k { display: none; }
         @media (max-width: 1080px) and (min-width: 861px) {
           .vg-nee-tekst { font-size: 12.5px; }
@@ -122,6 +132,10 @@ export default function SiteVergelijking() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="vg-cta">
+          <Link className="vg-knop vg-knop-g" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} aria-hidden="true" /></Link>
+          <a className="vg-knop vg-knop-l" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer">Stel je vraag aan Yannick<ChevronRight size={17} aria-hidden="true" /></a>
         </div>
       </div>
     </section>

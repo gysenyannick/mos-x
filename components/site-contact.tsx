@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BookOpen, Calculator, CalendarCheck, ChevronRight, HardHat, Mail, MapPin, Palette, Phone, ShieldCheck } from "lucide-react";
+import { BookOpen, Calculator, CalendarCheck, ChevronRight, Mail, MapPin, Palette, Phone } from "lucide-react";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 import MosAchtergrond from "@/components/mos-achtergrond";
-import GoogleBalk from "@/components/google-balk";
 
 function WhatsAppIcoon() {
   return (
@@ -128,11 +127,6 @@ export default function SiteContact() {
               <div><b>Telefoon en WhatsApp</b><a href="tel:+32468352869">+32 468 35 28 69</a><small>Ma - za: 08:00 - 17:00 · zo: gesloten</small></div>
             </li>
           </ul>
-          <div className="ct-bewijs">
-            <div className="ct-google"><GoogleBalk compact /></div>
-            <span className="ct-pil"><ShieldCheck size={15} color="#9BCB6C" aria-hidden="true" /><b>Tot 10 jaar</b> garantie</span>
-            <span className="ct-pil"><HardHat size={15} color="#9BCB6C" aria-hidden="true" /><b>VCA</b> gecertificeerd</span>
-          </div>
         </div>
 
         <div className="ct-kaart">

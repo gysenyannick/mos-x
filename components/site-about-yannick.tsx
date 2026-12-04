@@ -105,6 +105,7 @@ export default function SiteAboutYannick() {
               marginBottom: "40px", maxWidth: "560px", textWrap: "balance",
             }}>
               Een dak reinigen is één ding. Een bedrijf kiezen waarop je kunt vertrouwen, is minstens even belangrijk. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> duidelijke afspraken, heldere communicatie en goede service centraal.
+              <span style={{ display: "block", marginTop: "14px" }}>We doen niets anders dan daken. Met al die ervaring hebben we onze werkwijze tot in de puntjes verfijnd, en ontwikkelden we onze eigen behandelingen: <span style={{ whiteSpace: "nowrap" }}>MOS‑MAX</span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑PRO</span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE</span>.</span>
             </p>
 
             {/* USPs */}

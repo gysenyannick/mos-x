@@ -5,10 +5,10 @@ import { Star, ShieldCheck, ReceiptText, HardHat } from "lucide-react";
 type Stat = { title: string; label: React.ReactNode; kort: string; icon: React.ReactNode };
 
 const stats: Stat[] = [
-  { title: "5/5 op Google",    label: "Meer dan 150 daken gereinigd", kort: "150+ daken gereinigd", icon: <Star        size={26} color="#9BCB6C" /> },
-  { title: "Vaste prijs",      label: "Geen verrassingen achteraf", kort: "Geen verrassingen", icon: <ReceiptText size={26} color="#9BCB6C" /> },
-  { title: "Garantie", label: "10 jaar op dakcoating", kort: "10 jaar op dakcoating", icon: <ShieldCheck size={26} color="#9BCB6C" /> },
+  { title: "5/5 op Google",    label: "150+ daken gereinigd", kort: "150+ daken gereinigd", icon: <Star        size={26} color="#9BCB6C" /> },
   { title: "VCA", label: "Gecertificeerd", kort: "Gecertificeerd", icon: <HardHat size={26} color="#9BCB6C" /> },
+  { title: "Garantie", label: "10 jaar op dakcoating", kort: "10 jaar op dakcoating", icon: <ShieldCheck size={26} color="#9BCB6C" /> },
+  { title: "Vaste prijs",      label: "Geen verrassingen achteraf", kort: "Geen verrassingen", icon: <ReceiptText size={26} color="#9BCB6C" /> },
 ];
 
 function UspStat({ title, label, kort, icon }: Stat) {
