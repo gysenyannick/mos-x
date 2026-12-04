@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Tm } from "@/components/tm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarCheck, ChevronRight, Phone } from "lucide-react";
@@ -139,7 +140,7 @@ export default async function KennisbankArtikel({ params }: Props) {
           </div>
           {cat.id !== "prijzen" && (
             <Link className="ka-dienst" href={cat.dienst.href}>
-              <b>Meer over {cat.dienst.naam}<ChevronRight size={18} aria-hidden="true" /></b>
+              <b>Meer over <Tm t={cat.dienst.naam} /><ChevronRight size={18} aria-hidden="true" /></b>
               <small>{cat.dienst.tekst}</small>
             </Link>
           )}

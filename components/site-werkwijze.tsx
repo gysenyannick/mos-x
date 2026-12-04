@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronRight, Plus } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
+import { Tm } from "@/components/tm";
 
 const delen = [
   {
@@ -20,7 +21,7 @@ const delen = [
     stappen: [
       { titel: "Professionele uitvoering", tekst: "We werken op het afgesproken moment, netjes en zorgvuldig. In je klantenzone zie je de planning, foto's van de werken en hoe ver we staan." },
       { titel: "Oplevering & nazorg", tekst: "We leveren pas op als alles netjes is. Je documenten en garantie vind je in je klantenzone, en we blijven bereikbaar voor je vragen." },
-      { titel: "Onderhoud & opvolging", tekst: "Met het MOS-X Onderhoudsplan volgen we je dak op, zodat het jarenlang verzorgd blijft." },
+      { titel: "Onderhoud & opvolging", tekst: "Met ons MOS‑CARE™ onderhoudsplan volgen we je dak op, zodat het jarenlang verzorgd blijft." },
     ],
   },
 ];
@@ -130,7 +131,7 @@ export default function SiteWerkwijze() {
                         <span className="ww-plus"><Plus size={16} strokeWidth={2.5} /></span>
                       </button>
                       <div id={`ww-stap-${nr}`} className={`ww-antw${isOpen ? " open" : ""}`}>
-                        <div><p className="ww-stap-tekst">{s.tekst}</p></div>
+                        <div><p className="ww-stap-tekst"><Tm t={s.tekst} /></p></div>
                       </div>
                     </li>
                   );

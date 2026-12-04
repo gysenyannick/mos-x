@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Check, ChevronDown, ChevronRight, MapPin, Phone } from "lucide-react";
 import BackLink from "@/components/back-link";
+import { Tm } from "@/components/tm";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
@@ -77,7 +78,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
             <h1 className="rg-h1 gp-h1"><span>Dakontmossing en dakcoating</span> <em>in {r.naam}.</em></h1>
             <p className="rg-intro">Op zoek naar een betrouwbare dakspecialist in {r.naam}? MOS&#8209;X reinigt, beschermt en vernieuwt je dak, met een behandeling afgestemd op jouw woning.</p>
             <ul className="rg-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 10 jaar garantie op dakcoating</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>10 jaar garantie op MOS&#8209;MAX<Tm t="™" /> dakcoating</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Gratis plaatsbezoek, vaste prijs vooraf</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je richtprijs online in 60 seconden</li>
             </ul>
@@ -193,7 +194,7 @@ export default function GemeentePagina({ r }: { r: GemeenteInhoud }) {
                     <span className="dc-mv-q">{f.q}</span>
                     <span className="dc-mv-plus" aria-hidden="true" />
                   </button>
-                  <div className="dc-acc-tekst"><div><p className="dc-faq-p">{f.a}</p></div></div>
+                  <div className="dc-acc-tekst"><div><p className="dc-faq-p"><Tm t={f.a} /></p></div></div>
                 </div>
               );
             })}

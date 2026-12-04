@@ -257,7 +257,7 @@ export default function CarePlannen() {
         </div>
       </div>
 
-      <PlaatsbezoekModal open={aanvraag !== null} onClose={() => setAanvraag(null)} defaultDienst="MOS-X Onderhoudsplan"
+      <PlaatsbezoekModal open={aanvraag !== null} onClose={() => setAanvraag(null)} defaultDienst="MOS‑CARE™ onderhoudsplan"
         bron={`Onderhoudsplan: ${samenvatting(aanvraag ?? "plan")}`}
         titel={aanvraag === "los" ? "Boek een losse onderhoudsbeurt" : "Vraag je onderhoudsplan aan"}
         subtitel={samenvatting(aanvraag ?? "plan")}

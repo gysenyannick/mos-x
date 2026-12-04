@@ -47,7 +47,7 @@ export const DAKCOATING: Artikel[] = [
         kop: "Het rekensommetje",
         tekst: [
           "Een nieuw pannendak kost al snel een veelvoud van een coating. Prijsvergelijkers noemen voor nieuwe pannen inclusief plaatsing al snel €40 tot €110 per m², en dan komen afbraak en afvoer er vaak nog bij. Reinigen en coaten samen zit volgens dezelfde sites gemiddeld rond €20 tot €40 per m².",
-          "Daarnaast is een coating meestal in 1 dag klaar, en hoef je geen weken met stellingen en containers rond je huis te leven. Je spaart ook het milieu: geen nieuwe materialen, geen transport en geen berg bouwafval.",
+          "Daarnaast is een coating meestal in 1 à 2 dagen klaar, en hoef je geen weken met stellingen en containers rond je huis te leven. Je spaart ook het milieu: geen nieuwe materialen, geen transport en geen berg bouwafval.",
         ],
       },
       {
@@ -59,7 +59,7 @@ export const DAKCOATING: Artikel[] = [
       },
     ],
     faq: [
-      { q: "Hoe lang duurt een dakcoating?", a: "Voor een gemiddelde woning zijn we meestal in 1 dag klaar, afhankelijk van de grootte van het dak en het weer." },
+      { q: "Hoe lang duurt een dakcoating?", a: "Voor een gemiddelde woning zijn we meestal in 1 à 2 dagen klaar, afhankelijk van de grootte van het dak en het weer." },
       { q: "Welke garantie krijg ik op een coating?", a: "Op onze [dakcoating](/mos-max-dakcoating) krijg je 10 jaar garantie op de hechting: de coating blijft aan je pannen hechten en bladert niet af. Verbleking van de kleur door zon en weer valt daar niet onder." },
       { q: "Stijgt de waarde van mijn woning door een coating?", a: "Een verzorgd dak maakt een betere indruk bij een verkoop. Hoeveel dat in euro's oplevert, kan niemand je eerlijk beloven." },
     ],
@@ -220,7 +220,7 @@ export const DAKCOATING: Artikel[] = [
       {
         kop: "Het verschil in kost en werk",
         tekst: [
-          "Voor een nieuw dak betaal je nieuwe pannen, latten, folie, stellingen en vaak weken werk. Prijsvergelijkers noemen voor nieuwe pannen inclusief plaatsing al snel €40 tot €110 per m². Bij een coating houden we je bestaande dak en geven we het een nieuwe beschermlaag. Dat is meestal in 1 dag klaar en kost maar een deel van een nieuw dak.",
+          "Voor een nieuw dak betaal je nieuwe pannen, latten, folie, stellingen en vaak weken werk. Prijsvergelijkers noemen voor nieuwe pannen inclusief plaatsing al snel €40 tot €110 per m². Bij een coating houden we je bestaande dak en geven we het een nieuwe beschermlaag. Dat is meestal in 1 à 2 dagen klaar en kost maar een deel van een nieuw dak.",
         ],
       },
       {

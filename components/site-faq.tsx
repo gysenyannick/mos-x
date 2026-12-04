@@ -1,5 +1,6 @@
 "use client";
 
+import { Tm } from "@/components/tm";
 import { useState } from "react";
 import { ChevronRight, Phone, Clock } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
@@ -202,7 +203,7 @@ function FaqItem({ faq, defaultOpen }: { faq: typeof faqs[0]; defaultOpen?: bool
             fontFamily: "var(--font-inter), system-ui, sans-serif",
             maxWidth: "640px", textWrap: "balance",
           }}>
-            {faq.a}
+            <Tm t={faq.a} />
           </p>
           {faq.btn && (
             <BtnPress

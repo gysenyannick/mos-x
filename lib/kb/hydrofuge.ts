@@ -232,7 +232,7 @@ export const HYDROFUGE: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Plan na een jaar of vijf een controle. Dan zie je op tijd of de behandeling nog werkt, en kun je herhalen voor er weer mos groeit. Met het [MOS-CARE-onderhoudsplan](/diensten/onderhoudsplan) volgen wij dat voor je op.",
+          "Plan na een jaar of vijf een controle. Dan zie je op tijd of de behandeling nog werkt, en kun je herhalen voor er weer mos groeit. Met het [MOS-CARE™ onderhoudsplan](/diensten/onderhoudsplan) volgen wij dat voor je op.",
         ],
       },
     ],

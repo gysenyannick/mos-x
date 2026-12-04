@@ -178,7 +178,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat adviseren wij?",
         tekst: [
           "Kijk elk voorjaar even naar je dak en je dakgoten, vanaf de straat of vanuit een dakraam. Zie je groene plekjes verschijnen, dan is het tijd voor een behandeling.",
-          "Wil je je er niet mee bezighouden? Met het [MOS-CARE-onderhoudsplan](/diensten/onderhoudsplan) volgen wij je dak op: we behandelen het preventief tegen mos en controleren meteen je pannen, dakgoten en afvoer.",
+          "Wil je je er niet mee bezighouden? Met het [MOS-CARE™ onderhoudsplan](/diensten/onderhoudsplan) volgen wij je dak op: we behandelen het preventief tegen mos en controleren meteen je pannen, dakgoten en afvoer.",
         ],
       },
     ],
@@ -237,7 +237,7 @@ export const DAKREINIGING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Laat een dak nooit reinigen zonder antimosbehandeling erna. Bij onze dakreiniging zit ze altijd inbegrepen, je hoeft er dus niet apart naar te vragen. Wil je je dak daarna proper houden, dan kan de behandeling op tijd herhaald worden, bijvoorbeeld met het [MOS-CARE-onderhoudsplan](/diensten/onderhoudsplan).",
+          "Laat een dak nooit reinigen zonder antimosbehandeling erna. Bij onze dakreiniging zit ze altijd inbegrepen, je hoeft er dus niet apart naar te vragen. Wil je je dak daarna proper houden, dan kan de behandeling op tijd herhaald worden, bijvoorbeeld met het [MOS-CARE™ onderhoudsplan](/diensten/onderhoudsplan).",
         ],
       },
     ],

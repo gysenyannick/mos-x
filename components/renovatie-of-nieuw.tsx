@@ -2,7 +2,7 @@ import { Check, X } from "lucide-react";
 import { Tm } from "@/components/tm";
 
 const nieuw = ["Afbraak en afval", "Weken werk en stellingen", "Veel lawaai", "Nieuwe materialen en transport"];
-const mosmax = ["Je houdt je bestaande dak", "Meestal in 2 dagen klaar", "10 jaar garantie", "Een fractie van de prijs"];
+const mosmax = ["Je houdt je bestaande dak", "Meestal in 1 à 2 dagen klaar", "10 jaar garantie", "Een fractie van de prijs"];
 
 /** Dakcoating-pagina: nieuw dak tegenover MOS-MAX, met een richtprijs per m². */
 export default function RenovatieOfNieuw() {

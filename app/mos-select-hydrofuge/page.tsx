@@ -364,7 +364,7 @@ export default function HydrofugePage() {
 
       </div>
 
-      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="Dakreiniging" bron="Hydrofuge pagina" />
+      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="MOS‑SELECT™ hydrofuge" bron="Hydrofuge pagina" />
     </PageLayout>
   );
 }

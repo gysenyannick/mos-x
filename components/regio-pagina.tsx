@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Check, ChevronDown, ChevronRight, Loader2, Phone } from "lucide-react";
 import BackLink from "@/components/back-link";
+import { Tm } from "@/components/tm";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
@@ -177,7 +178,7 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
             <h1 className="rg-h1">{r.titel}</h1>
             <p className="rg-intro">{r.intro}</p>
             <ul className="rg-vink">
-              {r.vinkjes.map((v) => <li key={v}><i><Check size={14} strokeWidth={3.2} /></i>{v}</li>)}
+              {r.vinkjes.map((v) => <li key={v}><i><Check size={14} strokeWidth={3.2} /></i><span><Tm t={v} /></span></li>)}
             </ul>
             <div className="rg-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>
@@ -316,7 +317,7 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
                     <span className="dc-mv-q">{f.q}</span>
                     <span className="dc-mv-plus" aria-hidden="true" />
                   </button>
-                  <div className="dc-acc-tekst"><div><p className="dc-faq-p">{f.a}</p></div></div>
+                  <div className="dc-acc-tekst"><div><p className="dc-faq-p"><Tm t={f.a} /></p></div></div>
                 </div>
               );
             })}

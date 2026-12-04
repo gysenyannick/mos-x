@@ -124,7 +124,7 @@ export const PRIJZEN: Artikel[] = [
       },
     ],
     faq: [
-      { q: "Is een coating goedkoper dan een nieuw dak?", a: "Ja, veel. Je houdt je bestaande pannen, en er zijn geen nieuwe pannen, latten, folie of weken werk nodig. Meestal zijn we in 1 dag klaar." },
+      { q: "Is een coating goedkoper dan een nieuw dak?", a: "Ja, veel. Je houdt je bestaande pannen, en er zijn geen nieuwe pannen, latten, folie of weken werk nodig. Meestal zijn we in 1 à 2 dagen klaar." },
       { q: "Kost een donkere kleur meer?", a: "De prijs hangt af van je dak, niet van de kleur. Je kiest vrij uit zeven kleuren." },
     ],
     verwant: ["is-dakcoating-zijn-geld-waard", "dakcoating-of-nieuwe-dakpannen", "wat-kost-hydrofuge"],

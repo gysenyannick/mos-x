@@ -57,7 +57,7 @@ const resultaten = [
 
 const faqs: { q: string; a: string; cta?: boolean }[] = [
   { q: "Wat kost een dakreiniging?", a: "De prijs hangt af van de oppervlakte, de bereikbaarheid, hoeveel mos er op je dak zit en het type dakbedekking. Bereken vrijblijvend je richtprijs. Na het plaatsbezoek krijg je een vaste prijs: offerte = factuur.", cta: true },
-  { q: "Hoe lang blijft je dak proper?", a: "Dat hangt af van de ligging van je woning, de bomen rondom en het weer. Dankzij de antimosbehandeling blijft je dak een stuk langer proper. Met het MOS-CARE onderhoudsplan volgen we je dak op." },
+  { q: "Hoe lang blijft je dak proper?", a: "Dat hangt af van de ligging van je woning, de bomen rondom en het weer. Dankzij de antimosbehandeling blijft je dak een stuk langer proper. Met het MOS-CARE™ onderhoudsplan volgen we je dak op." },
   { q: "Hoe vaak reinig je best je dak?", a: "Gemiddeld volstaat een professionele reiniging om de 7 à 10 jaar. Een dak met veel schaduw, bomen of vocht vervuilt sneller. Een controle om de 2 à 3 jaar helpt om beginnend mos op tijd te zien." },
   { q: "Wat doen jullie bewust niet?", a: "We werken nooit met extreem hoge druk, en nooit met agressieve producten zoals bleekwater, javel of chloor. Een verkeerde aanpak veroorzaakt meer schade dan ze oplost." },
   { q: "Doen jullie herstellingen?", a: "Kleine herstellingen nemen we meteen mee: gebroken pannen vervangen, nokpannen herstellen of uitcementeren, vogelwering plaatsen en kleine herstellingen aan dakgoten." },

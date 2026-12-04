@@ -174,7 +174,7 @@ export default function ContactPage() {
                         <option value="Dakreiniging">Dakreiniging</option>
                         <option value="MOS-MAX dakcoating">MOS‑MAX™ dakcoating</option>
                         <option value="MOS-SELECT hydrofuge">MOS‑SELECT™ hydrofuge</option>
-                        <option value="MOS-X Onderhoudsplan">MOS‑CARE onderhoudsplan</option>
+                        <option value="MOS-CARE onderhoudsplan">MOS‑CARE™ onderhoudsplan</option>
                         <option value="Gratis dakcontrole">Gratis dakcontrole</option>
                         <option value="Andere">Andere vraag</option>
                       </select>

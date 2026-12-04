@@ -244,7 +244,7 @@ export const AANVRAAG_LABEL: Record<AanvraagSoort, string> = {
   onderhoud: "Onderhoud inplannen",
   controle: "Dakcontrole",
   aanbeveling: "Aanbeveling laten uitvoeren",
-  dakzorg: "Interesse in het MOS-X Onderhoudsplan",
+  dakzorg: "Interesse in het MOS-CARE onderhoudsplan",
   schade: "Stormschade of probleem",
   extra: "Extra dienst",
   verzetten: "Voorstel andere datum",

@@ -4,8 +4,9 @@ import { useState, useEffect } from "react";
 import GoogleScore from "@/components/google-score";
 import { ChevronRight, X, Check } from "lucide-react";
 import { FotoKiezer } from "@/components/foto-kiezer";
+import { Tm } from "@/components/tm";
 
-const DIENSTEN = ["Dakreiniging", "Dakcoating", "MOS-X Onderhoudsplan"];
+const DIENSTEN = ["Dakreiniging", "MOS‑MAX™ dakcoating", "MOS‑SELECT™ hydrofuge", "MOS‑CARE™ onderhoudsplan"];
 
 function formatBelgianPhone(raw: string): string {
   if (!raw) return raw;
@@ -272,7 +273,7 @@ export function PlaatsbezoekModal({
                           }}
                         >
                           {selected && <Check size={12} strokeWidth={2.5} color="#9BCB6C" />}
-                          {d}
+                          <span><Tm t={d} /></span>
                         </button>
                       );
                     })}

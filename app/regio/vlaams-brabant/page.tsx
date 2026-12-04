@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
+import { Tm } from "@/components/tm";
 import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
 import { PROVINCIE_GEMEENTES, PROVINCIE_TELLING, TOTAAL_GEMEENTES } from "@/lib/provincie-gemeentes";
 import { gemeentesIn } from "@/lib/gemeentes";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
 const BESCHRIJVING =
-  "Professionele dakreiniging en dakcoating in heel Vlaams-Brabant. Eerlijk advies, tot 10 jaar garantie op dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.";
+  "Professionele dakreiniging en dakcoating in heel Vlaams-Brabant. Eerlijk advies, 10 jaar garantie op MOS-MAX dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.";
 
 export const metadata: Metadata = {
   title: "Dakreiniging en dakcoating in Vlaams-Brabant",
@@ -19,7 +20,7 @@ const faqs = [
   { q: "Werken jullie in heel Vlaams-Brabant?", a: "Ja. We werken in alle 65 gemeentes van Vlaams-Brabant, van Aarschot en Tremelo tot Leuven en de Brusselse rand." },
   { q: "Wat kost een dakreiniging in Vlaams-Brabant?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
   { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
-  { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
+  { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling. Is je dak nog jong, dan beschermt MOS‑SELECT™ hydrofuge je pannen. Zijn ze verweerd, dan is MOS‑MAX™ dakcoating de beste oplossing. Met het MOS‑CARE™ onderhoudsplan houden we je dak daarna proper. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
 const inhoud: RegioInhoud = {
@@ -29,7 +30,7 @@ const inhoud: RegioInhoud = {
   titel: <>Een proper, beschermd <em>en verzorgd dak.</em></>,
   intro: "Bij MOS-X adviseren we de juiste behandeling voor jouw dak, met eerlijk advies, professioneel vakmanschap en een vaste prijs vooraf.",
   vinkjes: [
-    "Tot 10 jaar garantie op dakcoating",
+    "10 jaar garantie op MOS‑MAX™ dakcoating",
     "Gratis plaatsbezoek, vaste prijs vooraf",
     "Je richtprijs online in 60 seconden",
   ],
@@ -55,7 +56,7 @@ const inhoud: RegioInhoud = {
     </>) },
     { titel: "Dakreiniging en dakcoating in heel Vlaams-Brabant", tekst: (<>
       <p>Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is.</p>
-      <p>Soms volstaat een professionele reiniging, soms is een dakcoating de beste oplossing. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
+      <p>Soms volstaat een professionele reiniging. Is je dak nog jong, dan beschermt MOS&#8209;SELECT<Tm t="™" /> hydrofuge je pannen. Zijn ze verweerd, dan is MOS&#8209;MAX<Tm t="™" /> dakcoating de beste oplossing. En met het MOS&#8209;CARE<Tm t="™" /> onderhoudsplan blijft je dak daarna proper. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
     </>) },
   ],
   faqs,

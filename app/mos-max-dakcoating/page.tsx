@@ -388,7 +388,7 @@ export default function DakcoatingPage() {
 
       </div>
 
-      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="Dakcoating" bron="Dakcoating pagina" />
+      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="MOS‑MAX™ dakcoating" bron="Dakcoating pagina" />
     </PageLayout>
   );
 }

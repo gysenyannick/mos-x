@@ -1,5 +1,6 @@
 "use client";
 
+import { Tm } from "@/components/tm";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -79,7 +80,7 @@ export default function KennisbankOverzicht() {
             <section key={c.id} className="kb-groep" aria-labelledby={`groep-${c.id}`}>
               <div className="kb-groep-kop">
                 <h2 id={`groep-${c.id}`}>{c.naam}</h2>
-                <Link href={c.dienst.href}>{c.id === "prijzen" ? "Bereken je richtprijs" : `Naar ${c.dienst.naam}`} ›</Link>
+                <Link href={c.dienst.href}>{c.id === "prijzen" ? "Bereken je richtprijs" : <Tm t={`Naar ${c.dienst.naam}`} />} ›</Link>
               </div>
               <div className="kb-grid uitgelicht">
                 {ARTIKELS.filter((a) => a.categorie === c.id).map((a) => <KennisbankKaart key={a.slug} artikel={a} />)}

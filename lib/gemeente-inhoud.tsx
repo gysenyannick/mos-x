@@ -71,7 +71,7 @@ export function gemeenteMetadata(slug: string): Metadata {
   const g = gemeente(slug);
   if (!g) return {};
   const pad = `/regio/${g.provincie}/${g.slug}`;
-  const beschrijving = `Dakontmossing en dakcoating in ${g.naam}. MOS-X reinigt, beschermt en vernieuwt je dak, met tot 10 jaar garantie op dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.`;
+  const beschrijving = `Dakontmossing en dakcoating in ${g.naam}. MOS-X reinigt, beschermt en vernieuwt je dak, met 10 jaar garantie op dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.`;
   return {
     title: `Dakontmossing en dakcoating in ${g.naam}`,
     description: beschrijving,
