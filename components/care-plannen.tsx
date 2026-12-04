@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, Phone } from "lucide-react";
 import { Tm } from "@/components/tm";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
@@ -14,13 +14,16 @@ const PRIJS = {
   minM2: 80,                                  // kleinste beurt rekenen we als 80 m²
   /** Volumekorting: hoe groter het dak, hoe lager de prijs per m² boven elke grens. */
   schijven: [
-    { tot: 150, korting: 0 },
-    { tot: 250, korting: 0.15 },
-    { tot: Infinity, korting: 0.25 },
+    { tot: 100, korting: 0 },
+    { tot: 200, korting: 0.35 },
+    { tot: Infinity, korting: 0.55 },
   ],
   maxM2: 400,                                 // daarboven: prijs op maat
-  paneel: 5,                                  // € per zonnepaneel
+  paneel: { tot: 20, prijs: 4, daarna: 2.5 }, // € per zonnepaneel; vanaf het 21e paneel voordeliger
 };
+
+/** Zonnepanelen: vaste prijs per paneel, vanaf het 21e voordeliger. */
+const paneelPrijs = (n: number) => Math.min(n, PRIJS.paneel.tot) * PRIJS.paneel.prijs + Math.max(0, n - PRIJS.paneel.tot) * PRIJS.paneel.daarna;
 
 /** Prijs voor het dak zelf, met volumekorting per schijf. Geeft ook de korting in euro terug. */
 function dakprijs(m2: number, tarief: number) {
@@ -65,7 +68,7 @@ export default function CarePlannen() {
 
   const opMaat = m2 >= PRIJS.maxM2;
   const tarief = (k: Keuze) => (k === "plan" ? PRIJS.perM2[ritme] : PRIJS.perM2.los);
-  const prijs = (k: Keuze) => dakprijs(m2, tarief(k)).prijs + (zon[k] ? panelen * PRIJS.paneel : 0);
+  const prijs = (k: Keuze) => dakprijs(m2, tarief(k)).prijs + (zon[k] ? paneelPrijs(panelen) : 0);
   const volume = dakprijs(m2, tarief("plan")).korting;
   const voordeel = dakprijs(m2, PRIJS.perM2.twee).prijs - dakprijs(m2, PRIJS.perM2.jaar).prijs;
   const procent = Math.round((1 - PRIJS.perM2.jaar / PRIJS.perM2.twee) * 100);
@@ -160,7 +163,19 @@ export default function CarePlannen() {
         .cq-knop:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
         .cq-knop:active { transform: translateY(1px); }
         .cq-noot { max-width: 880px; margin: 22px auto 0; text-align: center; font: 400 13.5px var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .cq-maat { max-width: 880px; margin: 22px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; padding: 20px 24px; border-radius: 16px; background: #F7F8F6; border: 1px solid #E5E7EB; }
+        .cq-maat p { margin: 0; flex: 1 1 320px; font: 400 15px/1.55 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
+        .cq-maat b { color: #1A1A1A; font-weight: 700; }
+        .cq-maat-knoppen { display: flex; gap: 10px; flex-wrap: wrap; }
+        .cq-maat-knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 10px; font: 700 14px var(--font-montserrat), system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease; }
+        .cq-maat-g { border: 0; background: #9BCB6C; color: #FFFFFF; box-shadow: 0 10px 24px -12px rgba(122,181,78,0.9); }
+        .cq-maat-g:hover { background: #7AB54E; }
+        .cq-maat-l { background: #FFFFFF; color: #1A1A1A; border: 1px solid #E5E7EB; }
+        .cq-maat-l:hover { border-color: #9BCB6C; color: #7AB54E; }
+        .cq-maat-knop:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
+        .cq-maat-knop:active { transform: translateY(1px); }
         @media (max-width: 820px) {
+          .cq-maat { padding: 18px; } .cq-maat-knoppen, .cq-maat-knop { width: 100%; }
           .cq-instel { grid-template-columns: minmax(0, 1fr); padding: 18px; }
           .cq-ritme { justify-self: center; }
           .cq-voordeel { text-align: center; }
@@ -228,7 +243,14 @@ export default function CarePlannen() {
           </div>
         </div>
 
-        <p className="cq-noot">Vanaf €{PRIJS.perM2.jaar.toString().replace(".", ",")} per m², incl. btw en verplaatsing. Hoe groter je dak, hoe voordeliger per m². We nemen altijd contact op om je prijs te&nbsp;bevestigen.</p>
+        <p className="cq-noot">Indicatieve prijzen, incl. btw en verplaatsing. Hoe groter je dak, hoe voordeliger. We nemen altijd contact op om je prijs te&nbsp;bevestigen.</p>
+        <div className="cq-maat">
+          <p><b>Liever een plan op maat?</b> We bekijken je dak ter plaatse en stellen samen het onderhoudsplan&nbsp;op.</p>
+          <div className="cq-maat-knoppen">
+            <button type="button" className="cq-maat-knop cq-maat-g" onClick={() => setAanvraag("plan")}>Plan een gratis dakinspectie<ChevronRight size={16} /></button>
+            <a className="cq-maat-knop cq-maat-l" href="tel:+32468352869"><Phone size={15} />Bel Yannick</a>
+          </div>
+        </div>
       </div>
 
       <PlaatsbezoekModal open={aanvraag !== null} onClose={() => setAanvraag(null)} defaultDienst="MOS-X Onderhoudsplan"

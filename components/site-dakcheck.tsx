@@ -5,7 +5,7 @@ import { Check, ChevronRight } from "lucide-react";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 /** Homepage: gratis dakcheck. Donker tekstvlak links, foto van een dakcontrole rechts. */
-export default function SiteDakcheck({ bron = "Homepage gratis dakcontrole" }: { bron?: string } = {}) {
+export default function SiteDakcheck({ bron = "Homepage gratis dakcontrole", oog, titel, tekst, punten, knop }: { bron?: string; oog?: string; titel?: React.ReactNode; tekst?: React.ReactNode; punten?: string[]; knop?: string } = {}) {
   const [open, setOpen] = useState(false);
   return (
     <section id="dakcontrole" className="dc-sectie" aria-labelledby="dc-titel" style={{ scrollMarginTop: 110 }}>
@@ -67,17 +67,17 @@ export default function SiteDakcheck({ bron = "Homepage gratis dakcontrole" }: {
       <div className="dc-wrap">
         <div className="dc-kaart">
           <div className="dc-tekst">
-            <p className="dc-oog">Gratis dakcontrole</p>
-            <h2 id="dc-titel" className="dc-titel">Weet jij in welke <br />staat je dak <span>eigenlijk is?</span></h2>
-            <p className="dc-p">Een dakexpert inspecteert je dak ter plaatse. Je krijgt een schriftelijk verslag over de risicozones en de maatregelen om de levensduur te verlengen, vrijblijvend.</p>
+            <p className="dc-oog">{oog ?? "Gratis dakcontrole"}</p>
+            <h2 id="dc-titel" className="dc-titel">{titel ?? <>Weet jij in welke <br />staat je dak <span>eigenlijk is?</span></>}</h2>
+            <p className="dc-p">{tekst ?? "Een dakexpert inspecteert je dak ter plaatse. Je krijgt een schriftelijk verslag over de risicozones en de maatregelen om de levensduur te verlengen, vrijblijvend."}</p>
             <ul className="dc-lijst">
-              <li><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>In welke staat is je dak?</li>
-              <li><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>Welke maatregelen zijn nodig?</li>
-              <li><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>Schriftelijk verslag, zonder aankoopverplichting</li>
+              {(punten ?? ["In welke staat is je dak?", "Welke maatregelen zijn nodig?", "Schriftelijk verslag, zonder aankoopverplichting"]).map((p) => (
+                <li key={p}><i aria-hidden="true"><Check size={12} strokeWidth={3.2} /></i>{p}</li>
+              ))}
             </ul>
             <div className="dc-actie">
               <p className="dc-prijs">Normale prijs <s>€149</s> <b>Nu €0,-</b></p>
-              <button type="button" className="dc-knop mx-glow" onClick={() => setOpen(true)}>Boek een gratis dakcontrole<ChevronRight size={16} strokeWidth={2.5} /></button>
+              <button type="button" className="dc-knop mx-glow" onClick={() => setOpen(true)}>{knop ?? "Boek een gratis dakcontrole"}<ChevronRight size={16} strokeWidth={2.5} /></button>
             </div>
           </div>
           <div className="dc-foto">

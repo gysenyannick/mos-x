@@ -13,6 +13,7 @@ import { COATING_CSS } from "@/components/coating-stijl";
 import { MM_CSS } from "@/components/mosmax-sfeer";
 import { useZweven } from "@/components/use-zweven";
 import CarePlannen from "@/components/care-plannen";
+import SiteDakcheck from "@/components/site-dakcheck";
 
 
 const stappen = [
@@ -98,6 +99,8 @@ const DAKZORG_CSS = `
   .dz-stap-paneel > div { overflow: hidden; }
   .dz-stap-paneel p { padding: 0 22px 22px 76px !important; }
   @media (prefers-reduced-motion: reduce) { .dz-stap-paneel, .dz-plus::after { transition: none; } }
+  .dr-dc .dc-sectie { padding: 80px 0; border-top: 0; background: radial-gradient(640px 320px at 100% 0%, rgba(155,203,108,0.08), transparent 70%), #F7F8F6; }
+  @media (max-width: 480px) { .dr-dc .dc-sectie { padding: 64px 0; } }
   .dz-in { margin: 22px 0 30px; padding: 0; list-style: none; display: grid; gap: 14px; }
   .dz-in li { display: flex; align-items: flex-start; gap: 12px; font: 400 16px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.88); }
   .dz-in li svg { flex: none; margin-top: 2px; }
@@ -225,6 +228,11 @@ export default function MosXDakzorgPage() {
 
       {/* Prijs: formules en calculator */}
       <CarePlannen />
+
+      {/* Gratis dakinspectie */}
+      <div className="dr-dc"><SiteDakcheck bron="Onderhoudsplan gratis dakinspectie" oog="Gratis dakinspectie" titel={<>Laat je dak <br />eerst <span>inspecteren.</span></>}
+        tekst="We bekijken je dak ter plaatse en zeggen eerlijk wat het nodig heeft. Samen kiezen we het onderhoudsplan dat bij jouw dak past."
+        punten={["In welke staat is je dak?", "Hoe vaak is onderhoud nodig?", "Een plan op maat, zonder verplichting"]} knop="Boek een gratis dakinspectie" /></div>
 
       {/* Met of zonder */}
       <section className="do-sectie do-zacht">
