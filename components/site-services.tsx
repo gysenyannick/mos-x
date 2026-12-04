@@ -359,12 +359,11 @@ export default function SiteServices({ zakelijk = false }: { zakelijk?: boolean 
       <style>{`
         .sv-populair { isolation: isolate; }
         .service-card-tekst { container-type: inline-size; }
-        /* B2B: brede, liggende rechthoeken met strakke hoeken (2 x 2) */
-        .sv-b2b .service-card { border-radius: 4px !important; }
+        /* B2B: brede, liggende kaarten (2 x 2), afgeronde hoeken zoals de rest van de site */
         .sv-b2b .sv-verloop { height: 100% !important; background: linear-gradient(to top, rgba(8,12,9,0.95) 0%, rgba(8,12,9,0.85) 45%, rgba(8,12,9,0.35) 75%, rgba(8,12,9,0.1) 100%) !important; }
         @media (min-width: 1024px) { .sv-b2b .sv-verloop { background: linear-gradient(to right, rgba(8,12,9,0.92) 0%, rgba(8,12,9,0.75) 45%, rgba(8,12,9,0.1) 85%), linear-gradient(to top, rgba(8,12,9,0.6), transparent 60%) !important; } .sv-b2b .service-card-tekst { right: 12% !important; } }
         @media (min-width: 1280px) { .sv-b2b .service-card-tekst { right: 30% !important; } }
-        .sv-b2b .service-card-media { height: 340px !important; border-radius: 4px !important; }
+        .sv-b2b .service-card-media { height: 340px !important; }
         @media (max-width: 1023px) { .sv-b2b { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px !important; } .sv-b2b .service-card-media { height: 300px !important; } }
         @media (max-width: 760px) { .sv-b2b { grid-template-columns: minmax(0, 1fr); } .sv-b2b .service-card-media { height: 270px !important; } }
         .sv-regel { display: block; white-space: nowrap; font-size: min(15px, 5.6cqi); }
