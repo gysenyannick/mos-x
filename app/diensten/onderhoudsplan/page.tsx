@@ -12,6 +12,7 @@ import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 import { MM_CSS } from "@/components/mosmax-sfeer";
 import { useZweven } from "@/components/use-zweven";
+import CarePlannen from "@/components/care-plannen";
 
 
 const stappen = [
@@ -41,7 +42,7 @@ const vergelijk = [
 const faqs = [
   { q: "Wat is het onderhoudsplan?", a: "Een vaste opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011PRO behandeling. We controleren je dak, brengen preventief een antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
   { q: "Moet mijn dak dan nooit meer gereinigd worden?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
-  { q: "Wat kost het?", a: "Vanaf €250 per beurt, afhankelijk van de grootte van je dak. Je kent de prijs altijd vooraf." },
+  { q: "Wat kost het?", a: "MOS\u2011CARE kost vanaf €250 per beurt bij jaarlijks onderhoud, MOS\u2011CARE PLUS vanaf €345. De prijs hangt af van de grootte van je dak. Met de calculator hierboven zie je meteen jouw prijs." },
   { q: "Zit ik ergens aan vast?", a: "Nee. Je kiest voor periodiek onderhoud of een losse beurt. Voor elke beurt krijg je op tijd een herinnering en beslis je zelf of je ze laat uitvoeren." },
   { q: "Wat gebeurt er als ik stop?", a: "Dan komen we niet meer langs. De garantie op je behandeling blijft gewoon geldig." },
   { q: "Wat met grotere herstellingen?", a: "Kleine herstellingen en tot 5 pannen per beurt zitten in je plan. Voor grotere werken krijg je eerst een aparte prijs, met voorrang in onze planning." },
@@ -72,24 +73,6 @@ const DAKZORG_CSS = `
   .dc-kaart li svg { flex: none; margin-top: 2px; }
   .dc-kaart:not(.goed) li { color: #545454; }
 
-  .dz-prijs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: center; justify-content: space-between; }
-  .dz-zekerheden { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .dz-zekerheden li { display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #1A1A1A; font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan { position: relative; padding: 32px; border-radius: 24px; color: #FFFFFF; background: radial-gradient(420px 260px at 100% 0%, rgba(155,203,108,0.22), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 80%); box-shadow: 0 30px 70px -30px rgba(11,15,12,0.7); border: 1px solid rgba(155,203,108,0.35); }
-  .dz-plan-kop { display: flex; justify-content: space-between; align-items: center; }
-  .dz-plan-naam { font-size: 15px; font-weight: 800; letter-spacing: 0.02em; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan-label { padding: 5px 11px; border-radius: 999px; background: #9BCB6C; color: #0B0F0C; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan-prijs { margin: 26px 0 6px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan-prijs small { width: 100%; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
-  .dz-plan-prijs b { font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-  .dz-plan-prijs span { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.65); font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan-ritme { margin: 0 0 22px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 15px; color: #B9DE95; font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan-kies { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan ul { margin: 0 0 26px; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .dz-plan li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: rgba(255,255,255,0.88); font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan .do-knop { width: 100%; }
-  .dz-plan .do-knop:focus-visible { outline-color: #FFFFFF; }
-  .dz-plan-noot { margin: 12px 0 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.55); font-family: var(--font-inter), system-ui, sans-serif; }
 
   .do-hero-tekst:has(.mm-h1) { max-width: 680px; }
   .do-hero .mm-h1 { max-width: 680px; }
@@ -103,8 +86,6 @@ const DAKZORG_CSS = `
   .dz-in li svg { flex: none; margin-top: 2px; }
   .dz-vgl-rij span { white-space: normal !important; }
   @media (max-width: 960px) {
-    .dz-prijs { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .dz-plan { padding: 26px 22px; }
     .do-hero > img { width: 100%; }
     .dz-stappen, .dc-vs { grid-template-columns: minmax(0, 1fr); }
   }
@@ -146,7 +127,7 @@ export default function MosXDakzorgPage() {
             </ul>
             <div className="do-hero-knoppen">
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
-              <Link className="do-knop do-knop-d" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
+              <a className="do-knop do-knop-d" href="#care-calculator">Bereken je prijs<ChevronRight size={17} /></a>
             </div>
             <HeroVertrouwen />
           </div>
@@ -216,34 +197,8 @@ export default function MosXDakzorgPage() {
         </div>
       </section>
 
-      {/* Prijs */}
-      <section id="dakzorg-prijs" className="do-sectie do-wit" style={{ scrollMarginTop: 100 }}>
-        <div className="do-wrap dz-prijs">
-          <div>
-            <p className="do-oog">Prijs</p>
-            <h2 className="do-h2">Een vaste prijs, <span style={{ display: "block" }}>per beurt.</span></h2>
-            <p className="do-p" style={{ marginTop: 18 }}>De prijs van je onderhoudsbeurt wordt bepaald op basis van je dakoppervlakte. Je betaalt enkel wanneer we langskomen.</p>
-            <ul className="dz-zekerheden">
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Periodiek onderhoud of een losse beurt</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Vaste prijs per onderhoudsbeurt</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Geen contractuele verplichtingen</li>
-            </ul>
-          </div>
-          <div className="dz-plan">
-            <div className="dz-plan-kop">
-              <span className="dz-plan-naam">MOS‑CARE onderhoudsplan</span>
-              <span className="dz-plan-label">Op maat</span>
-            </div>
-            <div className="dz-plan-prijs"><small>vanaf</small><b>€250</b><span>per beurt</span></div>
-            <p className="dz-plan-ritme">Periodiek, of als losse beurt.</p>
-            <p className="dz-plan-kies">Inbegrepen</p>
-            <ul>
-              {inbegrepen.map((i) => <li key={i.titel}><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />{i.titel}</li>)}
-            </ul>
-            <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
-          </div>
-        </div>
-      </section>
+      {/* Prijs: formules en calculator */}
+      <CarePlannen />
 
       {/* Met of zonder */}
       <section className="do-sectie do-zacht">
