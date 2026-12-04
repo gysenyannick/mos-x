@@ -63,7 +63,7 @@ export const REGIO_CSS = `
   .rg-hero .do-knop-tel:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
   .rg-slider { overflow: hidden; border-radius: 18px; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -44px rgba(30,51,36,0.45); }
   .rg-slider-tip { display: flex; align-items: center; gap: 10px; margin-top: 12px; font: 400 13.5px var(--font-inter), system-ui, sans-serif; color: #545454; }
-  .rg-slider-tip b { padding: 4px 9px; border-radius: 6px; background: #1A1A1A; color: #FFFFFF; font: 700 11.5px var(--font-montserrat), system-ui, sans-serif; }
+  .rg-slider-tip b { flex: none; white-space: nowrap; padding: 4px 9px; border-radius: 6px; background: #1A1A1A; color: #FFFFFF; font: 700 11.5px var(--font-montserrat), system-ui, sans-serif; }
 
   .rg-kort-sectie { padding: 0 24px 88px; background: #FFFFFF; }
   .rg-kort { max-width: 1100px; margin: 0 auto; overflow: hidden; border-radius: 18px; background: #FFFFFF; border: 1px solid #E5E7EB; border-top: 4px solid #9BCB6C; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
