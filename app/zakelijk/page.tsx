@@ -10,11 +10,10 @@ import { FotoKiezer } from "@/components/foto-kiezer";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import SiteServices from "@/components/site-services";
 
-const sectoren = [
-  { Icoon: Factory, titel: "Bedrijven & KMO's" },
-  { Icoon: Building2, titel: "Syndici & VME's" },
-  { Icoon: ClipboardList, titel: "Vastgoedbeheerders" },
-  { Icoon: KeyRound, titel: "Verhuur" },
+const doelgroepen = [
+  { Icoon: Factory, titel: "Bedrijven & KMO's", img: "/images/coolroofing-kaart.webp", pos: "12% 40%", gebouw: "Bedrijfspand", alt: "Bedrijfsgebouw met plat dak en parking, van bovenaf" },
+  { Icoon: Building2, titel: "Syndici & VME's", img: "/images/Rijtjes.png", pos: "50% 55%", gebouw: "Appartementsgebouw", alt: "Rij woningen met gelijke daken" },
+  { Icoon: KeyRound, titel: "Vastgoed & verhuur", img: "/images/halfopen.png", pos: "50% 50%", gebouw: "Meerdere woningen", alt: "Halfopen woning met pannendak" },
 ];
 
 const voordelen = [
@@ -34,11 +33,23 @@ const stappen = [
 ];
 
 const ZAKELIJK_CSS = `
-  .zk-sectoren { position: relative; z-index: 3; margin: 0 auto; max-width: 1110px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 24px 48px -30px rgba(30,51,36,0.35); }
-  .zk-sector { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 22px 16px; font: 700 15px var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; }
-  .zk-sector + .zk-sector { border-left: 1px solid #E5E7EB; }
-  .zk-sector i { display: grid; place-items: center; color: #9BCB6C; }
+  .zk-dg-kop { text-align: center; margin-bottom: 44px; }
+  .zk-dg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .zk-dg-kaart { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .zk-dg-kaart:hover { transform: translateY(-3px); border-color: #CFE5B8; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 24px 48px -28px rgba(30,51,36,0.4); }
+  .zk-dg-foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #F7F8F6; }
+  .zk-dg-foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .zk-dg-kaart:hover .zk-dg-foto img { transform: scale(1.04); }
+  .zk-dg-body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 26px 26px; }
+  .zk-dg-titel { display: flex; align-items: center; gap: 12px; margin: 0; font: 800 20px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; color: #1A1A1A; white-space: nowrap; }
+  .zk-dg-titel i { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: #F2F8EC; color: #7AB54E; }
+  .zk-dg-knop { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 18px 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+    background: #9BCB6C; color: #FFFFFF; font: 700 14px var(--font-montserrat), system-ui, sans-serif;
+    box-shadow: 0 8px 18px -10px rgba(122,181,78,0.9); transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+  .zk-dg-knop:hover { background: #7AB54E; box-shadow: 0 10px 22px -10px rgba(122,181,78,1); }
+  .zk-dg-knop:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
+  .zk-dg-knop:active { transform: translateY(1px); }
     border-radius: 16px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; box-shadow: 0 2px 16px rgba(0,0,0,0.07);
     transition: transform .25s ease, box-shadow .25s ease; }
   .do-hero > img { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; z-index: -2; }
@@ -83,22 +94,27 @@ const ZAKELIJK_CSS = `
   @keyframes zk-spin { to { transform: rotate(360deg); } }
 
   @media (max-width: 960px) {
-    .zk-sectoren { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .zk-sector:nth-child(3) { border-left: 0; }
-    .zk-sector:nth-child(n+3) { border-top: 1px solid #E5E7EB; }
+    .zk-dg { gap: 16px; }
+    .zk-dg-body { padding: 20px 18px 20px; }
+    .zk-dg-titel { font-size: 17px; gap: 10px; }
+    .zk-dg-titel i { width: 36px; height: 36px; }
     .do-hero > img { width: 100%; }
     .zk-kaarten, .zk-offerte { grid-template-columns: minmax(0, 1fr); }
     .zk-offerte { gap: 36px; }
     .zk-stappen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .zk-sector { justify-content: flex-start; padding: 16px 14px; font-size: 13.5px; gap: 9px; }
+    .zk-dg { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; }
+    .zk-dg-foto { aspect-ratio: 16 / 9; }
+    .zk-dg-kop { margin-bottom: 32px; }
     .zk-stappen, .zk-velden { grid-template-columns: minmax(0, 1fr); }
     .zk-form { padding: 26px 20px; }
   }
 `;
 
-function naarOfferte() {
+function naarOfferte(gebouw?: string) {
+  const keuze = document.getElementById("gebouw") as HTMLSelectElement | null;
+  if (gebouw && keuze) keuze.value = gebouw;
   document.getElementById("offerte")?.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -133,7 +149,7 @@ export default function ZakelijkPage() {
             <h1 className="do-h1">Professioneel dakbeheer. <span>Zonder zorgen.</span></h1>
             <p className="do-p">Van dakreiniging en coating tot coolroofing en planmatig onderhoud. Eén partner voor bedrijfsgebouwen, appartementsgebouwen en vastgoed.</p>
             <div className="do-hero-knoppen">
-              <button type="button" className="do-knop do-knop-g mx-glow" onClick={naarOfferte}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
+              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => naarOfferte()}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
               <a className="do-knop do-knop-d" href="#b2b-diensten">Ontdek onze diensten</a>
             </div>
             <HeroVertrouwen />
@@ -141,14 +157,26 @@ export default function ZakelijkPage() {
         </div>
       </section>
 
-      {/* Sectoren */}
-      <div style={{ background: "#FFFFFF", padding: "56px 20px 0" }}>
-        <div className="zk-sectoren">
-          {sectoren.map(({ Icoon, titel }) => (
-            <div key={titel} className="zk-sector"><i><Icoon size={24} strokeWidth={1.8} aria-hidden="true" /></i>{titel}</div>
-          ))}
+      {/* Voor wie */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="zk-dg-kop">
+            <p className="do-oog">MOS-X voor</p>
+            <h2 className="do-h2">Elk gebouw, <span>één aanspreekpunt.</span></h2>
+          </div>
+          <div className="zk-dg">
+            {doelgroepen.map(({ Icoon, titel, img, pos, gebouw, alt }) => (
+              <article key={titel} className="zk-dg-kaart">
+                <div className="zk-dg-foto"><img src={img} alt={alt} loading="lazy" style={{ objectPosition: pos }} /></div>
+                <div className="zk-dg-body">
+                  <h3 className="zk-dg-titel"><i><Icoon size={22} strokeWidth={1.8} aria-hidden="true" /></i>{titel}</h3>
+                  <button type="button" className="zk-dg-knop" onClick={() => naarOfferte(gebouw)}>Vraag een offerte aan<ChevronRight size={16} aria-hidden="true" /></button>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Diensten: zelfde kaarten als op de homepage */}
       <SiteServices zakelijk />
@@ -179,7 +207,7 @@ export default function ZakelijkPage() {
               <p className="do-oog">Zo werkt het</p>
               <h2 className="do-h2">Van aanvraag <span>tot verzorgd dak.</span></h2>
             </div>
-            <button type="button" className="do-knop do-knop-g" onClick={naarOfferte}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
+            <button type="button" className="do-knop do-knop-g" onClick={() => naarOfferte()}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
           </div>
           <div className="zk-stappen">
             {stappen.map((s) => (
@@ -265,7 +293,7 @@ export default function ZakelijkPage() {
             </div>
             <div className="do-cta-knoppen">
               <a className="do-knop do-knop-g mx-glow" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
-              <button type="button" className="do-knop do-knop-d" onClick={naarOfferte}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
+              <button type="button" className="do-knop do-knop-d" onClick={() => naarOfferte()}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
             </div>
           </div>
         </div>
