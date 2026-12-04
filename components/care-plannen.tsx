@@ -44,7 +44,6 @@ const BASIS = [
   "Digitaal fotorapport",
   "Volledige dakinspectie",
   "Tot 5 dakpannen vervangen",
-  "Kleine herstellingen tot €150",
   "Preventieve antimosbehandeling",
 ];
 /** Wat het onderhoudsplan daar bovenop geeft, van kort naar lang. */
