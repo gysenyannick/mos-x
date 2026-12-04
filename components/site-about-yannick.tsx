@@ -25,7 +25,7 @@ export default function SiteAboutYannick() {
           {/* ── LINKS: foto ── */}
           <div className="about-yannick-photo-wrap" style={{ flex: "0 0 45%", position: "relative" }}>
             <style>{`
-              .ay-body { margin-bottom: 40px; max-width: 540px; }
+              .ay-body { margin-bottom: 40px; max-width: 600px; }
               .ay-body p { margin: 0; font: 400 16px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
               .ay-body p + p { margin-top: 14px; }
               .ay-body b { font-weight: 600; color: #1A1A1A; }
@@ -104,8 +104,8 @@ export default function SiteAboutYannick() {
 
             {/* Body */}
             <div className="ay-body">
-              <p>Een dak reinigen vraagt vakmanschap. Een zorgeloze ervaring vraagt meer. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> <b>kwaliteit, duidelijke afspraken en persoonlijke service</b> centraal. Je weet vooraf waar je aan toe&nbsp;bent.</p>
-              <p>We doen één ding, en dat doen we goed: daken behandelen. Daarom ontwikkelden we drie eigen behandelingen: <b><span style={{ whiteSpace: "nowrap" }}>MOS‑MAX</span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑PRO</span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE</span></b>, afgestemd op wat jouw dak écht nodig&nbsp;heeft.</p>
+              <p>Een dak reinigen vraagt vakmanschap. Een zorgeloze ervaring vraagt meer. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> <b>kwaliteit, duidelijke afspraken en persoonlijke service</b> centraal. Zo weet je precies waar je aan toe&nbsp;bent.</p>
+              <p>Bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> doen we één ding, en dat doen we goed: daken onderhouden. Vanuit onze ervaring ontwikkelden we drie eigen behandelingen: <b><span style={{ whiteSpace: "nowrap" }}>MOS‑MAX</span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑PRO</span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE</span></b>. Elk afgestemd op wat jouw dak écht nodig&nbsp;heeft.</p>
             </div>
 
             {/* USPs */}
