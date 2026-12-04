@@ -2,24 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, CalendarCheck, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Droplets, Factory, FileText, Handshake, KeyRound, Loader2, Phone, Send, ShieldCheck, Sun } from "lucide-react";
+import { Building2, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, Factory, FileText, Handshake, KeyRound, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
 import PageLayout from "@/components/page-layout";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
 import GoogleScore from "@/components/google-score";
 import { FotoKiezer } from "@/components/foto-kiezer";
 import { DIENST_CSS } from "@/components/dienst-stijl";
+import SiteServices from "@/components/site-services";
 
 const sectoren = [
   { Icoon: Factory, titel: "Bedrijven & KMO's" },
   { Icoon: Building2, titel: "Syndici & VME's" },
   { Icoon: ClipboardList, titel: "Vastgoedbeheerders" },
   { Icoon: KeyRound, titel: "Verhuur" },
-];
-
-const diensten = [
-  { Icoon: Droplets, titel: "Dakreiniging & coating", tekst: "Grondige reiniging en een duurzame coating die je dak beschermt, langer laat meegaan en er weer verzorgd laat uitzien.", img: "/images/Foto%20realisatie.jpg", pos: "50% 45%" },
-  { Icoon: Sun, titel: "Coolroofing", tekst: "Een reflecterende dakcoating die de hitte buiten houdt, het binnenklimaat verbetert en je energieverbruik verlaagt.", img: "/images/16.JPEG", pos: "50% 50%" },
-  { Icoon: CalendarCheck, titel: "Dakbeheer & onderhoud", tekst: "Vaste controles en planmatig onderhoud, zodat je geen verrassingen krijgt en je dak in topconditie blijft.", img: "/images/dakcontrole.webp", pos: "55% 25%" },
 ];
 
 const voordelen = [
@@ -44,22 +39,8 @@ const ZAKELIJK_CSS = `
   .zk-sector { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 22px 16px; font: 700 15px var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; }
   .zk-sector + .zk-sector { border-left: 1px solid #E5E7EB; }
   .zk-sector i { display: grid; place-items: center; color: #9BCB6C; }
-  .zk-tegels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .zk-tegel { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 380px; padding: 24px;
     border-radius: 16px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; box-shadow: 0 2px 16px rgba(0,0,0,0.07);
     transition: transform .25s ease, box-shadow .25s ease; }
-  .zk-tegel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
-  .zk-tegel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,12,9,0.95) 0%, rgba(8,12,9,0.72) 42%, rgba(8,12,9,0.05) 78%); }
-  .zk-tegel:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px #9BCB6C, 0 30px 60px -30px rgba(11,15,12,0.6); }
-  .zk-tegel:hover img { transform: scale(1.05); }
-  .zk-tegel:active { transform: translateY(-1px); }
-  .zk-tegel:focus-visible { outline: 3px solid #9BCB6C; outline-offset: 3px; }
-  .zk-tegel-kop { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .zk-tegel-kop i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #9BCB6C; color: #FFFFFF; flex-shrink: 0; }
-  .zk-tegel-kop b { font: 800 20px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.015em; }
-  .zk-tegel p { margin: 0; padding-right: 36px; font: 400 14.5px/1.6 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.78); }
-  .zk-tegel-pijl { position: absolute; right: 22px; bottom: 26px; color: #9BCB6C; transition: transform .2s ease; }
-  .zk-tegel:hover .zk-tegel-pijl { transform: translateX(4px); }
   .do-hero > img { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; z-index: -2; }
   .do-hero .do-p, .zk-kaart p, .zk-stap p { text-wrap: balance; }
   .zk-kaarten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -105,8 +86,6 @@ const ZAKELIJK_CSS = `
     .zk-sectoren { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .zk-sector:nth-child(3) { border-left: 0; }
     .zk-sector:nth-child(n+3) { border-top: 1px solid #E5E7EB; }
-    .zk-tegels { grid-template-columns: minmax(0, 1fr); }
-    .zk-tegel { min-height: 300px; }
     .do-hero > img { width: 100%; }
     .zk-kaarten, .zk-offerte { grid-template-columns: minmax(0, 1fr); }
     .zk-offerte { gap: 36px; }
@@ -171,29 +150,8 @@ export default function ZakelijkPage() {
         </div>
       </div>
 
-      {/* Diensten */}
-      <section id="b2b-diensten" className="do-sectie do-wit" style={{ scrollMarginTop: 90 }}>
-        <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Onze diensten</p>
-              <h2 className="do-h2">Eén partner <span>voor al je daken.</span></h2>
-            </div>
-            <p className="do-p">Voor één pand of een hele portefeuille.</p>
-          </div>
-          <div className="zk-tegels">
-            {diensten.map(({ Icoon, titel, tekst, img, pos }) => (
-              <a key={titel} href="#offerte" className="zk-tegel">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: pos }} />
-                <div className="zk-tegel-kop"><i><Icoon size={19} strokeWidth={2.2} /></i><b>{titel}</b></div>
-                <p>{tekst}</p>
-                <ArrowRight className="zk-tegel-pijl" size={22} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Diensten: zelfde kaarten als op de homepage */}
+      <SiteServices zakelijk />
 
       {/* Waarom */}
       <section className="do-sectie do-zacht">

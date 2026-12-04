@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState, useEffect, useCallback } from "react";
-import { Droplets, Shield, ShieldCheck, CalendarCheck, ChevronRight, Star } from "lucide-react";
+import { Droplets, Shield, ShieldCheck, CalendarCheck, ChevronRight, Star, Sun, type LucideIcon } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 import { Tm } from "@/components/tm";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
-const services = [
+const services: Dienst[] = [
   {
     id: "dak-reinigen",
     title: "Dakreiniging",
@@ -44,7 +44,41 @@ const services = [
   },
 ];
 
-type Dienst = (typeof services)[number] & { populair?: boolean; pakket?: string; sticker?: { groot: string; klein: string }; videoEinde?: number; videoPosition?: string; imgPosition?: string };
+/** Zelfde kaarten voor de B2B-pagina, met de zakelijke diensten. */
+export const ZAKELIJKE_DIENSTEN: Dienst[] = [
+  {
+    id: "coolroofing",
+    title: "Coolroofing",
+    href: "#offerte",
+    img: "/images/16.JPEG",
+    imgPosition: "50% 50%",
+    Icon: Sun,
+    desc: "Een reflecterende coating houdt|de hitte buiten en bespaart energie.",
+    link: "Vraag een offerte aan",
+  },
+  {
+    id: "dakbeheer",
+    title: "Dakbeheer & management",
+    href: "#offerte",
+    img: "/images/dakcontrole.webp",
+    imgPosition: "55% 25%",
+    Icon: CalendarCheck,
+    desc: "Vaste controles en planmatig|onderhoud, zonder verrassingen.",
+    link: "Vraag een offerte aan",
+  },
+  {
+    id: "zakelijk-reiniging",
+    title: "Dakreiniging",
+    href: "#offerte",
+    img: "/images/Foto%20realisatie.jpg",
+    imgPosition: "50% 45%",
+    Icon: Droplets,
+    desc: "Mos, algen en vuil grondig weg.|Je gebouw oogt weer verzorgd.",
+    link: "Vraag een offerte aan",
+  },
+];
+
+type Dienst = { id: string; title: string; href: string; img: string; Icon: LucideIcon; desc: string; link: string; video?: string; videoEinde?: number; videoPosition?: string; imgPosition?: string; sticker?: { groot: string; klein: string }; populair?: boolean; pakket?: string };
 
 function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; onMount: (id: string, el: HTMLDivElement | null) => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -124,8 +158,9 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         }} />
         <div className="absolute bottom-0 left-0 right-0 z-10 service-card-tekst" style={{ padding: "24px" }}>
           <style>{`
-            .sv-titel-p { font-size: 22px !important; text-wrap: balance; }
-            @media (min-width: 1280px) { .sv-titel-p { font-size: 19.5px !important; } }
+            /* Titel zo veel mogelijk op één regel: lange namen worden iets kleiner */
+            .sv-titel-p { font-size: clamp(17px, calc((100cqi - 48px) / 14), 22px) !important; text-wrap: balance; }
+            @media (min-width: 1280px) { .sv-titel-p { font-size: clamp(17px, calc((100cqi - 48px) / 14), 19.5px) !important; } }
             .sv-titel { display: flex; flex-direction: column; gap: 4px; }
             .sv-dienst { font: 700 11.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #9BCB6C; }
           `}</style>
@@ -194,7 +229,8 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
   );
 }
 
-export default function SiteServices() {
+export default function SiteServices({ zakelijk = false }: { zakelijk?: boolean } = {}) {
+  const kaarten: Dienst[] = zakelijk ? ZAKELIJKE_DIENSTEN : services;
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
   const cardEls = useRef<Map<string, HTMLDivElement>>(new Map());
@@ -229,7 +265,7 @@ export default function SiteServices() {
   }, []);
 
   return (
-    <section className="site-pad" id="diensten" style={{
+    <section className="site-pad" id={zakelijk ? "b2b-diensten" : "diensten"} style={{ scrollMarginTop: 90,
       position: "relative",
       background: "#0B0F0C",
       overflow: "hidden",
@@ -345,16 +381,18 @@ export default function SiteServices() {
         <div className="mb-14 diensten-kop" style={{ textAlign: "center" }}>
           <h2 className="font-bold leading-tight"
             style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 800, fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)", lineHeight: 1.18, letterSpacing: "-0.028em", color: "#FFFFFF" }}>
-            Voor elk dak de <span style={{ color: "#9BCB6C" }}>juiste aanpak.</span>
+            {zakelijk ? <>Eén partner <span style={{ color: "#9BCB6C" }}>voor al je daken.</span></> : <>Voor elk dak de <span style={{ color: "#9BCB6C" }}>juiste aanpak.</span></>}
           </h2>
           <p style={{ fontFamily: "var(--font-inter), system-ui, sans-serif", fontSize: "16px", color: "rgba(255,255,255,0.7)", marginTop: "16px", lineHeight: 1.6 }}>
-            <span className="dk-regel">Niet zeker wat je dak nodig heeft?</span>{" "}<span className="dk-regel">We helpen je kiezen.</span>
+            {zakelijk
+              ? <><span className="dk-regel">Voor één pand of een hele portefeuille.</span>{" "}<span className="dk-regel">We plannen alles in overleg.</span></>
+              : <><span className="dk-regel">Niet zeker wat je dak nodig heeft?</span>{" "}<span className="dk-regel">We helpen je kiezen.</span></>}
           </p>
         </div>
 
         {/* 3-col grid */}
         <div className="grid lg:grid-cols-3 gap-6 mb-10 services-grid">
-          {services.map((s) => (
+          {kaarten.map((s) => (
             <ServiceCard key={s.id} s={s} isActive={activeCardId === s.id} onMount={registerCard} />
           ))}
         </div>
@@ -362,13 +400,13 @@ export default function SiteServices() {
         {/* Bottom CTA */}
         <div className="flex justify-center" style={{ gap: "12px", flexWrap: "wrap" }}>
           <BtnPress
-            href="/#calculator"
+            href={zakelijk ? "#offerte" : "/#calculator"}
             className="inline-flex items-center"
             style={{ border: "none", color: "#FFFFFF", background: "#9BCB6C", borderRadius: "10px", padding: "14px 28px", fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "0.9375rem", textDecoration: "none", transition: "background-color 0.2s ease", gap: "10px", width: "min(100%, 330px)", justifyContent: "center", whiteSpace: "nowrap", paddingLeft: "16px", paddingRight: "16px" }}
             onMouseEnter={e => (e.currentTarget.style.background = "#7AB54E")}
             onMouseLeave={e => (e.currentTarget.style.background = "#9BCB6C")}
           >
-            Bereken mijn richtprijs
+            {zakelijk ? "Vraag een offerte aan" : "Bereken mijn richtprijs"}
             <ChevronRight size={16} strokeWidth={2.5} />
           </BtnPress>
           <button
@@ -380,12 +418,12 @@ export default function SiteServices() {
             onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(155,203,108,0.5)"; e.currentTarget.style.color = "#FFFFFF"; }}
           >
             <CalendarCheck size={16} strokeWidth={2} />
-            Plan een gratis plaatsbezoek
+            {zakelijk ? "Plan een gratis dakinspectie" : "Plan een gratis plaatsbezoek"}
             <ChevronRight size={16} strokeWidth={2.5} />
           </button>
         </div>
       </div>
-      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron="Homepage diensten" />
+      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron={zakelijk ? "Zakelijk diensten" : "Homepage diensten"} />
 
     </section>
   );
