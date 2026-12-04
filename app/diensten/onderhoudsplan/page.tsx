@@ -42,7 +42,7 @@ const vergelijk = [
 const faqs = [
   { q: "Wat is het onderhoudsplan?", a: "Een vaste opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011PRO behandeling. We controleren je dak, brengen preventief een antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
   { q: "Moet mijn dak dan nooit meer gereinigd worden?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
-  { q: "Wat kost het?", a: "MOS\u2011CARE kost vanaf €250 per beurt bij jaarlijks onderhoud, MOS\u2011CARE PLUS vanaf €345. De prijs hangt af van de grootte van je dak. Met de calculator hierboven zie je meteen jouw prijs." },
+  { q: "Wat kost het?", a: "Met het MOS\u2011CARE onderhoudsplan betaal je vanaf €250 per beurt bij jaarlijks onderhoud. Een losse beurt kost vanaf €375. De prijs hangt af van de grootte van je dak en eventuele extra\u2019s. Met de calculator hierboven zie je meteen jouw prijs, en we nemen altijd contact op om ze te bevestigen." },
   { q: "Zit ik ergens aan vast?", a: "Nee. Je kiest voor periodiek onderhoud of een losse beurt. Voor elke beurt krijg je op tijd een herinnering en beslis je zelf of je ze laat uitvoeren." },
   { q: "Wat gebeurt er als ik stop?", a: "Dan komen we niet meer langs. De garantie op je behandeling blijft gewoon geldig." },
   { q: "Wat met grotere herstellingen?", a: "Kleine herstellingen en tot 5 pannen per beurt zitten in je plan. Voor grotere werken krijg je eerst een aparte prijs, met voorrang in onze planning." },
