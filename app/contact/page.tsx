@@ -6,7 +6,6 @@ import { CheckCircle2, ChevronRight, Clock, Loader2, Mail, MapPin, Phone, Send }
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
-import GoogleScore from "@/components/google-score";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { FotoKiezer } from "@/components/foto-kiezer";
 
@@ -68,6 +67,8 @@ const CONTACT_CSS = `
 
   .ct-info { padding: 26px 28px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
   .ct-info ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+  .ct-vest { position: relative; padding-left: 14px; }
+  .ct-vest::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #9BCB6C; }
   .ct-info li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
   .ct-info i { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: #F2F8EC; }
   .ct-info b { display: block; font-size: 14.5px; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
@@ -186,7 +187,6 @@ export default function ContactPage() {
                     {status === "sending" ? "Bezig met versturen" : "Verstuur mijn aanvraag"}
                   </button>
                   {status === "error" && <p className="ct-fout" role="alert">Er ging iets mis. Probeer opnieuw of bel ons even.</p>}
-                  <GoogleScore />
                   <p className="ct-noot">Vrijblijvend. We delen je gegevens met niemand.</p>
                 </form>
               )}
@@ -203,7 +203,7 @@ export default function ContactPage() {
               <div className="ct-info">
                 <ul>
                   <li><i><Mail size={18} color="#9BCB6C" /></i><div><b>E-mail</b><a href="mailto:info@mos-x.be">info@mos-x.be</a></div></li>
-                  <li><i><MapPin size={18} color="#9BCB6C" /></i><div><b>Onze vestigingen</b><span>Pastorijstraat 47, 2590 Berlaar</span><span>Bovenpad 100, 2280 Grobbendonk</span></div></li>
+                  <li><i><MapPin size={18} color="#9BCB6C" /></i><div><b>Onze vestigingen</b><span className="ct-vest">Pastorijstraat 47, 2590 Berlaar</span><span className="ct-vest">Bovenpad 100, 2280 Grobbendonk</span></div></li>
                   <li><i><Clock size={18} color="#9BCB6C" /></i><div><b>Openingsuren</b><span>Ma - za: 08:00 - 17:00</span><span>Zo: gesloten</span></div></li>
                 </ul>
                 <div className="ct-kaart">

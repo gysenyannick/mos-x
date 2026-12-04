@@ -63,7 +63,7 @@ const hoofdstukken: Hoofdstuk[] = [
     alt: "Woning met een gereinigd dak, de bestelwagen van MOS-X en het bord 'Weer een dak ontmost'",
     tekst: [
       "Zo ontstond MOS‑X: een specialist in dakonderhoud. Daken reinigen, beschermen en onderhouden. Dat is ons vak, en daar gaan we volledig voor.",
-      "Met al onze ervaring werkten we voor elk type dak een eigen behandelingsmethode uit: de MOS‑PRO en MOS‑MAX behandeling. Daarbij hoort een uniek onderhoudsplan, zodat je ook nadien met een gerust gevoel kunt leven.",
+      "Met al onze ervaring werkten we voor elk type dak een eigen behandelingsmethode uit: de MOS‑PRO en MOS‑MAX behandeling. Met ons uniek onderhoudsplan houden we je dak daarna ook mosvrij, jaar na jaar.",
       "Wat ons drijft, is eenvoudig. Eerlijk advies, ook als je minder nodig hebt dan je dacht. Een prijs die vooraf vastligt. En afspraken die we nakomen, tot de laatste pan.",
     ],
   },
@@ -297,11 +297,11 @@ export default function OverOnsPage() {
             <BackLink href="/" dark />
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Over ons</p>
             <p className="do-oog">Over MOS&#8209;X</p>
-            <h1 className="do-h1 ol-h1">Wij houden je dak <span>in topconditie.</span></h1>
+            <h1 className="do-h1 ol-h1">Wij houden je <span>dak in topconditie.</span></h1>
             <p className="do-p">MOS&#8209;X reinigt, beschermt en onderhoudt daken in Antwerpen, Limburg en Vlaams&#8209;Brabant. Zodat je dak jaren langer meegaat, en jij er geen omkijken meer naar hebt.</p>
             <div className="do-hero-knoppen">
               <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Plan een gratis plaatsbezoek<ChevronRight size={17} /></button>
-              <a className="do-knop do-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Vraag het via WhatsApp</a>
+              <Link className="do-knop do-knop-d" href="/realisaties">Bekijk onze realisaties<ChevronRight size={17} /></Link>
             </div>
             <HeroVertrouwen />
           </div>
