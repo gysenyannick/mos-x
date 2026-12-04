@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, MapPin, Minus, Phone, Plus, RotateCcw } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, MapPin, Minus, Phone, Plus, RotateCcw } from "lucide-react";
+import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 /** Kaartdata: alle Belgische gemeentes, provinciegrenzen en postcodes (zie public/data). */
 type Kaart = {
@@ -52,6 +53,7 @@ type Antwoord =
 export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, tekst, telling }: { focusGemeente?: number; focusProvincie?: string; titel?: React.ReactNode; tekst?: React.ReactNode; telling?: { naam: string; aantal: number }[] } = {}) {
   const [kaart, setKaart] = useState<Kaart | null>(null);
   const [postcode, setPostcode] = useState("");
+  const [bezoekOpen, setBezoekOpen] = useState(false);
   const [antwoord, setAntwoord] = useState<Antwoord | null>(null);
   const [gevonden, setGevonden] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -235,6 +237,22 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
         .wg-pc button:active { transform: translateY(1px); }
         .wg-pc button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 
+        @media (min-width: 1180px) { .wg-tekst { max-width: 560px !important; } .wg-tekst > span { display: block; white-space: nowrap; } }
+        .wg-ja { margin-top: 14px; padding: 22px 24px 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; border-left: 4px solid #9BCB6C; box-shadow: 0 2px 16px rgba(0,0,0,0.07); animation: wg-in .3s ease; }
+        .wg-ja-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 8px; background: #9BCB6C; color: #FFFFFF; font: 800 11.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+        .wg-ja-pc { margin: 14px 0 0; font: 500 13px var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .wg-ja-naam { margin: 6px 0 0; font: 800 26px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; }
+        .wg-ja-prov { margin: 4px 0 0; font: 500 14px var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .wg-ja-tekst { margin: 14px 0 0; font: 400 15px/1.55 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; }
+        .wg-ja-knoppen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .wg-ja-knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font: 700 14.5px var(--font-montserrat), system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease; }
+        .wg-ja-knop-g { border: 0; background: #9BCB6C; color: #FFFFFF; box-shadow: 0 10px 24px -12px rgba(122,181,78,0.9); }
+        .wg-ja-knop-g:hover { background: #7AB54E; }
+        .wg-ja-knop-l { background: #FFFFFF; color: #1A1A1A; border: 1px solid #E5E7EB; }
+        .wg-ja-knop-l:hover { border-color: #9BCB6C; color: #7AB54E; }
+        .wg-ja-knop:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 3px; }
+        .wg-ja-knop:active { transform: translateY(1px); }
+        @media (max-width: 480px) { .wg-ja { padding: 18px 18px 20px; } .wg-ja-knop { width: 100%; } }
         .wg-uitslag { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(155,203,108,0.35); animation: wg-in .3s ease; }
         .wg-uitslag.nee { border-color: rgba(255,255,255,0.16); }
         .wg-uitslag-ico { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #9BCB6C; color: #FFFFFF; }
@@ -316,7 +334,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
         <div>
           <p className="wg-oog">Werkgebied</p>
           <h2 id="wg-titel" className="wg-titel">{titel ?? <>Komen we <span>tot bij jou?</span></>}</h2>
-          {tekst ? <p className="wg-tekst">{tekst}</p> : <p className="wg-tekst"><span>We werken in <b>Antwerpen</b>, <b>Limburg</b> en <b>Vlaams&#8209;Brabant</b>.</span> <span>Vul je postcode in en je ziet meteen je gemeente.</span></p>}
+          {tekst ? <p className="wg-tekst">{tekst}</p> : <p className="wg-tekst"><span>We werken in heel <b>Antwerpen</b>, <b>Limburg</b> en <b>Vlaams&#8209;Brabant</b>.</span> <span>Vul je postcode in en zie meteen of we bij jou&nbsp;langskomen.</span></p>}
           <form className="wg-pc" onSubmit={check}>
             <label htmlFor="wg-postcode">Vul je postcode in</label>
             <div className="wg-pc-rij">
@@ -324,12 +342,6 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
                 onChange={(e) => { setPostcode(e.target.value); setAntwoord(null); setGevonden(null); }} />
               <button type="submit">Check</button>
             </div>
-            {antwoord?.soort === "ja" && (
-              <div className="wg-uitslag" role="status">
-                <span className="wg-uitslag-ico"><Check size={17} strokeWidth={3} /></span>
-                <div><b>Goed nieuws, we komen tot in {antwoord.gemeente}.</b><span>Provincie {antwoord.provincie}. <Link href="/#calculator">Bereken je richtprijs</Link></span></div>
-              </div>
-            )}
             {antwoord?.soort === "nee" && (
               <div className="wg-uitslag nee" role="status">
                 <span className="wg-uitslag-ico"><Phone size={15} /></span>
@@ -343,6 +355,20 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
               </div>
             )}
           </form>
+          {antwoord?.soort === "ja" && (
+            <div className="wg-ja" role="status">
+              <span className="wg-ja-chip"><Check size={13} strokeWidth={3.2} />In ons werkgebied</span>
+              <p className="wg-ja-pc">{postcode.trim()} {antwoord.gemeente}</p>
+              <p className="wg-ja-naam">{antwoord.gemeente}</p>
+              <p className="wg-ja-prov">Provincie {antwoord.provincie}</p>
+              <p className="wg-ja-tekst">Gratis plaatsbezoek en een vaste prijs voor we&nbsp;starten.</p>
+              <div className="wg-ja-knoppen">
+                <Link className="wg-ja-knop wg-ja-knop-g" href="/#calculator">Bekijk de prijs van je dak<ArrowRight size={16} strokeWidth={2.5} /></Link>
+                <button type="button" className="wg-ja-knop wg-ja-knop-l" onClick={() => setBezoekOpen(true)}><CalendarCheck size={16} />Plan een gratis plaatsbezoek</button>
+              </div>
+            </div>
+          )}
+          <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron="Werkgebied-check" />
         </div>
 
         <div className={telling ? "wg-kaart wg-met-paneel" : "wg-kaart"}>
