@@ -504,9 +504,9 @@ export default function SitePricing() {
   ];
   // De klant kiest een resultaat; intern hangt elk resultaat aan een behandeling (geen = reiniging, hydrofuge = MOS-SELECT, coating = MOS-MAX).
   const extraOpties = [
-    { id: "geen", title: "Opnieuw een proper dak", subtitle: "Reinigen en nieuwe mosgroei tegengaan.", badge: "", top: false, img: "/images/calc-antimos-schuim.webp", pos: "center 45%" },
-    { id: "coating", title: "Een dak als nieuw", subtitle: "Kleurherstel en maximale bescherming tegen poreusheid.", badge: "10 jaar garantie", top: true, img: "/images/calc-coating-spuiten.webp", pos: "center 60%" },
-    { id: "hydrofuge", title: "Een proper en beschermd dak", subtitle: "Kleurloze bescherming tegen vocht.", badge: "5 jaar garantie", top: false, img: "/images/hydrofuge-kaart.webp", pos: "center 40%" },
+    { id: "coating", title: "Een dak als nieuw", subtitle: "Kleur volledig hersteld, met een nieuwe beschermlaag.", badge: "10 jaar garantie", top: true, img: "/images/calc-coating-spuiten.webp", pos: "center 60%" },
+    { id: "hydrofuge", title: "Proper en beschermd", subtitle: "Je dak wordt waterafstotend en houdt zijn huidige kleur.", badge: "5 jaar garantie", top: false, img: "/images/hydrofuge-kaart.webp", pos: "center 40%" },
+    { id: "geen", title: "Een proper dak", subtitle: "Volledig gereinigd en behandeld tegen nieuwe mosgroei.", badge: "", top: false, img: "/images/calc-antimos-schuim.webp", pos: "center 45%" },
   ];
 
   return (
@@ -557,6 +557,8 @@ export default function SitePricing() {
           .res-uitleg { font-size: 12.5px; }
         }
         @media (max-width: 480px) {
+          .res-badge { font-size: 9.5px; padding: 2px 7px; letter-spacing: .02em; }
+          .res-labels { gap: 5px; }
           .res-sub span { display: block; }
           .res-foto { display: none; }
           .res-optie { padding: 12px 14px 12px 16px; }
@@ -1210,7 +1212,7 @@ export default function SitePricing() {
                           onClick={() => { setExtra(o.id); setTimeout(next, 220); }}>
                           <span className="res-foto" aria-hidden="true"><img src={o.img} alt="" loading="lazy" decoding="async" style={{ objectPosition: o.pos }} /></span>
                           <span className="res-tekst">
-                            {o.badge && <span className="res-labels">{o.top && <span className="res-badge res-beste">Beste bescherming</span>}<span className="res-badge">{o.badge}</span></span>}
+                            {o.badge && <span className="res-labels">{o.top && <span className="res-badge res-beste">Maximale bescherming</span>}<span className="res-badge">{o.badge}</span></span>}
                             <span className="res-titel">{o.title}</span>
                             <span className="res-uitleg">{o.subtitle}</span>
                           </span>
@@ -1223,7 +1225,7 @@ export default function SitePricing() {
                       onClick={() => { setExtra("advies"); setTimeout(next, 220); }}>
                       <span className="res-foto" aria-hidden="true"><HelpCircle size={22} strokeWidth={2} /></span>
                       <span className="res-tekst">
-                        <span className="res-titel">Ik weet het nog niet</span>
+                        <span className="res-titel">Ik twijfel nog</span>
                         <span className="res-uitleg">Yannick bekijkt samen met jou wat je dak nodig heeft.</span>
                       </span>
                       <span className="res-rond" aria-hidden="true">{extra === "advies" && <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>}</span>
