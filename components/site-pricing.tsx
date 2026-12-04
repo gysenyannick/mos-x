@@ -4,21 +4,24 @@ import { useState, useRef, useEffect } from "react";
 import { trackBeavr } from "@/lib/beavr-track";
 import { ChevronLeft, ChevronRight, Info, ShieldCheck, Lock, HelpCircle } from "lucide-react";
 import GoogleScore from "@/components/google-score";
+import { Tm } from "@/components/tm";
 
 const GREEN = "#9BCB6C";
 const TOTAL_STEPS = 5;
 
+/** Richtprijs per m², incl. btw (van – tot). Pas hier aan als je prijzen wijzigen. */
+const PRIJS_PER_M2: Record<string, [number, number]> = {
+  geen: [10, 12],      // dakreiniging met antimosbehandeling
+  hydrofuge: [16, 18], // reiniging + MOS-SELECT hydrofuge
+  coating: [28, 35],   // reiniging + MOS-MAX dakcoating
+};
+/** Kleinste dak waarmee we rekenen. */
+const MIN_M2 = 50;
+
 function calcPrice(opp: number, extra: string): { low: number; high: number } {
-  if (extra === "coating") {
-    return {
-      low: Math.max(1200, Math.round(opp * 25 / 50) * 50),
-      high: Math.max(1500, Math.round(opp * 35 / 50) * 50),
-    };
-  }
-  return {
-    low: Math.max(500, Math.round(opp * 10 / 50) * 50),
-    high: Math.max(650, Math.round(opp * 14 / 50) * 50),
-  };
+  const [van, tot] = PRIJS_PER_M2[extra] ?? PRIJS_PER_M2.geen;
+  const m2 = Math.max(opp, MIN_M2);
+  return { low: Math.round(m2 * van / 50) * 50, high: Math.round(m2 * tot / 50) * 50 };
 }
 
 /** Eerste inschatting van de dakoppervlakte op basis van het woningtype. */
@@ -276,6 +279,7 @@ export default function SitePricing() {
   const [woning, setWoning] = useState("");
   const [dak, setDak] = useState("");
   const [extra, setExtra] = useState("");
+  const [care, setCare] = useState(false);
   const [form, setForm] = useState({ voornaam: "", achternaam: "", tel: "", email: "", postcode: "", adres: "" });
   const [naamVol, setNaamVol] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
@@ -370,6 +374,7 @@ export default function SitePricing() {
       fd.append("dak", dak);
       fd.append("opp", String(opp));
       fd.append("extra", extra);
+    fd.append("care", care ? "ja" : "");
       fd.append("priceLow", String(pr.low));
       fd.append("priceHigh", String(pr.high));
       photos.forEach((f, i) => fd.append(`foto_${i}`, f, f.name));
@@ -402,6 +407,7 @@ export default function SitePricing() {
     fd.append("dak", dak);
     fd.append("opp", String(opp));
     fd.append("extra", extra);
+    fd.append("care", care ? "ja" : "");
     fd.append("priceLow", String(pr.low));
     fd.append("priceHigh", String(pr.high));
     photos.forEach((f, i) => fd.append(`foto_${i}`, f, f.name));
@@ -427,10 +433,10 @@ export default function SitePricing() {
   }, [phase]);
 
   const priceRange = calcPrice(opp, extra);
-  const extraLabel = extra === "coating" ? "Reiniging + dakcoating" : extra === "geen" ? "Reiniging + antimos" : "Advies gewenst";
+  const extraLabel = extra === "coating" ? "Reiniging + MOS-MAX dakcoating" : extra === "hydrofuge" ? "Reiniging + MOS-SELECT hydrofuge" : extra === "geen" ? "Dakreiniging + antimos" : "Advies gewenst";
   const fmt = (n: number) => "€ " + n.toLocaleString("nl-BE");
 
-  const dienstParam = extra === "coating" ? "Dakcoating" : "Dakontmossen";
+  const dienstParam = extra === "coating" ? "MOS-MAX dakcoating" : extra === "hydrofuge" ? "MOS-SELECT hydrofuge" : "Dakreiniging";
   const berichtParam = "Richtprijsaanvraag via calculator: " + woning + ", " + dak + ", " + opp + " m², " + extraLabel;
   const params = new URLSearchParams({
     naam: (form.voornaam + " " + form.achternaam).trim(),
@@ -497,9 +503,9 @@ export default function SitePricing() {
     { label: "Ik weet het niet",  img: undefined },
   ];
   const extraOpties = [
-    { id: "coating", title: "Dakcoating", subtitle: "Een nieuwe beschermlaag voor je dak.", badge: "10 jaar garantie", info: "Meestal aangeraden als je dak ouder is dan 15 jaar.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
-    { id: "geen", title: "Antimosbehandeling", subtitle: "Bestrijdt verdere mosgroei.", badge: "Altijd inbegrepen", info: "", bullets: [] as string[], img: "/images/calc-antimos-schuim.webp" },
-    { id: "advies", title: "Ik twijfel nog", subtitle: "Wij adviseren je.", badge: null, info: "", bullets: [] as string[], img: "" },
+    { id: "geen", title: "Dakreiniging", subtitle: "Mos weg, antimos inbegrepen.", badge: "Vaste prijs", info: "Volstaat als je pannen nog in goede staat zijn.", bullets: [] as string[], img: "/images/calc-antimos-schuim.webp" },
+    { id: "hydrofuge", title: "MOS‑SELECT™ hydrofuge", subtitle: "Kleurloos en waterafstotend.", badge: "5 jaar garantie", info: "Ideaal voor daken tot zo'n 10 jaar oud.", bullets: [] as string[], img: "/images/hydrofuge-kaart.webp" },
+    { id: "coating", title: "MOS‑MAX™ dakcoating", subtitle: "Nieuwe beschermlaag en kleur.", badge: "10 jaar garantie", info: "Voor oudere daken waarvan de pannen verweerd zijn.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
   ];
 
   return (
@@ -520,6 +526,22 @@ export default function SitePricing() {
           .calc-zin { display: block; white-space: nowrap; font-size: clamp(12px, 3.6vw, 14px); }
         }
         @media (max-width: 640px) { .extra-foto { height: 120px; } .extra-foto.leeg { display: none; } .extra-grid > button > p { font-size: 12.5px !important; } }
+        /* Twijfel-keuze onder de drie behandelingen */
+        .calc-twijfel { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 28px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #D1D5DB; background: #FFFFFF; cursor: pointer; text-align: left; color: #9BCB6C; font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; transition: border-color .18s ease, background-color .18s ease; }
+        .calc-twijfel span:nth-of-type(1) { flex: 1; min-width: 0; color: #545454; }
+        .calc-twijfel b { font-family: var(--font-montserrat), system-ui, sans-serif; font-weight: 700; color: #1A1A1A; }
+        .calc-twijfel:hover { border-color: #9BCB6C; background: rgba(155,203,108,0.05); }
+        .calc-twijfel:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
+        .calc-twijfel:active { transform: scale(0.99); }
+        .calc-twijfel.aan { border-style: solid; border-color: #9BCB6C; background: rgba(155,203,108,0.06); }
+        .calc-twijfel-rond { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D1D5DB; display: grid; place-items: center; }
+        .calc-twijfel.aan .calc-twijfel-rond { border: 0; background: #9BCB6C; }
+        /* MOS-CARE-vinkje in de laatste stap */
+        .calc-care { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 14px; padding: 11px 13px; border-radius: 10px; background: #F7F8F6; border: 1px solid #E5E7EB; cursor: pointer; font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .calc-care input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: #7AB54E; cursor: pointer; }
+        .calc-care b { color: #1A1A1A; font-weight: 600; }
+        @media (max-width: 480px) { .calc-care b { display: block; } }
+        .calc-care:has(input:focus-visible) { outline: 2px solid #9BCB6C; outline-offset: 2px; }
         /* Vergrendelde prijs in de laatste stap */
         .calc-slot { position: relative; display: flex; align-items: center; justify-content: center; height: 76px; border-radius: 12px; background: #F4FBF0; border: 1.5px solid rgba(155,203,108,0.4); margin-bottom: 18px; overflow: hidden; }
         .calc-slot-prijs { font-family: var(--font-montserrat), system-ui, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.025em; color: #111; filter: blur(6px); opacity: 0.8; user-select: none; white-space: nowrap; }
@@ -872,8 +894,8 @@ export default function SitePricing() {
                 <GoogleScore midden />
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "7px", marginTop: "12px", fontSize: "13.5px", color: "#545454", fontFamily: "var(--font-inter), system-ui, sans-serif", whiteSpace: "nowrap" }}>
                   <ShieldCheck size={16} color={GREEN} aria-hidden="true" />
-                  <b style={{ color: "#1A1A1A", fontFamily: "var(--font-montserrat), system-ui, sans-serif" }}>{extra === "coating" ? "10 jaar" : "Vaste prijs"}</b>
-                  {extra === "coating" ? "garantie op de hechting" : "na het plaatsbezoek"}
+                  <b style={{ color: "#1A1A1A", fontFamily: "var(--font-montserrat), system-ui, sans-serif" }}>{extra === "coating" ? "10 jaar" : extra === "hydrofuge" ? "5 jaar" : "Vaste prijs"}</b>
+                  {extra === "coating" ? "garantie op de hechting" : extra === "hydrofuge" ? "garantie op de werking" : "na het plaatsbezoek"}
                 </span>
               </div>
 
@@ -1159,9 +1181,9 @@ export default function SitePricing() {
               {step === 4 && (
                 <div>
                   <h3 style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "18px", color: "#111", marginBottom: "20px" }}>
-                    Hoe wil je je dak na de reiniging beschermen?
+                    Welke behandeling wil je voor je dak?
                   </h3>
-                  <div className="extra-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px", alignItems: "stretch", marginTop: "44px", marginBottom: "44px" }}>
+                  <div className="extra-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px", alignItems: "stretch", marginTop: "44px", marginBottom: "14px" }}>
                     {extraOpties.map(o => {
                       const selected = extra === o.id;
                       return (
@@ -1204,7 +1226,7 @@ export default function SitePricing() {
                           </span>
                           {/* Title */}
                           <span style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "14px", color: "#111", lineHeight: 1.35, marginBottom: "6px" }}>
-                            {o.title}
+                            <Tm t={o.title} />
                             {o.info && (
                               <span className="calc-info" tabIndex={0} aria-label={o.info} onClick={e => e.stopPropagation()}>
                                 <Info size={14} strokeWidth={2.4} aria-hidden="true" />
@@ -1243,6 +1265,13 @@ export default function SitePricing() {
                       );
                     })}
                   </div>
+                  {/* Twijfel je? Dan kiest Yannick samen met jou bij het plaatsbezoek */}
+                  <button type="button" className={`calc-twijfel${extra === "advies" ? " aan" : ""}`} aria-pressed={extra === "advies"}
+                    onClick={() => { setExtra("advies"); setTimeout(next, 220); }}>
+                    <HelpCircle size={18} strokeWidth={2.2} aria-hidden="true" />
+                    <span><b>Ik twijfel nog.</b> Yannick adviseert je bij het gratis plaatsbezoek.</span>
+                    <span className="calc-twijfel-rond" aria-hidden="true">{extra === "advies" && <svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>}</span>
+                  </button>
                   {/* Terug links, Ga verder rechts */}
                   <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "16px" }}>
                     <button onClick={prev} className="calc-terug" style={{
@@ -1382,6 +1411,12 @@ export default function SitePricing() {
                     </div>
 
                   </div>
+
+                  {/* Interesse in onderhoud achteraf */}
+                  <label className="calc-care">
+                    <input type="checkbox" checked={care} onChange={e => setCare(e.target.checked)} />
+                    <span><b>Ook interesse in onderhoud?</b> Stuur me info over MOS&#8209;CARE<Tm t="™" />.</span>
+                  </label>
 
                   {/* Foutmelding */}
                   {submitError && (

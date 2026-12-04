@@ -65,7 +65,7 @@ export default function RenovatieOfNieuw() {
           </div>
           <div className="rn-kaart rn-mm">
             <span className="rn-chip">MOS&#8209;MAX<Tm t="™" />&nbsp;behandeling</span>
-            <p className="rn-prijs">ca. €28 – €40 <small>per m²</small></p>
+            <p className="rn-prijs">ca. €28 – €35 <small>per m²</small></p>
             <ul className="rn-lijst">
               {mosmax.map((t) => <li key={t}><span className="rn-ico rn-ico-ja" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>{t}</li>)}
             </ul>
