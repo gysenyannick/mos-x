@@ -10,13 +10,30 @@ import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
  * Indicatief, incl. btw. We nemen altijd contact op om de prijs te bevestigen.
  */
 const PRIJS = {
-  plan: { jaar: 250, twee: 325 }, // onderhoudsplan per beurt, tot `drempel` m²
-  los: 375,                        // losse beurt, tot `drempel` m²
-  drempel: 100,                    // m² inbegrepen in de basisprijs
-  perM2: 1,                        // € per m² boven de drempel
-  maxM2: 250,                      // daarboven: prijs op maat
-  paneel: 5,                       // € per zonnepaneel
+  perM2: { jaar: 2.5, twee: 2.9, los: 3.5 }, // € per m², incl. btw en verplaatsing
+  minM2: 80,                                  // kleinste beurt rekenen we als 80 m²
+  /** Volumekorting: hoe groter het dak, hoe lager de prijs per m² boven elke grens. */
+  schijven: [
+    { tot: 150, korting: 0 },
+    { tot: 250, korting: 0.15 },
+    { tot: Infinity, korting: 0.25 },
+  ],
+  maxM2: 400,                                 // daarboven: prijs op maat
+  paneel: 5,                                  // € per zonnepaneel
 };
+
+/** Prijs voor het dak zelf, met volumekorting per schijf. Geeft ook de korting in euro terug. */
+function dakprijs(m2: number, tarief: number) {
+  let rest = m2, vorige = 0, prijs = 0, korting = 0;
+  for (const s of PRIJS.schijven) {
+    const deel = Math.max(0, Math.min(rest, s.tot - vorige));
+    prijs += deel * tarief * (1 - s.korting);
+    korting += deel * tarief * s.korting;
+    rest -= deel; vorige = s.tot;
+    if (rest <= 0) break;
+  }
+  return { prijs: Math.max(PRIJS.minM2 * tarief, prijs), korting };
+}
 
 /** Wat bij elke beurt zit, van kort naar lang. */
 const BASIS = [
@@ -47,10 +64,11 @@ export default function CarePlannen() {
   const [aanvraag, setAanvraag] = useState<Keuze | null>(null);
 
   const opMaat = m2 >= PRIJS.maxM2;
-  const extraM2 = Math.max(0, m2 - PRIJS.drempel) * PRIJS.perM2;
-  const prijs = (k: Keuze) => (k === "plan" ? PRIJS.plan[ritme] : PRIJS.los) + extraM2 + (zon[k] ? panelen * PRIJS.paneel : 0);
-  const voordeel = PRIJS.plan.twee - PRIJS.plan.jaar;
-  const procent = Math.round((voordeel / PRIJS.plan.twee) * 100);
+  const tarief = (k: Keuze) => (k === "plan" ? PRIJS.perM2[ritme] : PRIJS.perM2.los);
+  const prijs = (k: Keuze) => dakprijs(m2, tarief(k)).prijs + (zon[k] ? panelen * PRIJS.paneel : 0);
+  const volume = dakprijs(m2, tarief("plan")).korting;
+  const voordeel = dakprijs(m2, PRIJS.perM2.twee).prijs - dakprijs(m2, PRIJS.perM2.jaar).prijs;
+  const procent = Math.round((1 - PRIJS.perM2.jaar / PRIJS.perM2.twee) * 100);
   const maanden = ritme === "jaar" ? 12 : 24;
 
   const samenvatting = (k: Keuze) =>
@@ -170,7 +188,7 @@ export default function CarePlannen() {
             <input id="cq-m2" className="cq-schuif" type="range" min={50} max={PRIJS.maxM2} step={5} value={m2} onChange={(e) => setM2(Number(e.target.value))}
               style={{ ["--vul" as string]: `${((m2 - 50) / (PRIJS.maxM2 - 50)) * 100}%` }} />
           </div>
-          <p className="cq-voordeel">Jaarlijks onderhoud is <b>€{voordeel} voordeliger per beurt</b> dan om de twee jaar.</p>
+          <p className="cq-voordeel">Jaarlijks onderhoud is <b>{euro(voordeel)} voordeliger per beurt</b> dan om de twee jaar.{volume > 0 && <> Voor jouw dak krijg je ook <b>{euro(volume)} volumekorting</b>.</>}</p>
         </div>
 
         <div className="cq-raster">
@@ -210,7 +228,7 @@ export default function CarePlannen() {
           </div>
         </div>
 
-        <p className="cq-noot">Indicatieve prijzen, incl. btw. We nemen altijd contact op om je prijs te&nbsp;bevestigen.</p>
+        <p className="cq-noot">Vanaf €{PRIJS.perM2.jaar.toString().replace(".", ",")} per m², incl. btw en verplaatsing. Hoe groter je dak, hoe voordeliger per m². We nemen altijd contact op om je prijs te&nbsp;bevestigen.</p>
       </div>
 
       <PlaatsbezoekModal open={aanvraag !== null} onClose={() => setAanvraag(null)} defaultDienst="MOS-X Onderhoudsplan"

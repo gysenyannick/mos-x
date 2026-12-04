@@ -32,7 +32,7 @@ export const MM_CSS = `
       linear-gradient(160deg, #1E3324 0%, #0B0F0C 70%); }
 
   /* Hero-titel: langere zin, mooi verdeeld over de regels */
-  .mm-pagina .mm-h1 { max-width: 760px; font-size: clamp(2rem, 3.1vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
+  .mm-pagina .mm-h1 { max-width: 600px; font-size: clamp(1.9rem, 2.7vw, 2.4rem); line-height: 1.08; text-wrap: balance; }
   @media (max-width: 640px) { .mm-pagina .mm-h1 { font-size: clamp(1.75rem, 8.2vw, 2.4rem); } }
 
   /* Garantie: het zegel zweeft zacht */
