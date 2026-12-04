@@ -1055,3 +1055,12 @@ p[style*="text-align:center"], p[style*="text-align: center"],
 main :is(h1, h2, h3, h4, button, li, dt, dd, label, small, b, blockquote) { text-wrap: balance; }
 main p { text-wrap: balance; }
 
+
+/* Eén titelgrootte voor alle subpagina's (de homepage-hero blijft groter) */
+@media (min-width: 900px) {
+  main h1:not(.hero-title) { font-size: 2.875rem !important; line-height: 1.08 !important; }
+  .mm-pagina .mm-h1, .do-hero .mm-h1 { max-width: 700px !important; }
+}
+@media (max-width: 899px) {
+  main h1:not(.hero-title):not(.dc-h1), main h1.mm-h1 { font-size: clamp(1.75rem, 8vw, 2rem) !important; line-height: 1.12 !important; }
+}

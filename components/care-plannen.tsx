@@ -62,11 +62,12 @@ const euro = (n: number) => `€${Math.round(n)}`;
 export default function CarePlannen() {
   const [ritme, setRitme] = useState<Ritme>("jaar");
   const [m2, setM2] = useState(120);
+  const [m2Tekst, setM2Tekst] = useState("120");
   const [zon, setZon] = useState<Record<Keuze, boolean>>({ plan: false, los: false });
   const [panelen, setPanelen] = useState(12);
   const [aanvraag, setAanvraag] = useState<Keuze | null>(null);
 
-  const opMaat = m2 >= PRIJS.maxM2;
+  const opMaat = m2 > PRIJS.maxM2;
   const tarief = (k: Keuze) => (k === "plan" ? PRIJS.perM2[ritme] : PRIJS.perM2.los);
   const prijs = (k: Keuze) => dakprijs(m2, tarief(k)).prijs + (zon[k] ? paneelPrijs(panelen) : 0);
   const volume = dakprijs(m2, tarief("plan")).korting;
@@ -75,7 +76,7 @@ export default function CarePlannen() {
   const maanden = ritme === "jaar" ? 12 : 24;
 
   const samenvatting = (k: Keuze) =>
-    `${k === "plan" ? `MOS-CARE onderhoudsplan, ${ritme === "jaar" ? "jaarlijks" : "tweejaarlijks"}` : "Losse onderhoudsbeurt"} · ${m2}${opMaat ? "+" : ""} m²${zon[k] ? ` · ${panelen} zonnepanelen` : ""} · indicatie ${euro(prijs(k))} per beurt`;
+    `${k === "plan" ? `MOS-CARE onderhoudsplan, ${ritme === "jaar" ? "jaarlijks" : "tweejaarlijks"}` : "Losse onderhoudsbeurt"} · ${m2} m²${zon[k] ? ` · ${panelen} zonnepanelen` : ""} · ${opMaat ? "prijs op maat" : `indicatie ${euro(prijs(k))} per beurt`}`;
 
   const extra = (k: Keuze) => (
     <div className="cq-extra">
@@ -108,6 +109,11 @@ export default function CarePlannen() {
         .cq-badge { padding: 3px 8px; border-radius: 999px; background: #9BCB6C; color: #FFFFFF; font: 800 11px var(--font-montserrat), system-ui, sans-serif; }
         .cq-m2-kop { display: flex; justify-content: space-between; align-items: baseline; font: 500 14px var(--font-inter), system-ui, sans-serif; color: #545454; }
         .cq-m2-kop b { font: 800 18px var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; }
+        .cq-m2-veld { display: inline-flex; align-items: center; gap: 6px; font: 700 15px var(--font-montserrat), system-ui, sans-serif; color: #1A1A1A; }
+        .cq-m2-veld input { width: 84px; height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid #E5E7EB; background: #F7F8F6; color: #1A1A1A; font: 800 17px var(--font-montserrat), system-ui, sans-serif; text-align: right; transition: border-color .2s ease; -moz-appearance: textfield; }
+        .cq-m2-veld input::-webkit-outer-spin-button, .cq-m2-veld input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .cq-m2-veld input:hover { border-color: #9BCB6C; }
+        .cq-m2-veld input:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 1px; border-color: #9BCB6C; }
         .cq-schuif { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 6px; margin: 12px 0 0; border-radius: 999px; cursor: pointer;
           background: linear-gradient(90deg, #9BCB6C 0, #9BCB6C var(--vul), #E5E7EB var(--vul)); }
         .cq-schuif::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; border: 3px solid #9BCB6C; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
@@ -141,8 +147,6 @@ export default function CarePlannen() {
         .cq-lijst { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
         .cq-lijst li { display: flex; align-items: center; gap: 10px; font: 400 14.5px/1.4 var(--font-inter), system-ui, sans-serif; }
         .cq-lijst svg { flex: none; color: #9BCB6C; }
-        .cq-label-plus { margin-top: 18px; color: #9BCB6C !important; font-weight: 700 !important; }
-        .cq-plus li { font-weight: 600; }
         .cq-extra { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.14); }
         .cq-los .cq-extra { border-top-color: #E5E7EB; }
         .cq-check { display: flex; align-items: center; gap: 10px; cursor: pointer; font: 500 14.5px var(--font-inter), system-ui, sans-serif; }
@@ -199,11 +203,14 @@ export default function CarePlannen() {
             <button type="button" role="radio" aria-checked={ritme === "twee"} className={ritme === "twee" ? "aan" : ""} onClick={() => setRitme("twee")}>Tweejaarlijks</button>
           </div>
           <div>
-            <div className="cq-m2-kop"><label htmlFor="cq-m2">Geschatte dakoppervlakte</label><b>{m2}{opMaat ? "+" : ""} m²</b></div>
-            <input id="cq-m2" className="cq-schuif" type="range" min={50} max={PRIJS.maxM2} step={5} value={m2} onChange={(e) => setM2(Number(e.target.value))}
-              style={{ ["--vul" as string]: `${((m2 - 50) / (PRIJS.maxM2 - 50)) * 100}%` }} />
+            <div className="cq-m2-kop"><label htmlFor="cq-m2-in">Geschatte dakoppervlakte</label>
+              <span className="cq-m2-veld"><input id="cq-m2-in" type="number" inputMode="numeric" min={20} max={9999} value={m2Tekst}
+                onChange={(e) => { const t = e.target.value.replace(/\D/g, "").slice(0, 4); setM2Tekst(t); const n = Number(t); if (n >= 20) setM2(n); }}
+                onBlur={() => setM2Tekst(String(m2))} aria-label="Dakoppervlakte in m²" /> m²</span></div>
+            <input id="cq-m2" className="cq-schuif" type="range" min={50} max={PRIJS.maxM2} step={5} value={Math.min(m2, PRIJS.maxM2)} aria-label="Dakoppervlakte schuifbalk" onChange={(e) => { setM2(Number(e.target.value)); setM2Tekst(e.target.value); }}
+              style={{ ["--vul" as string]: `${((Math.min(m2, PRIJS.maxM2) - 50) / (PRIJS.maxM2 - 50)) * 100}%` }} />
           </div>
-          <p className="cq-voordeel">Jaarlijks onderhoud is <b>{euro(voordeel)} voordeliger per beurt</b> dan om de twee jaar.{volume > 0 && <> Voor jouw dak krijg je ook <b>{euro(volume)} volumekorting</b>.</>}</p>
+          {opMaat ? <p className="cq-voordeel">Daken boven {PRIJS.maxM2} m² bekijken we ter plaatse. Je krijgt een <b>prijs op maat</b>, met extra volumekorting.</p> : <p className="cq-voordeel">Jaarlijks onderhoud is <b>{euro(voordeel)} voordeliger per beurt</b> dan om de twee jaar.{volume > 0 && <> Voor jouw dak krijg je ook <b>{euro(volume)} volumekorting</b>.</>}</p>}
         </div>
 
         <div className="cq-raster">
@@ -213,13 +220,11 @@ export default function CarePlannen() {
             <div className="cq-body">
               <p className="cq-naam">MOS&#8209;CARE<Tm t="™" /> onderhoudsplan</p>
               <p className="cq-sub">{ritme === "jaar" ? "Eén beurt per jaar." : "Eén beurt om de twee jaar."}</p>
-              <p className="cq-prijs"><b>{opMaat ? "vanaf " : ""}{euro(prijs("plan"))}</b><span>per beurt</span></p>
-              <p className="cq-klein">Omgerekend {euro(prijs("plan") / maanden)} per maand, zonder maandbedrag</p>
+              <p className="cq-prijs">{opMaat ? <b>Op maat</b> : <><b>{euro(prijs("plan"))}</b><span>per beurt</span></>}</p>
+              <p className="cq-klein">{opMaat ? "Voor grote daken maken we een prijs op maat" : `Omgerekend ${euro(prijs("plan") / maanden)} per maand, zonder maandbedrag`}</p>
               <div className="cq-lijn" />
               <p className="cq-label">Wat je krijgt:</p>
-              <ul className="cq-lijst">{BASIS.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
-              <p className="cq-label cq-label-plus">Enkel met het onderhoudsplan:</p>
-              <ul className="cq-lijst cq-plus">{PLAN.map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
+              <ul className="cq-lijst">{[...BASIS, ...PLAN].map((t) => <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>)}</ul>
               {extra("plan")}
               <div className="cq-ruimte" />
               <button type="button" className="cq-knop cq-knop-g" onClick={() => setAanvraag("plan")}>Kies dit plan<ChevronRight size={17} /></button>
@@ -231,7 +236,7 @@ export default function CarePlannen() {
             <div className="cq-body">
               <p className="cq-naam">Losse onderhoudsbeurt</p>
               <p className="cq-sub">Eén beurt, zonder contract.</p>
-              <p className="cq-prijs"><b>{opMaat ? "vanaf " : ""}{euro(prijs("los"))}</b><span>eenmalig</span></p>
+              <p className="cq-prijs">{opMaat ? <b>Op maat</b> : <><b>{euro(prijs("los"))}</b><span>eenmalig</span></>}</p>
               <p className="cq-klein">Eenmalige betaling</p>
               <div className="cq-lijn" />
               <p className="cq-label">Wat je krijgt:</p>
