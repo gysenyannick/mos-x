@@ -70,8 +70,8 @@ export const ZAKELIJKE_DIENSTEN: Dienst[] = [
     id: "zakelijk-reiniging",
     title: "Dakreiniging & coating",
     href: "#offerte",
-    img: "/images/Foto%20realisatie.jpg",
-    imgPosition: "50% 45%",
+    img: "/images/industrie-coating-kaart.webp",
+    imgPosition: "62% 50%",
     Icon: Droplets,
     desc: "Industriële daken grondig gereinigd|en beschermd met een coating.",
     link: "Vraag een offerte aan",
@@ -134,7 +134,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         {!s.video && (
           <img loading="lazy" decoding="async"
             src={s.img}
-            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.id === "coolroofing" ? "Plat bedrijfsdak, half behandeld met een witte coolroofing-coating" : s.id === "dakbeheer" ? "Luchtfoto van een groot bedrijventerrein met platte daken" : s.title}
+            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.id === "coolroofing" ? "Plat bedrijfsdak, half behandeld met een witte coolroofing-coating" : s.id === "zakelijk-reiniging" ? "Coating wordt gespoten op een metalen industriedak" : s.id === "dakbeheer" ? "Luchtfoto van een groot bedrijventerrein met platte daken" : s.title}
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: s.imgPosition ?? "center", transition: "transform 400ms ease" }}
           />
@@ -349,6 +349,11 @@ export default function SiteServices({ zakelijk = false }: { zakelijk?: boolean 
       <style>{`
         .sv-populair { isolation: isolate; }
         .service-card-tekst { container-type: inline-size; }
+        /* B2B: hoge, staande rechthoeken met strakke hoeken */
+        .sv-b2b .service-card { border-radius: 4px !important; }
+        .sv-b2b .service-card-media { height: 600px !important; border-radius: 4px !important; }
+        @media (max-width: 1023px) { .sv-b2b { max-width: 440px; margin-left: auto; margin-right: auto; } .sv-b2b .service-card-media { height: 520px !important; } }
+        @media (max-width: 400px) { .sv-b2b .service-card-media { height: 460px !important; } }
         .sv-regel { display: block; white-space: nowrap; font-size: min(15px, 5.6cqi); }
         .sv-gloed { position: absolute; inset: -40px; z-index: 0; border-radius: 40px; pointer-events: none;
           background: radial-gradient(closest-side, rgba(155,203,108,0.5) 0%, rgba(155,203,108,0.2) 55%, rgba(155,203,108,0) 100%); filter: blur(20px); animation: sv-gloed 3.2s ease-in-out infinite; }
@@ -391,7 +396,7 @@ export default function SiteServices({ zakelijk = false }: { zakelijk?: boolean 
         </div>
 
         {/* 3-col grid */}
-        <div className="grid lg:grid-cols-3 gap-6 mb-10 services-grid">
+        <div className={`grid lg:grid-cols-3 gap-6 mb-10 services-grid${zakelijk ? " sv-b2b" : ""}`}>
           {kaarten.map((s) => (
             <ServiceCard key={s.id} s={s} isActive={activeCardId === s.id} onMount={registerCard} />
           ))}
