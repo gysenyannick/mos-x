@@ -138,7 +138,7 @@ export default function MosXDakzorgPage() {
             <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑CARE onderhoudsplan</p>
             <p className="do-oog">MOS‑CARE onderhoudsplan</p>
             <h1 className="do-h1 dc-h1 mm-h1">MOS&#8209;CARE<Tm t="™" /> is het onderhoudsplan dat je dak <em>jaar na jaar verzorgd&nbsp;houdt.</em></h1>
-            <p className="do-p">Met MOS&#8209;CARE<Tm t="™" /> komen we op vaste momenten terug. We controleren je dak, behandelen het preventief tegen mos en pakken kleine schade aan voor ze groot wordt. Zelf hoef je er nooit meer naar om te&nbsp;kijken.</p>
+            <p className="do-p">Met MOS&#8209;CARE<Tm t="™" /> komen we op vaste momenten terug. We controleren je dak, behandelen het preventief tegen mos en pakken kleine schade aan voor ze groot wordt. Zo ben jij gerust, en blijft je dak proper en verzorgd, zonder dat je er zelf nog aan moet&nbsp;denken.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Elk jaar of om de twee jaar, afgestemd op jouw dak</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je betaalt per beurt en zit nergens aan vast</li>
