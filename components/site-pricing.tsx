@@ -503,9 +503,9 @@ export default function SitePricing() {
     { label: "Ik weet het niet",  img: undefined },
   ];
   const extraOpties = [
-    { id: "geen", title: "Dakreiniging", subtitle: "Mos weg, antimos inbegrepen.", badge: "Vaste prijs", info: "Volstaat als je pannen nog in goede staat zijn.", bullets: [] as string[], img: "/images/calc-antimos-schuim.webp" },
-    { id: "hydrofuge", title: "MOS‑SELECT™ hydrofuge", subtitle: "Kleurloos en waterafstotend.", badge: "5 jaar garantie", info: "Ideaal voor daken tot zo'n 10 jaar oud.", bullets: [] as string[], img: "/images/hydrofuge-kaart.webp" },
-    { id: "coating", title: "MOS‑MAX™ dakcoating", subtitle: "Nieuwe beschermlaag en kleur.", badge: "10 jaar garantie", info: "Voor oudere daken waarvan de pannen verweerd zijn.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
+    { id: "geen", title: "Dak reinigen", subtitle: "Proper dak, met antimosbehandeling.", merk: "Dakreiniging", badge: "Vaste prijs", info: "Volstaat als je pannen nog in goede staat zijn.", bullets: [] as string[], img: "/images/calc-antimos-schuim.webp" },
+    { id: "hydrofuge", title: "Reinigen en beschermen", subtitle: "Kleurloos, voor een jonger dak.", merk: "MOS‑SELECT™ hydrofuge", badge: "5 jaar garantie", info: "Ideaal voor daken tot zo'n 10 jaar oud. Je pannen worden waterafstotend.", bullets: [] as string[], img: "/images/hydrofuge-kaart.webp" },
+    { id: "coating", title: "Maximale bescherming", subtitle: "Reinigen, beschermen én nieuwe kleur.", merk: "MOS‑MAX™ dakcoating", badge: "10 jaar garantie", info: "Onze sterkste behandeling. Je dak krijgt een nieuwe beschermlaag en kleur, ook als het al ouder is.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
   ];
 
   return (
@@ -526,6 +526,13 @@ export default function SitePricing() {
           .calc-zin { display: block; white-space: nowrap; font-size: clamp(12px, 3.6vw, 14px); }
         }
         @media (max-width: 640px) { .extra-foto { height: 120px; } .extra-foto.leeg { display: none; } .extra-grid > button > p { font-size: 12.5px !important; } }
+        /* Smallere kaarten: uitleg mag over twee regels lopen, netjes verdeeld */
+        @media (max-width: 1279px) and (min-width: 641px) {
+          .extra-grid > button > p { white-space: normal; text-wrap: balance; }
+          .extra-grid > button > span[style] { text-wrap: balance; }
+        }
+        /* Productnaam klein onder de uitleg */
+        .extra-merk { display: block; margin-top: 8px; font: 700 11px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: .02em; color: #7AB54E; white-space: nowrap; }
         /* Twijfel-keuze onder de drie behandelingen */
         .calc-twijfel { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 28px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #D1D5DB; background: #FFFFFF; cursor: pointer; text-align: left; color: #9BCB6C; font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; transition: border-color .18s ease, background-color .18s ease; }
         .calc-twijfel span:nth-of-type(1) { flex: 1; min-width: 0; color: #545454; }
@@ -1181,7 +1188,7 @@ export default function SitePricing() {
               {step === 4 && (
                 <div>
                   <h3 style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "18px", color: "#111", marginBottom: "20px" }}>
-                    Welke behandeling wil je voor je dak?
+                    Welke behandeling past bij jouw dak?
                   </h3>
                   <div className="extra-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px", alignItems: "stretch", marginTop: "44px", marginBottom: "14px" }}>
                     {extraOpties.map(o => {
@@ -1238,6 +1245,7 @@ export default function SitePricing() {
                           <p style={{ fontSize: "12px", color: "#777", lineHeight: 1.5, marginBottom: o.bullets.length ? "10px" : "0", fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
                             {o.subtitle}
                           </p>
+                          <span className="extra-merk"><Tm t={o.merk} /></span>
                           {/* Bullets */}
                           {o.bullets.length > 0 && (
                             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
