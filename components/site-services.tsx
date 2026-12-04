@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, useEffect, useCallback } from "react";
-import { Droplets, Shield, ShieldCheck, CalendarCheck, ChevronRight, Star, Sun, type LucideIcon } from "lucide-react";
+import { Droplets, PaintRoller, Shield, ShieldCheck, CalendarCheck, ChevronRight, Star, Sun, type LucideIcon } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 import { Tm } from "@/components/tm";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
@@ -68,12 +68,22 @@ export const ZAKELIJKE_DIENSTEN: Dienst[] = [
   },
   {
     id: "zakelijk-reiniging",
-    title: "Dakreiniging & coating",
+    title: "Dakreiniging",
+    href: "#offerte",
+    img: "/images/Foto%20realisatie.jpg",
+    imgPosition: "50% 45%",
+    Icon: Droplets,
+    desc: "Mos, algen en vuil grondig weg.|Je gebouw oogt weer verzorgd.",
+    link: "Vraag een offerte aan",
+  },
+  {
+    id: "industriele-coatings",
+    title: "Industriële coatings",
     href: "#offerte",
     img: "/images/industrie-coating-kaart.webp",
-    imgPosition: "62% 50%",
-    Icon: Droplets,
-    desc: "Industriële daken grondig gereinigd|en beschermd met een coating.",
+    imgPosition: "62% 45%",
+    Icon: PaintRoller,
+    desc: "Een beschermende coating voor|metalen en platte bedrijfsdaken.",
     link: "Vraag een offerte aan",
   },
 ];
@@ -134,7 +144,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         {!s.video && (
           <img loading="lazy" decoding="async"
             src={s.img}
-            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.id === "coolroofing" ? "Plat bedrijfsdak, half behandeld met een witte coolroofing-coating" : s.id === "zakelijk-reiniging" ? "Coating wordt gespoten op een metalen industriedak" : s.id === "dakbeheer" ? "Luchtfoto van een groot bedrijventerrein met platte daken" : s.title}
+            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.id === "coolroofing" ? "Plat bedrijfsdak, half behandeld met een witte coolroofing-coating" : s.id === "industriele-coatings" ? "Coating wordt gespoten op een metalen industriedak" : s.id === "dakbeheer" ? "Luchtfoto van een groot bedrijventerrein met platte daken" : s.title}
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: s.imgPosition ?? "center", transition: "transform 400ms ease" }}
           />
@@ -150,7 +160,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
             style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: s.videoPosition ?? "center 65%", opacity: 1 }}
           />
         )}
-        <div style={{
+        <div className="sv-verloop" style={{
           position: "absolute", bottom: 0, left: 0, right: 0,
           height: "75%",
           background: "linear-gradient(to top, rgba(8,12,9,0.92) 0%, rgba(8,12,9,0.7) 40%, transparent 100%)",
@@ -349,11 +359,14 @@ export default function SiteServices({ zakelijk = false }: { zakelijk?: boolean 
       <style>{`
         .sv-populair { isolation: isolate; }
         .service-card-tekst { container-type: inline-size; }
-        /* B2B: hoge, staande rechthoeken met strakke hoeken */
+        /* B2B: brede, liggende rechthoeken met strakke hoeken (2 x 2) */
         .sv-b2b .service-card { border-radius: 4px !important; }
-        .sv-b2b .service-card-media { height: 600px !important; border-radius: 4px !important; }
-        @media (max-width: 1023px) { .sv-b2b { max-width: 440px; margin-left: auto; margin-right: auto; } .sv-b2b .service-card-media { height: 520px !important; } }
-        @media (max-width: 400px) { .sv-b2b .service-card-media { height: 460px !important; } }
+        .sv-b2b .sv-verloop { height: 100% !important; background: linear-gradient(to top, rgba(8,12,9,0.95) 0%, rgba(8,12,9,0.85) 45%, rgba(8,12,9,0.35) 75%, rgba(8,12,9,0.1) 100%) !important; }
+        @media (min-width: 1024px) { .sv-b2b .sv-verloop { background: linear-gradient(to right, rgba(8,12,9,0.92) 0%, rgba(8,12,9,0.75) 45%, rgba(8,12,9,0.1) 85%), linear-gradient(to top, rgba(8,12,9,0.6), transparent 60%) !important; } .sv-b2b .service-card-tekst { right: 12% !important; } }
+        @media (min-width: 1280px) { .sv-b2b .service-card-tekst { right: 30% !important; } }
+        .sv-b2b .service-card-media { height: 340px !important; border-radius: 4px !important; }
+        @media (max-width: 1023px) { .sv-b2b { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px !important; } .sv-b2b .service-card-media { height: 300px !important; } }
+        @media (max-width: 760px) { .sv-b2b { grid-template-columns: minmax(0, 1fr); } .sv-b2b .service-card-media { height: 270px !important; } }
         .sv-regel { display: block; white-space: nowrap; font-size: min(15px, 5.6cqi); }
         .sv-gloed { position: absolute; inset: -40px; z-index: 0; border-radius: 40px; pointer-events: none;
           background: radial-gradient(closest-side, rgba(155,203,108,0.5) 0%, rgba(155,203,108,0.2) 55%, rgba(155,203,108,0) 100%); filter: blur(20px); animation: sv-gloed 3.2s ease-in-out infinite; }
@@ -396,7 +409,7 @@ export default function SiteServices({ zakelijk = false }: { zakelijk?: boolean 
         </div>
 
         {/* 3-col grid */}
-        <div className={`grid lg:grid-cols-3 gap-6 mb-10 services-grid${zakelijk ? " sv-b2b" : ""}`}>
+        <div className={zakelijk ? "grid lg:grid-cols-2 gap-6 mb-10 services-grid sv-b2b" : "grid lg:grid-cols-3 gap-6 mb-10 services-grid"}>
           {kaarten.map((s) => (
             <ServiceCard key={s.id} s={s} isActive={activeCardId === s.id} onMount={registerCard} />
           ))}
