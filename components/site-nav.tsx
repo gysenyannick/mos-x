@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, MessageCircle, Building2, CloudRain } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
+import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; img: string };
 
@@ -54,6 +55,7 @@ export default function SiteNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dienstenOpen, setDienstenOpen] = useState(false);
   const [overOpen, setOverOpen] = useState(false);
+  const [controleOpen, setControleOpen] = useState(false);
   const overTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Klein uitstel bij het sluiten, zodat het menu niet wegspringt als je met de muis naar beneden gaat.
   const sluitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -160,16 +162,18 @@ export default function SiteNav() {
         .nav-mk-naam { display: flex; align-items: baseline; gap: 8px; margin: 12px 2px 2px; white-space: nowrap; font: 700 15px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; transition: color .15s ease; }
         .nav-mk-naam small { font: 400 13px var(--font-inter), system-ui, sans-serif; letter-spacing: 0; color: #8E8E89; }
         .nav-mk:hover .nav-mk-naam { color: #7AB54E; }
-        .nav-uit { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; padding: 22px; border-radius: 14px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; }
+        .nav-uit-kolom { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+        .nav-uit { position: relative; width: 100%; border: 0; margin: 0; text-align: left; cursor: pointer; font: inherit; align-items: flex-start; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; padding: 18px; border-radius: 14px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; }
         .nav-uit img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: transform .5s ease, opacity .3s ease; }
         .nav-uit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,15,12,0.1) 0%, rgba(11,15,12,0.85) 70%); }
         .nav-uit:hover img { transform: scale(1.04); opacity: .65; }
+        .nav-uit:active em { transform: translateY(1px); }
         .nav-uit:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
         .nav-uit b { font: 800 19px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; }
         .nav-uit span { margin-top: 6px; font: 400 13.5px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); }
-        .nav-uit em { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 14px; height: 38px; padding: 0 16px; border-radius: 9px; font: 700 13.5px var(--font-montserrat), system-ui, sans-serif; font-style: normal; background: #9BCB6C; color: #FFFFFF; transition: background-color .2s ease, box-shadow .2s ease; }
+        .nav-uit em { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 10px; height: 38px; padding: 0 16px; border-radius: 9px; font: 700 13.5px var(--font-montserrat), system-ui, sans-serif; font-style: normal; background: #9BCB6C; color: #FFFFFF; transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease; }
         .nav-uit:hover em { background: #7AB54E; box-shadow: 0 8px 18px -8px rgba(122,181,78,0.8); }
-        @media (max-width: 1180px) { .nav-mega-in { grid-template-columns: minmax(0, 1fr) 220px; } }
+        @media (max-width: 1180px) { .nav-mega-in { grid-template-columns: minmax(0, 1fr) 220px; } .nav-uit { padding: 16px; } .nav-uit b { font-size: 17px; } .nav-uit em { padding: 0 12px; font-size: 12.5px; } }
         @media (max-width: 1279px) { .nav-mk-naam small { display: none; } }
       `}</style>
       {/* ── Floating glassmorphism navbar ── */}
@@ -223,7 +227,7 @@ export default function SiteNav() {
                 <ChevronDown size={15} strokeWidth={2.5} style={{ transition: "transform 200ms ease", transform: dienstenOpen ? "rotate(180deg)" : "none" }} />
               </button>
               {dienstenOpen && (
-                <MegaMenu items={diensten} sluit={() => setDienstenOpen(false)} uit={{ titel: "Voor bedrijven", tekst: "Dakreiniging en coolroofing voor bedrijfsdaken.", knop: "Ontdek meer", href: "/zakelijk", img: "/images/menu-b2b-reiniging.webp" }} />
+                <MegaMenu items={diensten} sluit={() => setDienstenOpen(false)} controle={() => { setDienstenOpen(false); setControleOpen(true); }} />
               )}
             </div>
             {links.map(l => (
@@ -493,15 +497,14 @@ export default function SiteNav() {
           </div>
         </div>
       </div>
+      <PlaatsbezoekModal open={controleOpen} onClose={() => setControleOpen(false)} bron="Menu gratis dakcontrole"
+        titel="Boek een gratis dakcontrole" subtitel="Yannick komt langs en bekijkt je dak persoonlijk." />
     </>
   );
 }
 
 
-type Uitgelicht = { titel: string; tekst: string; knop: string; href: string; img: string };
-
-/** Uitklapmenu met fotokaarten, rustig en in de MOS-X-stijl. */
-function MegaMenu({ items, uit, sluit }: { items: MegaItem[]; uit: Uitgelicht; sluit: () => void }) {
+function MegaMenu({ items, sluit, controle }: { items: MegaItem[]; sluit: () => void; controle: () => void }) {
   return (
     <div className="nav-mega">
       <div className="nav-mega-in">
@@ -516,13 +519,20 @@ function MegaMenu({ items, uit, sluit }: { items: MegaItem[]; uit: Uitgelicht; s
             </Link>
           ))}
         </div>
-        <Link href={uit.href} className="nav-uit" onClick={sluit}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={uit.img} alt="" loading="lazy" decoding="async" />
-          <b>{uit.titel}</b>
-          <span>{uit.tekst}</span>
-          <em>{uit.knop}<ChevronRight size={15} strokeWidth={2.5} /></em>
-        </Link>
+        <div className="nav-uit-kolom">
+          <Link href="/zakelijk" className="nav-uit" onClick={sluit}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/menu-b2b-reiniging.webp" alt="" loading="lazy" decoding="async" />
+            <b>Voor bedrijven</b>
+            <em>Ontdek meer<ChevronRight size={15} strokeWidth={2.5} /></em>
+          </Link>
+          <button type="button" className="nav-uit" onClick={controle}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/dakcontrole.webp" alt="" loading="lazy" decoding="async" />
+            <b>Gratis dakcontrole</b>
+            <em>Boek je dakcontrole<ChevronRight size={15} strokeWidth={2.5} /></em>
+          </button>
+        </div>
       </div>
     </div>
   );
