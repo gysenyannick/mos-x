@@ -505,7 +505,7 @@ export default function SitePricing() {
   const extraOpties = [
     { id: "geen", title: "Dak reinigen", subtitle: "Proper dak, met antimosbehandeling.", merk: "Dakreiniging", badge: "Vaste prijs", info: "Volstaat als je pannen nog in goede staat zijn.", bullets: [] as string[], img: "/images/calc-antimos-schuim.webp" },
     { id: "hydrofuge", title: "Reinigen en beschermen", subtitle: "Kleurloos, voor een jonger dak.", merk: "MOS‑SELECT™ hydrofuge", badge: "5 jaar garantie", info: "Ideaal voor daken tot zo'n 10 jaar oud. Je pannen worden waterafstotend.", bullets: [] as string[], img: "/images/hydrofuge-kaart.webp" },
-    { id: "coating", title: "Maximale bescherming", subtitle: "Je dak ziet er weer als nieuw uit.", merk: "MOS‑MAX™ dakcoating", badge: "10 jaar garantie", info: "Onze sterkste behandeling. Je dak krijgt een nieuwe beschermlaag en zijn kleur terug, ook als het al ouder is.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
+    { id: "coating", title: "Maximale bescherming", subtitle: "Je dak ziet er weer als nieuw uit.", merk: "MOS‑MAX™ dakcoating", badge: "10 jaar garantie", info: "Onze sterkste behandeling. Je dak krijgt een nieuwe beschermlaag en zijn kleur terug. Liever een andere kleur? Dat kan ook.", bullets: [] as string[], img: "/images/calc-coating-spuiten.webp" },
   ];
 
   return (
@@ -529,6 +529,7 @@ export default function SitePricing() {
         /* Titel en uitleg altijd op één regel: de letter schaalt mee met de kaartbreedte */
         .extra-grid > button { container-type: inline-size; }
         .extra-grid .extra-titel { white-space: nowrap; font-size: clamp(11.5px, 6.9cqi, 14px) !important; }
+        .extra-grid .calc-info-tip { white-space: normal; text-wrap: pretty; }
         .extra-grid > button > p { font-size: clamp(9px, 5.15cqi, 11px) !important; }
         @media (max-width: 640px) { .extra-grid > button > p { font-size: clamp(11px, 5.15cqi, 12.5px) !important; } }
         /* Productnaam klein onder de uitleg */
@@ -561,7 +562,12 @@ export default function SitePricing() {
         .calc-info-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: 210px; padding: 9px 12px; border-radius: 10px; background: #1A1A1A; color: #FFFFFF; font-family: var(--font-inter), system-ui, sans-serif; font-size: 12.5px; font-weight: 500; line-height: 1.45; text-align: left; box-shadow: 0 10px 24px -10px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: opacity .18s ease; z-index: 20; }
         .calc-info-tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: #1A1A1A; }
         .calc-info:hover .calc-info-tip, .calc-info:focus .calc-info-tip { opacity: 1; }
-        @media (max-width: 640px) { .calc-info-tip { left: -12px; transform: none; } .calc-info-tip::after { left: 19px; margin-left: 0; } }
+        /* Mobiel: uitleg over de volle kaartbreedte, net boven de titel (op de foto), zodat ze nooit buiten beeld valt */
+        @media (max-width: 640px) {
+          .extra-grid .calc-info { position: static; }
+          .extra-grid .calc-info-tip { left: 12px; right: 12px; width: auto; bottom: calc(100% - 112px); transform: none; }
+          .extra-grid .calc-info-tip::after { display: none; }
+        }
         /* ── Calculator animations ── */
         @keyframes calc-check-pop {
           from { opacity: 0; transform: scale(0.55); }
