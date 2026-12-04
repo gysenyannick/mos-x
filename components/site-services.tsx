@@ -60,20 +60,20 @@ export const ZAKELIJKE_DIENSTEN: Dienst[] = [
     id: "dakbeheer",
     title: "Dakbeheer & management",
     href: "#offerte",
-    img: "/images/dakcontrole.webp",
-    imgPosition: "55% 25%",
+    img: "/images/dakbeheer-kaart.webp",
+    imgPosition: "50% 50%",
     Icon: CalendarCheck,
     desc: "Vaste controles en planmatig|onderhoud, zonder verrassingen.",
     link: "Vraag een offerte aan",
   },
   {
     id: "zakelijk-reiniging",
-    title: "Dakreiniging",
+    title: "Dakreiniging & coating",
     href: "#offerte",
     img: "/images/Foto%20realisatie.jpg",
     imgPosition: "50% 45%",
     Icon: Droplets,
-    desc: "Mos, algen en vuil grondig weg.|Je gebouw oogt weer verzorgd.",
+    desc: "Industriële daken grondig gereinigd|en beschermd met een coating.",
     link: "Vraag een offerte aan",
   },
 ];
@@ -134,7 +134,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
         {!s.video && (
           <img loading="lazy" decoding="async"
             src={s.img}
-            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.id === "coolroofing" ? "Plat bedrijfsdak, half behandeld met een witte coolroofing-coating" : s.title}
+            alt={s.id === "hydrofuge" ? "Een kleurloze hydrofuge wordt op een pannendak gespoten" : s.id === "coolroofing" ? "Plat bedrijfsdak, half behandeld met een witte coolroofing-coating" : s.id === "dakbeheer" ? "Luchtfoto van een groot bedrijventerrein met platte daken" : s.title}
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: s.imgPosition ?? "center", transition: "transform 400ms ease" }}
           />
