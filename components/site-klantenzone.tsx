@@ -95,11 +95,12 @@ export default function SiteKlantenzone() {
         }
         @media (max-width: 560px) {
           .kzp-gsm { width: 280px; }
+          .kzp-knoppen .kzp-knop { padding: 0 16px; white-space: nowrap; }
           .kzp-docs { display: none; }
           .kzp-lijst li { font-size: 15.5px; align-items: center; }
           .kzp-lang { display: none; }
           .kzp-kort { display: inline; white-space: nowrap; }
-          .kzp-tekst { font-size: 16px; text-wrap: pretty; }
+          .kzp-tekst { font-size: 16px; text-wrap: balance; }
         }
       `}</style>
       <div className="site-wrap" style={{ position: "relative", zIndex: 1 }}>

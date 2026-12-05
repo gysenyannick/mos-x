@@ -125,6 +125,9 @@ export default function SiteNav() {
         .mx-tel:active { transform: scale(0.97); }
         .mx-tel:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
         @media (min-width: 1024px) { .mx-tel { display: none; } }
+        /* Gsm: minder binnenmarge, zodat logo, nummer en menuknop in de balk passen */
+        @media (max-width: 1023px) { .mx-navbalk { padding: 10px 6px 10px 20px !important; } .mx-navbalk > a:first-child { margin-right: 8px !important; } }
+        @media (max-width: 359px) { .mx-navbalk { padding-left: 14px !important; } }
         @media (max-width: 359px) { .mx-tel { padding: 0 9px; font-size: 12px; } .mx-tel svg { display: none; } }
         @media (prefers-reduced-motion: reduce) { .mx-glow::after { display: none; } :is(.do-knop, .btn-press, .mx-glow, .kzp-knop, .rz-knop):hover svg:last-child { transform: none; } .mx-glow { animation: none; box-shadow: 0 0 0 4px rgba(155,203,108,0.28), 0 12px 28px -10px rgba(122,181,78,0.95) !important; } }
         .nav-diensten { position: relative; }
@@ -189,6 +192,7 @@ export default function SiteNav() {
       >
         <nav
           ref={navRef}
+          className="mx-navbalk"
           style={{
             display: "flex",
             alignItems: "center",
@@ -196,7 +200,7 @@ export default function SiteNav() {
             height: "56px",
             padding: "10px 32px",
             borderRadius: "12px",
-            transition: "all 0.3s ease",
+            transition: "background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
             ...navStyle,
           }}
         >
@@ -372,7 +376,7 @@ export default function SiteNav() {
           <button
             onClick={() => setMobileOpen(true)}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg"
+            className="lg:hidden p-3 rounded-lg"
             style={{ color: "#1A1A1A" }}
             aria-label="Menu openen"
           >

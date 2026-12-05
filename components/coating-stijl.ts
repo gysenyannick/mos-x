@@ -28,7 +28,7 @@ export const COATING_CSS = `
   .dc-eind h2 { margin: 0; font: 800 clamp(1.7rem, 2.9vw, 2.4rem)/1.12 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #FFFFFF; text-wrap: balance; }
   .dc-eind h2 span { color: #9BCB6C; white-space: nowrap; }
   @media (max-width: 480px) { .dc-eind h2 span { white-space: normal; } }
-  .dc-eind-p { margin: 16px 0 0; max-width: 460px; font: 400 16.5px/1.65 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); text-wrap: pretty; }
+  .dc-eind-p { margin: 16px 0 0; max-width: 460px; font: 400 16.5px/1.65 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); text-wrap: balance; }
   .dc-eind-lijst { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   .dc-eind-lijst li { display: flex; align-items: center; gap: 10px; font: 500 15px var(--font-inter), system-ui, sans-serif; color: #FFFFFF; }
   .dc-eind-lijst svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #9BCB6C; color: #FFFFFF; }

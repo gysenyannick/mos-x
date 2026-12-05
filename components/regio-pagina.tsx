@@ -55,7 +55,7 @@ export const REGIO_CSS = `
   @media (max-width: 640px) { .rg-h1 { font-size: 7vw; } }
   .rg-intro { margin: 20px 0 0; max-width: 560px; font: 400 17px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
   .rg-vink { list-style: none; margin: 24px 0 30px; padding: 0; display: grid; gap: 12px; }
-  .rg-vink li { display: flex; align-items: flex-start; gap: 10px; font: 400 15.5px/1.5 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; text-wrap: pretty; }
+  .rg-vink li { display: flex; align-items: flex-start; gap: 10px; font: 400 15.5px/1.5 var(--font-inter), system-ui, sans-serif; color: #1A1A1A; text-wrap: balance; }
   .rg-vink i { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; background: #9BCB6C; color: #FFFFFF; }
   .rg-knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
   .rg-hero .do-knop-tel { background: #FFFFFF; color: #1A1A1A; border: 1px solid #CFE5B8; }

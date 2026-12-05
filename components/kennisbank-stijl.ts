@@ -58,7 +58,7 @@ export const KENNISBANK_CSS = `
   .kb-kaart-cat { margin: 0 0 8px; font: 700 11.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #7AB54E; }
   .kb-kaart-titel { margin: 0 0 8px; font: 800 18px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; color: #1A1A1A; text-wrap: balance; }
   .kb-grid.uitgelicht > :nth-child(-n+2) .kb-kaart-titel { font-size: 21px; }
-  .kb-kaart-p { margin: 0 0 16px; font: 400 14.5px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
+  .kb-kaart-p { margin: 0 0 16px; font: 400 14.5px/1.6 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
   .kb-kaart-meer { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font: 700 14px var(--font-montserrat), system-ui, sans-serif; color: #7AB54E; transition: gap .2s ease, color .2s ease; }
   .kb-kaart:hover .kb-kaart-meer { gap: 8px; color: #1A1A1A; }
 
@@ -87,7 +87,7 @@ export const KENNISBANK_CSS = `
   .ka-tekst p a:active, .ka-tekst li a:active { color: #1A1A1A; }
   .ka-tekst p a:focus-visible, .ka-tekst li a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
   .ka-tekst ul { margin: 4px 0 14px; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .ka-tekst li { position: relative; padding-left: 32px; font-size: 16.5px; line-height: 1.65; color: #3A3A3A; text-wrap: pretty; }
+  .ka-tekst li { position: relative; padding-left: 32px; font-size: 16.5px; line-height: 1.65; color: #3A3A3A; text-wrap: balance; }
   .ka-tekst li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%;
     background: #9BCB6C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
   .ka-faq { margin-top: 48px; padding-top: 40px; border-top: 1px solid #E5E7EB; }
@@ -159,6 +159,8 @@ export const KENNISBANK_CSS = `
     .kb-zoek input { height: 54px; font-size: 16px; }
     .kb-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
     .kb-chips::-webkit-scrollbar { display: none; }
+    /* Groepskop: de link "Naar …" schuift onder de titel in plaats van buiten beeld */
+    .kb-groep-kop { flex-wrap: wrap; row-gap: 6px; }
     .kb-lijst { padding: 48px 16px 80px; }
     .kb-groep + .kb-groep { margin-top: 56px; }
     .kb-grid, .kb-grid.drie { grid-template-columns: minmax(0, 1fr); gap: 18px; }

@@ -12,7 +12,7 @@ const CSS = `
   .nf > div { max-width: 640px; margin: 0 auto; }
   .nf .nf-oog { margin: 0 0 12px; font: 700 13px var(--font-montserrat), system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #9BCB6C; }
   .nf h1 { margin: 0 0 16px; font: 800 clamp(2rem, 4.4vw, 3rem)/1.1 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; }
-  .nf p { margin: 0 0 32px; font: 400 16.5px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: pretty; }
+  .nf p { margin: 0 0 32px; font: 400 16.5px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
   .nf-knoppen { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .nf-knop { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 24px; border-radius: 12px; font: 700 15px var(--font-montserrat), system-ui, sans-serif; text-decoration: none;
     transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease, border-color .2s ease; }

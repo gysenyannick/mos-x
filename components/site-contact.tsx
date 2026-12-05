@@ -108,7 +108,7 @@ export default function SiteContact() {
         <div>
           <p className="ct-oog">Contact</p>
           <h2 className="ct-titel">Klaar voor een <span>verzorgd dak?</span></h2>
-          <p className="ct-tekst">Vragen, een richtprijs of een gratis plaatsbezoek? Kies hiernaast wat je zoekt, of neem rechtstreeks contact op. Je krijgt altijd eerlijk advies en een vaste prijs vooraf.</p>
+          <p className="ct-tekst">Vragen, een richtprijs of een gratis plaatsbezoek? Kies wat je zoekt, of neem rechtstreeks contact op. Je krijgt altijd eerlijk advies en een vaste prijs vooraf.</p>
           <ul className="ct-gegevens">
             <li>
               <span className="ct-blok"><MapPin size={20} /></span>

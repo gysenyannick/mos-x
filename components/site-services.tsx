@@ -191,7 +191,7 @@ function ServiceCard({ s, isActive, onMount }: { s: Dienst; isActive: boolean; o
           </div>
           <p style={{
             margin: "12px 0 0", fontSize: "15px", lineHeight: 1.55, color: "rgba(255,255,255,0.82)",
-            fontFamily: "var(--font-inter), system-ui, sans-serif", textWrap: "pretty",
+            fontFamily: "var(--font-inter), system-ui, sans-serif", textWrap: "balance",
           }}>
             {s.desc.includes("|") ? s.desc.split("|").map((r) => <span key={r} className="sv-regel">{r}</span>) : s.desc}
           </p>

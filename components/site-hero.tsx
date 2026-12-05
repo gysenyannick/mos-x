@@ -99,7 +99,7 @@ export default function SiteHero() {
           .hero-sectie .hero-region-label { justify-content: center; text-align: center; }
           .hero-sectie .hero-title, .hero-sectie .hero-desc { text-align: center; margin-left: auto; margin-right: auto; }
           .hv-streep { left: 2%; }
-          .hero-sectie .hero-title { font-size: clamp(2.4rem, 11vw, 3rem) !important; }
+          .hero-sectie .hero-title { font-size: clamp(2.1rem, min(11vw, calc((100vw - 40px) / 8.2)), 3rem) !important; }
           .hv-rechts .hv-kaart { aspect-ratio: 16 / 10.5; border-radius: 18px; box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 30px 60px -30px rgba(0,0,0,0.8); animation: hv-neon 3.2s ease-in-out infinite; }
           .hv-blob { inset: 54px -10px 28px 14px; border-radius: 20px; }
           .hv-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }

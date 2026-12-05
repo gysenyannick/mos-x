@@ -69,7 +69,7 @@ export default function SiteWerkwijze() {
         .ww-antw { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
         .ww-antw.open { grid-template-rows: 1fr; }
         .ww-antw > div { overflow: hidden; }
-        .ww-stap-tekst { margin: 0; padding: 0 0 18px 48px; font-size: 14.5px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: pretty; }
+        .ww-stap-tekst { margin: 0; padding: 0 0 18px 48px; font-size: 14.5px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: balance; }
         @media (prefers-reduced-motion: reduce) { .ww-antw, .ww-plus { transition: none; } }
         @media (min-width: 1025px) and (max-width: 1180px) { .ww-stap-titel { font-size: 15px; } }
         @media (max-width: 1024px) {
