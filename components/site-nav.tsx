@@ -7,7 +7,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, MessageCircle, CloudRain } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
-import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; img: string };
 
@@ -55,7 +54,6 @@ export default function SiteNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dienstenOpen, setDienstenOpen] = useState(false);
   const [overOpen, setOverOpen] = useState(false);
-  const [controleOpen, setControleOpen] = useState(false);
   const overTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Klein uitstel bij het sluiten, zodat het menu niet wegspringt als je met de muis naar beneden gaat.
   const sluitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -149,14 +147,14 @@ export default function SiteNav() {
         .nav-mega { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; animation: nav-mega-in .22s ease; }
         .nav-mega::before { content: ""; position: absolute; left: 0; right: 0; top: -22px; height: 32px; }
         @keyframes nav-mega-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-        .nav-mega-in { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; padding: 22px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E5E7EB;
+        .nav-mega-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 22px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E5E7EB;
           box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 30px 60px -30px rgba(30,51,36,0.35); }
         .nav-mega-kaarten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
         .nav-mk { display: block; padding: 8px; margin: -8px; border-radius: 14px; text-decoration: none; color: #1A1A1A; transition: background-color .2s ease; }
         .nav-mk:hover { background: #F7F8F6; }
         .nav-mk:active { background: #F2F8EC; }
         .nav-mk:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 0; }
-        .nav-mk-foto { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3; background: #F7F8F6; }
+        .nav-mk-foto { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; background: #F7F8F6; }
         .nav-mk-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
         .nav-mk:hover .nav-mk-foto img { transform: scale(1.04); }
         .nav-mk-naam { display: flex; align-items: baseline; gap: 8px; margin: 12px 2px 2px; white-space: nowrap; font: 700 15px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; transition: color .15s ease; }
@@ -173,7 +171,7 @@ export default function SiteNav() {
         .nav-uit span { margin-top: 6px; font: 400 13.5px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); }
         .nav-uit em { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 10px; height: 38px; padding: 0 16px; border-radius: 9px; font: 700 13.5px var(--font-montserrat), system-ui, sans-serif; font-style: normal; background: #9BCB6C; color: #FFFFFF; transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease; }
         .nav-uit:hover em { background: #7AB54E; box-shadow: 0 8px 18px -8px rgba(122,181,78,0.8); }
-        @media (max-width: 1180px) { .nav-mega-in { grid-template-columns: minmax(0, 1fr) 220px; } .nav-uit { padding: 16px; } .nav-uit b { font-size: 17px; } .nav-uit em { padding: 0 12px; font-size: 12.5px; } }
+        @media (max-width: 1180px) { .nav-uit { padding: 16px; } .nav-uit b { font-size: 17px; } .nav-uit em { padding: 0 12px; font-size: 12.5px; } }
         @media (max-width: 1279px) { .nav-mk-naam small { display: none; } }
       `}</style>
       {/* ── Floating glassmorphism navbar ── */}
@@ -227,7 +225,7 @@ export default function SiteNav() {
                 <ChevronDown size={15} strokeWidth={2.5} style={{ transition: "transform 200ms ease", transform: dienstenOpen ? "rotate(180deg)" : "none" }} />
               </button>
               {dienstenOpen && (
-                <MegaMenu items={diensten} sluit={() => setDienstenOpen(false)} controle={() => { setDienstenOpen(false); setControleOpen(true); }} />
+                <MegaMenu items={diensten} sluit={() => setDienstenOpen(false)} />
               )}
             </div>
             {links.map(l => (
@@ -489,14 +487,12 @@ export default function SiteNav() {
           </div>
         </div>
       </div>
-      <PlaatsbezoekModal open={controleOpen} onClose={() => setControleOpen(false)} bron="Menu gratis dakcontrole"
-        titel="Boek een gratis dakcontrole" subtitel="Yannick komt langs en bekijkt je dak persoonlijk." />
     </>
   );
 }
 
 
-function MegaMenu({ items, sluit, controle }: { items: MegaItem[]; sluit: () => void; controle: () => void }) {
+function MegaMenu({ items, sluit }: { items: MegaItem[]; sluit: () => void }) {
   return (
     <div className="nav-mega">
       <div className="nav-mega-in">
@@ -510,14 +506,6 @@ function MegaMenu({ items, sluit, controle }: { items: MegaItem[]; sluit: () => 
               <span className="nav-mk-naam"><span><Tm t={d.naam} /></span>{d.dienst && <small>{d.dienst}</small>}</span>
             </Link>
           ))}
-        </div>
-        <div className="nav-uit-kolom">
-          <button type="button" className="nav-uit" onClick={controle}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/dakcontrole.webp" alt="" loading="lazy" decoding="async" />
-            <b>Gratis dakcontrole</b>
-            <em>Boek je dakcontrole<ChevronRight size={15} strokeWidth={2.5} /></em>
-          </button>
         </div>
       </div>
     </div>
