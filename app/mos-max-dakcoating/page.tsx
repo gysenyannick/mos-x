@@ -147,7 +147,7 @@ export default function DakcoatingPage() {
           <div>
             <p className="do-oog">MOS‑MAX<Tm t="™" /> dakcoating</p>
             <h2 className="do-h2">Dakcoating gemaakt voor <span>het Belgische weer.</span></h2>
-            <p className="do-p" style={{ marginTop: 16 }}>Een professionele dakcoating beschermt je dak tegen vocht, vorst en mos. Onze MOS‑MAX behandeling sluit de poren opnieuw af en geeft je pannen een mooie, egale&nbsp;kleur.</p>
+            <p className="do-p" style={{ marginTop: 16 }}>Na jaren regen, vorst en zon is de toplaag van je pannen versleten. Ze worden poreus en zuigen water op, en net daar groeit mos. Met MOS‑MAX brengen we na een grondige reiniging twee coatinglagen aan. Die vormen een nieuwe beschermlaag over je pannen: het water loopt er weer af en je dak krijgt een egale kleur naar&nbsp;keuze.</p>
             <div className="dc-acc">
               {info.map((f, i) => {
                 const open = openInfo === i;
