@@ -12,7 +12,6 @@ import WerkgebiedCheck from "@/components/werkgebied-check";
 import SiteReviews from "@/components/site-reviews";
 import SiteServices from "@/components/site-services";
 import SiteAboutYannick from "@/components/site-about-yannick";
-import SiteVergelijking from "@/components/site-vergelijking";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
@@ -253,9 +252,6 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
 
       {/* Wie is MOS-X */}
       <SiteAboutYannick />
-
-      {/* Waarom MOS-X */}
-      <SiteVergelijking />
 
       {/* Voor en na */}
       <section className="do-sectie do-wit">
