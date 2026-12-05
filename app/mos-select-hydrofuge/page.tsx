@@ -51,7 +51,7 @@ const resultaten = [
 
 const faqs: { q: string; a: string; cta?: boolean }[] = [
   { q: "Welke garantie krijg ik?", a: "Je krijgt 5 jaar garantie op de werking van de MOS‑SELECT behandeling: je pannen blijven waterafstotend." },
-  { q: "Voor welke daken is een hydrofuge geschikt?", a: "Voor daken met poreuze pannen die nog niet verkleurd of verweerd zijn, meestal tot zo’n 10 jaar oud. Geglazuurde of heel gladde pannen nemen het middel niet op. Bij het plaatsbezoek kijken we of je dak geschikt is." },
+  { q: "Welke daken zijn geschikt?", a: "Voor daken met poreuze pannen die nog niet verkleurd of verweerd zijn, meestal tot zo’n 10 jaar oud. Geglazuurde of heel gladde pannen nemen het middel niet op. Bij het plaatsbezoek kijken we of je dak geschikt is." },
   { q: "Verandert mijn dak van kleur?", a: "Nee. Het middel is kleurloos. Je dak houdt zijn originele kleur en uitzicht, ook als je meerkleurige pannen hebt." },
   { q: "Wordt het dak eerst gereinigd?", a: "Ja, de dakreiniging zit altijd inbegrepen. We brengen de hydrofuge pas aan als het dak volledig droog is." },
   { q: "Hoelang gaat het mee?", a: "Op een dak in goede staat gaat een hydrofuge 5 à 7 jaar mee. Daarna kan je de behandeling gewoon herhalen." },
@@ -133,9 +133,9 @@ export default function HydrofugePage() {
             <h1 className="do-h1 dc-h1"><b>Bescherm je dak tegen</b> <b><em>vocht, mos en vorst.</em></b></h1>
             <p className="do-p">MOS&#8209;SELECT<Tm t="™" /> is een kleurloos beschermingsproduct. Na een grondige reiniging brengen we het aan op je pannen: ze worden waterafstotend en zijn beschermd tegen vocht, mos en vorst. Ideaal voor daken tot zo&rsquo;n 10&nbsp;jaar&nbsp;oud.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>5 jaar garantie op onze MOS‑SELECT behandeling</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>5 jaar garantie op je behandeling</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Kleurloos, ook voor meerkleurige pannen</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>De tussenstap tussen een reiniging en een coating</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>De tussenstap tussen reiniging en coating</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>

@@ -126,8 +126,8 @@ export default function DakcoatingPage() {
             <p className="do-p">MOS&#8209;MAX<Tm t="™" /> is onze professionele dakcoating. We brengen ze aan over je bestaande dakpannen: je dak krijgt een nieuwe beschermlaag en kleur, voor een fractie van de prijs van een nieuw&nbsp;dak.</p>
             <ul className="dc-hero-vink">
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je dak ziet er weer als nieuw uit</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>10 jaar garantie op onze MOS‑MAX behandeling</li>
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Je stelt een nieuw dak uit, of vermijdt het helemaal</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>10 jaar garantie op je dakcoating</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Een nieuw dak uitstellen of vermijden</li>
             </ul>
             <div className="do-hero-knoppen">
               <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je prijs in 60 seconden<ChevronRight size={17} /></Link>

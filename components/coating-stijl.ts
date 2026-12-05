@@ -126,6 +126,7 @@ export const COATING_CSS = `
   .dc-hero .do-hero-knoppen { margin-bottom: 40px; }
   .dc-hero-vink { list-style: none; margin: 0 0 36px; padding: 0; display: grid; gap: 14px; }
   .dc-hero-vink li { display: flex; align-items: center; gap: 10px; font-size: 15.5px; color: rgba(255,255,255,0.85); font-family: var(--font-inter), system-ui, sans-serif; }
+  @media (max-width: 640px) { .dc-hero-vink li { font-size: min(15.5px, 4vw); } }
   .dc-hero-vink i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #9BCB6C; color: #FFFFFF; flex-shrink: 0; }
 
   .dc-info { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: center; }

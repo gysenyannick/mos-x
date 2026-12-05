@@ -42,7 +42,7 @@ const vergelijk = [
 
 const faqs = [
   { q: "Wat is het onderhoudsplan?", a: "Een vaste opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011SELECT behandeling. We controleren je dak, brengen preventief een antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
-  { q: "Moet mijn dak dan nooit meer gereinigd worden?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
+  { q: "Is reinigen dan nooit meer nodig?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
   { q: "Wat kost het?", a: "Je betaalt een vaste prijs per beurt, incl. btw en verplaatsing. Die hangt af van de grootte van je dak: hoe groter je dak, hoe voordeliger. Met de calculator hierboven zie je meteen jouw prijs, en we nemen altijd contact op om ze te bevestigen." },
   { q: "Zit ik ergens aan vast?", a: "Nee. Je kiest voor periodiek onderhoud of een losse beurt. Voor elke beurt krijg je op tijd een herinnering en beslis je zelf of je ze laat uitvoeren." },
   { q: "Wat gebeurt er als ik stop?", a: "Dan komen we niet meer langs. De garantie op je behandeling blijft gewoon geldig." },
@@ -115,7 +115,7 @@ export default function MosXDakzorgPage() {
             <h1 className="do-h1 dc-h1 mm-h1">MOS&#8209;CARE<Tm t="™" /> is het onderhoudsplan dat je dak <em>jaar na jaar verzorgd&nbsp;houdt.</em></h1>
             <p className="do-p">We komen op vaste momenten terug en houden je dak preventief mosvrij. Zo ben jij altijd&nbsp;gerust.</p>
             <ul className="dc-hero-vink">
-              <li><i><Check size={14} strokeWidth={3.2} /></i>Elk jaar of om de twee jaar, afgestemd op jouw dak</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Om de 1 à 2 jaar, afgestemd op je dak</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Je betaalt per beurt en zit nergens aan vast</li>
               <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 5 nieuwe pannen per beurt inbegrepen</li>
             </ul>

@@ -317,6 +317,8 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
           .wg-sectie { padding: 64px 16px; }
           .wg-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
           .wg-tekst { max-width: 400px; }
+          .wg-tekst { font-size: 15px; }
+          .wg-tekst span { display: inline; }
         }
         @media (max-width: 620px) {
           .wg-titel { font-size: 8vw; }
@@ -334,7 +336,7 @@ export default function WerkgebiedCheck({ focusGemeente, focusProvincie, titel, 
         <div>
           <p className="wg-oog">Werkgebied</p>
           <h2 id="wg-titel" className="wg-titel">{titel ?? <>Komen we <span>tot bij jou?</span></>}</h2>
-          {tekst ? <p className="wg-tekst">{tekst}</p> : <p className="wg-tekst"><span>We werken in heel <b>Antwerpen</b>, <b>Limburg</b> en <b>Vlaams&#8209;Brabant</b>.</span> <span>Vul je postcode in en zie meteen of we bij jou&nbsp;langskomen.</span></p>}
+          {tekst ? <p className="wg-tekst">{tekst}</p> : <p className="wg-tekst"><span>We werken in heel <b>Antwerpen</b>, <b>Limburg</b> en <b>Vlaams&#8209;Brabant</b>.</span> <span>Check hier je&nbsp;postcode.</span></p>}
           <form className="wg-pc" onSubmit={check}>
             <label htmlFor="wg-postcode">Vul je postcode in</label>
             <div className="wg-pc-rij">

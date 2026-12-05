@@ -131,6 +131,18 @@ export const REGIO_CSS = `
     .rg-knoppen .do-knop { width: 100%; }
     .rg-afs { padding: 64px 16px; }
     .rg-afs form { flex-direction: column; }
+    /* Gemeentes: 2 kolommen en eerst 20 tonen, de rest via de knop (links blijven in de pagina) */
+    .rg-gemeentes { columns: 2; column-gap: 20px; }
+    .rg-gemeentes span, .rg-gemeentes a { padding: 10px 0; font-size: 14px; gap: 6px; }
+    .rg-dicht li:nth-child(n+21) { display: none; }
+  }
+  .rg-meer { display: none; }
+  @media (max-width: 640px) {
+    .rg-meer { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 48px; margin-top: 20px; border: 1px solid #CFE5B8; border-radius: 10px; background: #FFFFFF; color: #1A1A1A; font: 700 15px var(--font-montserrat), system-ui, sans-serif; cursor: pointer; transition: background-color .2s ease, border-color .2s ease, transform .15s ease; }
+    .rg-meer svg { color: #9BCB6C; }
+    .rg-meer:hover { background: #EEF6E6; border-color: #9BCB6C; }
+    .rg-meer:active { transform: translateY(1px); }
+    .rg-meer:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
   }
 `;
 
@@ -152,6 +164,7 @@ export async function verstuur(e: React.FormEvent<HTMLFormElement>, waar: string
 export default function RegioPagina({ r }: { r: RegioInhoud }) {
   const [openSectie, setOpenSectie] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [alleGemeentes, setAlleGemeentes] = useState(false);
   const [bezoekOpen, setBezoekOpen] = useState(false);
   const [belStatus, setBelStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
@@ -284,13 +297,18 @@ export default function RegioPagina({ r }: { r: RegioInhoud }) {
             <p className="do-oog">Werkgebied</p>
             <h2 className="do-h2">{r.gemeentesTitel}</h2>
           </div>
-          <ul className="rg-gemeentes">
+          <ul className={alleGemeentes ? "rg-gemeentes" : "rg-gemeentes rg-dicht"}>
             {[...r.gemeentes].sort((x, y) => x.naam.localeCompare(y.naam, "nl")).map((g) => (
               <li key={g.naam}>
                 {g.href ? <Link href={g.href}>{g.naam}<ChevronRight size={14} /></Link> : <span>{g.naam}</span>}
               </li>
             ))}
           </ul>
+          {!alleGemeentes && r.gemeentes.length > 20 && (
+            <button type="button" className="rg-meer" onClick={() => setAlleGemeentes(true)}>
+              Toon alle {r.gemeentes.length} gemeentes<ChevronDown size={16} />
+            </button>
+          )}
         </div>
       </section>
 

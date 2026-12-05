@@ -40,7 +40,7 @@ const inhoud: RegioInhoud = {
   kortAntwoord: "",
   locatieZin: "",
   focusProvincie: "limburg",
-  kaartTekst: <>We werken in {TOTAAL_GEMEENTES} gemeentes in de provincies Antwerpen, Limburg en Vlaams&#8209;Brabant. Vul je postcode in en je krijgt meteen antwoord.</>,
+  kaartTekst: <>We werken in {TOTAAL_GEMEENTES} gemeentes in Antwerpen, Limburg en Vlaams&#8209;Brabant.</>,
   telling: PROVINCIE_TELLING,
   lokaalOog: "Dakreiniging in Limburg",
   lokaalTitel: <>Professionele dakreiniging <span>in Limburg.</span></>,
