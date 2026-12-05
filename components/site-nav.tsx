@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, MessageCircle, Building2, CloudRain } from "lucide-react";
+import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, MessageCircle, CloudRain } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
@@ -162,7 +162,7 @@ export default function SiteNav() {
         .nav-mk-naam { display: flex; align-items: baseline; gap: 8px; margin: 12px 2px 2px; white-space: nowrap; font: 700 15px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; transition: color .15s ease; }
         .nav-mk-naam small { font: 400 13px var(--font-inter), system-ui, sans-serif; letter-spacing: 0; color: #8E8E89; }
         .nav-mk:hover .nav-mk-naam { color: #7AB54E; }
-        .nav-uit-kolom { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+        .nav-uit-kolom { display: grid; grid-template-rows: 1fr; gap: 12px; }
         .nav-uit { position: relative; width: 100%; border: 0; margin: 0; text-align: left; cursor: pointer; font: inherit; align-items: flex-start; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; padding: 18px; border-radius: 14px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; }
         .nav-uit img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: transform .5s ease, opacity .3s ease; }
         .nav-uit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,15,12,0.1) 0%, rgba(11,15,12,0.85) 70%); }
@@ -455,14 +455,6 @@ export default function SiteNav() {
               ))}
             </div>
 
-            <div className="mm-diensten" style={{ marginTop: 8 }}>
-              <Link href="/zakelijk" onClick={() => setMobileOpen(false)} className="mm-dienst mm-in" style={{ animationDelay: "250ms" }}>
-                <i><Building2 size={20} /></i>
-                <span><b>Voor bedrijven</b><small>Dakreiniging en coolroofing</small></span>
-                <ChevronRight size={18} />
-              </Link>
-            </div>
-
             <nav className="mm-links" aria-label="Menu">
               {mobieleLinks.map((l, i) => (
                 <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className={`mm-link mm-in${pathname === l.href ? " actief" : ""}`} style={{ animationDelay: `${210 + i * 40}ms` }}>
@@ -520,12 +512,6 @@ function MegaMenu({ items, sluit, controle }: { items: MegaItem[]; sluit: () => 
           ))}
         </div>
         <div className="nav-uit-kolom">
-          <Link href="/zakelijk" className="nav-uit" onClick={sluit}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/menu-b2b-reiniging.webp" alt="" loading="lazy" decoding="async" />
-            <b>Voor bedrijven</b>
-            <em>Ontdek meer<ChevronRight size={15} strokeWidth={2.5} /></em>
-          </Link>
           <button type="button" className="nav-uit" onClick={controle}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/dakcontrole.webp" alt="" loading="lazy" decoding="async" />

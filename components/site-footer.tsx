@@ -132,7 +132,6 @@ export default function SiteFooter() {
             <FLink href="/mos-max-dakcoating"><span className="ft-nw">MOS&#8209;MAX<Tm t="™" /> dakcoating</span></FLink>
             <FLink href="/mos-select-hydrofuge"><span className="ft-nw">MOS&#8209;SELECT<Tm t="™" /> hydrofuge</span></FLink>
             <FLink href="/diensten/onderhoudsplan"><span className="ft-nw">MOS&#8209;CARE<Tm t="™" /> onderhoudsplan</span></FLink>
-            <FLink href="/zakelijk">Voor bedrijven</FLink>
           </div>
 
           {/* Col 3 — Regio's */}

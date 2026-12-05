@@ -18,8 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pagina("/mos-max-dakcoating", 0.9),
     pagina("/mos-select-hydrofuge", 0.8),
     pagina("/diensten/onderhoudsplan", 0.8),
-    pagina("/zakelijk", 0.7),
-    pagina("/zakelijk/industriele-coatings", 0.6),
     pagina("/realisaties", 0.8, "weekly"),
     pagina("/over-ons", 0.6),
     pagina("/contact", 0.7),
