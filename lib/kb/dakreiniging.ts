@@ -57,7 +57,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat adviseren wij?",
         tekst: [
           "Wacht niet tot er schade is. Hoe vroeger je ingrijpt, hoe kleiner de kans dat de pannen zelf aangetast raken, en hoe goedkoper de oplossing. Een dakreiniging haalt het mos weg, en de antimosbehandeling die erbij inbegrepen is, remt nieuwe groei af.",
-          "Bij een gratis plaatsbezoek kijken we ook of je dak daarna nog een extra bescherming nodig heeft. Op een nieuwer dak kan dat een [hydrofuge](/mos-select-hydrofuge) zijn, op een ouder dak met versleten pannen een [dakcoating](/mos-max-dakcoating). Volstaat een reiniging, dan zeggen we dat ook gewoon.",
+          "Bij een gratis plaatsbezoek kijken we ook of je dak daarna nog een extra bescherming nodig heeft. Op een nieuwer dak kan dat onze [MOS‑SELECT™ hydrofuge](/mos-select-hydrofuge) zijn, op een ouder dak met versleten pannen onze [MOS‑MAX™ dakcoating](/mos-max-dakcoating). Volstaat een reiniging, dan zeggen we dat ook gewoon.",
         ],
       },
     ],
@@ -178,7 +178,7 @@ export const DAKREINIGING: Artikel[] = [
         kop: "Wat adviseren wij?",
         tekst: [
           "Kijk elk voorjaar even naar je dak en je dakgoten, vanaf de straat of vanuit een dakraam. Zie je groene plekjes verschijnen, dan is het tijd voor een behandeling.",
-          "Wil je je er niet mee bezighouden? Met het [MOS-CARE™ onderhoudsplan](/diensten/onderhoudsplan) volgen wij je dak op: we behandelen het preventief tegen mos en controleren meteen je pannen, dakgoten en afvoer.",
+          "Wil je je er niet mee bezighouden? Met het [MOS‑CARE™ onderhoudsplan](/diensten/onderhoudsplan) volgen wij je dak op: we behandelen het preventief tegen mos en controleren meteen je pannen, dakgoten en afvoer.",
         ],
       },
     ],
@@ -237,7 +237,7 @@ export const DAKREINIGING: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "Laat een dak nooit reinigen zonder antimosbehandeling erna. Bij onze dakreiniging zit ze altijd inbegrepen, je hoeft er dus niet apart naar te vragen. Wil je je dak daarna proper houden, dan kan de behandeling op tijd herhaald worden, bijvoorbeeld met het [MOS-CARE™ onderhoudsplan](/diensten/onderhoudsplan).",
+          "Laat een dak nooit reinigen zonder antimosbehandeling erna. Bij onze dakreiniging zit ze altijd inbegrepen, je hoeft er dus niet apart naar te vragen. Wil je je dak daarna proper houden, dan kan de behandeling op tijd herhaald worden, bijvoorbeeld met het [MOS‑CARE™ onderhoudsplan](/diensten/onderhoudsplan).",
         ],
       },
     ],

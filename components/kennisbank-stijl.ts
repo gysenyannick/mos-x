@@ -156,6 +156,8 @@ export const KENNISBANK_CSS = `
   @media (max-width: 640px) {
     .kb-held { padding: 120px 16px 44px; }
     .kb-held-p { font-size: 16px; margin-bottom: 26px; }
+    /* Titel netjes op 2 regels */
+    header.kb-held .kb-held-in h1:not(.hero-title) { font-size: min(2.2rem, calc((100vw - 40px) / 12.4)) !important; white-space: nowrap; }
     .kb-zoek input { height: 54px; font-size: 16px; }
     .kb-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
     .kb-chips::-webkit-scrollbar { display: none; }

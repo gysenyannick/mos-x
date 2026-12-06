@@ -276,7 +276,7 @@ export const ONDERHOUD: Artikel[] = [
       {
         kop: "3. Preventief onderhoud",
         tekst: [
-          "Door je dak tijdig opnieuw te behandelen, voorkom je dat er weer een dikke laag mos groeit. Met het [MOS-CARE™ onderhoudsplan](/diensten/onderhoudsplan) doen we dat voor je, samen met een controle van je dak, je dakgoten en je afvoer, en een rapport.",
+          "Door je dak tijdig opnieuw te behandelen, voorkom je dat er weer een dikke laag mos groeit. Met het [MOS‑CARE™ onderhoudsplan](/diensten/onderhoudsplan) doen we dat voor je, samen met een controle van je dak, je dakgoten en je afvoer, en een rapport.",
         ],
       },
       {
@@ -303,7 +303,7 @@ export const ONDERHOUD: Artikel[] = [
       },
     ],
     faq: [
-      { q: "Wat kost een onderhoudsplan voor je dak?", a: "Bij het [MOS-CARE™ onderhoudsplan](/diensten/onderhoudsplan) betaal je een vaste prijs per beurt. Die hangt af van de grootte van je dak, en je kent ze vooraf." },
+      { q: "Wat kost een onderhoudsplan voor je dak?", a: "Bij het [MOS‑CARE™ onderhoudsplan](/diensten/onderhoudsplan) betaal je een vaste prijs per beurt. Die hangt af van de grootte van je dak, en je kent ze vooraf." },
       { q: "Helpt een koperdraad of zinkstrip tegen mos?", a: "Zulke strips kunnen lokaal wat helpen onder de strip, maar beschermen niet je hele dak. Een behandeling na de reiniging en droge pannen doen meer." },
     ],
     verwant: ["hoe-vaak-dak-ontmossen", "wat-is-een-antimosbehandeling", "wat-is-hydrofuge"],

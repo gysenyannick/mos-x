@@ -175,13 +175,13 @@ export const PRIJZEN: Artikel[] = [
       {
         kop: "Wat adviseren wij?",
         tekst: [
-          "[Bereken vrijblijvend je richtprijs](/#calculator). Na het plaatsbezoek krijg je een vaste prijs, en zeggen we eerlijk of je dak geschikt is voor onze [hydrofuge](/mos-select-hydrofuge).",
+          "[Bereken vrijblijvend je richtprijs](/#calculator). Na het plaatsbezoek krijg je een vaste prijs, en zeggen we eerlijk of je dak geschikt is voor onze [MOS‑SELECT™ hydrofuge](/mos-select-hydrofuge).",
         ],
       },
     ],
     faq: [
       { q: "Is een hydrofuge goedkoper dan een dakcoating?", a: "Ja. Een hydrofuge kost minder dan een coating op hetzelfde dak, maar gaat ook minder lang mee: 5 à 7 jaar." },
-      { q: "Zit de reiniging in de prijs?", a: "Ja. Bij onze [hydrofuge](/mos-select-hydrofuge) zitten de dakreiniging en de antimosbehandeling altijd in de prijs." },
+      { q: "Zit de reiniging in de prijs?", a: "Ja. Bij onze [MOS‑SELECT™ hydrofuge](/mos-select-hydrofuge) zitten de dakreiniging en de antimosbehandeling altijd in de prijs." },
     ],
     verwant: ["hydrofuge-of-dakcoating", "wat-is-hydrofuge", "wat-kost-dakontmossing-per-m2"],
     bronnen: [BRON.bobexOntmossen, BRON.trustupPrijs],

@@ -269,7 +269,16 @@ const CSS = `
     .ol-dit svg { width: 70px; height: 42px; top: 18px; }
     .ol-slot { padding: 30px 20px; }
     .ol-slot-knoppen .do-knop { width: 100%; justify-content: center; }
+    /* Tijdlijn: marge tot de rand, titels netjes op 2 regels */
+    .ol-verhaal { padding-left: 16px; padding-right: 16px; }
+    .ol-stap .do-h2 { font-size: min(29.64px, calc((100vw - 88px) / 11.9)) !important; }
+    .ol-stap .do-h2 span { white-space: nowrap; }
+    /* vtm Lifestyle & Wonen op 1 regel */
+    .ol-middel { white-space: nowrap; font-size: min(28.8px, calc((100vw - 82px) / 11.6)); }
+    /* Afsluiter: voordelen onder elkaar */
+    .ol-slot ul { flex-direction: column; gap: 10px; }
   }
+  @media (min-width: 641px) and (max-width: 1024px) { .ol-verhaal { padding-left: 24px; padding-right: 24px; } }
 `;
 
 export default function OverOnsPage() {
