@@ -13,8 +13,9 @@ import {
 export const runtime = "nodejs";
 
 const EXTRA_LABELS: Record<string, string> = {
-  coating: "Dakreiniging + dakcoating",
-  geen:    "Dakreiniging + antimosbehandeling",
+  coating:   "Dakreiniging + MOS-MAX dakcoating",
+  hydrofuge: "Dakreiniging + MOS-SELECT hydrofuge",
+  geen:      "Dakreiniging + antimosbehandeling",
   advies:  "Advies gewenst",
 };
 
@@ -32,6 +33,7 @@ export async function POST(req: NextRequest) {
     const dak       = (data.get("dak")       as string) ?? "";
     const opp       = (data.get("opp")       as string) ?? "";
     const extra     = (data.get("extra")     as string) ?? "";
+    const care      = data.get("care") === "ja";
     const priceLow  = (data.get("priceLow")  as string) ?? "";
     const priceHigh = (data.get("priceHigh") as string) ?? "";
 
@@ -122,7 +124,11 @@ export async function POST(req: NextRequest) {
             <tr>
               <td style="padding: 7px 0; color: #888; font-size: 13px; vertical-align: top;">Behandeling</td>
               <td style="padding: 7px 0; font-size: 14px; color: #1A1A1A;">${EXTRA_LABELS[extra] ?? extra}</td>
-            </tr>
+            </tr>${care ? `
+            <tr>
+              <td style="padding: 7px 0; color: #888; font-size: 13px; vertical-align: top;">Onderhoud</td>
+              <td style="padding: 7px 0; font-size: 14px; font-weight: 600; color: #1A1A1A;">Interesse in MOS-CARE onderhoudsplan</td>
+            </tr>` : ""}
           </table>
         </div>
 
@@ -151,7 +157,7 @@ export async function POST(req: NextRequest) {
       min: priceLow, max: priceHigh, vat: 21,
       answers: {
         Woningtype: woning, Daktype: dak, Oppervlakte: opp ? `${opp} m²` : "",
-        Behandeling: EXTRA_LABELS[extra] ?? extra, Postcode: postcode,
+        Behandeling: EXTRA_LABELS[extra] ?? extra, Postcode: postcode, Onderhoud: care ? "Interesse in MOS-CARE onderhoudsplan" : "",
         "Foto's": attachments.length ? `${attachments.length} meegestuurd (zie de mail)` : "",
       },
       page: "https://www.mos-x.be (richtprijscalculator)",

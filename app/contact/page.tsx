@@ -5,8 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, ChevronRight, Clock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
-import GoogleBalk from "@/components/google-balk";
-import GoogleScore from "@/components/google-score";
+import HeroVertrouwen from "@/components/hero-vertrouwen";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { FotoKiezer } from "@/components/foto-kiezer";
 
@@ -19,7 +18,7 @@ function WhatsAppIcoon() {
 }
 
 const CONTACT_CSS = `
-  .ct-hero { padding: 132px 24px 72px; background: radial-gradient(700px 420px at 100% 0%, rgba(155,203,108,0.10), transparent 65%), #F7F8F6; }
+  .ct-hero { padding: 132px 24px 72px; background: #F7F8F6; }
   .ct-kruimel { margin: 14px 0 22px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
   .ct-kruimel a { color: #1A1A1A; text-decoration: none; transition: color .2s ease; }
   .ct-kruimel a:hover { color: #7AB54E; }
@@ -68,6 +67,8 @@ const CONTACT_CSS = `
 
   .ct-info { padding: 26px 28px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
   .ct-info ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+  .ct-vest { position: relative; padding-left: 14px; }
+  .ct-vest::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #9BCB6C; }
   .ct-info li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
   .ct-info i { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: #F2F8EC; }
   .ct-info b { display: block; font-size: 14.5px; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
@@ -139,10 +140,7 @@ export default function ContactPage() {
             <p className="do-oog">Contact</p>
             <h1 className="ct-h1">Vragen over je dak? <span>We helpen je graag.</span></h1>
             <p className="do-p">Stel je vraag of vraag vrijblijvend een offerte aan. Je krijgt binnen 1 werkdag een persoonlijk antwoord.</p>
-            <div className="do-hero-bewijs" style={{ borderTopColor: "#E5E7EB", marginTop: 26 }}>
-              <GoogleBalk />
-              <span className="do-garantie-chip" style={{ color: "#545454" }}><Clock size={18} color="#9BCB6C" aria-hidden="true" /><b style={{ color: "#1A1A1A" }}>Binnen 1 werkdag</b> antwoord</span>
-            </div>
+            <div style={{ marginTop: 28 }}><HeroVertrouwen licht /></div>
           </div>
           <div className="ct-foto">
             <img src="/images/IMG_5900.JPEG" alt="Vakman van MOS-X op een dak" style={{ objectPosition: "30% 25%" }} />
@@ -173,9 +171,11 @@ export default function ContactPage() {
                       <label htmlFor="dienst">Interesse in <span>*</span></label>
                       <select id="dienst" name="dienst" required value={velden.dienst} onChange={zet("dienst")}>
                         <option value="" disabled>Kies een dienst</option>
-                        <option value="Dakreiniging">Dakontmossen</option>
-                        <option value="Dakcoating">Dakcoaten</option>
-                        <option value="MOS-X Onderhoudsplan">MOS-X Onderhoudsplan</option>
+                        <option value="Dakreiniging">Dakreiniging</option>
+                        <option value="MOS-MAX dakcoating">MOS‑MAX™ dakcoating</option>
+                        <option value="MOS-SELECT hydrofuge">MOS‑SELECT™ hydrofuge</option>
+                        <option value="MOS-CARE onderhoudsplan">MOS‑CARE™ onderhoudsplan</option>
+                        <option value="Gratis dakcontrole">Gratis dakcontrole</option>
                         <option value="Andere">Andere vraag</option>
                       </select>
                     </div>
@@ -187,7 +187,6 @@ export default function ContactPage() {
                     {status === "sending" ? "Bezig met versturen" : "Verstuur mijn aanvraag"}
                   </button>
                   {status === "error" && <p className="ct-fout" role="alert">Er ging iets mis. Probeer opnieuw of bel ons even.</p>}
-                  <GoogleScore />
                   <p className="ct-noot">Vrijblijvend. We delen je gegevens met niemand.</p>
                 </form>
               )}
@@ -204,7 +203,7 @@ export default function ContactPage() {
               <div className="ct-info">
                 <ul>
                   <li><i><Mail size={18} color="#9BCB6C" /></i><div><b>E-mail</b><a href="mailto:info@mos-x.be">info@mos-x.be</a></div></li>
-                  <li><i><MapPin size={18} color="#9BCB6C" /></i><div><b>Onze vestigingen</b><span>Pastorijstraat 47, 2590 Berlaar</span><span>Bovenpad 100, 2280 Grobbendonk</span></div></li>
+                  <li><i><MapPin size={18} color="#9BCB6C" /></i><div><b>Onze vestigingen</b><span role="list" aria-label="Onze vestigingen"><span role="listitem" className="ct-vest">Pastorijstraat 47, 2590 Berlaar</span><span role="listitem" className="ct-vest">Bovenpad 100, 2280 Grobbendonk</span></span></div></li>
                   <li><i><Clock size={18} color="#9BCB6C" /></i><div><b>Openingsuren</b><span>Ma - za: 08:00 - 17:00</span><span>Zo: gesloten</span></div></li>
                 </ul>
                 <div className="ct-kaart">

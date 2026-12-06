@@ -2,60 +2,56 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, CheckCircle2, ChevronDown, ChevronRight, ClipboardList, Droplets, Eye, Leaf, Phone, ShieldCheck, Sparkles, Wallet, X } from "lucide-react";
+import { Tm } from "@/components/tm";
+import { CalendarCheck, Check, CheckCircle2, ChevronDown, ChevronRight, Phone, X } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
-import GoogleBalk from "@/components/google-balk";
+import HeroVertrouwen from "@/components/hero-vertrouwen";
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
-import GoogleScore from "@/components/google-score";
 import { DIENST_CSS } from "@/components/dienst-stijl";
+import { COATING_CSS } from "@/components/coating-stijl";
+import { MM_CSS } from "@/components/mosmax-sfeer";
+import { useZweven } from "@/components/use-zweven";
+import CarePlannen from "@/components/care-plannen";
+import SiteDakcheck from "@/components/site-dakcheck";
 
-const voordelen = [
-  { Icoon: Leaf, titel: "Mos blijft weg" },
-  { Icoon: Eye, titel: "Gebreken vroeg gezien" },
-  { Icoon: Droplets, titel: "Vrije dakgoten" },
-  { Icoon: Wallet, titel: "Geen dure achterstand" },
-  { Icoon: Sparkles, titel: "Langer mooi" },
-  { Icoon: ClipboardList, titel: "Rapport na elk bezoek" },
-];
 
 const stappen = [
-  { nr: "01", titel: "Aanvragen", tekst: "Je vraagt een onderhoudsplan aan, wij plannen een datum." },
-  { nr: "02", titel: "Antimosbehandeling", tekst: "We houden het mos preventief weg." },
-  { nr: "03", titel: "Dakinspectie", tekst: "Met een rapport in je klantenzone." },
+  { nr: "01", titel: "Na je reiniging", tekst: "We stellen je een onderhoudsplan voor en spreken samen af hoe vaak we terugkomen." },
+  { nr: "02", titel: "Wij onderhouden je dak", tekst: "We controleren je dak, reinigen de goten, vervangen tot 5 kapotte pannen en behandelen je dak preventief tegen mos." },
+  { nr: "03", titel: "Jij behoudt het overzicht", tekst: "Na elke onderhoudsbeurt ontvang je een fotorapport met aanbevelingen." },
 ];
 
 const inbegrepen = [
-  { titel: "Antimosbehandeling", tekst: "We behandelen je dak preventief met een antimosmiddel, zodat het mos niet terugkomt." },
-  { titel: "Volledige dakcontrole", tekst: "We controleren je dakpannen, nokken en de algemene staat van je dak." },
-  { titel: "Dakgoten en afvoer", tekst: "We controleren je dakgoten en afvoeren, zodat het water goed wegloopt." },
-  { titel: "Veluxen en zinkwerk", tekst: "We kijken de gevoelige zones na waar problemen meestal beginnen." },
-  { titel: "Kleine herstellingen", tekst: "Losse of beschadigde pannen en kleine gebreken pakken we meteen aan waar mogelijk." },
-  { titel: "Rapport in je klantenzone", tekst: "Na de beurt krijg je een volledig rapport met foto's van hoe je dak erbij ligt." },
+  { titel: "Volledige inspectie", tekst: "We controleren je pannen, de nok, de aansluitingen, dakramen en het zinkwerk." },
+  { titel: "Preventieve antimos", tekst: "Bij elke beurt brengen we een antimosbehandeling aan. Dat werkt preventief: mos krijgt geen kans en een volledige reiniging is niet meer nodig." },
+  { titel: "Tot 5 dakpannen vervangen", tekst: "Zien we een gebroken of verschoven pan, dan vervangen we die meteen. Tot 5 pannen per beurt zijn inbegrepen." },
+  { titel: "Goten en afvoeren", tekst: "Waar nodig reinigen we je dakgoten en afvoeren, zodat het water goed wegloopt." },
+  { titel: "Fotorapport", tekst: "Na elke beurt een digitaal conditierapport met foto's en aanbevelingen in je klantenzone." },
+
+  { titel: "Tot 5 pannen vervangen", tekst: "Kapotte of beschadigde pannen vervangen we meteen, tot 5 per beurt." },
 ];
 
 const vergelijk = [
-  { zonder: "Mos groeit ongemerkt aan", met: "Vaste controles" },
-  { zonder: "Verstopte dakgoten", met: "Goten blijven vrij" },
-  { zonder: "Kleine schade wordt groot", met: "Problemen vroeg opgelost" },
-  { zonder: "Onverwachte kosten", met: "Vaste prijs vooraf" },
+  { zonder: "Mos groeit ongemerkt terug", met: "Preventief behandeld tegen mos" },
+  { zonder: "Kleine schade wordt grote schade", met: "Problemen vroeg opgelost" },
+  { zonder: "Goten raken verstopt", met: "Goten en afvoeren gereinigd" },
+  { zonder: "Opnieuw een volledige reiniging", met: "Je dak blijft levenslang proper" },
+  { zonder: "Je weet niet hoe je dak ervoor staat", met: "Elk jaar een fotorapport" },
 ];
 
 const faqs = [
-  { q: "Wat is het onderhoudsplan?", a: "Onderhoud voor een dak dat al gereinigd is. We behandelen je dak preventief met een antimosmiddel, zodat het mos geen kans krijgt. Tegelijk kijken we je hele dak na." },
-  { q: "Wat kost onderhoud?", a: "Een onderhoudsbeurt kost vanaf €250. De exacte prijs hangt af van de grootte van je dak. Je kent die prijs vooraf, zonder verrassingen." },
-  { q: "Voor wie is het onderhoudsplan?", a: "Voor wie zijn dak al heeft laten reinigen en het graag zo houdt. Omdat je dak al proper is, volstaat een antimosbehandeling." },
-  { q: "Wat met grotere herstellingen?", a: "Kleine herstellingen nemen we meteen mee. Voor grotere herstellingen maken we eerst een aparte offerte, zodat je vooraf weet waar je aan toe bent." },
+  { q: "Wat is het onderhoudsplan?", a: "Een vaste opvolging van je dak na je reiniging en je MOS\u2011MAX of MOS\u2011SELECT behandeling. We controleren je dak, brengen preventief een antimosbehandeling aan en houden je dak zo levenslang mosvrij." },
+  { q: "Is reinigen dan nooit meer nodig?", a: "Daar dient het plan voor. Met een antimosbehandeling op het juiste moment krijgt mos geen kans, en is een volledige reiniging normaal niet meer nodig." },
+  { q: "Wat kost het?", a: "Je betaalt een vaste prijs per beurt, incl. btw en verplaatsing. Die hangt af van de grootte van je dak: hoe groter je dak, hoe voordeliger. Met de calculator hierboven zie je meteen jouw prijs, en we nemen altijd contact op om ze te bevestigen." },
+  { q: "Zit ik ergens aan vast?", a: "Nee. Je kiest voor periodiek onderhoud of een losse beurt. Voor elke beurt krijg je op tijd een herinnering en beslis je zelf of je ze laat uitvoeren." },
+  { q: "Wat gebeurt er als ik stop?", a: "Dan komen we niet meer langs. De garantie op je behandeling blijft gewoon geldig." },
+  { q: "Wat met grotere herstellingen?", a: "Kleine herstellingen en tot 5 pannen per beurt zitten in je plan. Voor grotere werken krijg je eerst een aparte prijs, met voorrang in onze planning." },
 ];
 
 const DAKZORG_CSS = `
   .do-hero > img { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; z-index: -2; }
-  .dz-stappen { margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .dz-stap { padding: 26px 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
-  .dz-stap span { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 11px; background: #9BCB6C; color: #FFFFFF; font-size: 14px; font-weight: 800; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-stap b { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-stap p { margin: 0; font-size: 15px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: pretty; }
-  .do-hero .do-p, .dz-stap p, .do-antwoord p, .do-cta p { text-wrap: balance; }
+  .do-hero .do-p, .do-antwoord p, .do-cta p { text-wrap: balance; }
 
   .dz-vgl { max-width: 860px; margin: 0 auto; border-radius: 20px; overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
   .dz-vgl-kop, .dz-vgl-rij { display: grid; grid-template-columns: 1fr 1fr; }
@@ -64,39 +60,29 @@ const DAKZORG_CSS = `
   .dz-vgl-rij span { display: flex; align-items: center; gap: 12px; padding: 17px 26px; border-top: 1px solid #E5E7EB; font-size: 15.5px; color: #8E8E89; white-space: nowrap; font-family: var(--font-inter), system-ui, sans-serif; }
   .dz-vgl-rij span + span { color: #1A1A1A; font-weight: 600; background: #FBFDF9; border-left: 1px solid #E5E7EB; }
   .dz-vgl-rij span svg { flex: none; }
-  .dc-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .dc-kaart { padding: 32px; border-radius: 20px; border: 1px solid #E5E7EB; background: #FFFFFF; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
-  .dc-kaart.goed { border-color: #CFE5B8; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 0 0 3px rgba(155,203,108,0.15); }
-  .dc-kaart h3 { margin: 0 0 18px; display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dc-kaart ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .dc-kaart li { display: flex; align-items: flex-start; gap: 12px; font-size: 15.5px; line-height: 1.5; color: #1A1A1A; font-family: var(--font-inter), system-ui, sans-serif; }
-  .dc-kaart li svg { flex: none; margin-top: 2px; }
-  .dc-kaart:not(.goed) li { color: #545454; }
 
-  .dz-prijs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: center; justify-content: space-between; }
-  .dz-zekerheden { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .dz-zekerheden li { display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #1A1A1A; font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan { position: relative; padding: 32px; border-radius: 24px; color: #FFFFFF; background: radial-gradient(420px 260px at 100% 0%, rgba(155,203,108,0.22), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 80%); box-shadow: 0 30px 70px -30px rgba(11,15,12,0.7); border: 1px solid rgba(155,203,108,0.35); }
-  .dz-plan-kop { display: flex; justify-content: space-between; align-items: center; }
-  .dz-plan-naam { font-size: 15px; font-weight: 800; letter-spacing: 0.02em; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan-label { padding: 5px 11px; border-radius: 999px; background: #9BCB6C; color: #0B0F0C; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan-prijs { margin: 26px 0 6px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan-prijs small { width: 100%; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
-  .dz-plan-prijs b { font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-  .dz-plan-prijs span { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.65); font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan-ritme { margin: 0 0 22px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 15px; color: #B9DE95; font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan-kies { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); font-family: var(--font-montserrat), system-ui, sans-serif; }
-  .dz-plan ul { margin: 0 0 26px; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .dz-plan li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: rgba(255,255,255,0.88); font-family: var(--font-inter), system-ui, sans-serif; }
-  .dz-plan .do-knop { width: 100%; }
-  .dz-plan .do-knop:focus-visible { outline-color: #FFFFFF; }
-  .dz-plan-noot { margin: 12px 0 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.55); font-family: var(--font-inter), system-ui, sans-serif; }
 
+  .do-hero-tekst:has(.mm-h1) { max-width: 680px; }
+  .do-hero .mm-h1 { max-width: 680px; }
+  .dz-slot { margin: 18px 0 0; font: 700 17px/1.4 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; color: #1A1A1A; }
+  .dz-alles { white-space: nowrap; }
+  .dz-alles span { display: inline !important; }
+  .do-werk > div:has(.dz-alles) { container-type: inline-size; min-width: 0; }
+  .dz-alles { font-size: min(2.6rem, calc(100cqi / 16.2)) !important; }
+  .dz-stappen { margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dz-stap { padding: 26px 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+  .dz-stap span { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 11px; background: #9BCB6C; color: #FFFFFF; font-size: 14px; font-weight: 800; font-family: var(--font-montserrat), system-ui, sans-serif; }
+  .dz-stap b { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
+  .dz-stap p { margin: 0; font-size: 15px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: pretty; }
+  .dr-dc .dc-sectie { padding: 80px 0; border-top: 0; background: radial-gradient(640px 320px at 100% 0%, rgba(155,203,108,0.08), transparent 70%), #F7F8F6; }
+  @media (max-width: 480px) { .dr-dc .dc-sectie { padding: 64px 0; } }
+  .dz-in { margin: 22px 0 30px; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .dz-in li { display: flex; align-items: flex-start; gap: 12px; font: 400 16px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.88); }
+  .dz-in li svg { flex: none; margin-top: 2px; }
+  .dz-vgl-rij span { white-space: normal !important; }
   @media (max-width: 960px) {
-    .dz-prijs { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .dz-plan { padding: 26px 22px; }
     .do-hero > img { width: 100%; }
-    .dz-stappen, .dc-vs { grid-template-columns: minmax(0, 1fr); }
+    .dz-stappen { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
     .dz-vgl-kop { display: none; }
@@ -104,37 +90,40 @@ const DAKZORG_CSS = `
     .dz-vgl-rij:first-of-type { border-top: 0; }
     .dz-vgl-rij span, .dz-vgl-rij span + span { padding: 3px 0; border: 0; background: none; font-size: 14.5px; }
     .dz-vgl-rij span:first-child { color: #A3A8A0; text-decoration: line-through; text-decoration-color: rgba(163,168,160,0.6); }
-    .dc-kaart { padding: 24px; }
   }
 `;
 
 export default function MosXDakzorgPage() {
-  const [openStap, setOpenStap] = useState<number | null>(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [openStap, setOpenStap] = useState<number | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
+  useZweven();
 
   return (
     <PageLayout>
-      <style>{DIENST_CSS + DAKZORG_CSS}</style>
+      <style>{DIENST_CSS + COATING_CSS + DAKZORG_CSS + MM_CSS}</style>
+      <div className="mm-pagina">
 
       {/* Hero */}
       <section className="do-hero">
         <img src="/images/16.JPEG" alt="" aria-hidden="true" />
         <div className="do-wrap">
           <div className="do-hero-tekst">
-            <BackLink href="/diensten" dark />
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS-X Onderhoudsplan</p>
-            <p className="do-oog">MOS-X Onderhoudsplan</p>
-            <h1 className="do-h1">Je dak blijft verzorgd. <span>Jaar na jaar.</span></h1>
-            <p className="do-p">Wij houden het mos weg en je dak in het oog. Zo ligt het er jarenlang mooi bij.</p>
+            <BackLink href="/#diensten" dark />
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" /><Link href="/#diensten">Diensten</Link><ChevronRight size={13} color="#9BCB6C" />MOS‑CARE onderhoudsplan</p>
+            <p className="do-oog">MOS‑CARE<Tm t="™" /> onderhoudsplan</p>
+            <h1 className="do-h1 dc-h1 mm-h1">MOS&#8209;CARE<Tm t="™" /> is het onderhoudsplan dat je dak <em>jaar na jaar verzorgd&nbsp;houdt.</em></h1>
+            <p className="do-p">We komen op vaste momenten terug en houden je dak preventief mosvrij. Zo ben jij altijd&nbsp;gerust.</p>
+            <ul className="dc-hero-vink">
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Om de 1 à 2 jaar, afgestemd op je dak</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Je betaalt per beurt en zit nergens aan vast</li>
+              <li><i><Check size={14} strokeWidth={3.2} /></i>Tot 5 nieuwe pannen per beurt inbegrepen</li>
+            </ul>
             <div className="do-hero-knoppen">
-              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag een onderhoudsplan aan<ChevronRight size={17} /></button>
-              <a className="do-knop do-knop-d" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
+              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
+              <a className="do-knop do-knop-d" href="#care-calculator">Bereken je prijs<ChevronRight size={17} /></a>
             </div>
-            <div className="do-hero-bewijs">
-              <GoogleBalk />
-              <span className="do-garantie-chip"><ShieldCheck size={18} color="#9BCB6C" aria-hidden="true" />Vanaf <b>€250</b> per onderhoudsbeurt</span>
-            </div>
+            <HeroVertrouwen />
           </div>
         </div>
       </section>
@@ -143,16 +132,14 @@ export default function MosXDakzorgPage() {
       <section className="do-sectie do-wit">
         <div className="do-wrap do-waarom">
           <div className="do-slider">
-            <img src="/images/7.JPEG" alt="Verzorgde pannendaken na onderhoud" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
+            <img src="/images/7.JPEG" alt="Verzorgde pannendaken na onderhoud" loading="lazy" decoding="async" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
           </div>
           <div>
             <p className="do-oog">Waarom een onderhoudsplan?</p>
-            <h2 className="do-h2">Langer genieten van <span style={{ display: "block" }}>een verzorgd dak.</span></h2>
-            <ul className="do-voordelen">
-              {voordelen.map(({ Icoon, titel }) => (
-                <li key={titel}><i><Icoon size={20} color="#9BCB6C" /></i>{titel}</li>
-              ))}
-            </ul>
+            <h2 className="do-h2">Een proper dak blijft <span style={{ display: "block" }}>niet vanzelf proper.</span></h2>
+            <p className="do-p" style={{ marginTop: 18 }}>Elk jaar waaien nieuwe mossporen op je dak. Met een preventieve antimosbehandeling krijgt nieuwe aangroei geen&nbsp;kans.</p>
+            <p className="do-p" style={{ marginTop: 14 }}>Tijdens het onderhoud controleren we ook je dakpannen en dakgoten. Kleine gebreken die je vanaf de grond niet ziet, sporen wij vroegtijdig op en pakken we aan voordat ze uitgroeien tot dure&nbsp;problemen.</p>
+            <p className="dz-slot">Voorkomen is goedkoper dan herstellen.</p>
           </div>
         </div>
       </section>
@@ -163,9 +150,9 @@ export default function MosXDakzorgPage() {
           <div className="do-kop">
             <div>
               <p className="do-oog">Zo werkt het</p>
-              <h2 className="do-h2">In drie stappen <span>naar een verzorgd dak.</span></h2>
+              <h2 className="do-h2">Op vaste momenten. <span>Wij doen de rest.</span></h2>
             </div>
-            <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag een onderhoudsplan aan<ChevronRight size={17} /></button>
+            <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
           </div>
           <div className="dz-stappen">
             {stappen.map((s) => (
@@ -179,11 +166,11 @@ export default function MosXDakzorgPage() {
       <section className="do-donker">
         <div className="do-wrap do-werk">
           <div className="do-werk-foto">
-            <img src="/images/4.jpg" alt="Hoogwerker van MOS-X bij een woning voor een onderhoudsbeurt" style={{ objectPosition: "45% center" }} />
+            <img src="/images/4.jpg" alt="Hoogwerker van MOS-X bij een woning voor een onderhoudsbeurt" loading="lazy" decoding="async" style={{ objectPosition: "45% center" }} />
           </div>
           <div>
             <p className="do-oog">Wat zit erin?</p>
-            <h2 className="do-h2">Alles in <span style={{ display: "block" }}>één onderhoudsbeurt.</span></h2>
+            <h2 className="do-h2 dz-alles">Alles in <span>één onderhoudsbeurt.</span></h2>
             <div className="do-stappen">
               {inbegrepen.map((s, i) => {
                 const open = openStap === i;
@@ -199,40 +186,18 @@ export default function MosXDakzorgPage() {
                 );
               })}
             </div>
-            <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}><CalendarCheck size={18} />Vraag een onderhoudsplan aan</button>
+            <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}><CalendarCheck size={18} />Vraag je onderhoudsplan aan</button>
           </div>
         </div>
       </section>
 
-      {/* Prijs */}
-      <section id="dakzorg-prijs" className="do-sectie do-wit" style={{ scrollMarginTop: 100 }}>
-        <div className="do-wrap dz-prijs">
-          <div>
-            <p className="do-oog">Prijs</p>
-            <h2 className="do-h2">Een vaste prijs, <span style={{ display: "block" }}>vooraf afgesproken.</span></h2>
-            <p className="do-p" style={{ marginTop: 18 }}>De prijs hangt af van de grootte van je dak. Je weet vooraf exact waar je aan toe bent.</p>
-            <ul className="dz-zekerheden">
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Mos krijgt geen kans</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Kleine herstellingen inbegrepen</li>
-              <li><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />Rapport na elke beurt</li>
-            </ul>
-          </div>
-          <div className="dz-plan">
-            <div className="dz-plan-kop">
-              <span className="dz-plan-naam">MOS-X Onderhoudsplan</span>
-              <span className="dz-plan-label">Op maat</span>
-            </div>
-            <div className="dz-plan-prijs"><small>vanaf</small><b>€250</b><span>per onderhoudsbeurt</span></div>
-            <p className="dz-plan-ritme">Antimosbehandeling met dakinspectie.</p>
-            <p className="dz-plan-kies">Inbegrepen</p>
-            <ul>
-              {inbegrepen.map((i) => <li key={i.titel}><CheckCircle2 size={18} color="#9BCB6C" aria-hidden="true" />{i.titel}</li>)}
-            </ul>
-            <button type="button" className="do-knop do-knop-g" onClick={() => setBezoekOpen(true)}>Vraag een onderhoudsplan aan<ChevronRight size={17} /></button>
-            <p className="dz-plan-noot">Grote herstellingen via aparte offerte</p>
-          </div>
-        </div>
-      </section>
+      {/* Prijs: formules en calculator */}
+      <CarePlannen />
+
+      {/* Gratis dakinspectie */}
+      <div className="dr-dc"><SiteDakcheck bron="Onderhoudsplan gratis dakinspectie" oog="Gratis dakinspectie" titel={<>Laat je dak <br />eerst <span>inspecteren.</span></>}
+        tekst="We bekijken je dak ter plaatse en zeggen eerlijk wat het nodig heeft. Samen kiezen we het onderhoudsplan dat bij jouw dak past."
+        punten={["In welke staat is je dak?", "Hoe vaak is onderhoud nodig?", "Een plan op maat, zonder verplichting"]} knop="Boek een gratis dakinspectie" /></div>
 
       {/* Met of zonder */}
       <section className="do-sectie do-zacht">
@@ -242,7 +207,7 @@ export default function MosXDakzorgPage() {
               <p className="do-oog">Het verschil</p>
               <h2 className="do-h2">Met of zonder <span>onderhoudsplan.</span></h2>
             </div>
-            <p className="do-p">Een dak dat regelmatig onderhouden wordt, gaat jaren langer mee.</p>
+            <p className="do-p">Wat je merkt als we je dak elk jaar&nbsp;opvolgen.</p>
           </div>
           <div className="dz-vgl">
             <div className="dz-vgl-kop"><span>Zonder onderhoudsplan</span><span>Met onderhoudsplan</span></div>
@@ -259,22 +224,20 @@ export default function MosXDakzorgPage() {
       {/* FAQ */}
       <section className="do-sectie do-wit">
         <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Veelgestelde vragen</p>
-              <h2 className="do-h2">Alles over het <span>onderhoudsplan.</span></h2>
-            </div>
+          <div className="dc-mv-kop">
+            <p className="do-oog">Veelgestelde vragen</p>
+            <h2 className="do-h2">Alles over het <span>MOS&#8209;CARE<Tm t="™" /> onderhoudsplan.</span></h2>
           </div>
-          <div className="do-faq">
+          <div className="dc-mv">
             {faqs.map((f, i) => {
               const open = openFaq === i;
               return (
-                <div key={f.q} className={open ? "do-vraag open" : "do-vraag"}>
+                <div key={f.q} className={open ? "dc-mv-item open" : "dc-mv-item"}>
                   <button type="button" aria-expanded={open} onClick={() => setOpenFaq(open ? null : i)}>
-                    {f.q}
-                    <ChevronDown size={19} aria-hidden="true" />
+                    <span className="dc-mv-q">{f.q}</span>
+                    <span className="dc-mv-plus" aria-hidden="true" />
                   </button>
-                  {open && <div className="do-antwoord"><p>{f.a}</p></div>}
+                  <div className="dc-acc-tekst"><div><p className="dc-faq-p"><Tm t={f.a} /></p></div></div>
                 </div>
               );
             })}
@@ -283,23 +246,23 @@ export default function MosXDakzorgPage() {
       </section>
 
       {/* Afsluiter */}
-      <section className="do-sectie do-wit" style={{ paddingTop: 0 }}>
+      <section className="do-sectie do-zacht">
         <div className="do-wrap">
           <div className="do-cta">
             <div>
               <h2>Klaar voor een <span style={{ whiteSpace: "nowrap" }}>zorgeloos dak?</span></h2>
-              <p>Antimos en dakinspectie in één beurt, al vanaf €250.</p>
-              <GoogleScore donker />
             </div>
             <div className="do-cta-knoppen">
-              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag een onderhoudsplan aan<ChevronRight size={17} /></button>
-              <a className="do-knop do-knop-d" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
+              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => setBezoekOpen(true)}>Vraag je onderhoudsplan aan<ChevronRight size={17} /></button>
+              <a className="do-knop do-knop-d" href="tel:+32468352869"><Phone size={16} />Bel ons</a>
             </div>
           </div>
         </div>
       </section>
 
-      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="MOS-X Onderhoudsplan" bron="Onderhoudsplan pagina" titel="Vraag een onderhoudsplan aan" subtitel="We nemen contact op en plannen een datum." voorbeeld="Bv. Mijn dak werd vorig jaar gereinigd. Een beurt in het voorjaar zou ideaal zijn." />
+      </div>
+
+      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} defaultDienst="MOS‑CARE™ onderhoudsplan" bron="Onderhoudsplan pagina" titel="Vraag een onderhoudsplan aan" subtitel="We nemen contact op en plannen een datum." voorbeeld="Bv. Mijn dak werd vorig jaar gereinigd. Een beurt in het voorjaar zou ideaal zijn." />
     </PageLayout>
   );
 }

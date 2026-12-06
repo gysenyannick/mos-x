@@ -1,5 +1,6 @@
 "use client";
 
+import { Tm } from "@/components/tm";
 import { ChevronRight } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 
@@ -13,25 +14,59 @@ const usps = [
 export default function SiteAboutYannick() {
 
   return (
-    <section style={{
+    <section className="ay-sectie" style={{
       padding: "80px 0", overflow: "hidden", position: "relative",
       background: "radial-gradient(700px 420px at 12% 20%, rgba(155,203,108,0.10), transparent 65%), radial-gradient(640px 400px at 92% 85%, rgba(155,203,108,0.08), transparent 65%), #F7F8F6",
       borderTop: "1px solid #EEF0EA", borderBottom: "1px solid #EEF0EA",
     }}>
-      <div className="about-yannick-wrap" style={{ maxWidth: "1300px", margin: "0 auto", padding: "0 40px" }}>
+      <div className="about-yannick-wrap" style={{ maxWidth: "1300px", margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
 
         <div className="flex flex-col lg:flex-row" style={{ gap: "32px", alignItems: "stretch" }}>
 
           {/* ── LINKS: foto ── */}
           <div className="about-yannick-photo-wrap" style={{ flex: "0 0 45%", position: "relative" }}>
+            <style>{`
+              .ay-body { margin-bottom: 40px; max-width: 630px; }
+              @media (max-width: 767px) { .ay-sectie { padding-bottom: 56px !important; } }
+              .ay-body p { margin: 0; font: 400 16px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
+              .ay-body p + p { margin-top: 14px; }
+              .ay-body b { font-weight: 600; color: #1A1A1A; }
+              .ay-naam { position: absolute; z-index: 3; left: 22px; bottom: 24px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+              .ay-naam-n { margin: 0; color: #FFFFFF; font: 800 18px/1.15 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+              .ay-naam-r { margin: 3px 0 0; color: rgba(255,255,255,0.88); font: 500 13px/1.3 var(--font-inter), system-ui, sans-serif; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+              .ay-pijl { flex: none; width: 54px; height: 50px; margin-bottom: 18px; color: #9BCB6C; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+              .ay-schaduw { position: absolute; inset: auto 0 0 0; height: 45%; z-index: 2; pointer-events: none; border-radius: 0 0 16px 16px;
+                background: linear-gradient(to top, rgba(11,15,12,0.72), rgba(11,15,12,0) 100%); }
+              @media (max-width: 1023px) { .ay-naam { left: 16px; bottom: 18px; } .ay-naam-n { font-size: 16.5px; } }
+              @media (min-width: 1024px) {
+                .about-yannick-photo-wrap { flex: 0 0 38% !important; margin-right: 56px; align-self: center; }
+                .about-yannick-photo-inner { min-height: 420px !important; }
+              }
+              @media (max-width: 1023px) {  .about-yannick-photo-inner { min-height: 340px !important; } }
+            `}</style>
+            {/* Naamlabel */}
+            <span className="ay-schaduw" aria-hidden="true" />
+            <div className="ay-naam">
+              <div>
+                <p className="ay-naam-n">Yannick</p>
+                <p className="ay-naam-r">Oprichter &amp; zaakvoerder</p>
+              </div>
+              <svg className="ay-pijl" viewBox="0 0 54 50" fill="none" aria-hidden="true">
+                <path d="M4 44C22 42 38 32 44 10" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                <path d="M36.5 15.5L44 7.5L50 16.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
             <div className="about-yannick-photo-inner" style={{
               position: "relative",
+              zIndex: 1,
               height: "100%",
               minHeight: "460px",
+              boxShadow: "0 30px 60px -30px rgba(30,51,36,0.45)",
+              borderRadius: "16px",
             }}>
               <img loading="lazy" decoding="async"
                 src="/images/yannick-op-dak-srgb.JPEG"
-                alt="Yannick - oprichter MOS-X"
+                alt="Yannick van MOS-X aan het werk op een dak"
                 className="about-yannick-photo"
                 style={{
                   position: "absolute",
@@ -44,32 +79,6 @@ export default function SiteAboutYannick() {
                 }}
               />
 
-              {/* Naamlabel linksonder op de foto */}
-              <div style={{
-                position: "absolute",
-                bottom: "20px",
-                left: "16px",
-                background: "rgba(11,15,12,0.75)",
-                backdropFilter: "blur(6px)",
-                borderRadius: "10px",
-                padding: "10px 16px",
-                zIndex: 10,
-              }}>
-                <p style={{
-                  color: "#FFFFFF",
-                  fontSize: "15px",
-                  fontWeight: 700,
-                  fontFamily: "var(--font-montserrat), system-ui, sans-serif",
-                  margin: 0,
-                }}>Yannick</p>
-                <p style={{
-                  color: "#9BCB6C",
-                  fontSize: "12px",
-                  fontWeight: 500,
-                  fontFamily: "var(--font-inter), system-ui, sans-serif",
-                  margin: "2px 0 0 0",
-                }}>Oprichter & Vakspecialist MOS-X</p>
-              </div>
             </div>
           </div>
 
@@ -96,13 +105,10 @@ export default function SiteAboutYannick() {
             <div style={{ width: "48px", height: "3px", background: "#9BCB6C", borderRadius: "2px", marginBottom: "20px" }} />
 
             {/* Body */}
-            <p style={{
-              fontSize: "16px", lineHeight: 1.7, color: "#545454",
-              fontFamily: "var(--font-inter), system-ui, sans-serif",
-              marginBottom: "40px", maxWidth: "560px", textWrap: "balance",
-            }}>
-              Een dak reinigen is één ding. Een bedrijf kiezen waarop je kunt vertrouwen, is minstens even belangrijk. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> duidelijke afspraken, heldere communicatie en goede service centraal.
-            </p>
+            <div className="ay-body">
+              <p>Een dak reinigen vraagt vakmanschap. Een zorgeloze ervaring vraagt meer. Daarom staan bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> <b>kwaliteit, duidelijke afspraken en persoonlijke service</b> centraal. Zo weet je precies waar je aan toe&nbsp;bent.</p>
+              <p>Bij <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> doen we één ding, en dat doen we goed: daken onderhouden. Vanuit onze ervaring ontwikkelden we drie eigen behandelingen: <b><span style={{ whiteSpace: "nowrap" }}>MOS‑MAX<Tm t="™" /></span>, <span style={{ whiteSpace: "nowrap" }}>MOS‑SELECT<Tm t="™" /></span> en <span style={{ whiteSpace: "nowrap" }}>MOS‑CARE<Tm t="™" /></span></b>. Elk afgestemd op wat jouw dak écht nodig&nbsp;heeft.</p>
+            </div>
 
             {/* USPs */}
             <p style={{ fontFamily: "var(--font-montserrat), system-ui, sans-serif", fontWeight: 700, fontSize: "clamp(14px, 3.9vw, 15px)", color: "#1A1A1A", marginBottom: "12px" }}>

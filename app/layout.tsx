@@ -1,7 +1,6 @@
 ﻿import type { Metadata } from "next";
 import { Inter, Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import MobileContactBar from "@/components/mobile-contact-bar";
 import CalculatorScroll from "@/components/calculator-scroll";
 import SiteChrome from "@/components/site-chrome";
 import JsonLd from "@/components/json-ld";
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | MOS-X",
   },
   description:
-    "MOS-X ontmost, reinigt en coat daken in de provincies Antwerpen, Oost-Vlaanderen, Vlaams-Brabant en Limburg. 2 jaar mosvrij-garantie, 10 jaar garantie op de hechting en een duidelijke prijs vooraf.",
+    "MOS-X ontmost, reinigt en coat daken in de provincies Antwerpen, Vlaams-Brabant en Limburg. Antimosbehandeling na elke reiniging, 10 jaar garantie op de hechting en een duidelijke prijs vooraf.",
   applicationName: "MOS-X",
   icons: {
     icon: "/images/Favicon Mos-x.png",
@@ -67,9 +66,8 @@ export default function RootLayout({
         {children}
         <CalculatorScroll />
         <SiteChrome>
-        <MobileContactBar />
         <ExitPopup />
-        <div className="hidden lg:block">
+        <div>
           <a
             href="https://wa.me/32468352869"
             target="_blank"

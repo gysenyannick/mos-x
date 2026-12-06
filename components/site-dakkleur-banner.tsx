@@ -26,7 +26,7 @@ export default function SiteDakkleurBanner() {
     <section id="dakkleur" className="dkb-buiten">
     <div className="dkb">
       <style>{`
-        .dkb-buiten { padding: 88px 24px 100px; background: linear-gradient(#F7F8F6, #FFFFFF 160px); }
+        .dkb-buiten { padding: 16px 24px 100px; background: #FFFFFF; }
         .dkb { position: relative; overflow: hidden; isolation: isolate; max-width: 1180px; margin: 0 auto; padding: 96px 24px; border-radius: 28px; border: 1px solid rgba(155,203,108,0.5); box-shadow: 0 28px 80px -30px rgba(11,15,12,0.55); background: #0B0F0C url("/images/Na bevel.jpg") center 40% / cover no-repeat; }
         .dkb::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(800px 420px at 50% 50%, rgba(11,15,12,0.55), transparent 75%), linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(14,24,17,0.8) 45%, rgba(11,15,12,0.95) 100%); }
         .dkb::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(700px 300px at 50% 100%, rgba(155,203,108,0.18), transparent 70%); pointer-events: none; }
@@ -55,18 +55,33 @@ export default function SiteDakkleurBanner() {
         .dkb-knop:hover { background: #7AB54E; }
         .dkb-knop:active { transform: translateY(1px); }
         .dkb-knop:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        .dkb-waaier { margin-top: 34px; display: flex; flex-direction: column; align-items: center; }
+        .dkb-waaier-tip { position: relative; margin: 0 0 12px; font: 700 13px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .02em; color: #9BCB6C; }
+        .dkb-pijl { position: absolute; right: calc(100% + 6px); top: 2px; }
+        .dkb-stalen { display: flex; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+        .dkb-staal { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+        .dkb-staal i { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 6px 14px -6px rgba(0,0,0,0.8); transition: transform .2s ease, box-shadow .2s ease; }
+        .dkb-staal:hover i, .dkb-staal:focus-visible i { transform: scale(1.18); box-shadow: 0 0 0 2px #9BCB6C, 0 0 0 5px rgba(155,203,108,0.3), 0 8px 16px -6px rgba(0,0,0,0.8); }
+        .dkb-staal:active i { transform: scale(1.05); }
+        .dkb-staal:focus-visible { outline: none; }
+        .dkb-staal small { position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px); padding: 4px 9px; border-radius: 6px; background: #FFFFFF; color: #1A1A1A; font: 600 12px var(--font-inter), system-ui, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease; }
+        .dkb-staal:hover small, .dkb-staal:focus-visible small { opacity: 1; transform: translate(-50%, 0); }
+        @media (max-width: 420px) { .dkb-stalen { gap: 0; padding: 6px; } .dkb-staal { width: 38px; height: 38px; } .dkb-staal i { width: 26px; height: 26px; } }
+        @media (prefers-reduced-motion: reduce) { .dkb-staal i, .dkb-staal small { transition: none; } }
         .dkb-kleuren { margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: rgba(255,255,255,0.6); font-family: var(--font-inter), system-ui, sans-serif; }
         .dkb-kleuren i { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,0.85); }
         .dkb-kleuren span { display: flex; gap: 8px; }
 
         @media (max-width: 1100px) { .dkb-palet { display: none; } }
         @media (max-width: 767px) {
-          .dkb-buiten { padding: 56px 16px 72px; }
+          .dkb-buiten { padding: 8px 16px 64px; }
           .dkb { padding: 72px 20px; border-radius: 22px; }
           .dkb-scherm { width: 92%; height: 300px; grid-template-columns: 1fr; }
           .dkb-lijst { display: none; }
           .dkb-tekst { font-size: 16px; }
           .dkb-knop { height: 52px; padding: 0 22px; }
+          .dkb { padding-left: 16px; padding-right: 16px; }
+          .dkb-titel { font-size: clamp(22px, 6.6vw, 27px); text-wrap: balance; }
         }
       `}</style>
 
@@ -85,9 +100,19 @@ export default function SiteDakkleurBanner() {
         <h2 className="dkb-titel">Benieuwd hoe je dak eruitziet <span>in een nieuwe kleur?</span></h2>
         <p className="dkb-tekst">Upload een foto van je woning, kies een coatingkleur en onze AI toont meteen het resultaat. Gratis en vrijblijvend.</p>
         <button type="button" className="dkb-knop mx-glow" onClick={() => setOpen(true)}>Probeer de dakkleur-tool<ChevronRight size={18} /></button>
-        <div className="dkb-kleuren">
-          <span>{DAKKLEUREN.map((k) => <i key={k.id} style={{ background: k.hex }} />)}</span>
-          7 kleuren uit ons coatinggamma
+        <div className="dkb-waaier">
+          <p className="dkb-waaier-tip">
+            <svg className="dkb-pijl" width="46" height="30" viewBox="0 0 46 30" fill="none" aria-hidden="true"><path d="M2 4c10 1 22 6 31 17" stroke="#9BCB6C" strokeWidth="2" strokeLinecap="round" /><path d="M26 21.5l7.4.2-1.4-7.3" stroke="#9BCB6C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            Kies uit 7 kleuren
+          </p>
+          <div className="dkb-stalen" role="list">
+            {DAKKLEUREN.map((k) => (
+              <button key={k.id} type="button" role="listitem" className="dkb-staal" onClick={() => setOpen(true)} aria-label={`Bekijk je dak in ${k.naam.toLowerCase()}`}>
+                <i style={{ background: k.hex }} />
+                <small>{k.naam}</small>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

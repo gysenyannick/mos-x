@@ -25,7 +25,7 @@ export const serviceCards: ServiceCardData[] = [
     id: "dak-reinigen",
     title: "Dakreiniging",
     imgSubtitle: "Verwijderen van mos, algen en vuil.",
-    href: "/diensten/dakontmossing",
+    href: "/dakreiniging",
     img: "/images/IMG_4543.JPEG",
     video: "/videos/dakreiniging-hero.mp4",
     // Rond 24,5 s komt de persoon in beeld: daar stopt het filmpje en begint het opnieuw.
@@ -45,7 +45,7 @@ export const serviceCards: ServiceCardData[] = [
     title: "Dakcoating",
     imgSubtitle: "Bescherming en vernieuwing.",
     badge: "10 jaar garantie",
-    href: "/diensten/dakcoating",
+    href: "/mos-max-dakcoating",
     img: "/images/IMG_4468 (2).JPEG",
     video: "/videos/Dakcoating.mp4",
     Icon: Shield,

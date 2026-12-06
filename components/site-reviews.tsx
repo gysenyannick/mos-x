@@ -98,6 +98,7 @@ export default function SiteReviews() {
     <section className="site-pad site-reviews-section" id="reviews" style={{ background: "#0B0F0C", position: "relative", overflow: "hidden" }}>
       <style>{`@media (max-width: 1023px) { .site-reviews-section .reviews-mos { opacity: 0.18 !important; } }`}</style>
 
+
       {/* Moss texture - left side (zelfde stijl als diensten) */}
       <img decoding="async"
         src="/images/mos-texture.jpg"
@@ -131,18 +132,12 @@ export default function SiteReviews() {
               color: "#FFFFFF",
             }}
           >
-            Mooi resultaat. Duidelijke afspraken.<br /><span style={{ color: "#9BCB6C" }}>Heldere communicatie.</span>
+            Onze klanten <span style={{ color: "#9BCB6C" }}>vertrouwen ons.</span>
           </h2>
-          <p style={{
-            fontFamily: "var(--font-inter), system-ui, sans-serif",
-            fontSize: "16px",
-            color: "rgba(255,255,255,0.65)",
-            lineHeight: 1.6,
-            marginBottom: "24px",
-          }}>
-            Niet onze woorden, maar die van onze klanten. Lees zelf waarom huiseigenaars MOS-X aanbevelen.
+          <p style={{ margin: "-8px 0 24px", fontFamily: "var(--font-inter), system-ui, sans-serif", fontSize: "16px", color: "rgba(255,255,255,0.7)" }}>
+            Jouw vertrouwde dakreiniger in Antwerpen, Limburg en Vlaams-Brabant.
           </p>
-          <OutlineGoogleBtn text="Laat een review achter" url={GOOGLE_WRITE_REVIEW_URL} />
+          <GreenGoogleBtn text="Laat een review achter" url={GOOGLE_WRITE_REVIEW_URL} />
         </div>
 
         {/* Trustindex injects here — script tag is appended to this div via useEffect */}
@@ -152,7 +147,7 @@ export default function SiteReviews() {
         />
 
         <div style={{ textAlign: "center", marginTop: "32px", position: "relative", zIndex: 2 }}>
-          <GreenGoogleBtn text="Bekijk alle reviews op Google" url={GOOGLE_REVIEW_URL} />
+          <OutlineGoogleBtn text="Bekijk alle reviews op Google" url={GOOGLE_REVIEW_URL} />
         </div>
 
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Tm } from "@/components/tm";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Phone, Plus, Minus, ChevronRight } from "lucide-react";
@@ -55,7 +56,7 @@ function AccordionItem({ faq, open, onToggle }: {
         <div className="px-6 pb-6">
           <div className="pl-[4.5rem]">
             <p className="text-sm leading-relaxed" style={{ color: "#545454" }}>
-              {faq.a}
+              <Tm t={faq.a} />
             </p>
             {faq.cta && (
               <a

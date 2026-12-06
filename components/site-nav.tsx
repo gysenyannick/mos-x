@@ -1,36 +1,43 @@
 "use client";
 
+import { Tm } from "@/components/tm";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, UserRound, MessageCircle } from "lucide-react";
+import { Menu, X, Phone, ChevronRight, ChevronDown, Droplets, Paintbrush, CalendarCheck, Images, Users, Mail, MessageCircle, CloudRain } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
 
-const diensten = [
-  { label: "Dakontmossen",  href: "/diensten/dakontmossing" },
-  { label: "Dakcoaten",     href: "/diensten/dakcoating" },
-  { label: "Onderhoudsplan", href: "/diensten/onderhoudsplan" },
+type MegaItem = { naam: string; dienst?: string; tekst: string; href: string; img: string };
+
+const diensten: MegaItem[] = [
+  { naam: "Dakreiniging", tekst: "Mos, algen en vuil weg. Je dak ziet er weer verzorgd uit.", href: "/dakreiniging", img: "/images/menu-dakreiniging-drone.webp" },
+  { naam: "MOS‑MAX™ dakcoating", tekst: "Maximale bescherming en kleur, met 10 jaar garantie.", href: "/mos-max-dakcoating", img: "/images/menu-mosmax.webp" },
+  { naam: "MOS‑SELECT™ hydrofuge", tekst: "Onzichtbare bescherming. Regen parelt af, met 5 jaar garantie.", href: "/mos-select-hydrofuge", img: "/images/hydrofuge-kaart.webp" },
+  { naam: "MOS‑CARE™", dienst: "Onderhoudsplan", tekst: "We volgen je dak op en houden het jaar na jaar verzorgd.", href: "/diensten/onderhoudsplan", img: "/images/menu-moscare.webp" },
 ];
+
 
 const links = [
   { label: "Realisaties", href: "/realisaties" },
-  { label: "Over ons",    href: "/over-ons" },
-  { label: "Contact",     href: "/contact" },
-  { label: "Klantenzone", href: "/klant" },
+];
+
+const overOns = [
+  { label: "Over ons", href: "/over-ons" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const mobieleDiensten = [
-  { label: "Dakontmossen",  sub: "", href: "/diensten/dakontmossing", Icoon: Droplets },
-  { label: "Dakcoaten",     sub: "", href: "/diensten/dakcoating",    Icoon: Paintbrush },
-  { label: "Onderhoudsplan", sub: "",                                href: "/diensten/onderhoudsplan",  Icoon: CalendarCheck },
+  { label: "Dakreiniging", sub: "Mos, algen en vuil weg", href: "/dakreiniging", Icoon: Droplets },
+  { label: "MOS‑MAX™ dakcoating", sub: "Maximale bescherming en kleur", href: "/mos-max-dakcoating", Icoon: Paintbrush },
+  { label: "MOS‑SELECT™ hydrofuge", sub: "Waterafstotend, kleurloos", href: "/mos-select-hydrofuge", Icoon: CloudRain },
+  { label: "MOS‑CARE™ onderhoudsplan", sub: "Je dak jaar na jaar verzorgd", href: "/diensten/onderhoudsplan", Icoon: CalendarCheck },
 ];
 
 const mobieleLinks = [
   { label: "Realisaties", href: "/realisaties", Icoon: Images },
   { label: "Over ons",    href: "/over-ons",    Icoon: Users },
   { label: "Contact",     href: "/contact",     Icoon: Mail },
-  { label: "Klantenzone", href: "/klant",       Icoon: UserRound },
 ];
 
 const linkStijl: React.CSSProperties = {
@@ -46,6 +53,18 @@ const linkStijl: React.CSSProperties = {
 export default function SiteNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dienstenOpen, setDienstenOpen] = useState(false);
+  const [overOpen, setOverOpen] = useState(false);
+  const overTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Klein uitstel bij het sluiten, zodat het menu niet wegspringt als je met de muis naar beneden gaat.
+  const sluitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openMenu = () => {
+    if (sluitTimer.current) clearTimeout(sluitTimer.current);
+    setDienstenOpen(true);
+  };
+  const sluitMenu = () => {
+    if (sluitTimer.current) clearTimeout(sluitTimer.current);
+    sluitTimer.current = setTimeout(() => setDienstenOpen(false), 220);
+  };
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -97,6 +116,19 @@ export default function SiteNav() {
           html { scrollbar-color: #9BCB6C #F2F4F0; scrollbar-width: thin; }
         }
         .mx-glow:hover, .mx-glow:focus-visible { animation-play-state: paused; }
+        .mx-tel { margin-left: auto; margin-right: 6px; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+          border-radius: 8px; border: 1px solid rgba(155,203,108,0.5); color: #1A1A1A; text-decoration: none; white-space: nowrap;
+          font: 700 13px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em;
+          transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease; }
+        .mx-tel svg { color: #9BCB6C; flex-shrink: 0; }
+        .mx-tel:hover { border-color: #9BCB6C; background: rgba(155,203,108,0.08); }
+        .mx-tel:active { transform: scale(0.97); }
+        .mx-tel:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
+        @media (min-width: 1024px) { .mx-tel { display: none; } }
+        /* Gsm: minder binnenmarge, zodat logo, nummer en menuknop in de balk passen */
+        @media (max-width: 1023px) { .mx-navbalk { padding: 10px 6px 10px 20px !important; } .mx-navbalk > a:first-child { margin-right: 8px !important; } }
+        @media (max-width: 359px) { .mx-navbalk { padding-left: 14px !important; } }
+        @media (max-width: 359px) { .mx-tel { padding: 0 9px; font-size: 12px; } .mx-tel svg { display: none; } }
         @media (prefers-reduced-motion: reduce) { .mx-glow::after { display: none; } :is(.do-knop, .btn-press, .mx-glow, .kzp-knop, .rz-knop):hover svg:last-child { transform: none; } .mx-glow { animation: none; box-shadow: 0 0 0 4px rgba(155,203,108,0.28), 0 12px 28px -10px rgba(122,181,78,0.95) !important; } }
         .nav-diensten { position: relative; }
         .nav-diensten-knop { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -108,9 +140,42 @@ export default function SiteNav() {
         .nav-dienst:first-child { margin-top: 8px; }
         .nav-dienst:last-child { margin-bottom: 8px; }
         .nav-dienst:hover { background: #F2F8EC; color: #9BCB6C; }
+        .nav-dienst small { display: block; margin-top: 2px; font: 500 12.5px/1.4 var(--font-inter), system-ui, sans-serif; color: #545454; }
         .nav-dienst:active { background: #EEF6E6; }
         .nav-dienst:focus-visible { outline: 2px solid #1A1A1A; outline-offset: -2px; }
         .nav-kop { top: 16px; }
+        .nav-over-menu { width: 180px; }
+        /* Megamenu (diensten) */
+        .nav-mega-wrap { position: static; }
+        .nav-mega { position: absolute; top: 100%; left: 0; right: 0; padding-top: 10px; animation: nav-mega-in .22s ease; }
+        .nav-mega::before { content: ""; position: absolute; left: 0; right: 0; top: -22px; height: 32px; }
+        @keyframes nav-mega-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        .nav-mega-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 22px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E5E7EB;
+          box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 30px 60px -30px rgba(30,51,36,0.35); }
+        .nav-mega-kaarten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .nav-mk { display: block; padding: 8px; margin: -8px; border-radius: 14px; text-decoration: none; color: #1A1A1A; transition: background-color .2s ease; }
+        .nav-mk:hover { background: #F7F8F6; }
+        .nav-mk:active { background: #F2F8EC; }
+        .nav-mk:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 0; }
+        .nav-mk-foto { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; background: #F7F8F6; }
+        .nav-mk-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+        .nav-mk:hover .nav-mk-foto img { transform: scale(1.04); }
+        .nav-mk-naam { display: flex; align-items: baseline; gap: 8px; margin: 12px 2px 2px; white-space: nowrap; font: 700 15px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; transition: color .15s ease; }
+        .nav-mk-naam small { font: 400 13px var(--font-inter), system-ui, sans-serif; letter-spacing: 0; color: #8E8E89; }
+        .nav-mk:hover .nav-mk-naam { color: #7AB54E; }
+        .nav-uit-kolom { display: grid; grid-template-rows: 1fr; gap: 12px; }
+        .nav-uit { position: relative; width: 100%; border: 0; margin: 0; text-align: left; cursor: pointer; font: inherit; align-items: flex-start; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; padding: 18px; border-radius: 14px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; }
+        .nav-uit img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: transform .5s ease, opacity .3s ease; }
+        .nav-uit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11,15,12,0.1) 0%, rgba(11,15,12,0.85) 70%); }
+        .nav-uit:hover img { transform: scale(1.04); opacity: .65; }
+        .nav-uit:active em { transform: translateY(1px); }
+        .nav-uit:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
+        .nav-uit b { font: 800 19px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.02em; }
+        .nav-uit span { margin-top: 6px; font: 400 13.5px/1.5 var(--font-inter), system-ui, sans-serif; color: rgba(255,255,255,0.75); }
+        .nav-uit em { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 10px; height: 38px; padding: 0 16px; border-radius: 9px; font: 700 13.5px var(--font-montserrat), system-ui, sans-serif; font-style: normal; background: #9BCB6C; color: #FFFFFF; transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+        .nav-uit:hover em { background: #7AB54E; box-shadow: 0 8px 18px -8px rgba(122,181,78,0.8); }
+        @media (max-width: 1180px) { .nav-uit { padding: 16px; } .nav-uit b { font-size: 17px; } .nav-uit em { padding: 0 12px; font-size: 12.5px; } }
+        @media (max-width: 1279px) { .nav-mk-naam small { display: none; } }
       `}</style>
       {/* ── Floating glassmorphism navbar ── */}
       <header
@@ -127,6 +192,7 @@ export default function SiteNav() {
       >
         <nav
           ref={navRef}
+          className="mx-navbalk"
           style={{
             display: "flex",
             alignItems: "center",
@@ -134,7 +200,7 @@ export default function SiteNav() {
             height: "56px",
             padding: "10px 32px",
             borderRadius: "12px",
-            transition: "all 0.3s ease",
+            transition: "background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
             ...navStyle,
           }}
         >
@@ -150,7 +216,7 @@ export default function SiteNav() {
 
           {/* Desktop center links */}
           <div className="hidden lg:flex items-center gap-7" style={{ paddingLeft: "48px" }}>
-            <div className="nav-diensten" onMouseEnter={() => setDienstenOpen(true)} onMouseLeave={() => setDienstenOpen(false)}>
+            <div className="nav-diensten nav-mega-wrap" onMouseEnter={openMenu} onMouseLeave={sluitMenu}>
               <button
                 type="button"
                 className="nav-diensten-knop"
@@ -163,13 +229,7 @@ export default function SiteNav() {
                 <ChevronDown size={15} strokeWidth={2.5} style={{ transition: "transform 200ms ease", transform: dienstenOpen ? "rotate(180deg)" : "none" }} />
               </button>
               {dienstenOpen && (
-                <div className="nav-diensten-menu">
-                  {diensten.map(d => (
-                    <Link key={d.href} href={d.href} className="nav-dienst" onClick={() => setDienstenOpen(false)}>
-                      {d.label}
-                    </Link>
-                  ))}
-                </div>
+                <MegaMenu items={diensten} sluit={() => setDienstenOpen(false)} />
               )}
             </div>
             {links.map(l => (
@@ -183,6 +243,30 @@ export default function SiteNav() {
                 {l.label}
               </Link>
             ))}
+            <div className="nav-diensten"
+              onMouseEnter={() => { if (overTimer.current) clearTimeout(overTimer.current); setOverOpen(true); }}
+              onMouseLeave={() => { if (overTimer.current) clearTimeout(overTimer.current); overTimer.current = setTimeout(() => setOverOpen(false), 220); }}>
+              <button
+                type="button"
+                className="nav-diensten-knop"
+                aria-expanded={overOpen}
+                aria-haspopup="true"
+                onClick={() => setOverOpen(o => !o)}
+                style={{ ...linkStijl, color: overOpen ? "#9BCB6C" : "#1A1A1A" }}
+              >
+                Over ons
+                <ChevronDown size={15} strokeWidth={2.5} style={{ transition: "transform 200ms ease", transform: overOpen ? "rotate(180deg)" : "none" }} />
+              </button>
+              {overOpen && (
+                <div className="nav-diensten-menu nav-over-menu">
+                  {overOns.map(d => (
+                    <Link key={d.href} href={d.href} className="nav-dienst" onClick={() => setOverOpen(false)}>
+                      {d.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Desktop socials — gecentreerd via margin: auto */}
@@ -282,11 +366,17 @@ export default function SiteNav() {
             )}
           </div>
 
+          {/* Gsm: nummer altijd zichtbaar in de balk */}
+          <a href="tel:+32468352869" className="mx-tel lg:hidden" aria-label="Bel +32 468 35 28 69">
+            <Phone size={14} strokeWidth={2.4} aria-hidden="true" />
+            <span>+32 468 35 28 69</span>
+          </a>
+
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileOpen(true)}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg"
+            className="lg:hidden p-3 rounded-lg"
             style={{ color: "#1A1A1A" }}
             aria-label="Menu openen"
           >
@@ -361,7 +451,7 @@ export default function SiteNav() {
               {mobieleDiensten.map((d, i) => (
                 <Link key={d.href} href={d.href} onClick={() => setMobileOpen(false)} className={`mm-dienst mm-in${pathname === d.href ? " actief" : ""}`} style={{ animationDelay: `${70 + i * 45}ms` }}>
                   <i><d.Icoon size={20} /></i>
-                  <span><b>{d.label}</b>{d.sub && <small>{d.sub}</small>}</span>
+                  <span><b><Tm t={d.label} /></b>{d.sub && <small>{d.sub}</small>}</span>
                   <ChevronRight size={18} />
                 </Link>
               ))}
@@ -405,3 +495,23 @@ export default function SiteNav() {
   );
 }
 
+
+function MegaMenu({ items, sluit }: { items: MegaItem[]; sluit: () => void }) {
+  return (
+    <div className="nav-mega">
+      <div className="nav-mega-in">
+        <div className="nav-mega-kaarten">
+          {items.map((d) => (
+            <Link key={d.naam + d.href} href={d.href} className="nav-mk" onClick={sluit}>
+              <span className="nav-mk-foto">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={d.img} alt="" loading="lazy" decoding="async" width={560} height={370} />
+              </span>
+              <span className="nav-mk-naam"><span><Tm t={d.naam} /></span>{d.dienst && <small>{d.dienst}</small>}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

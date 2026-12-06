@@ -1,58 +1,112 @@
 "use client";
 
-import { Tv, ChevronRight } from "lucide-react";
+import { ChevronRight, Play, X } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
-import { useRef, useEffect, useState } from "react";
-import { preload } from "react-dom";
+import { useEffect, useState } from "react";
+
 import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 export default function SiteHero() {
-  const trustindexRef = useRef<HTMLDivElement>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
-  // Op gsm een staande video, anders wordt de liggende video te sterk ingezoomd
-  const videoRef = useRef<HTMLVideoElement>(null);
-  preload("/images/yannick-hero-poster.jpg", { as: "image", fetchPriority: "high" });
+  const [videoOpen, setVideoOpen] = useState(false);
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    // Tot de video geladen is, toont de poster meteen een beeld.
-    v.src = "/videos/yannick-hero.mp4";
-    v.play().catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const container = trustindexRef.current;
-    if (!container) return;
-    if (container.querySelector('script[src*="trustindex"]')) return;
-    const s = document.createElement("script");
-    s.async = true;
-    s.defer = true;
-    s.src = "https://cdn.trustindex.io/loader.js?1b15ba67596980480f76d1d0d69";
-    container.appendChild(s);
-  }, []);
+    if (!videoOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setVideoOpen(false); };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [videoOpen]);
 
   return (
     <section
       className="relative overflow-hidden hero-sectie"
       style={{ height: "calc(100vh + 30px)", minHeight: "calc(100vh + 30px)", background: "#1A1A1A", width: "100%", maxWidth: "100vw", overflow: "hidden" }}
     >
-      {/* Video background */}
-      <video
-        ref={videoRef}
-        poster="/images/yannick-hero-poster.jpg"
-        autoPlay muted loop playsInline
-        style={{
-          position: "absolute", top: 0, left: 0,
-          width: "100%", height: "100%",
-          objectFit: "cover", zIndex: 0,
-        }}
-      />
 
-      {/* Gradient overlay */}
-      <div
-        className="absolute inset-0 hero-overlay"
-        style={{ zIndex: 1 }}
-      />
+      {/* Achtergrond: scherpe dronefoto van een gecoat dak, met een warme waas zodat de tekst leesbaar blijft */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/hero-achtergrond-coating.jpg" alt="" aria-hidden="true" className="hv-bgfoto" />
+      <div aria-hidden="true" className="hv-waas" />
+
+      <style>{`
+        .hero-sectie .hero-content-wrap { z-index: 2; }
+        .hv-trust { position: absolute; left: 0; right: 0; bottom: 92px; z-index: 2; text-align: center; padding: 0 20px; }
+        .hv-trust-titel { margin: 0 0 12px; font: 500 13.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .02em; color: rgba(255,255,255,0.6); }
+        .hv-trust-rij { display: flex; align-items: center; justify-content: center; gap: 34px; flex-wrap: wrap; color: rgba(255,255,255,0.72); }
+        .hv-trust-item { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; white-space: nowrap; transition: color .2s ease; }
+        .hv-trust-item .vtm { font: 900 22px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.04em; text-transform: lowercase; }
+        .hv-trust-item .prog b { font: 800 13px var(--font-montserrat), system-ui, sans-serif; letter-spacing: .08em; }
+        .hv-trust-item .prog i { font: italic 400 15px Georgia, serif; }
+        .hv-trust-google b { font: 800 16px var(--font-montserrat), system-ui, sans-serif; }
+        .hv-trust-google .st { letter-spacing: 1px; font-size: 14px; }
+        .hv-trust-google .n { font: 600 13.5px var(--font-inter), system-ui, sans-serif; }
+        .hv-trust-google:hover { color: #FFFFFF; }
+        .hv-trust-google:hover .st { color: #F5B300; }
+        .hv-trust-google:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 4px; border-radius: 6px; }
+        .hv-trust-lijn { width: 1px; height: 26px; background: rgba(255,255,255,0.22); }
+        @media (max-width: 1023px) {
+          .hv-trust { position: relative; bottom: auto; margin: -100px 0 104px; }
+          .hv-trust-rij { gap: 14px 20px; }
+          .hv-trust-lijn { display: none; }
+          .hv-trust-titel { font-size: 12.5px; }
+        }
+        .hv-bgfoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; z-index: 0; }
+        .hv-waas { position: absolute; inset: 0; z-index: 0; background: linear-gradient(to right, rgba(20,22,20,0.94) 0%, rgba(20,22,20,0.86) 45%, rgba(20,22,20,0.72) 100%), linear-gradient(to bottom, rgba(20,22,20,0.3) 0%, rgba(20,22,20,0) 30%, rgba(20,22,20,0) 70%, rgba(20,22,20,0.6) 100%); }
+        @media (max-width: 1023px) { .hv-waas { background: rgba(20,22,20,0.8); } }
+        .hero-sectie .hero-content-wrap { z-index: 2; }
+        .hv-gloed { position: absolute; left: 50%; top: 50%; width: 125%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -2; border-radius: 50%;
+          background: radial-gradient(circle, rgba(155,203,108,0.16) 0%, rgba(155,203,108,0.08) 40%, rgba(155,203,108,0) 70%); filter: blur(30px); pointer-events: none; }
+        .hv-accent { position: relative; display: inline-block; }
+        .hv-streep { position: absolute; left: 0; bottom: -0.12em; width: 96%; height: 0.24em; }
+        .hv-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 64px; align-items: center; width: 100%; }
+        .hv-rechts { position: relative; isolation: isolate; padding: 40px 0; }
+        @media (min-width: 1024px) {
+          .hv-rechts .hv-kaart { width: 100%; aspect-ratio: 16 / 10.5; border-radius: 22px; box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 40px 80px -36px rgba(0,0,0,0.8); animation: hv-neon 3.2s ease-in-out infinite; }
+          .hv-rechts .hv-kaart:hover { transform: none; animation: none; box-shadow: 0 0 0 2px rgba(155,203,108,0.95), 0 0 24px 4px rgba(155,203,108,0.7), 0 0 64px 10px rgba(155,203,108,0.38), 0 40px 80px -36px rgba(0,0,0,0.8); }
+        }
+        .hv-blob { position: absolute; inset: 62px -16px 22px 18px; z-index: -1;
+          border-radius: 24px;
+          background: #9BCB6C; }
+        .hv-kaart { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: pointer; border-radius: 22px; overflow: hidden; background: #0B0F0C;
+          box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 40px 80px -30px rgba(0,0,0,0.85); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+        .hv-kaart:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(155,203,108,0.45), 0 48px 90px -30px rgba(0,0,0,0.9); }
+        .hv-kaart:active { transform: translateY(-1px) scale(0.995); }
+        .hv-kaart:focus-visible { outline: 3px solid #9BCB6C; outline-offset: 4px; }
+        .hv-kaart video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+        .hv-kaart:hover video { transform: scale(1.04); }
+        .hv-vtm { position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 11px; border-radius: 999px;
+          background: rgba(255,255,255,0.94); box-shadow: 0 8px 20px -8px rgba(0,0,0,0.55); pointer-events: none; }
+        .hv-vtm small { font: 600 11.5px var(--font-inter), system-ui, sans-serif; color: #545454; white-space: nowrap; }
+        .hv-vtm img { display: block; width: 52px; height: auto; }
+        @media (max-width: 640px) { .hv-vtm { left: 10px; top: 10px; padding: 5px 10px 5px 9px; gap: 6px; } .hv-vtm small { font-size: 10.5px; } .hv-vtm img { width: 44px; } }
+        .hv-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: #9BCB6C; color: #fff; display: grid; place-items: center;
+          box-shadow: 0 14px 30px -10px rgba(122,181,78,0.9); transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .2s ease; }
+        .hv-play::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); animation: hv-puls 2.4s cubic-bezier(.22,1,.36,1) infinite; }
+        .hv-kaart:hover .hv-play { transform: scale(1.08); background: #7AB54E; }
+        @keyframes hv-puls { 0% { transform: scale(.9); opacity: .9 } 70%,100% { transform: scale(1.35); opacity: 0 } }
+
+        .hv-modal { position: fixed; inset: 0; z-index: 3000; background: rgba(8,12,9,0.9); display: flex; align-items: center; justify-content: center; padding: 20px; animation: hv-in .25s ease; }
+        .hv-modal video { width: auto; max-width: 100%; max-height: 86vh; border-radius: 16px; background: #000; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8); }
+        .hv-sluit { position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease; }
+        .hv-sluit:hover { background: rgba(255,255,255,0.2); }
+        .hv-sluit:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; }
+        @keyframes hv-in { from { opacity: 0 } to { opacity: 1 } }
+        @media (max-width: 1023px) {
+          .hv-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+          .hv-rechts { margin-top: 32px; }
+          .hv-rechts { order: -1; width: 100%; margin: 0 auto 30px; }
+          .hero-sectie .hero-region-label { justify-content: center; text-align: center; }
+          .hero-sectie .hero-title, .hero-sectie .hero-desc { text-align: center; margin-left: auto; margin-right: auto; }
+          .hv-streep { left: 2%; }
+          .hero-sectie .hero-title { font-size: clamp(2.1rem, min(11vw, calc((100vw - 40px) / 8.2)), 3rem) !important; }
+          .hv-rechts .hv-kaart { aspect-ratio: 16 / 10.5; border-radius: 18px; box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 30px 60px -30px rgba(0,0,0,0.8); animation: hv-neon 3.2s ease-in-out infinite; }
+          .hv-blob { inset: 54px -10px 28px 14px; border-radius: 20px; }
+          .hv-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+        }
+        @keyframes hv-neon { 0%, 100% { box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 40px 80px -36px rgba(0,0,0,0.8); } 50% { box-shadow: 0 0 0 2px rgba(155,203,108,0.95), 0 0 24px 4px rgba(155,203,108,0.7), 0 0 64px 10px rgba(155,203,108,0.38), 0 40px 80px -36px rgba(0,0,0,0.8); } }
+        @media (prefers-reduced-motion: reduce) { .hv-play::before { animation: none; } .hv-kaart, .hv-kaart video { transition: none; } .hv-rechts .hv-kaart { animation: none !important; } }
+      `}</style>
 
       {/* Content */}
       <div
@@ -60,7 +114,7 @@ export default function SiteHero() {
         style={{ height: "calc(100vh + 30px)", zIndex: 2, maxWidth: "1300px", margin: "0 auto", width: "100%", paddingLeft: "40px", paddingRight: "40px" }}
       >
         <div
-          className="w-full max-w-3xl"
+          className="hv-grid"
           style={{ paddingTop: "40px", paddingBottom: "60px" }}
         >
 
@@ -79,11 +133,6 @@ export default function SiteHero() {
                 gap: "8px",
               }}
             >
-              <svg width="18" height="13" viewBox="0 0 18 13" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0, borderRadius: "2px", marginTop: "1px" }}>
-                <rect x="0"  width="6"  height="13" fill="#000000" />
-                <rect x="6"  width="6"  height="13" fill="#FFE000" />
-                <rect x="12" width="6"  height="13" fill="#EF3340" />
-              </svg>
               <span>Actief regio Antwerpen, Limburg,{" "}
                 <span style={{ whiteSpace: "nowrap" }}>Vlaams-Brabant</span>
               </span>
@@ -101,14 +150,19 @@ export default function SiteHero() {
             >
               Levenslang een
               <br />
-              <span style={{ color: "#9BCB6C" }}>verzorgd dak.</span>
+              <span className="hv-accent">
+                <span style={{ color: "#9BCB6C" }}>mosvrij dak.</span>
+                <svg className="hv-streep" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 12 C 60 4, 140 3, 296 9" fill="none" stroke="#9BCB6C" strokeWidth="5" strokeLinecap="round" />
+                </svg>
+              </span>
             </h1>
 
             <p
               className="hero-desc leading-relaxed mb-8"
-              style={{ color: "rgba(255,255,255,0.62)", fontSize: "18px", maxWidth: "620px" }}
+              style={{ color: "rgba(255,255,255,0.68)", fontSize: "18px", maxWidth: "600px" }}
             >
-              MOS-X reinigt, beschermt en onderhoudt je dak, zodat het er goed uitziet én jarenlang in topconditie blijft.
+              Een dak zonder mos is een dak zonder zorgen. <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> reinigt en coat je dak, en houdt het levenslang mosvrij met ons unieke onderhoudsplan.
             </p>
 
             {/* CTAs */}
@@ -150,44 +204,53 @@ export default function SiteHero() {
               </button>
             </div>
 
-            {/* Trust indicators */}
-            <div className="hero-badges flex flex-row items-center flex-wrap gap-3 mb-8">
-              {/* Gsm: eigen compacte Google-badge */}
-              <a href="#reviews" className="hero-google-mini" style={{ display: "none", alignItems: "center", gap: "5px", height: "26px", padding: "0 8px", background: "#FFFFFF", borderRadius: "8px", textDecoration: "none", whiteSpace: "nowrap" }}>
-                <svg width="12" height="12" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-                <span style={{ fontSize: "11px", fontWeight: 800, color: "#1A1A1A", fontFamily: "var(--font-montserrat), system-ui, sans-serif" }}>5.0</span>
-                <span style={{ fontSize: "10px", color: "#F5B300", letterSpacing: "-1px" }}>★★★★★</span>
-                <span style={{ fontSize: "10px", fontWeight: 600, color: "#545454", fontFamily: "var(--font-inter), system-ui, sans-serif" }}>16 reviews</span>
-              </a>
-              <div className="hero-google-widget" style={{ display: "inline-flex", alignItems: "center", overflow: "hidden", height: "30px", padding: "0 6px", background: "white", borderRadius: "10px" }}>
-                <div style={{ display: "inline-block", zoom: 0.75, flexShrink: 0 }}>
-                  <div ref={trustindexRef} />
-                </div>
-              </div>
-              <span style={{
-                display: "inline-flex", alignItems: "center", gap: "5px",
-                background: "transparent",
-                border: "1.5px solid rgba(255,255,255,0.6)",
-                borderRadius: "8px", padding: "6px 12px",
-                whiteSpace: "nowrap",
-              }}>
-                <span style={{ fontSize: "11px", fontWeight: 400, fontFamily: "var(--font-inter), system-ui, sans-serif", color: "#FFFFFF" }}>Bekend van</span>
-                <Tv style={{ width: "11px", height: "11px", flexShrink: 0, color: "#FFFFFF" }} />
-                <span style={{ fontSize: "12px", fontWeight: 900, fontFamily: "var(--font-montserrat), system-ui, sans-serif", textTransform: "uppercase", letterSpacing: "0.05em", color: "#FFFFFF" }}>VTM Lifestyle</span>
-                <span style={{ fontSize: "13px", fontStyle: "italic", fontWeight: 700, fontFamily: "Georgia, serif", color: "#FFFFFF" }}>&amp;</span>
-                <span style={{ fontSize: "12px", fontStyle: "italic", fontWeight: 400, fontFamily: "Georgia, serif", color: "#FF6600" }}>Wonen</span>
-              </span>
-            </div>
           </div>
 
+          {/* Rechts: video met sticker */}
+          <div className="hv-rechts">
+            <span className="hv-gloed" aria-hidden="true" />
+            <span className="hv-blob" aria-hidden="true" />
+            <button type="button" className="hv-kaart" onClick={() => setVideoOpen(true)} aria-label="Bekijk de video van Yannick aan het werk">
+              <video src="/videos/yannick-hero.mp4" poster="/images/yannick-hero-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+              <span className="hv-play"><Play size={30} fill="currentColor" style={{ marginLeft: "4px" }} /></span>
+              <span className="hv-vtm">
+                <small>Bekend van</small>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/vtm-logo.png" alt="VTM" width={60} height={21} />
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
 
+      {videoOpen && (
+        <div className="hv-modal" role="dialog" aria-modal="true" aria-label="Video: Yannick aan het werk" onClick={() => setVideoOpen(false)}>
+          <button type="button" className="hv-sluit" aria-label="Video sluiten" onClick={() => setVideoOpen(false)}><X size={22} /></button>
+          <video src="/videos/yannick-hero.mp4" poster="/images/yannick-hero-poster.jpg" controls autoPlay playsInline onClick={e => e.stopPropagation()} />
+        </div>
+      )}
+
+      {/* Vertrouwensbalk onderaan de hero, zoals "We onderhouden alle grote merken" */}
+      <div className="hv-trust">
+        <p className="hv-trust-titel">Bekend van tv, geliefd bij onze klanten</p>
+        <div className="hv-trust-rij">
+          <span className="hv-trust-item" aria-label="Gezien op VTM in Lifestyle en Wonen">
+            <span className="vtm">vtm</span>
+            <span className="prog"><b>LIFESTYLE</b> <i>&amp; Wonen</i></span>
+          </span>
+          <span className="hv-trust-lijn" aria-hidden="true" />
+          <a href="#reviews" className="hv-trust-item hv-trust-google" aria-label="5,0 op 5 sterren, 16 Google-reviews">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            <b>5,0</b><span className="st" aria-hidden="true">★★★★★</span><span className="n">16 Google-reviews</span>
+          </a>
         </div>
       </div>
 
       <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron="Homepage" />
 
-      {/* Wave onderaan */}
-      <div style={{ position: "absolute", bottom: "-1px", left: 0, width: "100%", overflow: "hidden", lineHeight: 0, zIndex: 3 }}>
+      {/* Wave onderaan (op gsm een rechte overgang) */}
+      <style>{`@media (max-width: 767px) { .hv-golf { display: none; } }`}</style>
+      <div className="hv-golf" style={{ position: "absolute", bottom: "-1px", left: 0, width: "100%", overflow: "hidden", lineHeight: 0, zIndex: 3 }}>
         <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style={{ display: "block", width: "100%", height: "80px" }}>
           <path d="M0,0 C360,80 1080,80 1440,0 L1440,80 L0,80 Z" fill="#F7F8F6"/>
         </svg>

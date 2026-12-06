@@ -3,24 +3,25 @@
 import { useState } from "react";
 import { ChevronRight, Plus } from "lucide-react";
 import { BtnPress } from "@/components/btn-press";
+import { Tm } from "@/components/tm";
 
 const delen = [
   {
     label: "Deel 1",
     titel: "Je offerte",
     stappen: [
-      { titel: "Richtprijs berekenen", tekst: "Vul in een paar stappen je woning en je dak in, en je ziet meteen een richtprijs. Vrijblijvend: je zit nergens aan vast." },
-      { titel: "Plaatsbezoek", tekst: "Plan een gratis plaatsbezoek, of stuur foto's van je dak, dan bekijken we het op afstand." },
-      { titel: "Offerte op maat gemaakt", tekst: "Je krijgt een duidelijke offerte, afgestemd op jouw dak. Zo weet je vooraf wat we doen en wat het kost." },
+      { titel: "Richtprijs berekenen", tekst: "Vul in een paar stappen je woning en je dak in en je ziet meteen een richtprijs. Vrijblijvend: je zit nergens aan vast." },
+      { titel: "Gratis plaatsbezoek", tekst: "Past de richtprijs? Plan dan een gratis plaatsbezoek. Liever alles online? Dan meten we je dak op via satellietbeelden en krijg je zo een offerte. Een plaatsbezoek blijft wel de beste keuze." },
+      { titel: "Offerte op maat", tekst: "Meestal krijg je de prijs meteen ter plaatse. Bij grotere of complexere daken sturen we de offerte dezelfde werkdag nog per mail." },
     ],
   },
   {
     label: "Deel 2",
     titel: "Je dak",
     stappen: [
-      { titel: "Professionele uitvoering", tekst: "We werken op het afgesproken moment, netjes en zorgvuldig. In je klantenzone zie je de planning, foto's van de werken en hoe ver we staan." },
-      { titel: "Oplevering & nazorg", tekst: "We leveren pas op als alles netjes is. Je documenten en garantie vind je in je klantenzone, en we blijven bereikbaar voor je vragen." },
-      { titel: "Onderhoud & opvolging", tekst: "Met het MOS-X Onderhoudsplan volgen we je dak op, zodat het jarenlang verzorgd blijft." },
+      { titel: "Professionele uitvoering", tekst: "We werken op het afgesproken moment, netjes en zorgvuldig. In je klantenzone zie je de planning, foto's van de werken en hoe ver we staan." },
+      { titel: "Oplevering & nazorg", tekst: "We leveren pas op als alles netjes is. Je documenten en garantie vind je in je klantenzone, en we blijven bereikbaar voor je vragen." },
+      { titel: "Onderhoud & opvolging", tekst: "Met ons MOS‑CARE™ onderhoudsplan volgen we je dak op, zodat het jarenlang verzorgd blijft." },
     ],
   },
 ];
@@ -68,7 +69,7 @@ export default function SiteWerkwijze() {
         .ww-antw { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
         .ww-antw.open { grid-template-rows: 1fr; }
         .ww-antw > div { overflow: hidden; }
-        .ww-stap-tekst { margin: 0; padding: 0 0 18px 48px; font-size: 14.5px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: pretty; }
+        .ww-stap-tekst { margin: 0; padding: 0 0 18px 48px; font-size: 14.5px; line-height: 1.6; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; text-wrap: balance; }
         @media (prefers-reduced-motion: reduce) { .ww-antw, .ww-plus { transition: none; } }
         @media (min-width: 1025px) and (max-width: 1180px) { .ww-stap-titel { font-size: 15px; } }
         @media (max-width: 1024px) {
@@ -130,7 +131,7 @@ export default function SiteWerkwijze() {
                         <span className="ww-plus"><Plus size={16} strokeWidth={2.5} /></span>
                       </button>
                       <div id={`ww-stap-${nr}`} className={`ww-antw${isOpen ? " open" : ""}`}>
-                        <div><p className="ww-stap-tekst">{s.tekst}</p></div>
+                        <div><p className="ww-stap-tekst"><Tm t={s.tekst} /></p></div>
                       </div>
                     </li>
                   );

@@ -427,13 +427,18 @@
   .whatsapp-fab {
     width: 48px;
     height: 48px;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
     right: 16px;
   }
   .whatsapp-fab svg { width: 22px; height: 22px; }
 
+  /* Gsm: de WhatsApp-bol verschijnt pas na de hero, zodat hij geen knoppen in de hero afdekt */
+  .whatsapp-fab { transition: opacity 250ms ease, transform 250ms ease, background 200ms ease, box-shadow 200ms ease; }
+  html:not(.fab-aan) .whatsapp-fab { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
   /* Footer: center all text on mobile */
   .footer-grid { text-align: center; }
+  .footer-grid .ft-adres2 { margin-left: auto; margin-right: auto; }
 
   /* Brand column: center children along the column axis */
   .footer-grid > div:first-child { align-items: center !important; }
@@ -447,6 +452,8 @@
     flex-direction: column !important;
     align-items: center !important;
     text-align: center;
+    /* ruimte voor de WhatsApp-bol, die anders de juridische links afdekt */
+    padding-bottom: 64px;
   }
 
   /* Werkwijze STAP 01: ruimte boven de knop */
@@ -467,8 +474,15 @@
 @media (min-width: 640px) {
   .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 2.5rem; }
 }
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .footer-grid > div:first-child p { font-size: 14px !important; }
+  .footer-grid { gap: 2.5rem !important; }
+}
 @media (min-width: 1024px) {
-  .footer-grid { grid-template-columns: 1.7fr 1fr 1fr 1fr 1.2fr; gap: 4rem; }
+  .footer-grid { grid-template-columns: 1.35fr 1.3fr 0.95fr 0.9fr 1.15fr; gap: 3rem; }
+  .footer-grid .ft-nw { white-space: nowrap; }
+  .footer-grid .ft-regel { display: block; white-space: nowrap; }
+  .footer-grid .ft-adres2 { white-space: nowrap; }
 }
 
 /* -----------------------------------------------
@@ -806,16 +820,6 @@ html {
 }
 
 /* -----------------------------------------------
-   MOBILE CONTACT BAR
-   - Hide WhatsApp FAB on mobile (bar replaces it)
-   - Add body padding so content clears the bar
------------------------------------------------ */
-@media (max-width: 1023px) {
-  .whatsapp-fab { display: none !important; }
-  body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
-}
-
-/* -----------------------------------------------
    TRUSTINDEX widget overrides — show full review text
 ----------------------------------------------- */
 .ti-review-item-body-text,
@@ -1029,12 +1033,12 @@ p[style*="text-align:center"], p[style*="text-align: center"],
 /* Hero op gsm: compacter, badges klein naast elkaar */
 @media (max-width: 767px) {
   .hero-sectie.hero-sectie { height: auto !important; min-height: 0 !important; }
-  .hero-sectie .hero-content-wrap { height: auto !important; padding-top: 116px !important; padding-bottom: 140px !important; }
+  .hero-sectie .hero-content-wrap { height: auto !important; padding-top: 92px !important; padding-bottom: 124px !important; }
   .hero-sectie .hero-content-wrap > div { padding-top: 0 !important; padding-bottom: 0 !important; }
   /* Regio-label altijd op 1 regel: de letter schaalt mee met de schermbreedte */
-  .hero-sectie .hero-region-label { font-size: clamp(8.5px, calc((100vw - 70px) / 31.5), 11px) !important; letter-spacing: 0.03em !important; white-space: nowrap; margin-bottom: 22px !important; }
-  .hero-sectie .hero-title { margin-bottom: 22px !important; }
-  .hero-sectie .hero-desc { font-size: 16px !important; line-height: 1.65 !important; margin-bottom: 34px !important; }
+  .hero-sectie .hero-region-label { font-size: clamp(8.5px, calc((100vw - 70px) / 31.5), 11px) !important; letter-spacing: 0.03em !important; white-space: nowrap; margin-bottom: 16px !important; }
+  .hero-sectie .hero-title { margin-bottom: 16px !important; }
+  .hero-sectie .hero-desc { font-size: 16px !important; line-height: 1.65 !important; margin-bottom: 26px !important; }
   /* Beide knoppen even breed en even hoog */
   .hero-sectie .hero-ctas { flex-direction: column !important; align-items: stretch !important; margin-bottom: 28px !important; gap: 12px !important; }
   .hero-sectie .hero-ctas > * { width: 100% !important; justify-content: center !important; height: 54px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
@@ -1063,3 +1067,20 @@ p[style*="text-align:center"], p[style*="text-align: center"],
 /* Mooie regelverdeling: titels, vragen en korte teksten verdelen hun regels gelijk */
 main :is(h1, h2, h3, h4, button, li, dt, dd, label, small, b, blockquote) { text-wrap: balance; }
 main p { text-wrap: balance; }
+
+
+/* Eén titelgrootte voor alle subpagina's (de homepage-hero blijft groter) */
+@media (min-width: 900px) {
+  main h1:not(.hero-title) { font-size: 2.875rem !important; line-height: 1.08 !important; }
+  .mm-pagina .mm-h1, .do-hero .mm-h1 { max-width: 700px !important; }
+}
+@media (max-width: 899px) {
+  main h1:not(.hero-title):not(.dc-h1), main h1.mm-h1 { font-size: clamp(1.75rem, 8vw, 2rem) !important; line-height: 1.12 !important; }
+}
+
+/* iOS zoomt in op velden met tekst kleiner dan 16px: op gsm en tablet altijd 16px */
+@media (max-width: 1024px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]),
+  select,
+  textarea { font-size: 16px !important; }
+}

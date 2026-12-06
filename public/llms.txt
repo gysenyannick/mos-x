@@ -1,21 +1,33 @@
 # MOS-X
 
-> MOS-X (ondernemingsnummer BE0805.594.502) is specialist in dakontmossing en dakcoating in Vlaanderen, België. Hoofdzetel in Grobbendonk (Bovenpad 100, 2280), tweede vestiging in Berlaar (Pastorijstraat 47, 2590). Actief in de provincies Antwerpen, Oost-Vlaanderen, Vlaams-Brabant en Limburg. Zaakvoerder: Yannick Gysen.
+> MOS-X (ondernemingsnummer BE0805.594.502) is specialist in dakreiniging, dakontmossing en dakcoating in Vlaanderen, België. Hoofdzetel in Grobbendonk (Bovenpad 100, 2280), tweede vestiging in Berlaar (Pastorijstraat 47, 2590). Actief in de provincies Antwerpen, Vlaams-Brabant en Limburg. Zaakvoerder: Yannick Gysen.
 
-Contact: +32 468 35 28 69 (telefoon en WhatsApp), info@mos-x.be. Bereikbaar maandag tot zaterdag van 08:00 tot 17:00. Een plaatsbezoek is gratis en vrijblijvend.
+Contact: +32 468 35 28 69 (telefoon en WhatsApp), info@mos-x.be. Bereikbaar maandag tot zaterdag van 08:00 tot 17:00. Een plaatsbezoek is gratis en vrijblijvend. Na het plaatsbezoek krijg je een vaste prijs vooraf.
 
 ## Diensten
 
-- [Dakontmossing](https://www.mos-x.be/diensten/dakontmossing): mos, algen en vervuiling verwijderen van het dak, gevolgd door een antimosbehandeling. Met 2 jaar mosvrij-garantie: komt er binnen 2 jaar toch mos terug, dan brengt MOS-X gratis, op eigen kosten, een nieuwe antimosbehandeling aan.
-- [Dakcoating](https://www.mos-x.be/diensten/dakcoating): grondige dakreiniging, afplakken en twee lagen watergedragen dakcoating, voor betonpannen en kunstleien. Meestal in 1 dag klaar. 10 jaar garantie op de hechting. Zeven kleuren: zwart, antraciet, bruin, aubergine, rood, terra en fondant.
-- [MOS-X Onderhoudsplan](https://www.mos-x.be/diensten/onderhoudsplan): preventief onderhoud voor een dak dat al gereinigd is. Antimosbehandeling met volledige dakcontrole, controle van dakgoten en afvoer, kleine herstellingen en een rapport. Vanaf €250 per onderhoudsbeurt.
+- [Dakreiniging en dakontmossing](https://www.mos-x.be/dakreiniging): mos, algen en vervuiling verwijderen van het dak, met een werkwijze aangepast aan het materiaal en de staat van het dak. Een antimosbehandeling is altijd inbegrepen.
+- [MOS-MAX dakcoating](https://www.mos-x.be/mos-max-dakcoating): grondige dakreiniging, afplakken en een watergedragen dakcoating, voor betonpannen en kunstleien. Meestal in 1 à 2 dagen klaar. 10 jaar garantie op de coating. Zeven kleuren: zwart, antraciet, bruin, aubergine, rood, terra en fondant.
+- [MOS-SELECT hydrofuge](https://www.mos-x.be/mos-select-hydrofuge): dakreiniging gevolgd door een kleurloze hydrofuge die dakpannen waterafstotend maakt. Voor nieuwere daken in goede staat. Gaat 5 à 7 jaar mee, met 5 jaar garantie op de werking.
+- [MOS-CARE onderhoudsplan](https://www.mos-x.be/diensten/onderhoudsplan): preventief onderhoud voor een dak dat al gereinigd of behandeld is. Per beurt: volledige dakinspectie, preventieve antimosbehandeling, dakgoten reinigen, tot 5 dakpannen vervangen en een digitaal fotorapport. Jaarlijks of tweejaarlijks, of als losse beurt. Vaste prijs per beurt, afhankelijk van de grootte van het dak. Zonnepanelen reinigen kan als extra.
+- [Voor bedrijven en syndici](https://www.mos-x.be/zakelijk): dakreiniging, coating, coolroofing en planmatig dakonderhoud van bedrijfspanden en appartementsgebouwen. Offerte op maat per gebouw.
 
 ## Handig om te weten
 
 - Asbesthoudende daken worden niet ontmost of gecoat.
 - Daken met zonnepanelen kunnen gereinigd worden.
-- Elke klant krijgt een eigen online klantenzone met planning, foto's, documenten en garantie.
-- Met de [dakkleur-tool](https://www.mos-x.be/dakkleur) zie je op een foto van je eigen woning hoe je dak eruitziet in een nieuwe kleur.
+- Op de homepage staan een richtprijscalculator en een dakkleur-tool: op een foto van je eigen woning zie je hoe je dak eruitziet in een nieuwe kleur.
+
+## Werkgebied
+
+- [Provincie Antwerpen](https://www.mos-x.be/regio/antwerpen)
+- [Provincie Vlaams-Brabant](https://www.mos-x.be/regio/vlaams-brabant)
+- [Provincie Limburg](https://www.mos-x.be/regio/limburg)
+- Elke gemeente in die provincies heeft een eigen pagina, bijvoorbeeld [Herentals](https://www.mos-x.be/regio/antwerpen/herentals). Het formaat is https://www.mos-x.be/regio/{provincie}/{gemeente}.
+
+## Kennisbank
+
+- [Kennisbank](https://www.mos-x.be/kennisbank): 25 artikels met eerlijke antwoorden over dakreiniging, dakcoating, hydrofuge, dakonderhoud en prijzen, geschreven door Yannick Gysen. Elk artikel begint met een kort antwoord.
 
 ## Pagina's
 
@@ -23,4 +35,3 @@ Contact: +32 468 35 28 69 (telefoon en WhatsApp), info@mos-x.be. Bereikbaar maan
 - [Over MOS-X](https://www.mos-x.be/over-ons)
 - [Veelgestelde vragen](https://www.mos-x.be/faq)
 - [Contact](https://www.mos-x.be/contact)
-- Regio's: [Antwerpen](https://www.mos-x.be/regio/antwerpen), [Oost-Vlaanderen](https://www.mos-x.be/regio/oost-vlaanderen), [Vlaams-Brabant](https://www.mos-x.be/regio/vlaams-brabant), [Limburg](https://www.mos-x.be/regio/limburg)

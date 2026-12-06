@@ -121,8 +121,11 @@ export default function Realisatieboek() {
       <style>{`
         .rbs { padding: 88px 24px; background: radial-gradient(700px 420px at 85% 0%, rgba(155,203,108,0.16), transparent 65%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 75%); }
         .rbs-raster { max-width: 1180px; margin: 0 auto; }
-        .rbs-kop { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 44px; }
-        .rbs-kop > div:first-child { max-width: 560px; }
+        .rbs-kop { display: grid; grid-template-columns: auto minmax(0, 460px); justify-content: space-between; align-items: end; gap: 24px 56px; margin-bottom: 44px; }
+        .rbs-links .rbs-titel { margin-bottom: 0; white-space: nowrap; }
+        .rbs-titel span { display: inline !important; }
+        .rbs-rechts .rbs-tekst { margin-bottom: 18px; text-wrap: balance; }
+        @media (max-width: 900px) { .rbs-kop { grid-template-columns: minmax(0, 1fr); } .rbs-links .rbs-titel { white-space: normal; } }
         .rbs-oog { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9BCB6C; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rbs-titel { margin: 0 0 18px; font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.028em; color: #FFFFFF; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rbs-titel span { display: block; color: #9BCB6C; }
@@ -180,14 +183,16 @@ export default function Realisatieboek() {
 
       <div className="rbs-raster">
         <div className="rbs-kop">
-        <div>
-          <p className="rbs-oog">Realisatieboek</p>
-          <h2 className="rbs-titel">Blader door <span>ons werk.</span></h2>
-          <p className="rbs-tekst">Ons werk, gebundeld in één boek. Blader rustig door, of download het om later te bekijken.</p>
-        </div>
+          <div className="rbs-links">
+            <p className="rbs-oog">Realisatieboek</p>
+            <h2 className="rbs-titel">Blader door <span>ons werk.</span></h2>
+          </div>
+          <div className="rbs-rechts">
+          <p className="rbs-tekst">Ons werk, gebundeld in één boek. Blader rustig door, of download het om later te&nbsp;bekijken.</p>
           <div className="rbs-knoppen">
             <button type="button" className="rbs-knop rbs-knop-g" onClick={() => setVolledig(true)}><Expand size={17} />Volledig scherm</button>
             <a className="rbs-knop rbs-knop-l" href="/realisatieboek/MOS-X-realisatieboek.pdf" download><Download size={17} />Download PDF</a>
+          </div>
           </div>
         </div>
         <Boek onBezoek={openBezoek} />

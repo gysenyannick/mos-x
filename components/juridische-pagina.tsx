@@ -12,6 +12,8 @@ const CSS = `
   .jp-tekst h2 { margin: 44px 0 12px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; font-family: var(--font-montserrat), system-ui, sans-serif; }
   .jp-tekst h2:first-child { margin-top: 0; }
   .jp-tekst p, .jp-tekst li { font-size: 16px; line-height: 1.75; color: #3A3A3A; text-wrap: pretty !important; }
+  .jp-tekst li { text-wrap: balance !important; }
+  .jp-tekst a { overflow-wrap: anywhere; }
   .jp-tekst p { margin: 0 0 14px; }
   .jp-tekst ul { margin: 0 0 14px; padding-left: 22px; list-style: disc; }
   .jp-tekst li::marker { color: #9BCB6C; }

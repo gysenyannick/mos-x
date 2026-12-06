@@ -2,24 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Building2, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, FileText, Handshake, Home, Loader2, Phone, Send, ShieldCheck, Users } from "lucide-react";
+import { CalendarClock, CheckCircle2, ChevronRight, ClipboardList, FileText, Handshake, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
 import PageLayout from "@/components/page-layout";
-import GoogleBalk from "@/components/google-balk";
 import GoogleScore from "@/components/google-score";
 import { FotoKiezer } from "@/components/foto-kiezer";
 import { DIENST_CSS } from "@/components/dienst-stijl";
-
-const doelgroepen = [
-  { Icoon: Building2, titel: "Bedrijven en KMO's", tekst: "Kantoren, winkels en bedrijfspanden die er verzorgd moeten bijliggen." },
-  { Icoon: Users, titel: "Syndici en VME's", tekst: "Appartementsgebouwen, met duidelijke offertes die je kan voorleggen aan de vergadering." },
-  { Icoon: Home, titel: "Vastgoed en verhuur", tekst: "Meerdere panden, één aanspreekpunt en een vaste aanpak voor elk gebouw." },
-];
-
-const diensten = [
-  { titel: "Dakontmossing", tekst: "Mos, algen en vuil weg, met een antimosbehandeling na.", garantie: "2 jaar mosvrij-garantie", href: "/diensten/dakontmossing" },
-  { titel: "Dakcoating", tekst: "Bescherming en een nieuwe uitstraling voor het dak.", garantie: "10 jaar garantie op de hechting", href: "/diensten/dakcoating" },
-  { titel: "Onderhoudsplan", tekst: "Vaste opvolging, ook voor meerdere gebouwen samen.", garantie: "Rapport na elke beurt", href: "/diensten/onderhoudsplan" },
-];
+import SiteServices from "@/components/site-services";
 
 const voordelen = [
   { Icoon: FileText, titel: "Offerte per gebouw" },
@@ -32,12 +20,14 @@ const voordelen = [
 
 const stappen = [
   { nr: "01", titel: "Aanvraag", tekst: "Je vertelt ons over het gebouw of de gebouwen." },
-  { nr: "02", titel: "Plaatsbezoek", tekst: "We bekijken elk dak ter plaatse, gratis." },
+  { nr: "02", titel: "Dakinspectie", tekst: "We inspecteren elk dak ter plaatse, gratis en met foto's." },
   { nr: "03", titel: "Offerte op maat", tekst: "Per gebouw, met een duidelijke prijs vooraf." },
   { nr: "04", titel: "Uitvoering", tekst: "Op het afgesproken moment, met foto's en rapport." },
 ];
 
 const ZAKELIJK_CSS = `
+  /* Hero loopt hier over in de donkere dienstensectie: geen witte golf */
+  .do-hero::after { display: none; }
   .do-hero > img { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; z-index: -2; }
   .do-hero .do-p, .zk-kaart p, .zk-stap p { text-wrap: balance; }
   .zk-kaarten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -91,7 +81,9 @@ const ZAKELIJK_CSS = `
   }
 `;
 
-function naarOfferte() {
+function naarOfferte(gebouw?: string) {
+  const keuze = document.getElementById("gebouw") as HTMLSelectElement | null;
+  if (gebouw && keuze) keuze.value = gebouw;
   document.getElementById("offerte")?.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -118,67 +110,26 @@ export default function ZakelijkPage() {
 
       {/* Hero */}
       <section className="do-hero">
-        <img src="/images/14.JPEG" alt="" aria-hidden="true" />
+        <img src="/images/coolroofing-kaart.webp" alt="" aria-hidden="true" />
         <div className="do-wrap">
           <div className="do-hero-tekst">
-            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Zakelijk</p>
-            <p className="do-oog">MOS-X Zakelijk</p>
-            <h1 className="do-h1">Daken van bedrijven, <span>netjes verzorgd.</span></h1>
-            <p className="do-p">Voor bedrijfspanden, appartementsgebouwen en vastgoed. Eén aanspreekpunt, een offerte per gebouw en een planning in overleg.</p>
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />B2B</p>
+            <p className="do-oog">MOS-X B2B</p>
+            <h1 className="do-h1">Dakonderhoud voor <span>bedrijven en vastgoed.</span></h1>
+            <p className="do-p">Voor bedrijven, KMO&apos;s, syndici, VME&apos;s, vastgoed en&nbsp;verhuur.</p>
             <div className="do-hero-knoppen">
-              <button type="button" className="do-knop do-knop-g mx-glow" onClick={naarOfferte}>Vraag een offerte aan<ChevronRight size={17} /></button>
-              <a className="do-knop do-knop-d" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
-            </div>
-            <div className="do-hero-bewijs">
-              <GoogleBalk />
-              <span className="do-garantie-chip"><ShieldCheck size={18} color="#9BCB6C" aria-hidden="true" /><b>Factuur</b> op firma</span>
+              <button type="button" className="do-knop do-knop-g mx-glow" onClick={() => naarOfferte()}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
+              <a className="do-knop do-knop-d" href="#b2b-diensten">Ontdek onze diensten</a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Voor wie */}
-      <section className="do-sectie do-wit">
-        <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Voor wie</p>
-              <h2 className="do-h2">Eén partner <span>voor al je daken.</span></h2>
-            </div>
-            <p className="do-p">Of het nu om één pand gaat of om een hele portefeuille.</p>
-          </div>
-          <div className="zk-kaarten">
-            {doelgroepen.map(({ Icoon, titel, tekst }) => (
-              <div key={titel} className="zk-kaart"><i><Icoon size={21} /></i><b>{titel}</b><p>{tekst}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Diensten */}
-      <section className="do-sectie do-zacht">
-        <div className="do-wrap">
-          <div className="do-kop">
-            <div>
-              <p className="do-oog">Wat we doen</p>
-              <h2 className="do-h2">Dezelfde aanpak, <span>op grotere schaal.</span></h2>
-            </div>
-          </div>
-          <div className="zk-kaarten">
-            {diensten.map((d) => (
-              <Link key={d.titel} href={d.href} className="zk-kaart zk-dienst">
-                <b>{d.titel}</b>
-                <p>{d.tekst}</p>
-                <small><CheckCircle2 size={16} aria-hidden="true" />{d.garantie}</small>
-                <span>Meer info<ChevronRight size={16} /></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Diensten: zelfde kaarten als op de homepage */}
+      <SiteServices zakelijk />
 
       {/* Waarom */}
-      <section className="do-sectie do-wit">
+      <section className="do-sectie do-zacht">
         <div className="do-wrap do-waarom">
           <div className="do-slider">
             <img src="/images/Foto realisatie.jpg" alt="Gereinigd dak van een groot gebouw" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} />
@@ -196,14 +147,14 @@ export default function ZakelijkPage() {
       </section>
 
       {/* Zo werkt het */}
-      <section className="do-sectie do-zacht">
+      <section className="do-sectie do-wit">
         <div className="do-wrap">
           <div className="do-kop">
             <div>
               <p className="do-oog">Zo werkt het</p>
               <h2 className="do-h2">Van aanvraag <span>tot verzorgd dak.</span></h2>
             </div>
-            <button type="button" className="do-knop do-knop-g" onClick={naarOfferte}>Vraag een offerte aan<ChevronRight size={17} /></button>
+            <button type="button" className="do-knop do-knop-g" onClick={() => naarOfferte()}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
           </div>
           <div className="zk-stappen">
             {stappen.map((s) => (
@@ -214,15 +165,16 @@ export default function ZakelijkPage() {
       </section>
 
       {/* Offerte */}
-      <section id="offerte" className="do-sectie do-wit" style={{ scrollMarginTop: 90 }}>
+      <section id="offerte" className="do-sectie do-zacht" style={{ scrollMarginTop: 90 }}>
         <div className="do-wrap zk-offerte">
           <div>
-            <p className="do-oog">Offerte aanvragen</p>
+            <p className="do-oog">Gratis dakinspectie</p>
             <h2 className="do-h2">Vertel ons over <span style={{ display: "block" }}>je gebouw.</span></h2>
-            <p className="do-p" style={{ marginTop: 18 }}>We nemen snel contact op om een plaatsbezoek in te plannen.</p>
+            <p className="do-p" style={{ marginTop: 18 }}>We nemen snel contact op om een dakinspectie in te plannen. Je krijgt daarna een offerte per gebouw.</p>
             <ul className="do-voordelen" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
-              <li><i><CheckCircle2 size={20} color="#9BCB6C" /></i>Gratis plaatsbezoek</li>
+              <li><i><CheckCircle2 size={20} color="#9BCB6C" /></i>Gratis dakinspectie met foto&apos;s</li>
               <li><i><CheckCircle2 size={20} color="#9BCB6C" /></i>Prijs vooraf, per gebouw</li>
+              <li><i><CheckCircle2 size={20} color="#9BCB6C" /></i>Factuur op firma</li>
             </ul>
           </div>
           <div className="zk-form">
@@ -248,6 +200,7 @@ export default function ZakelijkPage() {
                       <option>Bedrijfspand</option>
                       <option>Appartementsgebouw</option>
                       <option>Meerdere woningen</option>
+                      <option>Loods of hal (plat dak)</option>
                       <option>Andere</option>
                     </select>
                   </div>
@@ -266,7 +219,7 @@ export default function ZakelijkPage() {
                 </div>
                 <button type="submit" className="do-knop do-knop-g" disabled={status === "sending"}>
                   {status === "sending" ? <Loader2 size={18} className="zk-spin" /> : <Send size={17} />}
-                  Offerte aanvragen
+                  Dakinspectie aanvragen
                 </button>
                 {status === "error" && <p className="zk-fout" role="alert">Er ging iets mis. Probeer opnieuw of bel ons even.</p>}
                 <p className="zk-noot">Vrijblijvend. We delen je gegevens met niemand.</p>
@@ -277,7 +230,7 @@ export default function ZakelijkPage() {
       </section>
 
       {/* Afsluiter */}
-      <section className="do-sectie do-zacht">
+      <section className="do-sectie do-wit">
         <div className="do-wrap">
           <div className="do-cta">
             <div>
@@ -287,7 +240,7 @@ export default function ZakelijkPage() {
             </div>
             <div className="do-cta-knoppen">
               <a className="do-knop do-knop-g mx-glow" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
-              <button type="button" className="do-knop do-knop-d" onClick={naarOfferte}>Vraag een offerte aan<ChevronRight size={17} /></button>
+              <button type="button" className="do-knop do-knop-d" onClick={() => naarOfferte()}>Vraag een dakinspectie aan<ChevronRight size={17} /></button>
             </div>
           </div>
         </div>

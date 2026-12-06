@@ -1,91 +1,93 @@
 import type { Metadata } from "next";
-import PageLayout from "@/components/page-layout";
-import RegioPage  from "@/components/regio-page";
+import JsonLd from "@/components/json-ld";
+import { Tm } from "@/components/tm";
+import RegioPagina, { type RegioInhoud } from "@/components/regio-pagina";
+import { PROVINCIE_GEMEENTES, PROVINCIE_TELLING, TOTAAL_GEMEENTES } from "@/lib/provincie-gemeentes";
+import { gemeentesIn } from "@/lib/gemeentes";
+import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
+
+const BESCHRIJVING =
+  "Professionele dakreiniging en dakcoating in heel Vlaams-Brabant. Eerlijk advies, 10 jaar garantie op MOS-MAX dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.";
 
 export const metadata: Metadata = {
-  title: "Dakontmossing en dakcoating in Vlaams-Brabant",
+  title: "Dakreiniging en dakcoating in Vlaams-Brabant",
+  description: BESCHRIJVING,
   alternates: { canonical: "/regio/vlaams-brabant" },
-  description: "MOS-X verzorgt professionele dakontmossing en dakcoating in heel Vlaams-Brabant. Actief in Leuven, Vilvoorde, Halle en 27 andere gemeenten. Duidelijke prijs vooraf en schriftelijke garantie.",
+  openGraph: { title: "Dakreiniging en dakcoating in Vlaams-Brabant | MOS-X", description: BESCHRIJVING, url: "/regio/vlaams-brabant", images: [{ url: "/images/Na%20bevel.jpg" }] },
 };
 
-const municipalities = [
-  { name: "Leuven",              zip: "3000" },
-  { name: "Vilvoorde",           zip: "1800" },
-  { name: "Halle",               zip: "1500" },
-  { name: "Asse",                zip: "1730" },
-  { name: "Zaventem",            zip: "1930" },
-  { name: "Grimbergen",          zip: "1850" },
-  { name: "Meise",               zip: "1861" },
-  { name: "Kampenhout",          zip: "1910" },
-  { name: "Kortenberg",          zip: "3070" },
-  { name: "Tervuren",            zip: "3080" },
-  { name: "Overijse",            zip: "3090" },
-  { name: "Hoeilaart",           zip: "1560" },
-  { name: "Huldenberg",          zip: "3040" },
-  { name: "Bierbeek",            zip: "3360" },
-  { name: "Tienen",              zip: "3300" },
-  { name: "Diest",               zip: "3290" },
-  { name: "Aarschot",            zip: "3200" },
-  { name: "Rotselaar",           zip: "3110" },
-  { name: "Zemst",               zip: "1980" },
-  { name: "Steenokkerzeel",      zip: "1820" },
-  { name: "Wezembeek-Oppem",     zip: "1970" },
-  { name: "Kraainem",            zip: "1950" },
-  { name: "Wemmel",              zip: "1780" },
-  { name: "Lennik",              zip: "1750" },
-  { name: "Pepingen",            zip: "1670" },
-  { name: "Sint-Genesius-Rode",  zip: "1640" },
-  { name: "Sint-Pieters-Leeuw", zip: "1600" },
-  { name: "Linkebeek",           zip: "1630" },
-  { name: "Dilbeek",             zip: "1700" },
-  { name: "Londerzeel",          zip: "1840" },
+const faqs = [
+  { q: "Komen jullie overal langs?", a: "Ja. We werken in alle 65 gemeentes van Vlaams-Brabant, van Aarschot en Tremelo tot Leuven en de Brusselse rand." },
+  { q: "Wat kost een dakreiniging?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
+  { q: "Hoe snel komen jullie langs?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
+  { q: "Wat heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling. Is je dak nog jong, dan beschermt MOS‑SELECT™ hydrofuge je pannen. Zijn ze verweerd, dan is MOS‑MAX™ dakcoating de beste oplossing. Met het MOS‑CARE™ onderhoudsplan houden we je dak daarna proper. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
-const heroSubtitle =
-  "Professionele dakontmossing en dakcoating in heel Vlaams-Brabant. Eerlijk advies, vaste prijzen en garantie op de uitgevoerde werken.";
-
-const intro = [
-  "Vlaams-Brabant combineert de dichtbebouwde Brusselse rand met groene woonkernen langs de Dijle en de Demer. In de randstedelijke zone zorgen hoge bomen langs rijkswegen en in tuinen voor langdurige beschaduwing van daken. Langs de Dijle en de Demer blijft vochtige ochtendlucht regelmatig langer hangen, waardoor mos en algen ideale groeiomstandigheden vinden.",
-  "Vooral in woonwijken die grenzen aan het Zoniënwoud, zoals Overijse, Hoeilaart en Sint-Genesius-Rode, blijven daken langer vochtig door de schaduw van hoge bomen. Daardoor krijgen mos, algen en korstmos meer kans om zich te ontwikkelen op het dak.",
-  "Eerlijk advies, een vaste prijs vooraf en garantie op de uitgevoerde werken. Soms volstaat een professionele reiniging, soms is een dakcoating de beste oplossing. Je ontvangt altijd een duidelijke offerte vooraf.",
-];
-
-const climateParas = [
-  "Vlaams-Brabant heeft een gematigd zeeklimaat met een bijzonder kenmerk: de nabijheid van Brussel en het uitgestrekte groen van het Zoniënwoud, de Dijlevallei en de Demervallei. Die combinatie zorgt voor een iets hogere luchtvochtigheid dan gemiddeld en creëert ideale omstandigheden voor mos- en algengroei op daken.",
-  "In woonwijken die grenzen aan het Zoniënwoud blijven daken langer vochtig door schaduw van hoge bomen. Ook langs de Dijle en de Demer blijft vochtige lucht regelmatig langer hangen. Hierdoor krijgen mos, algen en korstmossen meer kans om zich vast te zetten.",
-  "Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is. Regelmatige dakreiniging, eventueel gevolgd door een beschermende dakcoating, helpt de levensduur van de dakbedekking aanzienlijk te verlengen.",
-];
-
-const services = [
-  { title: "Dakreiniging",  desc: "professionele verwijdering van mos, algen en vervuiling", href: "/diensten/dakontmossing" },
-  { title: "Dakcoating",    desc: "beschermende coating met 10 jaar garantie op de hechting", href: "/diensten/dakcoating" },
-  { title: "Onderhoudsplan", desc: "preventief onderhoud na een reiniging", href: "/diensten/onderhoudsplan" },
-];
+const inhoud: RegioInhoud = {
+  naam: "Vlaams-Brabant",
+  kruimel: [{ naam: "Regio's" }, { naam: "Vlaams-Brabant" }],
+  oog: "Dakreiniging en dakcoating in Vlaams-Brabant",
+  titel: <>Een proper, beschermd <em>en verzorgd dak.</em></>,
+  intro: "Bij MOS-X adviseren we de juiste behandeling voor jouw dak, met eerlijk advies, professioneel vakmanschap en een vaste prijs vooraf.",
+  vinkjes: [
+    "10 jaar garantie op MOS‑MAX™ dakcoating",
+    "Gratis plaatsbezoek, vaste prijs vooraf",
+    "Je richtprijs online in 60 seconden",
+  ],
+  voor: "/images/koningshooikt-voor.jpg",
+  na: "/images/koningshooikt-na.jpg",
+  kortVraag: "",
+  kortAntwoord: "",
+  locatieZin: "",
+  focusProvincie: "vlaams-brabant",
+  kaartTekst: <>We werken in {TOTAAL_GEMEENTES} gemeentes in Antwerpen, Limburg en Vlaams&#8209;Brabant.</>,
+  telling: PROVINCIE_TELLING,
+  lokaalOog: "Dakreiniging in Vlaams-Brabant",
+  lokaalTitel: <>Professionele dakreiniging <span>in Vlaams-Brabant.</span></>,
+  lokaalIntro: "Vlaams-Brabant combineert de dichtbebouwde Brusselse rand met groene woonkernen langs de Dijle en de Demer. Daarom stemmen we de aanpak telkens af op het type dak, de ligging en de staat van de dakbedekking.",
+  secties: [
+    { titel: "Het klimaat in Vlaams-Brabant", tekst: (<>
+      <p>Vlaams-Brabant heeft een gematigd zeeklimaat, met het uitgestrekte groen van het Zoniënwoud, de Dijlevallei en de Demervallei. Die combinatie zorgt voor een iets hogere luchtvochtigheid dan gemiddeld en ideale omstandigheden voor mos- en algengroei.</p>
+      <p>Langs de Dijle en de Demer blijft vochtige ochtendlucht regelmatig langer hangen, waardoor daken minder snel opdrogen.</p>
+    </>) },
+    { titel: "Schaduw van bossen en bomen", tekst: (<>
+      <p>In woonwijken die grenzen aan het Zoniënwoud, zoals Overijse, Hoeilaart en Sint-Genesius-Rode, blijven daken langer vochtig door de schaduw van hoge bomen. In de Brusselse rand zorgen bomen langs wegen en in tuinen voor dezelfde langdurige schaduw.</p>
+      <p>Daardoor krijgen mos, algen en korstmos meer kans om zich vast te zetten op het dak.</p>
+    </>) },
+    { titel: "Overal in Vlaams-Brabant", tekst: (<>
+      <p>Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is.</p>
+      <p>Soms volstaat een professionele reiniging. Is je dak nog jong, dan beschermt MOS&#8209;SELECT<Tm t="™" /> hydrofuge je pannen. Zijn ze verweerd, dan is MOS&#8209;MAX<Tm t="™" /> dakcoating de beste oplossing. En met het MOS&#8209;CARE<Tm t="™" /> onderhoudsplan blijft je dak daarna proper. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
+    </>) },
+  ],
+  faqs,
+  gemeentesTitel: "Alle 65 gemeentes in Vlaams-Brabant",
+  gemeentes: gemeentesIn("vlaams-brabant").map((g) => ({ naam: g.naam, href: `/regio/vlaams-brabant/${g.slug}` })),
+  resultaten: [
+    { voor: "/images/herentals-voor.png", na: "/images/herentals-na.png" },
+    { voor: "/images/olen-voor.png", na: "/images/olen-na.png" },
+    { voor: "/images/koningshooikt-voor.jpg", na: "/images/koningshooikt-na.jpg" },
+  ],
+};
 
 export default function VlaamsBrabantPage() {
   return (
-    <PageLayout>
-      <RegioPage
-        province="Vlaams-Brabant"
-        municipalities={municipalities}
-        intro={intro}
-        climateParas={climateParas}
-        heroSubtitle={heroSubtitle}
-        heroLight
-        useServiceCards
-        ctaContact
-        trustindexSrc="https://cdn.trustindex.io/loader.js?0646a7275bcf131a35763e363e2"
-        mainTitle="Professionele dakreiniging en dakcoating in Vlaams-Brabant"
-        municipalityTitle="Actief in heel de provincie Vlaams-Brabant"
-        municipalitySubtitle="Ontdek of jouw gemeente in ons werkgebied ligt."
-        services={services}
-        ctaHeadline={<>Benieuwd wat <span style={{ color: "#9BCB6C" }}>jouw dak</span> nodig heeft?</>}
-        ctaSubline="Bereken vrijblijvend je richtprijs. Zo krijg je snel een eerste indicatie van de kostprijs voor jouw dak."
-        ctaButton="Bereken je richtprijs"
-        sidebarTitle="Bereken je richtprijs"
-        sidebarSubtitle="Ontvang een persoonlijke richtprijs op maat van jouw dak."
-        sidebarButton="Bereken je richtprijs"
-      />
-    </PageLayout>
+    <>
+      <JsonLd data={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Dakreiniging en dakcoating in Vlaams-Brabant",
+          serviceType: "Dakreiniging en dakcoating",
+          description: BESCHRIJVING,
+          url: `${SITE}/regio/vlaams-brabant`,
+          provider: { "@id": `${SITE}/#bedrijf` },
+          areaServed: [{ "@type": "AdministrativeArea", name: "Provincie Vlaams-Brabant" },
+            ...PROVINCIE_GEMEENTES["vlaams-brabant"].map((naam) => ({ "@type": "City", name: naam }))],
+        },
+        faqSchema(faqs),
+        kruimelSchema([["Vlaams-Brabant", "/regio/vlaams-brabant"]]),
+      ]} />
+      <RegioPagina r={inhoud} />
+    </>
   );
 }

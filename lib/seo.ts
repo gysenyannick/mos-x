@@ -17,14 +17,14 @@ export const BEDRIJF = {
     { straat: "Bovenpad 100", postcode: "2280", gemeente: "Grobbendonk" },
     { straat: "Pastorijstraat 47", postcode: "2590", gemeente: "Berlaar" },
   ],
-  provincies: ["Antwerpen", "Oost-Vlaanderen", "Vlaams-Brabant", "Limburg"],
+  provincies: ["Antwerpen", "Vlaams-Brabant", "Limburg"],
   socials: [
     "https://www.facebook.com/profile.php?id=61551512872835",
     "https://www.instagram.com/mosx.be/",
   ],
   logo: `${SITE}/images/Logo%20Mos-x%20png.png`,
   omschrijving:
-    "MOS-X is specialist in dakontmossing en dakcoating in Vlaanderen. We reinigen daken, behandelen ze tegen mos en geven ze met een coating een nieuwe beschermlaag, met 2 jaar mosvrij-garantie na een ontmossing en 10 jaar garantie op de hechting van de coating.",
+    "MOS-X is specialist in dakontmossing en dakcoating in Vlaanderen. We reinigen daken, behandelen ze tegen mos en geven ze met een coating een nieuwe beschermlaag, met een antimosbehandeling na elke reiniging en 10 jaar garantie op de hechting van de coating.",
 } as const;
 
 const adres = (v: (typeof BEDRIJF.vestigingen)[number]) => ({
@@ -69,8 +69,8 @@ export const bedrijfSchema = {
     "@type": "OfferCatalog",
     name: "Diensten",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/dakontmossing#dienst` } },
-      { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/dakcoating#dienst` } },
+      { "@type": "Offer", itemOffered: { "@id": `${SITE}/dakreiniging#dienst` } },
+      { "@type": "Offer", itemOffered: { "@id": `${SITE}/mos-max-dakcoating#dienst` } },
       { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/onderhoudsplan#dienst` } },
     ],
   },

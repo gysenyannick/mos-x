@@ -1,15 +1,14 @@
 import SiteNav             from "@/components/site-nav";
 import SiteHero            from "@/components/site-hero";
-import SiteTrustBar        from "@/components/site-trustbar";
 import SiteServices        from "@/components/site-services";
-import SiteKlantenzone     from "@/components/site-klantenzone";
 import SitePricing         from "@/components/site-pricing";
 import SiteStatsBar              from "@/components/site-statsbar";
 import SiteRealisatiesPreview   from "@/components/site-realisaties-preview";
 import SiteAboutYannick         from "@/components/site-about-yannick";
-import SiteWerkgebied      from "@/components/site-werkgebied";
 import SiteReviews         from "@/components/site-reviews";
 import SiteWerkwijze       from "@/components/site-werkwijze";
+import SiteKlantenzone from "@/components/site-klantenzone";
+import SiteDakcheck        from "@/components/site-dakcheck";
 import SiteFaq             from "@/components/site-faq";
 import SiteDakkleurBanner  from "@/components/site-dakkleur-banner";
 import SiteContact         from "@/components/site-contact";
@@ -25,19 +24,16 @@ export default function HomePage() {
       <SiteNav />
 
       <main>
-        {/* 1 · Hero */}
+        {/* 1 · Hero: belofte + video */}
         <SiteHero />
 
-        {/* 3 · Richtprijscalculator */}
+        {/* 2 · Richtprijscalculator: belangrijkste conversie */}
         <SitePricing />
 
-        {/* USP stats balk */}
+        {/* USP-balk: zekerheden net na de prijs */}
         <SiteStatsBar />
 
-        {/* Voor/Na realisaties preview */}
-        <SiteRealisatiesPreview />
-
-        {/* 4 · Klantbeoordelingen */}
+        {/* 3 · Klantbeoordelingen: bewijs op het twijfelmoment */}
         <SiteReviews />
 
         {/* 5 · Wie is Yannick? */}
@@ -46,19 +42,27 @@ export default function HomePage() {
         {/* 6 · Diensten */}
         <SiteServices />
 
-        {/* Klantenzone */}
-        <SiteKlantenzone />
+        {/* Gratis dakcontrole: voor wie niet zeker is wat zijn dak nodig heeft */}
+        <SiteDakcheck />
 
-        {/* 7 · Zo werken we */}
+
+        {/* 8 · Zo werken we */}
         <SiteWerkwijze />
 
-        {/* Dakkleur-tool */}
+        {/* Klantenzone: volg je dak online */}
+        <SiteKlantenzone />
+
+
+        {/* 9 · Voor/na realisaties: bewijs */}
+        <SiteRealisatiesPreview />
+
+        {/* Dakkleur-tool: speelse afsluiter na de resultaten */}
         <SiteDakkleurBanner />
 
-        {/* 8 · FAQ */}
+        {/* 10 · FAQ: laatste bezwaren weg */}
         <SiteFaq />
 
-        {/* 9 · CTA kaart */}
+        {/* 11 · Contact */}
         <SiteContact />
       </main>
 

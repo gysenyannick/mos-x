@@ -1,39 +1,26 @@
 ﻿"use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, Phone } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Check, ChevronRight, MessageCircle } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
 import BeforeAfterSlider from "@/components/before-after-slider";
 import Realisatieboek from "@/components/realisatieboek";
-import GoogleBalk from "@/components/google-balk";
+import HeroVertrouwen from "@/components/hero-vertrouwen";
+import SiteReviews from "@/components/site-reviews";
+import { DIENST_CSS } from "@/components/dienst-stijl";
+import { COATING_CSS } from "@/components/coating-stijl";
+import { PlaatsbezoekModal } from "@/components/plaatsbezoek-modal";
 
 const projecten = [
-  {
-    titel: "Dakreiniging en dakcoating",
-    plaats: "Herentals",
-    voor: "/images/herentals-voor.png",
-    na: "/images/herentals-na.png",
-    kenmerken: ["Betonpannen", "120 m²", "2 dagen"],
-  },
-  {
-    titel: "Dakreiniging en antimos",
-    plaats: "Olen",
-    voor: "/images/olen-voor.png",
-    na: "/images/olen-na.png",
-    kenmerken: ["Keramische pannen", "200 m²", "2 dagen"],
-  },
-  {
-    titel: "Dakreiniging en dakcoating",
-    plaats: "Bevel",
-    voor: "/images/Before bevel.jpg",
-    na: "/images/Na bevel.jpg",
-    kenmerken: ["Betonpannen", "200 m²", "2 dagen"],
-  },
-];
+  { voor: "/images/herentals-voor.png", na: "/images/herentals-na.png" },
+  { voor: "/images/olen-voor.png", na: "/images/olen-na.png" },
+  { voor: "/images/Before bevel.jpg", na: "/images/Na bevel.jpg" },
+]
 
 const feed = [
-  { src: "/images/dak-antraciet-bestelwagen.webp", pos: "center" },
+  { src: "/images/drone-dakreiniging-oranje.webp", pos: "center" },
   { src: "/images/IMG_5898.JPEG", pos: "center 30%" },
   { src: "/images/dak-zonnepanelen.webp", pos: "center 40%" },
   { src: "/images/15.JPEG", pos: "center" },
@@ -55,9 +42,10 @@ function InstaIcoon({ size = 18 }: { size?: number }) {
 }
 
 export default function RealisatiesPage() {
+  const [bezoekOpen, setBezoekOpen] = useState(false);
   return (
     <PageLayout>
-      <style>{`
+      <style>{DIENST_CSS + COATING_CSS + `
         .rz-oog { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9BCB6C; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-h2 { margin: 0; font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.028em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-h2 span { color: #9BCB6C; }
@@ -70,32 +58,32 @@ export default function RealisatiesPage() {
         .rz-knop-l { background: #FFFFFF; color: #1A1A1A; border: 1px solid #CFE5B8; }
         .rz-knop-l:hover { background: #F2F8EC; border-color: #9BCB6C; }
 
+        /* Meer op Instagram, onder de projecten */
+        .rz-meer { margin: 32px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; text-align: center; font: 400 15.5px/1.5 var(--font-inter), system-ui, sans-serif; color: #545454; }
+        .rz-meer a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #1A1A1A; font: 700 14px var(--font-montserrat), system-ui, sans-serif; text-decoration: none; transition: border-color .2s ease, color .2s ease, box-shadow .2s ease; }
+        .rz-meer a:hover { border-color: #9BCB6C; color: #7AB54E; box-shadow: 0 8px 20px -10px rgba(122,181,78,0.6); }
+        .rz-meer a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 3px; }
+        .rz-meer a:active { transform: translateY(1px); }
+        /* Afsluiter: titel en zin elk op één regel */
+        .dc-eind-tekst:has(.rz-eind-titel) { container-type: inline-size; }
+        .dc-eind h2.rz-eind-titel { white-space: nowrap; font-size: min(2.4rem, 6cqi); }
+        .dc-eind h2.rz-eind-titel span { display: inline; white-space: nowrap; }
+        @media (min-width: 640px) { .dc-eind-p.rz-eind-p { max-width: none; white-space: nowrap; font-size: min(16.5px, 3.4cqi); } }
+
         /* Hero */
-        .rz-hero { padding: 132px 24px 72px; background: radial-gradient(700px 420px at 100% 0%, rgba(155,203,108,0.10), transparent 65%), #F7F8F6; }
-        .rz-hero-raster { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-        .rz-kruimel { margin: 14px 0 22px; display: flex; align-items: center; gap: 4px; font-size: 13px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
-        .rz-kruimel a { color: #1A1A1A; text-decoration: none; transition: color .2s ease; }
-        .rz-kruimel a:hover { color: #7AB54E; }
-        .rz-h1 { margin: 0 0 18px; font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
+        .rz-hero { padding-bottom: 120px; }
+        .rz-hero::after { display: none !important; }
+        .rz-hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+          background: linear-gradient(90deg, #0B0F0C 0%, rgba(11,15,12,0.92) 45%, rgba(11,15,12,0.5) 100%), url("/images/FullSizeRender.JPEG") right 55% / cover no-repeat; }
+        .rz-hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(155,203,108,0.6), transparent); }
+        .rz-h1 { font-size: clamp(2.4rem, 4.4vw, 3.7rem) !important; line-height: 1.04 !important; }
         .rz-h1 span { display: block; color: #9BCB6C; }
-        .rz-hero-foto { position: relative; aspect-ratio: 5 / 4; border-radius: 20px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07), 0 40px 80px -40px rgba(30,51,36,0.45); }
-        .rz-hero-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .rz-hero-label { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.94); font-size: 13px; font-weight: 600; color: #1A1A1A; font-family: var(--font-inter), system-ui, sans-serif; }
+        .rz-hero .do-p { max-width: 540px; text-wrap: balance; }
+        @media (max-width: 1024px) { .rz-hero-bg { background: linear-gradient(180deg, rgba(11,15,12,0.9) 0%, rgba(11,15,12,0.96) 60%, #0B0F0C 100%), url("/images/FullSizeRender.JPEG") center 55% / cover no-repeat; } }
 
         .rz-bewijs { margin-top: 28px; padding-top: 24px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; font-size: 14.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
         .rz-bewijs b { color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
 
-        /* Voor en na */
-        .rz-vn { padding: 96px 24px; background: #FFFFFF; }
-        .rz-kop { max-width: 1180px; margin: 0 auto 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-        .rz-kop .rz-p { max-width: 440px; }
-        .rz-projecten { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .rz-project { border-radius: 16px; overflow: hidden; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
-        .rz-project-info { padding: 18px 20px 20px; }
-        .rz-project h3 { margin: 0 0 2px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
-        .rz-project small { display: block; margin-bottom: 14px; font-size: 13.5px; color: #8E8E89; font-family: var(--font-inter), system-ui, sans-serif; }
-        .rz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .rz-chips span { padding: 5px 10px; border-radius: 8px; background: #F7F8F6; border: 1px solid #E5E7EB; font-size: 12.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
 
         /* Instagram */
         .rz-ig { padding: 96px 24px; background: #F7F8F6; }
@@ -106,6 +94,7 @@ export default function RealisatiesPage() {
         .rz-avatar img { width: 38px; height: auto; display: block; }
         .rz-profiel b { display: block; font-size: 15.5px; font-weight: 800; color: #1A1A1A; font-family: var(--font-montserrat), system-ui, sans-serif; }
         .rz-profiel small { font-size: 13.5px; color: #545454; font-family: var(--font-inter), system-ui, sans-serif; }
+        @media (max-width: 520px) { .rz-br { display: none; } }
         .rz-feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
         .rz-tegel { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; display: block; background: #E5E7EB; }
         .rz-tegel img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
@@ -115,76 +104,58 @@ export default function RealisatiesPage() {
         .rz-tegel:hover::after, .rz-tegel:hover i { opacity: 1; }
         .rz-tegel:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 2px; }
 
-        /* Afsluiter */
-        .rz-cta { padding: 96px 24px; background: #FFFFFF; }
-        .rz-cta-kaart { max-width: 1180px; margin: 0 auto; padding: 48px 56px; border-radius: 24px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: radial-gradient(600px 300px at 100% 100%, rgba(155,203,108,0.18), transparent 70%), linear-gradient(160deg, #1E3324 0%, #0B0F0C 75%); box-shadow: 0 28px 70px -30px rgba(11,15,12,0.6); }
-        .rz-cta-kaart h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.028em; color: #FFFFFF; font-family: var(--font-montserrat), system-ui, sans-serif; }
-        .rz-cta-kaart h2 span { color: #9BCB6C; }
-        .rz-cta-kaart p { margin: 0; font-size: 16px; color: rgba(255,255,255,0.7); font-family: var(--font-inter), system-ui, sans-serif; }
-        .rz-cta-knoppen { display: flex; gap: 10px; flex-wrap: wrap; }
-        .rz-knop-d { background: transparent; color: #FFFFFF; border: 1px solid rgba(155,203,108,0.5); }
-        .rz-knop-d:hover { border-color: #9BCB6C; color: #9BCB6C; }
-        .rz-cta .rz-knop:focus-visible { outline-color: #FFFFFF; }
 
         @media (max-width: 960px) {
-          .rz-hero { padding: 112px 16px 56px; }
-          .rz-hero-raster, .rz-ig-raster { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-          .rz-vn, .rz-ig, .rz-cta { padding: 72px 16px; }
-          .rz-projecten { grid-template-columns: minmax(0, 1fr); }
-          .rz-cta-kaart { padding: 36px 24px; }
+          .rz-ig-raster { grid-template-columns: minmax(0, 1fr); gap: 36px; }
         }
         @media (max-width: 520px) {
           .rz-p { font-size: clamp(15px, 4.2vw, 16.5px); }
           .rz-feed { gap: 6px; }
-          .rz-cta-knoppen, .rz-cta-knoppen .rz-knop { width: 100%; justify-content: center; }
         }
       `}</style>
 
       {/* Hero */}
-      <section className="rz-hero">
-        <div className="rz-hero-raster">
-          <div>
-            <BackLink href="/" />
-            <p className="rz-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Realisaties</p>
-            <h1 className="rz-h1">Onze realisaties <span>spreken voor zich.</span></h1>
-            <p className="rz-p">Het resultaat van onze werven. Blader door ons realisatieboek of bekijk hieronder een paar recente projecten.</p>
-            <div className="rz-bewijs">
-              <GoogleBalk />
-              <span><b>150+</b> afgewerkte daken</span>
+      <section className="do-hero rz-hero">
+        <span className="rz-hero-bg" aria-hidden="true" />
+        <div className="do-wrap">
+          <div className="do-hero-tekst">
+            <BackLink href="/" dark />
+            <p className="do-kruimel"><Link href="/">Home</Link><ChevronRight size={13} color="#9BCB6C" />Realisaties</p>
+            <p className="do-oog">Realisaties</p>
+            <h1 className="do-h1 rz-h1">Onze realisaties <span>spreken voor zich.</span></h1>
+            <p className="do-p">Echte daken, echte resultaten. Schuif over de foto&apos;s, blader door ons realisatieboek en zie het verschil.</p>
+            <div className="do-hero-knoppen">
+              <Link className="do-knop do-knop-g mx-glow" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
+              <a className="do-knop do-knop-d" href="https://wa.me/32468352869" target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Vraag het via WhatsApp</a>
             </div>
+            <HeroVertrouwen />
           </div>
-          <div className="rz-hero-foto">
-            <img src="/images/17.JPEG" alt="Afgewerkt dak na dakreiniging en coating" />
-            <span className="rz-hero-label">Dakreiniging en dakcoating</span>
+        </div>
+      </section>
+
+      {/* Voor en na */}
+      <section className="do-sectie do-wit">
+        <div className="do-wrap">
+          <div className="do-kop">
+            <div>
+              <p className="do-oog">Voor en na</p>
+              <h2 className="do-h2">Recente <span>projecten.</span></h2>
+            </div>
+            <p className="do-p" style={{ margin: 0 }}>Schuif over de foto om het verschil te zien.</p>
           </div>
+          <div className="do-resultaten">
+            {projecten.map((p) => (
+              <div key={p.voor} className="dc-res">
+                <BeforeAfterSlider beforeSrc={p.voor} afterSrc={p.na} borderRadius="0" aspectRatio="4/3" />
+              </div>
+            ))}
+          </div>
+          <p className="rz-meer">Nog meer realisaties zie je op Instagram. <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><InstaIcoon />Bekijk ze op @mosx.be</a></p>
         </div>
       </section>
 
       {/* Realisatieboek */}
       <Realisatieboek />
-
-      {/* Voor en na */}
-      <section className="rz-vn">
-        <div className="rz-kop">
-          <div>
-            <p className="rz-oog">Voor en na</p>
-            <h2 className="rz-h2">Recente <span>projecten.</span></h2>
-          </div>
-          <p className="rz-p">Schuif over de foto om het verschil te zien.</p>
-        </div>
-        <div className="rz-projecten">
-          {projecten.map((p) => (
-            <article key={p.plaats} className="rz-project">
-              <BeforeAfterSlider beforeSrc={p.voor} afterSrc={p.na} borderRadius="0" aspectRatio="4/3" />
-              <div className="rz-project-info">
-                <h3>{p.titel}</h3>
-                <small>{p.plaats}</small>
-                <div className="rz-chips">{p.kenmerken.map((k) => <span key={k}>{k}</span>)}</div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       {/* Instagram */}
       <section className="rz-ig">
@@ -196,12 +167,12 @@ export default function RealisatiesPage() {
               <span className="rz-avatar"><span><img src="/images/logo.avif" alt="" /></span></span>
               <div><b>@mosx.be</b><small>Nieuwe werven, elke week</small></div>
             </div>
-            <p className="rz-p" style={{ marginBottom: 28 }}>Voor en na, werven in beeld en tips voor een verzorgd dak. Volg ons en zie elke week nieuwe daken.</p>
+            <p className="rz-p" style={{ marginBottom: 28 }}>Voor en na, werven in beeld en tips voor een<br className="rz-br" /> verzorgd dak. Volg ons en zie elke week nieuwe&nbsp;daken.</p>
             <a className="rz-knop rz-knop-g" href={INSTAGRAM} target="_blank" rel="noopener noreferrer"><InstaIcoon />Volg ons op Instagram</a>
           </div>
           <div className="rz-feed">
-            {feed.map((f) => (
-              <a key={f.src} className="rz-tegel" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Bekijk op Instagram">
+            {feed.map((f, i) => (
+              <a key={f.src} className="rz-tegel" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label={`Realisatie ${i + 1}: bekijk meer op Instagram`}>
                 <img src={f.src} alt="" loading="lazy" style={{ objectPosition: f.pos }} />
                 <i><ArrowUpRight size={26} /></i>
               </a>
@@ -210,19 +181,35 @@ export default function RealisatiesPage() {
         </div>
       </section>
 
+      <SiteReviews />
+
       {/* Afsluiter */}
-      <section className="rz-cta">
-        <div className="rz-cta-kaart">
-          <div>
-            <h2>Wordt jouw dak <span>het volgende?</span></h2>
-            <p>Ontvang binnen 1 minuut een persoonlijke richtprijs.</p>
-          </div>
-          <div className="rz-cta-knoppen">
-            <Link className="rz-knop rz-knop-g mx-glow" href="/#calculator">Bereken je richtprijs<ChevronRight size={17} /></Link>
-            <a className="rz-knop rz-knop-d" href="tel:+32468352869"><Phone size={16} />+32 468 35 28 69</a>
+      <section className="do-sectie do-wit dc-eind-sectie">
+        <div className="do-wrap">
+          <div className="dc-eind">
+            <div className="dc-eind-tekst">
+              <p className="do-oog">Jouw dak</p>
+              <h2 className="rz-eind-titel">Wordt jouw dak <span>het volgende?</span></h2>
+              <p className="dc-eind-p rz-eind-p">Bereken in 60 seconden je richtprijs. Gratis en vrijblijvend.</p>
+              <ul className="dc-eind-lijst">
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je ziet meteen je prijs, vrijblijvend</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je bespaart tijd én geld</li>
+                <li><Check size={15} strokeWidth={3} aria-hidden="true" />Je vergelijkt de opties voor je beslist</li>
+              </ul>
+              <div className="dc-eind-knoppen">
+                <Link className="do-knop do-knop-g mx-glow dc-eind-hoofd" href="/#calculator">Bereken mijn richtprijs<ChevronRight size={18} /></Link>
+                <button type="button" className="do-knop do-knop-d" onClick={() => setBezoekOpen(true)}><CalendarCheck size={17} />Gratis plaatsbezoek</button>
+              </div>
+            </div>
+            <div className="dc-eind-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="dc-eind-foto" src="/images/IMG_4584 Vooraanzicht dakcoating.JPEG" alt="Woning met een vers behandeld dak" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
       </section>
+
+      <PlaatsbezoekModal open={bezoekOpen} onClose={() => setBezoekOpen(false)} bron="Realisaties pagina" />
     </PageLayout>
   );
 }

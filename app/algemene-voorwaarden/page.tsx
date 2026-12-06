@@ -12,7 +12,7 @@ export default function AlgemeneVoorwaarden() {
     <JuridischePagina
       titel="Algemene voorwaarden"
       intro="Duidelijke afspraken vooraf. Deze voorwaarden gelden voor alle offertes en werken van MOS-X."
-      bijgewerkt="11 november 2026"
+      bijgewerkt="29 november 2026"
     >
       <h2>Artikel 1: Toepassingsgebied</h2>
       <p>
@@ -60,26 +60,20 @@ export default function AlgemeneVoorwaarden() {
 
       <h2>Artikel 4: Garanties</h2>
       <p>
-        4.1 Na een dakontmossing met antimosbehandeling kan MOS-X 2 jaar mosvrij-garantie geven. Deze garantie geldt enkel
-        als ze uitdrukkelijk in de offerte vermeld staat. Komt er binnen die 2 jaar na de werken toch opnieuw mos op het dak, dan
-        brengen we gratis, op onze kosten, een nieuwe antimosbehandeling aan. Bij daken onder of naast bomen, of in een
-        schaduwrijke of vochtige omgeving, kan MOS-X de mosvrij-garantie uitsluiten.
-      </p>
-      <p>
-        4.2 Op een dakcoating geeft MOS-X 10 jaar garantie op de hechting: de coating blijft gehecht aan de pannen en bladert
+        4.1 Op een dakcoating geeft MOS-X 10 jaar garantie op de hechting: de coating blijft gehecht aan de pannen en bladert
         niet af. Deze garantie geldt enkel voor de hechting, niet voor de kleur of het uitzicht van het dak.
       </p>
-      <p>4.3 Vallen niet onder de garanties:</p>
+      <p>4.2 Vallen niet onder de garanties:</p>
       <ul>
         <li>kleurverschil, verbleken of vervagen van de coating door zon, regen en weer;</li>
         <li>normale veroudering en slijtage;</li>
-        <li>nieuwe vervuiling, algen of aanslag op het dak, met uitzondering van mos binnen de mosvrij-garantie van 4.1;</li>
+        <li>nieuwe vervuiling, mos, algen of aanslag op het dak;</li>
         <li>loskomen van de coating door poreuze, gebarsten of beschadigde pannen, of door vocht van onder het dak;</li>
         <li>schade door het betreden van het dak, door derden of door werken van derden aan het dak;</li>
         <li>mechanische schade, storm, hagel, vallende takken of andere overmacht;</li>
         <li>gebreken die al aanwezig waren voor de werken.</li>
       </ul>
-      <p>4.4 Een garantiegeval meldt de klant met foto&apos;s via info@mos-x.be of via de klantenzone.</p>
+      <p>4.3 Een garantiegeval meldt de klant met foto&apos;s via info@mos-x.be of via de klantenzone.</p>
 
       <h2>Artikel 5: Facturatie en betalingen</h2>
       <p>
