@@ -65,9 +65,6 @@ export default function SiteHero() {
           .hv-rechts .hv-kaart { width: 100%; aspect-ratio: 16 / 10.5; border-radius: 22px; box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 40px 80px -36px rgba(0,0,0,0.8); animation: hv-neon 3.2s ease-in-out infinite; }
           .hv-rechts .hv-kaart:hover { transform: none; animation: none; box-shadow: 0 0 0 2px rgba(155,203,108,0.95), 0 0 24px 4px rgba(155,203,108,0.7), 0 0 64px 10px rgba(155,203,108,0.38), 0 40px 80px -36px rgba(0,0,0,0.8); }
         }
-        .hv-blob { position: absolute; inset: 62px -16px 22px 18px; z-index: -1;
-          border-radius: 24px;
-          background: #9BCB6C; }
         .hv-kaart { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: pointer; border-radius: 22px; overflow: hidden; background: #0B0F0C;
           box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 40px 80px -30px rgba(0,0,0,0.85); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
         .hv-kaart:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(155,203,108,0.45), 0 48px 90px -30px rgba(0,0,0,0.9); }
@@ -101,7 +98,6 @@ export default function SiteHero() {
           .hv-streep { left: 2%; }
           .hero-sectie .hero-title { font-size: clamp(2.1rem, min(11vw, calc((100vw - 40px) / 8.2)), 3rem) !important; }
           .hv-rechts .hv-kaart { aspect-ratio: 16 / 10.5; border-radius: 18px; box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 30px 60px -30px rgba(0,0,0,0.8); animation: hv-neon 3.2s ease-in-out infinite; }
-          .hv-blob { inset: 54px -10px 28px 14px; border-radius: 20px; }
           .hv-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
         }
         @keyframes hv-neon { 0%, 100% { box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 40px 80px -36px rgba(0,0,0,0.8); } 50% { box-shadow: 0 0 0 2px rgba(155,203,108,0.95), 0 0 24px 4px rgba(155,203,108,0.7), 0 0 64px 10px rgba(155,203,108,0.38), 0 40px 80px -36px rgba(0,0,0,0.8); } }
@@ -209,7 +205,6 @@ export default function SiteHero() {
           {/* Rechts: video met sticker */}
           <div className="hv-rechts">
             <span className="hv-gloed" aria-hidden="true" />
-            <span className="hv-blob" aria-hidden="true" />
             <button type="button" className="hv-kaart" onClick={() => setVideoOpen(true)} aria-label="Bekijk de video van Yannick aan het werk">
               <video src="/videos/yannick-hero.mp4" poster="/images/yannick-hero-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
               <span className="hv-play"><Play size={30} fill="currentColor" style={{ marginLeft: "4px" }} /></span>
