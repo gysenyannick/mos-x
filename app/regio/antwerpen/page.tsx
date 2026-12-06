@@ -17,10 +17,10 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "Werken jullie in heel de provincie Antwerpen?", a: "Ja. We werken in alle 69 gemeentes van de provincie Antwerpen, van Brecht en Essen tot Mechelen en Mol." },
-  { q: "Wat kost een dakreiniging in de provincie Antwerpen?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
-  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
-  { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling. Is je dak nog jong, dan beschermt MOS‑SELECT™ hydrofuge je pannen. Zijn ze verweerd, dan is MOS‑MAX™ dakcoating de beste oplossing. Met het MOS‑CARE™ onderhoudsplan houden we je dak daarna proper. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
+  { q: "Komen jullie in heel Antwerpen?", a: "Ja. We werken in alle 69 gemeentes van de provincie Antwerpen, van Brecht en Essen tot Mechelen en Mol." },
+  { q: "Wat kost een dakreiniging?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
+  { q: "Hoe snel komen jullie langs?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
+  { q: "Wat heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling. Is je dak nog jong, dan beschermt MOS‑SELECT™ hydrofuge je pannen. Zijn ze verweerd, dan is MOS‑MAX™ dakcoating de beste oplossing. Met het MOS‑CARE™ onderhoudsplan houden we je dak daarna proper. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
 const inhoud: RegioInhoud = {
@@ -46,7 +46,7 @@ const inhoud: RegioInhoud = {
   lokaalTitel: <>Professionele dakreiniging <span>in de provincie Antwerpen.</span></>,
   lokaalIntro: "Antwerpen kent heel uiteenlopende omstandigheden voor daken. Daarom stemmen we de aanpak telkens af op het type dak, de ligging en de staat van de dakbedekking.",
   secties: [
-    { titel: "Het klimaat in de provincie Antwerpen", tekst: (<>
+    { titel: "Het Antwerpse klimaat", tekst: (<>
       <p>In de provincie Antwerpen zorgt de combinatie van maritieme invloeden vanuit de Schelde, industriële neerslag in de havenregio en de vochtige bosrijke gemeenten in de Kempen voor ideale omstandigheden voor mosgroei.</p>
       <p>Dakpannen blijven hier langer vochtig dan in drogere regio&apos;s. In de Kempen, van Schilde tot Wuustwezel en Essen, liggen daken vrijwel permanent in de schaduw van hoge bomen. Die schaduw vertraagt de droogtijd na regen en versnelt mosgroei.</p>
     </>) },
@@ -54,7 +54,7 @@ const inhoud: RegioInhoud = {
       <p>In de havenregio zorgen fijnstof, uitlaatgassen en industriële neerslag voor extra vervuiling. In gemeentes als Boom en Rumst tast luchtvervuiling de beschermlaag van dakpannen extra snel aan.</p>
       <p>Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is.</p>
     </>) },
-    { titel: "Dakreiniging en dakcoating in heel de provincie", tekst: (<>
+    { titel: "Overal in de provincie", tekst: (<>
       <p>Of je nu in Antwerpen-stad woont, in de Kempen of langs de Schelde, MOS-X voert dakreiniging en dakcoating uit in heel de provincie.</p>
       <p>Soms volstaat een professionele reiniging. Is je dak nog jong, dan beschermt MOS&#8209;SELECT<Tm t="™" /> hydrofuge je pannen. Zijn ze verweerd, dan is MOS&#8209;MAX<Tm t="™" /> dakcoating de beste oplossing. En met het MOS&#8209;CARE<Tm t="™" /> onderhoudsplan blijft je dak daarna proper. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
     </>) },

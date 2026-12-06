@@ -14,7 +14,7 @@ const usps = [
 export default function SiteAboutYannick() {
 
   return (
-    <section style={{
+    <section className="ay-sectie" style={{
       padding: "80px 0", overflow: "hidden", position: "relative",
       background: "radial-gradient(700px 420px at 12% 20%, rgba(155,203,108,0.10), transparent 65%), radial-gradient(640px 400px at 92% 85%, rgba(155,203,108,0.08), transparent 65%), #F7F8F6",
       borderTop: "1px solid #EEF0EA", borderBottom: "1px solid #EEF0EA",
@@ -27,6 +27,7 @@ export default function SiteAboutYannick() {
           <div className="about-yannick-photo-wrap" style={{ flex: "0 0 45%", position: "relative" }}>
             <style>{`
               .ay-body { margin-bottom: 40px; max-width: 630px; }
+              @media (max-width: 767px) { .ay-sectie { padding-bottom: 56px !important; } }
               .ay-body p { margin: 0; font: 400 16px/1.7 var(--font-inter), system-ui, sans-serif; color: #545454; text-wrap: balance; }
               .ay-body p + p { margin-top: 14px; }
               .ay-body b { font-weight: 600; color: #1A1A1A; }

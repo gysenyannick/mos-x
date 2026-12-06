@@ -1033,12 +1033,12 @@ p[style*="text-align:center"], p[style*="text-align: center"],
 /* Hero op gsm: compacter, badges klein naast elkaar */
 @media (max-width: 767px) {
   .hero-sectie.hero-sectie { height: auto !important; min-height: 0 !important; }
-  .hero-sectie .hero-content-wrap { height: auto !important; padding-top: 116px !important; padding-bottom: 140px !important; }
+  .hero-sectie .hero-content-wrap { height: auto !important; padding-top: 92px !important; padding-bottom: 124px !important; }
   .hero-sectie .hero-content-wrap > div { padding-top: 0 !important; padding-bottom: 0 !important; }
   /* Regio-label altijd op 1 regel: de letter schaalt mee met de schermbreedte */
-  .hero-sectie .hero-region-label { font-size: clamp(8.5px, calc((100vw - 70px) / 31.5), 11px) !important; letter-spacing: 0.03em !important; white-space: nowrap; margin-bottom: 22px !important; }
-  .hero-sectie .hero-title { margin-bottom: 22px !important; }
-  .hero-sectie .hero-desc { font-size: 16px !important; line-height: 1.65 !important; margin-bottom: 34px !important; }
+  .hero-sectie .hero-region-label { font-size: clamp(8.5px, calc((100vw - 70px) / 31.5), 11px) !important; letter-spacing: 0.03em !important; white-space: nowrap; margin-bottom: 16px !important; }
+  .hero-sectie .hero-title { margin-bottom: 16px !important; }
+  .hero-sectie .hero-desc { font-size: 16px !important; line-height: 1.65 !important; margin-bottom: 26px !important; }
   /* Beide knoppen even breed en even hoog */
   .hero-sectie .hero-ctas { flex-direction: column !important; align-items: stretch !important; margin-bottom: 28px !important; gap: 12px !important; }
   .hero-sectie .hero-ctas > * { width: 100% !important; justify-content: center !important; height: 54px !important; padding-top: 0 !important; padding-bottom: 0 !important; }

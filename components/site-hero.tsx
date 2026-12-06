@@ -46,7 +46,7 @@ export default function SiteHero() {
         .hv-trust-google:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 4px; border-radius: 6px; }
         .hv-trust-lijn { width: 1px; height: 26px; background: rgba(255,255,255,0.22); }
         @media (max-width: 1023px) {
-          .hv-trust { position: relative; bottom: auto; margin: -110px 0 120px; }
+          .hv-trust { position: relative; bottom: auto; margin: -100px 0 104px; }
           .hv-trust-rij { gap: 14px 20px; }
           .hv-trust-lijn { display: none; }
           .hv-trust-titel { font-size: 12.5px; }
@@ -95,7 +95,7 @@ export default function SiteHero() {
         @media (max-width: 1023px) {
           .hv-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
           .hv-rechts { margin-top: 32px; }
-          .hv-rechts { order: -1; width: 100%; margin: 0 auto 34px; }
+          .hv-rechts { order: -1; width: 100%; margin: 0 auto 30px; }
           .hero-sectie .hero-region-label { justify-content: center; text-align: center; }
           .hero-sectie .hero-title, .hero-sectie .hero-desc { text-align: center; margin-left: auto; margin-right: auto; }
           .hv-streep { left: 2%; }

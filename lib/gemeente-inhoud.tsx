@@ -31,9 +31,9 @@ function lijst(namen: string[]) {
 export function gemeenteFaqs(naam: string, postcodes: string[]) {
   return [
     { q: `Werkt MOS-X in ${naam}?`, a: `Ja. We werken in heel ${naam}${postcodes.length ? ` (postcode ${lijst(postcodes)})` : ""} en in de gemeentes errond.` },
-    { q: `Wat kost een dakreiniging in ${naam}?`, a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
-    { q: `Hoe snel kunnen jullie in ${naam} langskomen?`, a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
-    { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
+    { q: "Wat kost een dakreiniging?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
+    { q: "Hoe snel komen jullie langs?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
+    { q: "Wat heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling, soms is een dakcoating de beste oplossing. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
   ];
 }
 
@@ -56,7 +56,7 @@ export function gemeenteInhoud(slug: string): GemeenteInhoud | null {
         <p>{KLIMAAT[g.provincie]}</p>
         <p>Mos houdt water vast. Als dat water in de winter bevriest en ontdooit, scheurt het stilaan het oppervlak van je pannen open. Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is.</p>
       </>) },
-      { titel: `Dakreiniging en dakcoating in ${g.naam}`, tekst: (<>
+      { titel: `Overal in ${g.naam}`, tekst: (<>
         <p>MOS-X voert dakreiniging en dakcoating uit in heel {g.naam}{g.postcodes.length ? ` (${lijst(g.postcodes)})` : ""}{buren.length ? `, en ook in ${lijst(buren.slice(0, 4))}` : ""}.</p>
         <p>Soms volstaat een professionele reiniging, soms is een dakcoating de beste oplossing. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
       </>) },

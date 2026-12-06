@@ -81,7 +81,7 @@ export default function SiteDakkleurBanner() {
           .dkb-tekst { font-size: 16px; }
           .dkb-knop { height: 52px; padding: 0 22px; }
           .dkb { padding-left: 16px; padding-right: 16px; }
-          .dkb-titel { white-space: nowrap; font-size: 4.95vw; letter-spacing: -0.035em; }
+          .dkb-titel { font-size: clamp(22px, 6.6vw, 27px); text-wrap: balance; }
         }
       `}</style>
 

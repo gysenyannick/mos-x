@@ -17,10 +17,10 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "Werken jullie in heel Vlaams-Brabant?", a: "Ja. We werken in alle 65 gemeentes van Vlaams-Brabant, van Aarschot en Tremelo tot Leuven en de Brusselse rand." },
-  { q: "Wat kost een dakreiniging in Vlaams-Brabant?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
-  { q: "Hoe snel kunnen jullie langskomen?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
-  { q: "Welke behandeling heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling. Is je dak nog jong, dan beschermt MOS‑SELECT™ hydrofuge je pannen. Zijn ze verweerd, dan is MOS‑MAX™ dakcoating de beste oplossing. Met het MOS‑CARE™ onderhoudsplan houden we je dak daarna proper. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
+  { q: "Komen jullie overal langs?", a: "Ja. We werken in alle 65 gemeentes van Vlaams-Brabant, van Aarschot en Tremelo tot Leuven en de Brusselse rand." },
+  { q: "Wat kost een dakreiniging?", a: "Dat hangt af van de oppervlakte van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. Bereken je richtprijs in 60 seconden. Na een gratis plaatsbezoek krijg je een vaste prijs: offerte = factuur." },
+  { q: "Hoe snel komen jullie langs?", a: "We plannen een gratis plaatsbezoek zo snel mogelijk, en ook het werk zelf plannen we snel in. Bel ons gerust, dan zoeken we samen een moment dat past." },
+  { q: "Wat heeft mijn dak nodig?", a: "Dat hangt af van het type dak, de leeftijd en de staat ervan. Soms volstaat een professionele reiniging met een antimosbehandeling. Is je dak nog jong, dan beschermt MOS‑SELECT™ hydrofuge je pannen. Zijn ze verweerd, dan is MOS‑MAX™ dakcoating de beste oplossing. Met het MOS‑CARE™ onderhoudsplan houden we je dak daarna proper. Bij het gratis plaatsbezoek krijg je eerlijk advies." },
 ];
 
 const inhoud: RegioInhoud = {
@@ -50,11 +50,11 @@ const inhoud: RegioInhoud = {
       <p>Vlaams-Brabant heeft een gematigd zeeklimaat, met het uitgestrekte groen van het Zoniënwoud, de Dijlevallei en de Demervallei. Die combinatie zorgt voor een iets hogere luchtvochtigheid dan gemiddeld en ideale omstandigheden voor mos- en algengroei.</p>
       <p>Langs de Dijle en de Demer blijft vochtige ochtendlucht regelmatig langer hangen, waardoor daken minder snel opdrogen.</p>
     </>) },
-    { titel: "Schaduw van bossen en hoge bomen", tekst: (<>
+    { titel: "Schaduw van bossen en bomen", tekst: (<>
       <p>In woonwijken die grenzen aan het Zoniënwoud, zoals Overijse, Hoeilaart en Sint-Genesius-Rode, blijven daken langer vochtig door de schaduw van hoge bomen. In de Brusselse rand zorgen bomen langs wegen en in tuinen voor dezelfde langdurige schaduw.</p>
       <p>Daardoor krijgen mos, algen en korstmos meer kans om zich vast te zetten op het dak.</p>
     </>) },
-    { titel: "Dakreiniging en dakcoating in heel Vlaams-Brabant", tekst: (<>
+    { titel: "Overal in Vlaams-Brabant", tekst: (<>
       <p>Wie dakonderhoud uitstelt, riskeert verstopte goten, vochtproblemen en op termijn een dak dat vroeger aan vervanging toe is.</p>
       <p>Soms volstaat een professionele reiniging. Is je dak nog jong, dan beschermt MOS&#8209;SELECT<Tm t="™" /> hydrofuge je pannen. Zijn ze verweerd, dan is MOS&#8209;MAX<Tm t="™" /> dakcoating de beste oplossing. En met het MOS&#8209;CARE<Tm t="™" /> onderhoudsplan blijft je dak daarna proper. Je krijgt altijd eerlijk advies en een duidelijke offerte vooraf.</p>
     </>) },

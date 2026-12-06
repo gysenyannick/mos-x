@@ -18,17 +18,17 @@ import { useZweven } from "@/components/use-zweven";
 
 
 const info: { q: string; a: React.ReactNode }[] = [
-  { q: "Zo werkt de MOS\u2011SELECT behandeling", a: (<>
-    <p>Betonpannen zijn poreus. Na verloop van tijd slijt de toplaag en begint de pan water op te nemen in plaats van het te laten aflopen. Een vochtige pan is een voedingsbodem voor mos, algen en korstmos, en in de winter bevriest het water en zet het uit in de poriën. Het is die vorst die de pan uiteindelijk voorgoed afbreekt. MOS\u2011SELECT trekt in de bovenste millimeters van de pan en maakt ze waterafstotend, zodat het water afparelt en de poriën de hele winter droog blijven.</p>
+  { q: "Hoe MOS‑SELECT werkt", a: (<>
+    <p>Betonpannen zijn poreus. Na verloop van tijd slijt de toplaag en begint de pan water op te nemen in plaats van het te laten aflopen. Een vochtige pan is een voedingsbodem voor mos, algen en korstmos, en in de winter bevriest het water en zet het uit in de poriën. Het is die vorst die de pan uiteindelijk voorgoed afbreekt. MOS‑SELECT trekt in de bovenste millimeters van de pan en maakt ze waterafstotend, zodat het water afparelt en de poriën de hele winter droog blijven.</p>
     <p>Het werk start altijd met een grondige <Link href="/dakreiniging">dakreiniging</Link>, met een druk die aangepast is aan je dak, en een antimosbehandeling. Daarna brengen we het middel in één laag aan op een volledig droge pan. Je dak houdt zijn eigen kleur en look. Twijfel je wat je dak echt nodig heeft, begin dan met een <Link href="/#dakcontrole">gratis dakcontrole</Link>.</p>
   </>) },
   { q: "Wanneer je beter iets anders kiest", a: (<>
-    <p>We zeggen vaker nee dan mensen denken. MOS\u2011SELECT gaat ervan uit dat de pan nog een stevig oppervlak heeft. Brokkelt het oppervlak af tussen je vingers, dan heeft de behandeling weinig zin. Hetzelfde geldt voor daken met veel gebarsten pannen, een slecht onderdak of zichtbare lekken. Daar helpt geen enkele behandeling, en dan weet je dat beter meteen.</p>
+    <p>We zeggen vaker nee dan mensen denken. MOS‑SELECT gaat ervan uit dat de pan nog een stevig oppervlak heeft. Brokkelt het oppervlak af tussen je vingers, dan heeft de behandeling weinig zin. Hetzelfde geldt voor daken met veel gebarsten pannen, een slecht onderdak of zichtbare lekken. Daar helpt geen enkele behandeling, en dan weet je dat beter meteen.</p>
     <p>Ook het soort pan telt. Het middel moet in de pan kunnen trekken. Geglazuurde of heel gladde pannen nemen niets op, en natuurleien hebben het niet nodig. Dan heeft een hydrofuge geen zin, en zeggen we je dat ook.</p>
-    <p>Is je dak ouder of verweerd, maar nog structureel gezond, dan is de <Link href="/mos-max-dakcoating">MOS\u2011MAX dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder jong dak, dan kan MOS\u2011SELECT volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan beschermd worden, anders blijven de poriën open.</p>
+    <p>Is je dak ouder of verweerd, maar nog structureel gezond, dan is de <Link href="/mos-max-dakcoating">MOS‑MAX dakcoating</Link> meestal de betere keuze. Die bouwt een volledig nieuw oppervlak op en gaat een stuk langer mee. Heb je enkel mos op een verder jong dak, dan kan MOS‑SELECT volstaan. Het mos moet sowieso eerst weg, en daarna moet de pan beschermd worden, anders blijven de poriën open.</p>
   </>) },
-  { q: "Prijs, levensduur en wat het echt waard is", a: (<>
-    <p>De prijs hangt af van de staat van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. De dakreiniging zit altijd in de prijs. MOS\u2011SELECT kost minder dan een dakcoating op hetzelfde dak, en een nieuw dak kost al snel een veelvoud.</p>
+  { q: "Prijs en levensduur", a: (<>
+    <p>De prijs hangt af van de staat van je dak, de helling, de bereikbaarheid en hoeveel mos er weg moet. De dakreiniging zit altijd in de prijs. MOS‑SELECT kost minder dan een dakcoating op hetzelfde dak, en een nieuw dak kost al snel een veelvoud.</p>
     <p>Op een dak in goede staat werkt de behandeling 5 à 7 jaar, en je krijgt 5 jaar garantie op de werking. Daarna kan je ze gewoon herhalen. Zolang de structuur gezond is, is er weinig reden om een dak te vervangen dat er gewoon wat moe uitziet. Je <Link href="/#calculator">richtprijs bereken je in 60 seconden</Link>, en na het plaatsbezoek krijg je een vaste prijs.</p>
   </>) },
 ];

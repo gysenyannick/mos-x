@@ -79,6 +79,12 @@ export default function SiteContact() {
         .ct-pijl { color: #8E8E89; transition: transform .2s ease, color .2s ease; }
         .ct-optie:hover .ct-pijl { color: #7AB54E; transform: translateX(3px); }
         .ct-optie-start { border-color: #CFE5B8; }
+        @media (max-width: 480px) {
+          .ct-optie { grid-template-columns: 42px minmax(0, 1fr) 14px; gap: 12px; padding: 12px 12px 12px 12px; }
+          .ct-icoon { width: 42px; height: 42px; }
+          .ct-optie-tekst b { font-size: 15px; }
+          .ct-optie-tekst small { font-size: min(13.5px, 3.6vw); }
+        }
         .ct-optie-start .ct-icoon { background: #9BCB6C; border-color: #9BCB6C; color: #FFFFFF; }
         .ct-optie-start .ct-pijl { color: #9BCB6C; }
         .ct-optie-start:hover .ct-icoon { background: #7AB54E; border-color: #7AB54E; }
@@ -142,14 +148,14 @@ export default function SiteContact() {
             <p className="ct-groep">Ontdekken</p>
             <div className="ct-opties">
               <Optie icoon={<Calculator size={20} />} titel="Wat kost mijn dak?" sub="Bereken je richtprijs in 60 seconden" href="/#calculator" />
-              <Optie icoon={<Palette size={20} />} titel="Zie mijn dak in een nieuwe kleur" sub="Upload een foto van je huis" href="/#dakkleur" />
+              <Optie icoon={<Palette size={20} />} titel="Mijn dak in een nieuwe kleur" sub="Upload een foto van je huis" href="/#dakkleur" />
               <Optie icoon={<BookOpen size={20} />} titel="Wat heeft mijn dak nodig?" sub="Eerlijk advies in onze kennisbank" href="/kennisbank" />
             </div>
 
             <p className="ct-groep ct-groep-start">Klaar om te starten</p>
             <div className="ct-opties">
-              <Optie start icoon={<CalendarCheck size={20} />} titel="Plan een gratis plaatsbezoek" sub="Ter plaatse, met een vaste prijs vooraf" onClick={() => setBezoekOpen(true)} />
-              <Optie start extern icoon={<WhatsAppIcoon />} titel="Stuur ons een WhatsApp" sub="Snel antwoord, ook met foto's van je dak" href="https://wa.me/32468352869" />
+              <Optie start icoon={<CalendarCheck size={20} />} titel="Plan een gratis plaatsbezoek" sub="Ter plaatse, vaste prijs vooraf" onClick={() => setBezoekOpen(true)} />
+              <Optie start extern icoon={<WhatsAppIcoon />} titel="Stuur ons een WhatsApp" sub="Snel antwoord, ook met foto's" href="https://wa.me/32468352869" />
             </div>
           </div>
         </div>
