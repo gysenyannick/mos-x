@@ -7,7 +7,7 @@ import { gemeentesIn } from "@/lib/gemeentes";
 import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 
 const BESCHRIJVING =
-  "Professionele dakreiniging en dakcoating in heel Limburg. Eerlijk advies, 10 jaar garantie op MOS-MAX dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.";
+  "Dakreiniging en dakcoating in heel Limburg. Eerlijk advies, een gratis plaatsbezoek, een vaste prijs vooraf en 10 jaar garantie op MOS-MAX dakcoating.";
 
 export const metadata: Metadata = {
   title: "Dakreiniging en dakcoating in Limburg",

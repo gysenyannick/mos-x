@@ -5,7 +5,7 @@ import { dienstSchema, kruimelSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "MOS-SELECT™ hydrofuge met 5 jaar garantie",
   description:
-    "Dakreiniging en een kleurloze hydrofuge die je dakpannen waterafstotend maakt. Voor nieuwere daken in goede staat, gaat 5 à 7 jaar mee, met 5 jaar garantie op de werking.",
+    "Dakreiniging plus de kleurloze MOS-SELECT™ hydrofuge die je pannen waterafstotend maakt. Voor nieuwere daken, met 5 jaar garantie op de werking.",
   alternates: { canonical: "/mos-select-hydrofuge" },
   openGraph: {
     title: "MOS-SELECT™ hydrofuge met 5 jaar garantie | MOS-X",

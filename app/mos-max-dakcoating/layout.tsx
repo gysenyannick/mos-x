@@ -5,9 +5,9 @@ import { dienstSchema, kruimelSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "MOS-MAX™ dakcoating met 10 jaar garantie",
   description:
-    "Geef je dak opnieuw een beschermlaag en kleur met de MOS-MAX™ dakcoating van MOS-X. Voor betonpannen en kunstleien, meestal in 1 à 2 dagen klaar, met 10 jaar garantie op de hechting.",
+    "Geef je dak een nieuwe beschermlaag en kleur met de MOS-MAX™ dakcoating. Voor betonpannen en kunstleien, in 1 à 2 dagen klaar, met 10 jaar garantie.",
   alternates: { canonical: "/mos-max-dakcoating" },
-  openGraph: { title: "MOS-MAX™ dakcoating met 10 jaar garantie | MOS-X", description: "Geef je dak opnieuw een beschermlaag en kleur met de MOS-MAX™ dakcoating van MOS-X. Voor betonpannen en kunstleien, meestal in 1 à 2 dagen klaar, met 10 jaar garantie op de hechting.", url: "/mos-max-dakcoating", images: [{ url: "/images/Na%20bevel.jpg" }] },
+  openGraph: { title: "MOS-MAX™ dakcoating met 10 jaar garantie | MOS-X", description: "Geef je dak een nieuwe beschermlaag en kleur met de MOS-MAX™ dakcoating. Voor betonpannen en kunstleien, in 1 à 2 dagen klaar, met 10 jaar garantie.", url: "/mos-max-dakcoating", images: [{ url: "/images/Na%20bevel.jpg" }] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
