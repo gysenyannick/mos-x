@@ -5,9 +5,9 @@ import { dienstSchema, kruimelSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Dakreiniging / dakontmossing met antimosbehandeling",
   description:
-    "Professionele dakreiniging en dakontmossing door MOS-X: aangepaste druk, altijd een antimosbehandeling en een vaste prijs na een gratis plaatsbezoek. Actief in Antwerpen, Limburg en Vlaams-Brabant.",
+    "Dakreiniging en dakontmossing met aangepaste druk en altijd een antimosbehandeling. Na een gratis plaatsbezoek krijg je een vaste prijs vooraf.",
   alternates: { canonical: "/dakreiniging" },
-  openGraph: { title: "Dakreiniging / dakontmossing met antimosbehandeling | MOS-X", description: "Professionele dakreiniging en dakontmossing door MOS-X: aangepaste druk, altijd een antimosbehandeling en een vaste prijs na een gratis plaatsbezoek. Actief in Antwerpen, Limburg en Vlaams-Brabant.", url: "/dakreiniging", images: [{ url: "/images/Na%20bevel.jpg" }] },
+  openGraph: { title: "Dakreiniging / dakontmossing met antimosbehandeling | MOS-X", description: "Dakreiniging en dakontmossing met aangepaste druk en altijd een antimosbehandeling. Na een gratis plaatsbezoek krijg je een vaste prijs vooraf.", url: "/dakreiniging", images: [{ url: "/images/Na%20bevel.jpg" }] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

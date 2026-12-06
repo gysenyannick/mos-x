@@ -8,7 +8,7 @@ import { SITE, faqSchema, kruimelSchema } from "@/lib/seo";
 const g = gemeente("herentals")!;
 
 const BESCHRIJVING =
-  "Dakontmossing en dakcoating in Herentals, Morkhoven en Noorderwijk. MOS-X reinigt, beschermt en vernieuwt je dak, met 10 jaar garantie op dakcoating, een gratis plaatsbezoek en een vaste prijs vooraf.";
+  "Dakontmossing en dakcoating in Herentals, Morkhoven en Noorderwijk. Gratis plaatsbezoek, vaste prijs vooraf en 10 jaar garantie op MOS-MAX dakcoating.";
 
 export const metadata: Metadata = {
   title: "Dakontmossing en dakcoating in Herentals",

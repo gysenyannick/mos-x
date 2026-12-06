@@ -5,9 +5,9 @@ import { dienstSchema, kruimelSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "MOS-CARE™ onderhoudsplan: je dak verzorgd, jaar na jaar",
   description:
-    "Na je behandeling komen we op vaste momenten terug om je dak te controleren en te onderhouden. Tot 5 pannen per beurt inbegrepen, fotorapport en een vaste prijs per beurt.",
+    "Na je behandeling komen we om de 1 à 2 jaar terug om je dak te controleren en te onderhouden. Met fotorapport en een vaste prijs per beurt.",
   alternates: { canonical: "/diensten/onderhoudsplan" },
-  openGraph: { title: "MOS-CARE™ onderhoudsplan: je dak verzorgd, jaar na jaar | MOS-X", description: "Na je behandeling komen we op vaste momenten terug om je dak te controleren en te onderhouden. Tot 5 pannen per beurt inbegrepen, fotorapport en een vaste prijs per beurt.", url: "/diensten/onderhoudsplan" },
+  openGraph: { title: "MOS-CARE™ onderhoudsplan: je dak verzorgd, jaar na jaar | MOS-X", description: "Na je behandeling komen we om de 1 à 2 jaar terug om je dak te controleren en te onderhouden. Met fotorapport en een vaste prijs per beurt.", url: "/diensten/onderhoudsplan" },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

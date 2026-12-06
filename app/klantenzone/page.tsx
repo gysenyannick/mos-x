@@ -9,6 +9,8 @@ import kz from "@/components/klantenzone/kz.module.css";
 export const metadata: Metadata = {
   title: "Jouw klantenzone",
   alternates: { canonical: "/klantenzone" },
+  // Bedoeld voor klanten via hun eigen link, niet om in Google te verschijnen.
+  robots: { index: false, follow: true },
   description:
     "Elke klant van MOS-X krijgt een eigen pagina: de stand van je werken, je startdatum, werffoto's, offerte, factuur en garantie. Geen login, gewoon je eigen link.",
 };
