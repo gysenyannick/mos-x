@@ -64,13 +64,14 @@ export const bedrijfSchema = {
   ],
   priceRange: "€€",
   sameAs: BEDRIJF.socials,
-  knowsAbout: ["dakontmossing", "dakreiniging", "dakcoating", "antimosbehandeling", "dakonderhoud", "dakgoten reinigen"],
+  knowsAbout: ["dakontmossing", "dakreiniging", "dakcoating", "hydrofuge", "antimosbehandeling", "dakonderhoud", "dakgoten reinigen"],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Diensten",
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@id": `${SITE}/dakreiniging#dienst` } },
       { "@type": "Offer", itemOffered: { "@id": `${SITE}/mos-max-dakcoating#dienst` } },
+      { "@type": "Offer", itemOffered: { "@id": `${SITE}/mos-select-hydrofuge#dienst` } },
       { "@type": "Offer", itemOffered: { "@id": `${SITE}/diensten/onderhoudsplan#dienst` } },
     ],
   },
