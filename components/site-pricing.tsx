@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import { trackBeavr } from "@/lib/beavr-track";
 import { ChevronLeft, ChevronRight, ShieldCheck, Lock, HelpCircle } from "lucide-react";
 import GoogleScore from "@/components/google-score";
-import { Tm } from "@/components/tm";
 
 const GREEN = "#9BCB6C";
 const TOTAL_STEPS = 5;
@@ -279,7 +278,6 @@ export default function SitePricing() {
   const [woning, setWoning] = useState("");
   const [dak, setDak] = useState("");
   const [extra, setExtra] = useState("");
-  const [care, setCare] = useState(false);
   const [form, setForm] = useState({ voornaam: "", achternaam: "", tel: "", email: "", postcode: "", adres: "" });
   const [naamVol, setNaamVol] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
@@ -374,7 +372,6 @@ export default function SitePricing() {
       fd.append("dak", dak);
       fd.append("opp", String(opp));
       fd.append("extra", extra);
-    fd.append("care", care ? "ja" : "");
       fd.append("priceLow", String(pr.low));
       fd.append("priceHigh", String(pr.high));
       photos.forEach((f, i) => fd.append(`foto_${i}`, f, f.name));
@@ -407,7 +404,6 @@ export default function SitePricing() {
     fd.append("dak", dak);
     fd.append("opp", String(opp));
     fd.append("extra", extra);
-    fd.append("care", care ? "ja" : "");
     fd.append("priceLow", String(pr.low));
     fd.append("priceHigh", String(pr.high));
     photos.forEach((f, i) => fd.append(`foto_${i}`, f, f.name));
@@ -576,11 +572,6 @@ export default function SitePricing() {
         }
         @media (max-width: 359px) { .res-foto { display: none; } .res-optie { grid-template-columns: minmax(0, 1fr) 22px; padding: 12px 12px 12px 14px; } .res-titel, .res-uitleg { grid-column: 1; } .res-rond { grid-column: 2; } }
         /* MOS-CARE-vinkje in de laatste stap */
-        .calc-care { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 14px; padding: 11px 13px; border-radius: 10px; background: #F7F8F6; border: 1px solid #E5E7EB; cursor: pointer; font: 400 13px/1.45 var(--font-inter), system-ui, sans-serif; color: #545454; }
-        .calc-care input { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: #7AB54E; cursor: pointer; }
-        .calc-care b { color: #1A1A1A; font-weight: 600; }
-        @media (max-width: 480px) { .calc-care b { display: block; } }
-        .calc-care:has(input:focus-visible) { outline: 2px solid #9BCB6C; outline-offset: 2px; }
         /* Vergrendelde prijs in de laatste stap */
         .calc-slot { position: relative; display: flex; align-items: center; justify-content: center; height: 76px; border-radius: 12px; background: #F4FBF0; border: 1.5px solid rgba(155,203,108,0.4); margin-bottom: 18px; overflow: hidden; }
         .calc-slot-prijs { font-family: var(--font-montserrat), system-ui, sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.025em; color: #111; filter: blur(6px); opacity: 0.8; user-select: none; white-space: nowrap; }
@@ -1379,12 +1370,6 @@ export default function SitePricing() {
                     </div>
 
                   </div>
-
-                  {/* Interesse in onderhoud achteraf */}
-                  <label className="calc-care">
-                    <input type="checkbox" checked={care} onChange={e => setCare(e.target.checked)} />
-                    <span><b>Ook interesse in onderhoud?</b> Stuur me info over MOS&#8209;CARE<Tm t="™" />.</span>
-                  </label>
 
                   {/* Foutmelding */}
                   {submitError && (
