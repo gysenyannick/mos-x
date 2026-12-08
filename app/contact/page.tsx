@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, ChevronRight, Clock, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import BackLink from "@/components/back-link";
 import PageLayout from "@/components/page-layout";
+import KaartToestemming from "@/components/kaart-toestemming";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { FotoKiezer } from "@/components/foto-kiezer";
@@ -207,7 +208,7 @@ export default function ContactPage() {
                   <li><i><Clock size={18} color="#9BCB6C" /></i><div><b>Openingsuren</b><span>Ma - za: 08:00 - 17:00</span><span>Zo: gesloten</span></div></li>
                 </ul>
                 <div className="ct-kaart">
-                  <iframe title="MOS-X op de kaart" src="https://maps.google.com/maps?q=MOS-X+Dakontmossing+Coating+Grobbendonk&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                  <KaartToestemming titel="MOS-X op de kaart" src="https://maps.google.com/maps?q=MOS-X+Dakontmossing+Coating+Grobbendonk&output=embed" />
                 </div>
               </div>
             </div>

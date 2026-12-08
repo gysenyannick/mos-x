@@ -3,6 +3,7 @@ import { Inter, Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import CalculatorScroll from "@/components/calculator-scroll";
 import SiteChrome from "@/components/site-chrome";
+import CookieKoekje from "@/components/cookie-koekje";
 import JsonLd from "@/components/json-ld";
 import ExitPopup from "@/components/exit-popup";
 import { SITE, bedrijfSchema, websiteSchema } from "@/lib/seo";
@@ -67,6 +68,7 @@ export default function RootLayout({
         <CalculatorScroll />
         <SiteChrome>
         <ExitPopup />
+        <CookieKoekje />
         <div>
           <a
             href="https://wa.me/32468352869"

@@ -74,7 +74,7 @@ export default function Privacyverklaring() {
       <p>
         Wij plaatsen geen cookies om je te volgen of voor reclame. De website onthoudt enkel lokaal in je browser wat je in de
         dakkleur-tool invulde, zodat je dat niet opnieuw hoeft te doen. De kaart van Google Maps op de contactpagina en de
-        reviewwidget van Trustindex kunnen wel eigen cookies plaatsen. Daarvoor gelden de privacyregels van Google en Trustindex.
+        reviewwidget van Trustindex kunnen wel eigen cookies plaatsen. Daarvoor gelden de privacyregels van Google en Trustindex. Kies je in de cookiemelding voor alleen noodzakelijke cookies, dan laadt de kaart pas als je erop klikt. Je keuze wijzig je via “Cookies” onderaan elke pagina.
       </p>
 
       <h2>Je rechten</h2>

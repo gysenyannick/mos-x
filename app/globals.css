@@ -1084,3 +1084,6 @@ main p { text-wrap: balance; }
   select,
   textarea { font-size: 16px !important; }
 }
+
+/* Footerknop om de cookiemelding opnieuw te openen */
+.ft-cookie:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 2px; border-radius: 2px; }
