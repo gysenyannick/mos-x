@@ -2,6 +2,7 @@ import { randomBytes } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import { normaliseerFase, type Klant, type VrijMoment } from "./types";
+import { VOORBEELD_ID, voorbeeldKlant } from "./voorbeeld";
 
 /**
  * Opslag van de klantenzone.
@@ -20,6 +21,8 @@ import { normaliseerFase, type Klant, type VrijMoment } from "./types";
 const KEY_KLANT = (id: string) => `mx:klant:${id}`;
 const KEY_KLANTEN = "mx:klanten";
 const KEY_MOMENTEN = "mx:momenten";
+/** Gezet als Yannick de voorbeeldklant verwijderde: dan komt ze niet meer terug. */
+const KEY_VOORBEELD_WEG = "mx:voorbeeld-weg";
 
 function redisEnv() {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
@@ -131,7 +134,9 @@ const sloten = new Map<string, number>();
 
 export async function getKlant(id: string): Promise<Klant | null> {
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(id)) return null;
-  const k = await (await backend()).get<Klant>(KEY_KLANT(id));
+  const b = await backend();
+  let k = await b.get<Klant>(KEY_KLANT(id));
+  if (!k && id === VOORBEELD_ID && !(await b.get(KEY_VOORBEELD_WEG))) k = voorbeeldKlant();
   if (k) k.fase = normaliseerFase(k.fase);
   return k;
 }
@@ -174,12 +179,14 @@ export async function deleteKlant(id: string): Promise<void> {
   const b = await backend();
   await b.del(KEY_KLANT(id));
   await b.srem(KEY_KLANTEN, id);
+  if (id === VOORBEELD_ID) await b.set(KEY_VOORBEELD_WEG, "1");
 }
 
 export async function listKlanten(): Promise<Klant[]> {
   const b = await backend();
   const ids = await b.smembers(KEY_KLANTEN);
-  const klanten = (await Promise.all(ids.map((id) => b.get<Klant>(KEY_KLANT(id)))))
+  if (!ids.includes(VOORBEELD_ID)) ids.push(VOORBEELD_ID);
+  const klanten = (await Promise.all(ids.map((id) => (id === VOORBEELD_ID ? getKlant(id) : b.get<Klant>(KEY_KLANT(id))))))
     .map((k) => (k ? { ...k, fase: normaliseerFase(k.fase) } : k));
   return klanten
     .filter((k): k is Klant => !!k)
