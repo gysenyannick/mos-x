@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Tm } from "@/components/tm";
+import { openCookieMelding } from "@/lib/cookie-keuze";
 
 const GREEN = "#9BCB6C";
 
@@ -195,6 +196,16 @@ export default function SiteFooter() {
                 {l}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={openCookieMelding}
+              className="ft-cookie"
+              style={{ padding: 0, border: 0, background: "none", cursor: "pointer", fontSize: "13px", color: "rgba(255,255,255,0.4)", transition: "color 150ms ease", fontFamily: "var(--font-inter), system-ui, sans-serif" }}
+              onMouseEnter={e => (e.currentTarget.style.color = GREEN)}
+              onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.4)")}
+            >
+              Cookies
+            </button>
           </span>
         </div>
 
