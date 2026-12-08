@@ -206,7 +206,7 @@ export default function SiteHero() {
           <div className="hv-rechts">
             <span className="hv-gloed" aria-hidden="true" />
             <button type="button" className="hv-kaart" onClick={() => setVideoOpen(true)} aria-label="Bekijk de video van Yannick aan het werk">
-              <video src="/videos/yannick-hero.mp4" poster="/images/yannick-hero-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+              <video src="/videos/mosx-hero-loop.mp4" poster="/images/mosx-hero-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
               <span className="hv-play"><Play size={30} fill="currentColor" style={{ marginLeft: "4px" }} /></span>
               <span className="hv-vtm">
                 <small>Bekend van</small>
@@ -221,7 +221,7 @@ export default function SiteHero() {
       {videoOpen && (
         <div className="hv-modal" role="dialog" aria-modal="true" aria-label="Video: Yannick aan het werk" onClick={() => setVideoOpen(false)}>
           <button type="button" className="hv-sluit" aria-label="Video sluiten" onClick={() => setVideoOpen(false)}><X size={22} /></button>
-          <video src="/videos/yannick-hero.mp4" poster="/images/yannick-hero-poster.jpg" controls autoPlay playsInline onClick={e => e.stopPropagation()} />
+          <video src="/videos/mosx-hero.mp4" poster="/images/mosx-hero-poster.jpg" controls autoPlay playsInline onClick={e => e.stopPropagation()} />
         </div>
       )}
 
