@@ -9,6 +9,7 @@ import KaartToestemming from "@/components/kaart-toestemming";
 import HeroVertrouwen from "@/components/hero-vertrouwen";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import { FotoKiezer } from "@/components/foto-kiezer";
+import { useTelefoonCheck } from "@/components/telefoon-check";
 
 function WhatsAppIcoon() {
   return (
@@ -98,6 +99,7 @@ const CONTACT_CSS = `
 
 export default function ContactPage() {
   const [velden, setVelden] = useState({ voornaam: "", achternaam: "", email: "", telefoon: "", postcode: "", adres: "", dienst: "", bericht: "" });
+  const tel = useTelefoonCheck((v) => setVelden((x) => ({ ...x, telefoon: v })));
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [fotos, setFotos] = useState<File[]>([]);
   const zet = (k: keyof typeof velden) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setVelden((v) => ({ ...v, [k]: e.target.value }));
@@ -165,7 +167,7 @@ export default function ContactPage() {
                     <div className="ct-veld"><label htmlFor="voornaam">Voornaam <span>*</span></label><input id="voornaam" name="voornaam" required autoComplete="given-name" value={velden.voornaam} onChange={zet("voornaam")} /></div>
                     <div className="ct-veld"><label htmlFor="achternaam">Achternaam <span>*</span></label><input id="achternaam" name="achternaam" required autoComplete="family-name" value={velden.achternaam} onChange={zet("achternaam")} /></div>
                     <div className="ct-veld"><label htmlFor="email">E-mailadres <span>*</span></label><input id="email" name="email" type="email" required autoComplete="email" placeholder="jouw@email.be" value={velden.email} onChange={zet("email")} /></div>
-                    <div className="ct-veld"><label htmlFor="telefoon">Telefoonnummer <span>*</span></label><input id="telefoon" name="telefoon" type="tel" required autoComplete="tel" placeholder="0470 00 00 00" value={velden.telefoon} onChange={zet("telefoon")} /></div>
+                    <div className="ct-veld"><label htmlFor="telefoon">Telefoonnummer <span>*</span></label><input id="telefoon" name="telefoon" type="tel" required autoComplete="tel" placeholder="0470 00 00 00" value={velden.telefoon} onChange={zet("telefoon")} {...tel.veld} onBlur={tel.blur} />{tel.melding}</div>
                     <div className="ct-veld"><label htmlFor="postcode">Postcode <span>*</span></label><input id="postcode" name="postcode" required autoComplete="postal-code" placeholder="2500" value={velden.postcode} onChange={zet("postcode")} /></div>
                     <div className="ct-veld"><label htmlFor="adres">Adres</label><input id="adres" name="adres" autoComplete="street-address" placeholder="Straat en nummer" value={velden.adres} onChange={zet("adres")} /></div>
                     <div className="ct-veld breed">

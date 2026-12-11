@@ -8,6 +8,7 @@ import { getInstellingen, getMomenten, klantVoorRefCode, listKlanten, nieuwId, s
 import { PUNTEN, actieVoorKlant, controleerVerwijzing, interesseVoor, voegTransactieToe } from "@/lib/klantenzone/voordeel";
 import { brusselNaarDate, fmtDag, fmtUur } from "@/lib/klantenzone/tijd";
 import { AANVRAAG_LABEL, CHECKLIST, VERZET_UREN, aanvraagLoopt, type AanvraagSoort, type Klant } from "@/lib/klantenzone/types";
+import { controleerTelefoon } from "@/lib/telefoon";
 
 type Uitkomst = { ok: boolean; fout?: string; id?: string };
 
@@ -151,8 +152,11 @@ export async function meldBuurAan(code: string, _: unknown, fd: FormData): Promi
   if (!aanbrenger) return { fout: "Deze link werkt niet meer." };
   const v = (n: string) => String(fd.get(n) ?? "").trim().slice(0, 300);
   if (v("website")) return { ok: true }; // valstrik: bots vullen dit verborgen veld in
-  const naam = v("naam"), telefoon = v("telefoon"), adres = v("adres"), bericht = v("bericht");
-  if (!naam || !telefoon) return { fout: "Vul je naam en gsm-nummer in." };
+  const naam = v("naam"), adres = v("adres"), bericht = v("bericht");
+  if (!naam || !v("telefoon")) return { fout: "Vul je naam en gsm-nummer in." };
+  const telCheck = controleerTelefoon(v("telefoon"));
+  if (!telCheck.ok) return { fout: telCheck.fout };
+  const telefoon = telCheck.nummer;
 
   const vandaag = new Date().toISOString().slice(0, 10);
   const controle = controleerVerwijzing(aanbrenger, { telefoon, adres }, await listKlanten());

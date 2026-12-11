@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { trackBeavr } from "@/lib/beavr-track";
 import { ChevronLeft, ChevronRight, ShieldCheck, Lock, HelpCircle } from "lucide-react";
 import GoogleScore from "@/components/google-score";
+import { useTelefoonCheck } from "@/components/telefoon-check";
 
 const GREEN = "#9BCB6C";
 const TOTAL_STEPS = 5;
@@ -245,31 +246,6 @@ const NextBtn = ({ onClick, disabled, label, glow }: { onClick: () => void; disa
 );
 
 
-function formatBelgianPhone(raw: string): string {
-  if (!raw) return raw;
-  let digits = raw.replace(/\D/g, '');
-  if (!digits) return raw;
-  if (digits.startsWith('32') && digits.length > 9) digits = digits.slice(2);
-  if (digits.startsWith('0')) digits = digits.slice(1);
-  if (!digits) return raw;
-  // Mobile: 04XX → 9 digits after stripping 0, starts with 4
-  if (digits.startsWith('4') && digits.length >= 9) {
-    const d = digits.slice(0, 9);
-    return '+32 ' + d.slice(0,3) + ' ' + d.slice(3,5) + ' ' + d.slice(5,7) + ' ' + d.slice(7,9);
-  }
-  // 1-digit area (02, 03, 09): 8 digits after stripping 0
-  if (['2', '3', '9'].includes(digits[0]) && digits.length >= 8) {
-    const d = digits.slice(0, 8);
-    return '+32 ' + d[0] + ' ' + d.slice(1,4) + ' ' + d.slice(4,6) + ' ' + d.slice(6,8);
-  }
-  // 2-digit area (011, 016 etc.): 8 digits after stripping 0
-  if (digits.length >= 8) {
-    const d = digits.slice(0, 8);
-    return '+32 ' + d.slice(0,2) + ' ' + d.slice(2,4) + ' ' + d.slice(4,6) + ' ' + d.slice(6,8);
-  }
-  return raw;
-}
-
 export default function SitePricing() {
   const [step, setStep] = useState(1);
   const [opp, setOpp] = useState(150);
@@ -279,6 +255,7 @@ export default function SitePricing() {
   const [dak, setDak] = useState("");
   const [extra, setExtra] = useState("");
   const [form, setForm] = useState({ voornaam: "", achternaam: "", tel: "", email: "", postcode: "", adres: "" });
+  const tel = useTelefoonCheck((v) => setForm(f => ({ ...f, tel: v })));
   const [naamVol, setNaamVol] = useState("");
   const [photos, setPhotos] = useState<File[]>([]);
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
@@ -384,6 +361,7 @@ export default function SitePricing() {
   };
 
   const handleSubmit = () => {
+    if (!tel.nakijken(form.tel)) return;
     // Guard tegen dubbelklikken: één verzending per berekening.
     if (submitInFlight.current) return;
     submitInFlight.current = true;
@@ -1296,10 +1274,12 @@ export default function SitePricing() {
                                           <input
                                             type="tel" placeholder="bv. 0470 12 34 56" value={form.tel}
                                             onChange={e => setForm(f => ({ ...f, tel: e.target.value }))}
-                                            onBlur={e => { const formatted = formatBelgianPhone(e.target.value); if (formatted !== e.target.value) setForm(f => ({ ...f, tel: formatted })); e.currentTarget.style.borderColor = "#E5E7EB"; }}
+                                            {...tel.veld}
+                                            onBlur={e => { tel.blur(e); e.currentTarget.style.borderColor = "#E5E7EB"; }}
                                             onFocus={e => (e.currentTarget.style.borderColor = "#9BCB6C")}
                                             style={{ width: "100%", padding: "13px 16px", borderRadius: "10px", border: "1.5px solid #E5E7EB", background: "#F8F8F8", fontSize: "15px", color: "#111", outline: "none", fontFamily: "var(--font-inter), system-ui, sans-serif", boxSizing: "border-box" }}
                                           />
+                                          {tel.melding}
                                         </div>
                   </div>
 

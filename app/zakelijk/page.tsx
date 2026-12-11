@@ -8,6 +8,7 @@ import GoogleScore from "@/components/google-score";
 import { FotoKiezer } from "@/components/foto-kiezer";
 import { DIENST_CSS } from "@/components/dienst-stijl";
 import SiteServices from "@/components/site-services";
+import { useTelefoonCheck } from "@/components/telefoon-check";
 
 const voordelen = [
   { Icoon: FileText, titel: "Offerte per gebouw" },
@@ -88,6 +89,7 @@ function naarOfferte(gebouw?: string) {
 }
 
 export default function ZakelijkPage() {
+  const tel = useTelefoonCheck();
   const [fotos, setFotos] = useState<File[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
@@ -193,7 +195,7 @@ export default function ZakelijkPage() {
                   <div className="zk-veld"><label htmlFor="voornaam">Voornaam <span>*</span></label><input id="voornaam" name="voornaam" required autoComplete="given-name" /></div>
                   <div className="zk-veld"><label htmlFor="achternaam">Achternaam <span>*</span></label><input id="achternaam" name="achternaam" required autoComplete="family-name" /></div>
                   <div className="zk-veld"><label htmlFor="email">E-mailadres <span>*</span></label><input id="email" name="email" type="email" required autoComplete="email" /></div>
-                  <div className="zk-veld"><label htmlFor="telefoon">Telefoonnummer <span>*</span></label><input id="telefoon" name="telefoon" type="tel" required autoComplete="tel" /></div>
+                  <div className="zk-veld"><label htmlFor="telefoon">Telefoonnummer <span>*</span></label><input id="telefoon" name="telefoon" type="tel" required autoComplete="tel" {...tel.veld} onBlur={tel.blur} />{tel.melding}</div>
                   <div className="zk-veld">
                     <label htmlFor="gebouw">Type gebouw</label>
                     <select id="gebouw" name="gebouw" defaultValue="Bedrijfspand">

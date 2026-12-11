@@ -3,11 +3,13 @@
 import { useActionState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import kz from "./kz.module.css";
+import { useTelefoonCheck } from "@/components/telefoon-check";
 
 type Staat = { ok?: boolean; fout?: string };
 
 export default function BuurFormulier({ actie }: { actie: (s: Staat, fd: FormData) => Promise<Staat> }) {
   const [staat, verstuur, bezig] = useActionState(actie, {});
+  const tel = useTelefoonCheck();
 
   if (staat.ok) {
     return (
@@ -23,7 +25,7 @@ export default function BuurFormulier({ actie }: { actie: (s: Staat, fd: FormDat
     <form action={verstuur}>
       <div className={kz.velden}>
         <div className={`${kz.veld} ${kz.vol}`}><label htmlFor="naam">Naam *</label><input id="naam" name="naam" className={kz.invoer} required autoComplete="name" /></div>
-        <div className={`${kz.veld} ${kz.vol}`}><label htmlFor="telefoon">Gsm *</label><input id="telefoon" name="telefoon" className={kz.invoer} required inputMode="tel" autoComplete="tel" /></div>
+        <div className={`${kz.veld} ${kz.vol}`}><label htmlFor="telefoon">Gsm *</label><input id="telefoon" name="telefoon" className={kz.invoer} required inputMode="tel" autoComplete="tel" {...tel.veld} onBlur={tel.blur} />{tel.melding}</div>
         <div className={`${kz.veld} ${kz.vol}`}><label htmlFor="adres">Adres</label><input id="adres" name="adres" className={kz.invoer} autoComplete="street-address" placeholder="Straat, nummer en gemeente" /></div>
         <div className={`${kz.veld} ${kz.vol}`}><label htmlFor="bericht">Wat wil je laten doen? (optioneel)</label><textarea id="bericht" name="bericht" className={kz.invoer} placeholder="bv. Mijn dak is groen van het mos." /></div>
         {/* Valstrik voor bots: mensen zien dit veld niet */}

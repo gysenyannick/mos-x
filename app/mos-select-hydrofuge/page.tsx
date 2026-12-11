@@ -15,6 +15,7 @@ import { DIENST_CSS } from "@/components/dienst-stijl";
 import { COATING_CSS } from "@/components/coating-stijl";
 import { MM_CSS } from "@/components/mosmax-sfeer";
 import { useZweven } from "@/components/use-zweven";
+import { useTelefoonCheck } from "@/components/telefoon-check";
 
 
 const info: { q: string; a: React.ReactNode }[] = [
@@ -99,6 +100,7 @@ export default function HydrofugePage() {
   const [openMv, setOpenMv] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
+  const tel = useTelefoonCheck(undefined, true, true);
   const [belStatus, setBelStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   useZweven();
 
@@ -179,14 +181,17 @@ export default function HydrofugePage() {
             {belStatus === "ok" ? (
               <p className="dc-bel-ok" role="status">Bedankt! We bellen je snel om je gratis dakinspectie in te plannen.</p>
             ) : (
+              <>
               <form onSubmit={belMij}>
                 <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
-                <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
+                <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" {...tel.veld} onBlur={tel.blur} />
                 <button type="submit" className="do-knop do-knop-g" disabled={belStatus === "sending"}>
                   {belStatus === "sending" ? <Loader2 size={17} className="zk-spin" /> : <CalendarCheck size={17} />}Vraag gratis inspectie aan
                 </button>
                 {belStatus === "error" && <p className="dc-bel-of" role="alert">Er ging iets mis. Bel ons gerust even.</p>}
               </form>
+              {tel.melding && <div style={{ textAlign: "center" }}>{tel.melding}</div>}
+              </>
             )}
             <p className="dc-bel-of">of</p>
             <Link className="do-knop do-knop-d" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>
