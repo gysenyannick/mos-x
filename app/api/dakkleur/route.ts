@@ -4,6 +4,7 @@ import { Redis } from "@upstash/redis";
 import { DAKKLEUREN } from "@/lib/dakkleuren";
 import { sendToBeavr } from "@/lib/beavr";
 import { FROM_INTERN, FROM_KLANT, dakkleurInternHtml, dakkleurKlantHtml, idempotencyKey, sendMail } from "@/lib/mail";
+import { controleerTelefoon } from "@/lib/telefoon";
 
 /**
  * Dakkleur-tool: kleurt het dak op een foto in een Ardocolor-kleur via Google Gemini.
@@ -185,10 +186,12 @@ export async function POST(req: Request) {
 
   const voornaam = (body.voornaam ?? "").trim().slice(0, 60);
   const email = (body.email ?? "").trim().slice(0, 120);
-  const telefoon = (body.telefoon ?? "").trim().slice(0, 30);
-  if (!voornaam || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || telefoon.replace(/\D/g, "").length < 8) {
+  const telCheck = controleerTelefoon((body.telefoon ?? "").slice(0, 30));
+  if (!voornaam || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ fout: "Vul je voornaam, e-mail en telefoonnummer in." }, { status: 400 });
   }
+  if (!telCheck.ok) return NextResponse.json({ fout: telCheck.fout }, { status: 400 });
+  const telefoon = telCheck.nummer;
 
   const ip = (req.headers.get("x-forwarded-for") ?? "onbekend").split(",")[0].trim();
   const grens = await limiet(ip, email);

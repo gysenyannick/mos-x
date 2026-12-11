@@ -19,6 +19,7 @@ import RenovatieOfNieuw from "@/components/renovatie-of-nieuw";
 import KbTekst from "@/components/kennisbank-tekst";
 import { MM_CSS } from "@/components/mosmax-sfeer";
 import { useZweven } from "@/components/use-zweven";
+import { useTelefoonCheck } from "@/components/telefoon-check";
 
 const methode = [
   { titel: "Grondige dakreiniging", tekst: "Een coating hecht enkel op een proper dak. We verwijderen mos, algen en vuil volledig, met een druk die aangepast is aan je dak. Hier gaan de meeste slechte behandelingen al mis." },
@@ -87,6 +88,7 @@ export default function DakcoatingPage() {
   const [openMv, setOpenMv] = useState<number | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [bezoekOpen, setBezoekOpen] = useState(false);
+  const tel = useTelefoonCheck(undefined, true, true);
   const [openInfo, setOpenInfo] = useState<number | null>(null);
   const [openNu, setOpenNu] = useState<number | null>(null);
   const [openStap, setOpenStap] = useState<number | null>(null);
@@ -174,14 +176,17 @@ export default function DakcoatingPage() {
             {belStatus === "ok" ? (
               <p className="dc-bel-ok" role="status">Bedankt! We bellen je snel om je gratis dakinspectie in te plannen.</p>
             ) : (
+              <>
               <form onSubmit={belMij}>
                 <input name="voornaam" placeholder="Je naam" required autoComplete="name" aria-label="Je naam" />
-                <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" />
+                <input name="telefoon" type="tel" placeholder="Je telefoonnummer" required autoComplete="tel" aria-label="Je telefoonnummer" {...tel.veld} onBlur={tel.blur} />
                 <button type="submit" className="do-knop do-knop-g" disabled={belStatus === "sending"}>
                   {belStatus === "sending" ? <Loader2 size={17} className="zk-spin" /> : <CalendarCheck size={17} />}Vraag gratis inspectie aan
                 </button>
                 {belStatus === "error" && <p className="dc-bel-of" role="alert">Er ging iets mis. Bel ons gerust even.</p>}
               </form>
+              {tel.melding && <div style={{ textAlign: "center" }}>{tel.melding}</div>}
+              </>
             )}
             <p className="dc-bel-of">of</p>
             <Link className="do-knop do-knop-d" href="/#calculator">Bereken je richtprijs<ChevronRight size={16} /></Link>

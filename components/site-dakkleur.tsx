@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, House, Loader2, Mail, MessageCircle, RotateCcw, Sparkles, Sun, Upload, X } from "lucide-react";
 import { DAKKLEUREN, type DakkleurId } from "@/lib/dakkleuren";
+import { useTelefoonCheck } from "@/components/telefoon-check";
+import { controleerTelefoon } from "@/lib/telefoon";
 
 /** Verkleint de foto in de browser, zodat het uploaden snel gaat en de AI niet te veel kost. */
 function verkleinFoto(bestand: File, max = 1536): Promise<string> {
@@ -45,7 +47,7 @@ const LEEG: Gegevens = { voornaam: "", email: "", telefoon: "" };
 const OPSLAG = "mosx-dakkleur-gegevens";
 
 function geldig(g: Gegevens) {
-  return g.voornaam.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.email.trim()) && g.telefoon.replace(/\D/g, "").length >= 8;
+  return g.voornaam.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.email.trim()) && controleerTelefoon(g.telefoon).ok;
 }
 
 /** Dakkleur-tool in vier stappen, als venster dat opent vanuit de banner. */
@@ -58,6 +60,7 @@ export default function DakkleurVenster({ open, onClose }: { open: boolean; onCl
   const [fout, setFout] = useState<string | null>(null);
   const [sleep, setSleep] = useState(false);
   const [gegevens, setGegevens] = useState<Gegevens>(LEEG);
+  const tel = useTelefoonCheck((v) => setGegevens((g) => ({ ...g, telefoon: v })));
   const [bevestigd, setBevestigd] = useState(false);
   const [gemaild, setGemaild] = useState(false);
   const [aantal, setAantal] = useState(0);
@@ -85,6 +88,7 @@ export default function DakkleurVenster({ open, onClose }: { open: boolean; onCl
 
   function bevestig(e: React.FormEvent) {
     e.preventDefault();
+    if (gegevens.telefoon.trim() && !tel.nakijken(gegevens.telefoon)) return;
     if (!geldig(gegevens)) { setFout("Vul je voornaam, e-mail en telefoonnummer in."); return; }
     try { localStorage.setItem(OPSLAG, JSON.stringify(gegevens)); } catch {}
     setBevestigd(true);
@@ -322,7 +326,8 @@ export default function DakkleurVenster({ open, onClose }: { open: boolean; onCl
                 <input name="email" type="email" autoComplete="email" inputMode="email" required value={gegevens.email} onChange={(e) => setGegevens({ ...gegevens, email: e.target.value })} />
               </label>
               <label className="dk-veld"><span>Telefoon <small>(WhatsApp)</small></span>
-                <input name="telefoon" type="tel" autoComplete="tel" inputMode="tel" required placeholder="0470 12 34 56" value={gegevens.telefoon} onChange={(e) => setGegevens({ ...gegevens, telefoon: e.target.value })} />
+                <input name="telefoon" type="tel" autoComplete="tel" inputMode="tel" required placeholder="0470 12 34 56" value={gegevens.telefoon} onChange={(e) => setGegevens({ ...gegevens, telefoon: e.target.value })} {...tel.veld} onBlur={tel.blur} />
+                {tel.melding}
               </label>
             </div>
             <p className="dk-belofte"><i><Mail size={18} color="#9BCB6C" /><MessageCircle size={18} color="#9BCB6C" /></i>We sturen je resultaat ook naar je e‑mail en WhatsApp, zodat je het rustig kunt bekijken en bewaren.</p>

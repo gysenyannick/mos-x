@@ -5,30 +5,9 @@ import GoogleScore from "@/components/google-score";
 import { ChevronRight, X, Check } from "lucide-react";
 import { FotoKiezer } from "@/components/foto-kiezer";
 import { Tm } from "@/components/tm";
+import { useTelefoonCheck } from "@/components/telefoon-check";
 
 const DIENSTEN = ["Dakreiniging", "MOS‑MAX™ dakcoating", "MOS‑SELECT™ hydrofuge", "MOS‑CARE™ onderhoudsplan"];
-
-function formatBelgianPhone(raw: string): string {
-  if (!raw) return raw;
-  let digits = raw.replace(/\D/g, "");
-  if (!digits) return raw;
-  if (digits.startsWith("32") && digits.length > 9) digits = digits.slice(2);
-  if (digits.startsWith("0")) digits = digits.slice(1);
-  if (!digits) return raw;
-  if (digits.startsWith("4") && digits.length >= 9) {
-    const d = digits.slice(0, 9);
-    return "+32 " + d.slice(0,3) + " " + d.slice(3,5) + " " + d.slice(5,7) + " " + d.slice(7,9);
-  }
-  if (["2","3","9"].includes(digits[0]) && digits.length >= 8) {
-    const d = digits.slice(0, 8);
-    return "+32 " + d[0] + " " + d.slice(1,4) + " " + d.slice(4,6) + " " + d.slice(6,8);
-  }
-  if (digits.length >= 8) {
-    const d = digits.slice(0, 8);
-    return "+32 " + d.slice(0,2) + " " + d.slice(2,4) + " " + d.slice(4,6) + " " + d.slice(6,8);
-  }
-  return raw;
-}
 
 interface Props {
   open: boolean;
@@ -51,6 +30,7 @@ export function PlaatsbezoekModal({
 }: Props) {
   const [diensten, setDiensten] = useState<string[]>(defaultDienst ? [defaultDienst] : []);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const tel = useTelefoonCheck();
   const [fotos, setFotos] = useState<File[]>([]);
 
   useEffect(() => {
@@ -311,13 +291,14 @@ export function PlaatsbezoekModal({
                     <input
                       type="tel" name="tel" required placeholder="0470 00 00 00"
                       onFocus={e => { e.currentTarget.style.borderColor = "#9BCB6C"; }}
+                      {...tel.veld}
                       onBlur={e => {
                         e.currentTarget.style.borderColor = "#E0E0E0";
-                        const formatted = formatBelgianPhone(e.currentTarget.value);
-                        if (formatted !== e.currentTarget.value) e.currentTarget.value = formatted;
+                        tel.blur(e);
                       }}
                       className="pv-input" style={{ background: "#F8F8F8", border: "1px solid #E0E0E0", borderRadius: "8px", color: "#111111", width: "100%", padding: "12px 12px", fontSize: "14px", outline: "none", fontFamily: "var(--font-inter), system-ui, sans-serif", boxSizing: "border-box" as const }}
                     />
+                    {tel.melding}
                   </div>
                   <div style={{ gridArea: "postcode" }}>
                     <label className="pv-field-label" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#555555", marginBottom: "5px", fontFamily: "var(--font-montserrat), system-ui, sans-serif" }}>Postcode *</label>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendToBeavr } from "@/lib/beavr";
+import { netNummer } from "@/lib/telefoon";
 import { fotoBijlagen } from "@/lib/foto";
 import {
   FROM_INTERN,
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
     const achternaam = (data.get("achternaam") as string) ?? "";
     const naam = [voornaam, achternaam].filter(Boolean).join(" ");
     const email    = (data.get("email")    as string) ?? "";
-    const telefoon = (data.get("telefoon") as string) ?? "";
+    const telefoon = netNummer((data.get("telefoon") as string) ?? "");
     const postcode = (data.get("postcode") as string) ?? "";
     const adres    = (data.get("adres")    as string) ?? "";
     const dienstRaw = (data.get("dienst")  as string) ?? "";
