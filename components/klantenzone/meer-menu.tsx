@@ -12,7 +12,7 @@ const ITEMS = [
   { id: "dakzorg", label: "Onderhoud", uitleg: "Je onderhoud en opmerkingen", icoon: Leaf },
   { id: "diensten", label: "Diensten", uitleg: "Aanvragen en hun status", icoon: Wrench },
   { id: "voordelen", label: "Mijn voordelen", uitleg: "Tegoed, burenvoordeel en acties", icoon: Gift },
-  { id: "hulp", label: "Hulp en contact", uitleg: "Berichten, stormschade en profiel", icoon: LifeBuoy },
+  { id: "hulp", label: "Contact", uitleg: "WhatsApp, bellen en je profiel", icoon: LifeBuoy },
 ] as const;
 
 /** "Meer" in de onderbalk op gsm: opent een paneel met de overige onderdelen. */

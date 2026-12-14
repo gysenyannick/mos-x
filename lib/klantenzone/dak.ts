@@ -35,9 +35,8 @@ export function heeftDossier(k: Klant): boolean {
 
 /** Garantie in woorden, voor het dakdossier. */
 export function garantieRegels(k: Klant): { titel: string; staat: string }[] {
-  const { mosvrijJaren, coatingJaren, vanaf } = k.garantie;
+  const { coatingJaren, vanaf } = k.garantie;
   const regels: [string, number][] = [];
-  if (mosvrijJaren > 0) regels.push([`${mosvrijJaren} jaar mosvrij`, mosvrijJaren]);
   if (coatingJaren > 0) regels.push([`${coatingJaren} jaar op de dakcoating`, coatingJaren]);
   return regels.map(([titel, jaren]) => {
     if (!vanaf) return { titel, staat: "Gaat in bij de oplevering" };
