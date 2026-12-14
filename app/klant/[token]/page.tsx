@@ -3,7 +3,7 @@ import { GOOGLE_WRITE_REVIEW_URL } from "@/lib/google-review";
 import Link from "next/link";
 import {
   ArrowRight, CalendarDays, Camera, Check, CheckCircle2, ChevronDown, Circle, Clock, FileText, FolderOpen, Gift, Home, LayoutDashboard,
-  Leaf, LifeBuoy, MessagesSquare, ShieldCheck, Siren, Tag, UserRound, Wrench,
+  Leaf, LifeBuoy, ShieldCheck, Tag, UserRound, Wrench,
 } from "lucide-react";
 import { headers } from "next/headers";
 import QRCode from "qrcode";
@@ -21,8 +21,8 @@ import {
   maandagVan, nuMs, plusJaren, vandaag,
 } from "@/lib/klantenzone/tijd";
 import {
-  AANVRAAG_LABEL, AANVRAAG_STATUS_LABEL, AFSPRAAK_TIPS, CHECKLIST, EXTRAS, FASES, FASE_KORT,
-  FASE_LABEL, INSPECTIE_LABEL, VERWIJZING_STATUS_LABEL, VERZET_UREN, WERK_UITLEG, aanbevelingFotos, aanvraagLoopt,
+  AANVRAAG_LABEL, AANVRAAG_STATUS_LABEL, CHECKLIST, EXTRAS, FASES, FASE_KORT,
+  FASE_LABEL, INSPECTIE_LABEL, VERWIJZING_STATUS_LABEL, VERZET_UREN, aanbevelingFotos, aanvraagLoopt,
   type Afspraak, type Klant, type VrijMoment, type Werk,
 } from "@/lib/klantenzone/types";
 import { zetChecklist, zetDeelVoorNa, zetMarketing } from "@/app/klant/actions";
@@ -35,8 +35,6 @@ import DocumentLijst from "@/components/klantenzone/document-lijst";
 import ReviewBallon from "@/components/klantenzone/review-ballon";
 import FotoGalerij from "@/components/klantenzone/foto-galerij";
 import MeerMenu from "@/components/klantenzone/meer-menu";
-import OpmerkingForm from "@/components/klantenzone/opmerking-form";
-import StormForm from "@/components/klantenzone/storm-form";
 import VerzetKnop from "@/components/klantenzone/verzet-knop";
 import VoorNa from "@/components/klantenzone/voor-na";
 import kz from "@/components/klantenzone/kz.module.css";
@@ -52,12 +50,10 @@ export const metadata: Metadata = {
 const TOON_ACTIES = false;
 const WA_NUMMER = "32468352869";
 /** Spoednummer (bv. stormschade): voorlopig het gsm-nummer van Yannick */
-const SPOED_TEL = "+32468352869";
-const SPOED_TOON = "+32 468 35 28 69";
 const YANNICK_FOTO = "/images/Yannick%20foto%20op%20dak.JPEG";
 const ONDERHOUD_FOTO = "/images/Antimos%20op%20dak.jpg";
 
-/** Menu. Op gsm staan de eerste vier onderaan, de rest onder "Meer". */
+/** Menu. Op gsm staan overzicht, werken, foto's en dossier onderaan, de rest onder "Meer". */
 const TABS = [
   { id: "overzicht", label: "Overzicht", icoon: LayoutDashboard },
   { id: "werken", label: "Mijn werken", icoon: CalendarDays },
@@ -65,13 +61,14 @@ const TABS = [
   { id: "dakzorg", label: "Onderhoud", icoon: Leaf },
   { id: "diensten", label: "Diensten", icoon: Wrench },
   { id: "voordelen", label: "Mijn voordelen", icoon: Gift },
-  { id: "hulp", label: "Hulp en contact", icoon: LifeBuoy },
+  { id: "fotos", label: "Foto's", icoon: Camera },
+  { id: "hulp", label: "Contact", icoon: LifeBuoy },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
-const ONDERAAN: TabId[] = ["overzicht", "werken", "dossier", "hulp"];
+const ONDERAAN: TabId[] = ["overzicht", "werken", "fotos", "dossier"];
 /** Oude links (bv. in een mail) blijven werken */
 const OUDE_TABS: Record<string, TabId> = {
-  fotos: "werken", documenten: "dossier", dak: "dossier", tips: "dakzorg", buren: "voordelen", berichten: "hulp", extras: "diensten", logboek: "werken",
+  documenten: "dossier", dak: "dossier", tips: "dakzorg", buren: "voordelen", berichten: "hulp", extras: "diensten", logboek: "werken",
 };
 
 /* ── Kleine bouwstenen ─────────────────────────────────────────────────────── */
@@ -151,9 +148,8 @@ function startTekst(k: Klant): { waarde: string; zeker: boolean } {
 type GarantieRegel = { id: string; titel: string; staat: string };
 
 function garantieStaat(k: Klant): GarantieRegel[] {
-  const { mosvrijJaren, coatingJaren, vanaf } = k.garantie;
+  const { coatingJaren, vanaf } = k.garantie;
   const basis = [
-    mosvrijJaren > 0 ? { id: "mos", titel: `${mosvrijJaren} jaar mosvrij`, jaren: mosvrijJaren } : null,
     coatingJaren > 0 ? { id: "coat", titel: `${coatingJaren} jaar op je dakcoating`, jaren: coatingJaren } : null,
   ].filter((x) => x !== null);
   return basis.map(({ jaren, ...x }) => {
@@ -263,7 +259,7 @@ function Planning(ctx: Ctx) {
           {komend.map((a) => {
             const d = a.start.slice(0, 10);
             const teLaat = brusselNaarDate(a.start).getTime() < grens24;
-            const info = a.info || AFSPRAAK_TIPS[a.titel];
+            const info = a.info;
             return (
               <li key={a.id} id={`plan-${d}`} className={`${kz.planRij} ${d === vandaagStr ? kz.planRijNu : ""}`}>
                 <details className={kz.planDetails}>
@@ -303,10 +299,9 @@ function Vakman({ k }: { k: Klant }) {
         <div>
           <p className={kz.rijTitel} style={{ fontSize: 18 }}>Hey, ik ben Yannick</p>
           <p className={kz.sub} style={{ marginTop: 6 }}>Zaakvoerder van MOS-X. Ik voer de werken zelf uit.</p>
-          <p className={kz.sub} style={{ marginTop: 6 }}>Een vraag? Stuur me een bericht, een WhatsApp of bel me.</p>
+          <p className={kz.sub} style={{ marginTop: 6 }}>Een vraag? Stuur me een WhatsApp of bel me.</p>
           <div className={kz.rijKnoppen}>
-            <Link className={`${kz.knop} ${kz.knopPrimair}`} href="?tab=hulp"><MessagesSquare size={16} /> Bericht</Link>
-            <a className={`${kz.knop} ${kz.knopLicht}`} href={waLink(k)} target="_blank" rel="noopener noreferrer"><WaIcoon size={16} /> WhatsApp</a>
+            <a className={`${kz.knop} ${kz.knopPrimair}`} href={waLink(k)} target="_blank" rel="noopener noreferrer"><WaIcoon size={16} /> WhatsApp</a>
             <a className={`${kz.knop} ${kz.knopLicht}`} href="tel:+32468352869">Bellen</a>
           </div>
         </div>
@@ -657,7 +652,7 @@ function MijnWerken(ctx: Ctx) {
           const nummer = nummers.get(d.dag);
           const titel = d.werken.length ? d.werken.map((w, i) => (i ? w.naam.toLowerCase() : w.naam)).join(" en ") : d.afspraken.map((a) => a.titel).join(" en ") || d.verslag?.notities[0]?.titel || "Bezoek";
           const uren = d.afspraken.map((a) => `${fmtUur(a.start)} tot ${eindUur(a.start, a.duurMin)}`);
-          const info = d.afspraken.map((a) => a.info || AFSPRAAK_TIPS[a.titel]).filter(Boolean) as string[];
+          const info = d.afspraken.map((a) => a.info).filter(Boolean) as string[];
           return (
             <li key={d.dag} className={staat === "vandaag" ? kz.tlVandaag : staat === "gedaan" ? kz.tlGedaan : undefined}>
               <span className={kz.tlPunt} aria-hidden="true">{staat === "gedaan" ? <Check size={15} strokeWidth={3} /> : null}</span>
@@ -673,7 +668,7 @@ function MijnWerken(ctx: Ctx) {
                 </div>
 
                 {staat !== "gedaan" && uren.length > 0 && <p className={kz.planningUur}><Clock size={13} /> {uren.join(" · ")}</p>}
-                {staat !== "gedaan" && d.werken.map((w) => (w.omschrijving || WERK_UITLEG[w.naam]) && <p key={w.id} className={kz.tlTekst}>{w.omschrijving || WERK_UITLEG[w.naam]}</p>)}
+                {staat !== "gedaan" && d.werken.map((w) => w.omschrijving && <p key={w.id} className={kz.tlTekst}>{w.omschrijving}</p>)}
                 {staat !== "gedaan" && info.map((t) => <p key={t} className={kz.tlTip}>{t}</p>)}
 
                 {d.werken.some((w) => w.status === "klaar") && (
@@ -729,9 +724,8 @@ function MijnWerken(ctx: Ctx) {
 
 /** Garantie als balk: hoeveel er al verstreken is en hoe lang ze nog loopt. */
 function garantieBalken(k: Klant) {
-  const { mosvrijJaren, coatingJaren, vanaf } = k.garantie;
+  const { coatingJaren, vanaf } = k.garantie;
   const lijst = [
-    mosvrijJaren > 0 ? { id: "mos", naam: "Mosvrij", jaren: mosvrijJaren } : null,
     coatingJaren > 0 ? { id: "coat", naam: "Dakcoating", jaren: coatingJaren } : null,
   ].filter((x) => x !== null);
   return lijst.map((g) => {
@@ -1037,10 +1031,10 @@ function Diensten({ k, controle, dienstFotos, acties }: Ctx) {
           );
         })}
       </div>
-      <Link href="?tab=hulp" className={kz.dienstAnders}>
-        <span><strong>Iets anders nodig?</strong> Stuur een bericht, dan kijken we wat mogelijk is.</span>
+      <a href={waLink(k, "iets anders")} target="_blank" rel="noopener noreferrer" className={kz.dienstAnders}>
+        <span><strong>Iets anders nodig?</strong> Stuur een WhatsApp, dan kijken we wat mogelijk is.</span>
         <ArrowRight size={18} />
-      </Link>
+      </a>
     </>
   );
 }
@@ -1210,13 +1204,28 @@ function Voordelen(ctx: Ctx) {
 
 /* ══ Hulp en contact: berichten, stormschade, profiel ══════════════════════ */
 
+/* ══ Foto's: alle foto's van het dak, nieuwste eerst ═════════════════════ */
+
+function Fotos({ k }: Ctx) {
+  const fotos = [...k.fotos].sort((a, b) => b.datum.localeCompare(a.datum));
+  return (
+    <>
+      <PaginaKop titel="Foto's" />
+      <section className={kz.kaart}>
+        {fotos.length > 0
+          ? <FotoGalerij fotos={fotos} zonderFilter zonderLabel />
+          : <Leeg>Hier komen de foto&apos;s van je dak.</Leeg>}
+      </section>
+    </>
+  );
+}
+
 function Hulp({ k }: Ctx) {
-  const lijst = [...(k.opmerkingen ?? [])].sort((a, b) => a.datum.localeCompare(b.datum));
   const marketing = k.voorkeuren?.marketing !== false;
   const aanvragen = [...(k.aanvragen ?? [])].sort((a, b) => b.datum.localeCompare(a.datum));
   return (
     <>
-      <PaginaKop titel="Hulp en contact" />
+      <PaginaKop titel="Contact" />
 
       {aanvragen.length > 0 && (
         <section className={kz.kaart} id="aanvragen">
@@ -1235,48 +1244,6 @@ function Hulp({ k }: Ctx) {
         </section>
       )}
 
-      <section className={kz.kaart} id="berichten">
-        <div className={kz.kaartKop}><h2 className={kz.kaartTitel}><MessagesSquare size={18} /> Berichten</h2></div>
-        {lijst.length > 0 && (
-          <ul className={kz.gesprek}>
-            {lijst.map((o) => (
-              <li key={o.id} className={o.van === "klant" ? kz.gesprekKlant : kz.gesprekYannick}>
-                {o.van === "yannick" && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={YANNICK_FOTO} alt="" className={kz.gesprekFoto} />
-                )}
-                <div className={`${kz.gesprekBallon} ${o.belangrijk ? kz.gesprekBelangrijk : ""}`}>
-                  {o.belangrijk && <strong className={kz.gesprekLabel}>Belangrijk</strong>}
-                  <p>{o.tekst}</p>
-                  <span>{o.van === "klant" ? "Jij" : "Yannick"} · {fmtMoment(o.datum)}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-        <OpmerkingForm klantId={k.id} />
-      </section>
-
-      <section className={`${kz.kaart} ${kz.spoedKaart}`} id="storm">
-        <h2 className={kz.kaartTitel}><Siren size={18} /> Storm of een dringende vraag?</h2>
-        <p className={kz.sub} style={{ marginTop: 4 }}>Bel of stuur een WhatsApp, dan helpen we je zo snel mogelijk. Of meld het hieronder met foto&apos;s.</p>
-        <div className={kz.spoedRij}>
-          <a className={`${kz.knop} ${kz.knopPrimair}`} href={`tel:${SPOED_TEL}`}>Bel {SPOED_TOON}</a>
-          <a className={`${kz.knop} ${kz.knopLicht}`} href={waLink(k, "iets dringends")} target="_blank" rel="noopener noreferrer"><WaIcoon size={17} /> WhatsApp</a>
-        </div>
-        <StormForm klantId={k.id} spoedTel={SPOED_TEL} spoedToon={SPOED_TOON} />
-        {(k.stormMeldingen ?? []).length > 0 && (
-          <ul className={kz.aanvraagLijst} style={{ marginTop: 18 }}>
-            {(k.stormMeldingen ?? []).map((m) => (
-              <li key={m.id}>
-                <div><p className={kz.rijTitel}>{m.type}</p><p className={kz.rijSub}>{fmtMoment(m.datum)}</p></div>
-                <span className={`${kz.badge} ${m.status === "nieuw" ? kz.badgeAmber : kz.badgeGroen}`}>{m.status === "nieuw" ? "Ontvangen" : "Behandeld"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
       <section className={kz.kaart}>
         <div className={kz.kaartKop}><h2 className={kz.kaartTitel}><UserRound size={18} /> Contact</h2></div>
         <div className={kz.rijKnoppen} style={{ marginTop: 0 }}>
@@ -1294,7 +1261,7 @@ function Hulp({ k }: Ctx) {
           <div><dt>Telefoon</dt><dd>{k.telefoon || "Niet ingevuld"}</dd></div>
           <div><dt>E-mail</dt><dd>{k.email || "Niet ingevuld"}</dd></div>
         </dl>
-        <p className={kz.rijSub} style={{ marginTop: 10 }}>Klopt er iets niet? Stuur een bericht, dan passen we het aan.</p>
+        <p className={kz.rijSub} style={{ marginTop: 10 }}>Klopt er iets niet? Stuur een WhatsApp, dan passen we het aan.</p>
         <div className={kz.voorkeur}>
           <div>
             <p className={kz.rijTitel}>Mails over acties en voorstellen</p>
@@ -1352,7 +1319,7 @@ export default async function KlantPagina({
     .filter((a) => actieVoorKlant(a.actie, k, a.interesse));
 
   const zichtbaar: Record<TabId, boolean> = {
-    overzicht: true, werken: true, dossier: true, hulp: true,
+    overzicht: true, werken: true, fotos: true, dossier: true, hulp: true,
     dakzorg: true,
     diensten: k.fase !== "gepland",
     voordelen: k.fase !== "gepland",
@@ -1385,16 +1352,14 @@ export default async function KlantPagina({
     grens,
   };
   const reviewAl = (k.tegoed ?? []).some((t) => t.sleutel === "review");
-  // De ballon verschijnt zodra de werken klaar zijn (in het voorbeelddossier altijd, om hem te tonen)
-  // Verdwijnt pas als de klant naar Google doorklikte (in het voorbeelddossier blijft hij staan)
-  const toonBallon = !!ctx.reviewUrl && (!k.review?.geklikt || !!k.demo) && !reviewAl && (k.fase === "klaar" || k.fase === "nazorg" || !!k.demo);
+  // De ballon verschijnt pas als de werken klaar zijn, ook in het voorbeelddossier.
+  // Verdwijnt als de klant naar Google doorklikte (in het voorbeelddossier blijft hij staan)
+  const toonBallon = !!ctx.reviewUrl && (!k.review?.geklikt || !!k.demo) && !reviewAl && (k.fase === "klaar" || k.fase === "nazorg");
   const openAanb = (k.aanbevelingen ?? []).filter((a) => a.status === "open").length;
   const openDocs = k.documenten.filter((d) => d.status === "open").length;
-  const nieuwVanYannick = (k.opmerkingen ?? []).filter((o) => o.van === "yannick" && dagenTot(o.datum.slice(0, 10)) >= -3).length;
   const teller: Partial<Record<TabId, { n: number; amber?: boolean }>> = {
     dossier: openDocs + openAanb ? { n: openDocs + openAanb, amber: true } : undefined,
     voordelen: acties.length ? { n: acties.length } : undefined,
-    hulp: nieuwVanYannick ? { n: nieuwVanYannick, amber: true } : undefined,
   };
 
   return (
@@ -1407,7 +1372,6 @@ export default async function KlantPagina({
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <span className={kz.topLabel}>Jouw klantenzone</span>
-            <Link className={`${kz.spoedRond} ${kz.alleenMobiel}`} href="?tab=hulp#storm" aria-label="Storm of dringende vraag"><Siren size={15} /> Dringend</Link>
             <a className={kz.waRond} href={waLink(k)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Yannick"><WaIcoon size={20} /></a>
           </div>
         </div>
@@ -1446,6 +1410,7 @@ export default async function KlantPagina({
           {tab === "dakzorg" && <Dakzorg {...ctx} />}
           {tab === "diensten" && <Diensten {...ctx} />}
           {tab === "voordelen" && <Voordelen {...ctx} />}
+          {tab === "fotos" && <Fotos {...ctx} />}
           {tab === "hulp" && <Hulp {...ctx} />}
 
           <p className={kz.voet}>Deze pagina is enkel voor jou. Deel de link niet met anderen.</p>
@@ -1460,7 +1425,7 @@ export default async function KlantPagina({
             <li key={t.id}>
               <Link href={`?tab=${t.id}`} className={`${kz.onderItem} ${tab === t.id ? kz.onderItemAan : ""}`} aria-current={tab === t.id ? "page" : undefined}>
                 <t.icoon size={21} />
-                {t.id === "dossier" ? "Dossier" : t.id === "werken" ? "Werken" : t.id === "hulp" ? "Hulp" : t.label}
+                {t.id === "dossier" ? "Dossier" : t.id === "werken" ? "Werken" : t.label}
                 {teller[t.id]?.amber && <span className={kz.onderStip} aria-label="Actie nodig" />}
               </Link>
             </li>

@@ -398,10 +398,8 @@ export type MeldingLog = { datum: string; soort: string; sleutel: string; market
 /** Voorbereiding vóór de werken, die de klant zelf afvinkt. */
 export const CHECKLIST = [
   { id: "toegang", tekst: "De toegang tot het dak is vrij (oprit, tuinpad, ladderplek)." },
-  { id: "wagens", tekst: "Wagens staan niet onder de dakrand." },
-  { id: "kraan", tekst: "Er is een buitenkraan die gebruikt mag worden." },
+  { id: "wagens", tekst: "Auto's zijn verplaatst, weg van het huis." },
   { id: "ramen", tekst: "Ramen en dakvensters zijn dicht tijdens de werken." },
-  { id: "dieren", tekst: "Huisdieren blijven binnen." },
 ] as const;
 
 /** Een opmerking op Mijn dak: van de klant, of van Yannick (eventueel als belangrijke melding). */
@@ -491,8 +489,8 @@ export type VrijMoment = {
 /** Standaarduitleg per soort afspraak, als Yannick zelf niets invult. */
 export const AFSPRAAK_TIPS: Record<string, string> = {
   "Plaatsbezoek": "We bekijken je dak en bespreken met jou wat het nodig heeft. Reken op een halfuurtje. Je hoeft niets voor te bereiden.",
-  "Start werken": "Zorg dat de oprit of het stuk voor je woning vrij is en dat er een buitenkraan bruikbaar is. Thuis zijn hoeft niet.",
-  "Dakreiniging": "Hou ramen en dakvensters dicht tijdens de werken. Een buitenkraan in de buurt is handig.",
+  "Start werken": "Zorg dat de oprit of het stuk voor je woning vrij is. Thuis zijn hoeft niet.",
+  "Dakreiniging": "Hou ramen en dakvensters dicht tijdens de werken.",
   "Dakcoating": "De coating heeft droog weer nodig. Is het nat, dan schuift de dag in overleg op. Hou ramen en dakvensters dicht.",
   "Oplevering": "Samen het resultaat nalopen en je garantie overlopen. Reken op een kwartiertje.",
   "Nazorgbezoek": "Gratis controle binnen je garantie: we kijken hoe je dak erbij ligt. Je hoeft niets te doen.",
