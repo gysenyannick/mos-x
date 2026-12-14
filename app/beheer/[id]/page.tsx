@@ -203,7 +203,7 @@ Groetjes, Yannick`)}`}>Vraag een review</a>
                   </select>
                 </div>
                 <div className={`${kz.veld} ${kz.vol}`}>
-                  <label htmlFor="info">Info voor de klant (leeg = standaardtekst)</label>
+                  <label htmlFor="info">Info voor de klant (optioneel)</label>
                   <textarea id="info" name="info" className={kz.invoer} placeholder="bv. Ik kom met de hoogwerker, zet je auto even op straat?" />
                 </div>
               </div>

@@ -85,7 +85,7 @@ export function BeheerDak({ k }: { k: Klant }) {
               </select>
             </div>
             <div className={kz.veld}><label htmlFor="wdatum">Geplande dag (optioneel)</label><input id="wdatum" name="datum" type="date" className={kz.invoer} /></div>
-            <div className={`${kz.veld} ${kz.vol}`}><label htmlFor="womschr">Uitleg voor de klant (leeg = standaard)</label><input id="womschr" name="omschrijving" className={kz.invoer} placeholder="bv. Voor- en achterkant, inclusief nok" /></div>
+            <div className={`${kz.veld} ${kz.vol}`}><label htmlFor="womschr">Uitleg voor de klant (optioneel)</label><input id="womschr" name="omschrijving" className={kz.invoer} placeholder="bv. Voor- en achterkant, inclusief nok" /></div>
           </div>
           <div className={kz.rijKnoppen}><button className={`${kz.knop} ${kz.knopKlein}`}>Werk toevoegen</button></div>
         </form>

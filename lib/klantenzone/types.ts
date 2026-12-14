@@ -398,7 +398,7 @@ export type MeldingLog = { datum: string; soort: string; sleutel: string; market
 /** Voorbereiding vóór de werken, die de klant zelf afvinkt. */
 export const CHECKLIST = [
   { id: "toegang", tekst: "De toegang tot het dak is vrij (oprit, tuinpad, ladderplek)." },
-  { id: "wagens", tekst: "Wagens staan niet onder de dakrand." },
+  { id: "wagens", tekst: "Auto's staan niet vlak naast het huis." },
   { id: "ramen", tekst: "Ramen en dakvensters zijn dicht tijdens de werken." },
 ] as const;
 

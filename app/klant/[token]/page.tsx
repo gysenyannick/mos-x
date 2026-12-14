@@ -21,8 +21,8 @@ import {
   maandagVan, nuMs, plusJaren, vandaag,
 } from "@/lib/klantenzone/tijd";
 import {
-  AANVRAAG_LABEL, AANVRAAG_STATUS_LABEL, AFSPRAAK_TIPS, CHECKLIST, EXTRAS, FASES, FASE_KORT,
-  FASE_LABEL, INSPECTIE_LABEL, VERWIJZING_STATUS_LABEL, VERZET_UREN, WERK_UITLEG, aanbevelingFotos, aanvraagLoopt,
+  AANVRAAG_LABEL, AANVRAAG_STATUS_LABEL, CHECKLIST, EXTRAS, FASES, FASE_KORT,
+  FASE_LABEL, INSPECTIE_LABEL, VERWIJZING_STATUS_LABEL, VERZET_UREN, aanbevelingFotos, aanvraagLoopt,
   type Afspraak, type Klant, type VrijMoment, type Werk,
 } from "@/lib/klantenzone/types";
 import { zetChecklist, zetDeelVoorNa, zetMarketing } from "@/app/klant/actions";
@@ -259,7 +259,7 @@ function Planning(ctx: Ctx) {
           {komend.map((a) => {
             const d = a.start.slice(0, 10);
             const teLaat = brusselNaarDate(a.start).getTime() < grens24;
-            const info = a.info || AFSPRAAK_TIPS[a.titel];
+            const info = a.info;
             return (
               <li key={a.id} id={`plan-${d}`} className={`${kz.planRij} ${d === vandaagStr ? kz.planRijNu : ""}`}>
                 <details className={kz.planDetails}>
@@ -652,7 +652,7 @@ function MijnWerken(ctx: Ctx) {
           const nummer = nummers.get(d.dag);
           const titel = d.werken.length ? d.werken.map((w, i) => (i ? w.naam.toLowerCase() : w.naam)).join(" en ") : d.afspraken.map((a) => a.titel).join(" en ") || d.verslag?.notities[0]?.titel || "Bezoek";
           const uren = d.afspraken.map((a) => `${fmtUur(a.start)} tot ${eindUur(a.start, a.duurMin)}`);
-          const info = d.afspraken.map((a) => a.info || AFSPRAAK_TIPS[a.titel]).filter(Boolean) as string[];
+          const info = d.afspraken.map((a) => a.info).filter(Boolean) as string[];
           return (
             <li key={d.dag} className={staat === "vandaag" ? kz.tlVandaag : staat === "gedaan" ? kz.tlGedaan : undefined}>
               <span className={kz.tlPunt} aria-hidden="true">{staat === "gedaan" ? <Check size={15} strokeWidth={3} /> : null}</span>
@@ -668,7 +668,7 @@ function MijnWerken(ctx: Ctx) {
                 </div>
 
                 {staat !== "gedaan" && uren.length > 0 && <p className={kz.planningUur}><Clock size={13} /> {uren.join(" · ")}</p>}
-                {staat !== "gedaan" && d.werken.map((w) => (w.omschrijving || WERK_UITLEG[w.naam]) && <p key={w.id} className={kz.tlTekst}>{w.omschrijving || WERK_UITLEG[w.naam]}</p>)}
+                {staat !== "gedaan" && d.werken.map((w) => w.omschrijving && <p key={w.id} className={kz.tlTekst}>{w.omschrijving}</p>)}
                 {staat !== "gedaan" && info.map((t) => <p key={t} className={kz.tlTip}>{t}</p>)}
 
                 {d.werken.some((w) => w.status === "klaar") && (
