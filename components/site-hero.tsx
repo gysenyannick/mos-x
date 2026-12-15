@@ -57,8 +57,7 @@ export default function SiteHero() {
         .hero-sectie .hero-content-wrap { z-index: 2; }
         .hv-gloed { position: absolute; left: 50%; top: 50%; width: 125%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -2; border-radius: 50%;
           background: radial-gradient(circle, rgba(155,203,108,0.16) 0%, rgba(155,203,108,0.08) 40%, rgba(155,203,108,0) 70%); filter: blur(30px); pointer-events: none; }
-        .hv-accent { position: relative; display: inline-block; }
-        .hv-streep { position: absolute; left: 0; bottom: -0.12em; width: 96%; height: 0.24em; }
+        .hv-t { display: block; white-space: nowrap; }
         .hv-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 64px; align-items: center; width: 100%; }
         .hv-rechts { position: relative; isolation: isolate; padding: 40px 0; }
         @media (min-width: 1024px) {
@@ -93,17 +92,14 @@ export default function SiteHero() {
           .hv-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
           .hv-rechts { margin-top: 32px; }
           .hv-links { display: contents; }
-          .hv-r { display: block; white-space: nowrap; }
-          .hero-sectie .hero-desc { font-size: min(16px, calc((100vw - 40px) / 19.6)) !important; }
+          .hero-sectie .hero-desc { text-wrap: pretty; font-size: clamp(15px, calc((100vw - 40px) / 21.4), 16px) !important; }
           .hero-sectie .hero-region-label { order: 1; }
           .hero-sectie .hero-title { order: 2; }
           .hero-sectie .hero-desc { order: 3; }
           .hv-rechts { order: 4; width: 100%; margin: 0 auto 30px; padding: 0; }
           .hero-sectie .hero-ctas { order: 5; }
-          .hero-sectie .hero-region-label { justify-content: center; text-align: center; }
-          .hero-sectie .hero-title, .hero-sectie .hero-desc { text-align: center; margin-left: auto; margin-right: auto; }
-          .hv-streep { left: 2%; }
-          .hero-sectie .hero-title { font-size: clamp(2.1rem, min(11vw, calc((100vw - 40px) / 8.2)), 3rem) !important; }
+          .hero-sectie .hero-title, .hero-sectie .hero-desc { text-align: left; margin-left: 0; margin-right: 0; }
+          .hero-sectie .hero-title { font-size: min(2.6rem, calc((100vw - 40px) / 12.2)) !important; }
           .hv-rechts .hv-kaart { aspect-ratio: 16 / 10.5; border-radius: 18px; box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 30px 60px -30px rgba(0,0,0,0.8); animation: hv-neon 3.2s ease-in-out infinite; }
           .hv-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
         }
@@ -146,30 +142,20 @@ export default function SiteHero() {
               style={{
                 fontFamily: "var(--font-montserrat), system-ui, sans-serif",
                 fontWeight: 800,
-                fontSize: "clamp(2rem, 5.5vw, 4.5rem)",
+                fontSize: "clamp(2rem, 3.8vw, 3.2rem)",
                 letterSpacing: "-0.028em",
                 color: "#FFFFFF",
               }}
             >
-              Levenslang een
-              <br />
-              <span className="hv-accent">
-                <span style={{ color: "#9BCB6C" }}>mosvrij dak.</span>
-                <svg className="hv-streep" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M4 12 C 60 4, 140 3, 296 9" fill="none" stroke="#9BCB6C" strokeWidth="5" strokeLinecap="round" />
-                </svg>
-              </span>
+              <span className="hv-t">Een dak zonder mos is</span>{" "}
+              <span className="hv-t" style={{ color: "#9BCB6C" }}>een dak zonder zorgen.</span>
             </h1>
 
             <p
               className="hero-desc leading-relaxed mb-8"
               style={{ color: "rgba(255,255,255,0.68)", fontSize: "18px", maxWidth: "600px" }}
             >
-              {/* Op gsm en tablet vaste regels: elke regel iets langer dan de vorige (geen zandloper) */}
-              <span className="hv-r">Een dak zonder mos is een dak </span>
-              <span className="hv-r">zonder zorgen. <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> reinigt en </span>
-              <span className="hv-r">coat je dak, en houdt het levenslang </span>
-              <span className="hv-r">mosvrij met ons unieke onderhoudsplan.</span>
+              <span style={{ whiteSpace: "nowrap" }}>MOS-X</span>{" "}reinigt en coat je dak, en houdt het levenslang mosvrij met ons&nbsp;onderhoudsplan.
             </p>
 
             {/* CTAs */}
