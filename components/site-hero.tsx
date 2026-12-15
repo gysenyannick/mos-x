@@ -165,7 +165,7 @@ export default function SiteHero() {
               className="hero-desc leading-relaxed mb-8"
               style={{ color: "rgba(255,255,255,0.68)", fontSize: "18px", maxWidth: "600px" }}
             >
-              {/* Op gsm en tablet vaste regels: elke regel iets langer dan de vorige */}
+              {/* Op gsm en tablet vaste regels: elke regel iets langer dan de vorige (geen zandloper) */}
               <span className="hv-r">Een dak zonder mos is een dak </span>
               <span className="hv-r">zonder zorgen. <span style={{ whiteSpace: "nowrap" }}>MOS-X</span> reinigt en </span>
               <span className="hv-r">coat je dak, en houdt het levenslang </span>
