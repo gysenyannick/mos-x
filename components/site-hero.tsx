@@ -92,7 +92,12 @@ export default function SiteHero() {
         @media (max-width: 1023px) {
           .hv-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
           .hv-rechts { margin-top: 32px; }
-          .hv-rechts { order: -1; width: 100%; margin: 0 auto 30px; }
+          .hv-links { display: contents; }
+          .hero-sectie .hero-region-label { order: 1; }
+          .hero-sectie .hero-title { order: 2; }
+          .hero-sectie .hero-desc { order: 3; }
+          .hv-rechts { order: 4; width: 100%; margin: 0 auto 30px; padding: 0; }
+          .hero-sectie .hero-ctas { order: 5; }
           .hero-sectie .hero-region-label { justify-content: center; text-align: center; }
           .hero-sectie .hero-title, .hero-sectie .hero-desc { text-align: center; margin-left: auto; margin-right: auto; }
           .hv-streep { left: 2%; }
@@ -114,8 +119,8 @@ export default function SiteHero() {
           style={{ paddingTop: "40px", paddingBottom: "60px" }}
         >
 
-          {/* ── Left column ── */}
-          <div>
+          {/* ── Left column (op gsm: tekst, dan video, dan knoppen) ── */}
+          <div className="hv-links">
             <p
               className="hero-region-label mb-5 text-[10px] md:text-[12px]"
               style={{
