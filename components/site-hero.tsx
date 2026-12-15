@@ -58,6 +58,8 @@ export default function SiteHero() {
         .hv-gloed { position: absolute; left: 50%; top: 50%; width: 125%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -2; border-radius: 50%;
           background: radial-gradient(circle, rgba(155,203,108,0.16) 0%, rgba(155,203,108,0.08) 40%, rgba(155,203,108,0) 70%); filter: blur(30px); pointer-events: none; }
         .hv-t { display: block; white-space: nowrap; }
+        .hv-accent { position: relative; display: inline-block; }
+        .hv-streep { position: absolute; left: 0; bottom: -0.12em; width: 96%; height: 0.24em; }
         .hv-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 64px; align-items: center; width: 100%; }
         .hv-rechts { position: relative; isolation: isolate; padding: 40px 0; }
         @media (min-width: 1024px) {
@@ -99,7 +101,7 @@ export default function SiteHero() {
           .hv-rechts { order: 4; width: 100%; margin: 0 auto 30px; padding: 0; }
           .hero-sectie .hero-ctas { order: 5; }
           .hero-sectie .hero-title, .hero-sectie .hero-desc { text-align: left; margin-left: 0; margin-right: 0; }
-          .hero-sectie .hero-title { font-size: min(2.6rem, calc((100vw - 40px) / 12.2)) !important; }
+          .hero-sectie .hero-title { font-size: min(2.6rem, calc((100vw - 40px) / 12.2)) !important; margin-bottom: 22px !important; }
           .hv-rechts .hv-kaart { aspect-ratio: 16 / 10.5; border-radius: 18px; box-shadow: 0 0 0 1.5px rgba(155,203,108,0.85), 0 0 18px 2px rgba(155,203,108,0.55), 0 0 48px 6px rgba(155,203,108,0.3), 0 30px 60px -30px rgba(0,0,0,0.8); animation: hv-neon 3.2s ease-in-out infinite; }
           .hv-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
         }
@@ -148,7 +150,12 @@ export default function SiteHero() {
               }}
             >
               <span className="hv-t">Een dak zonder mos is</span>{" "}
-              <span className="hv-t" style={{ color: "#9BCB6C" }}>een dak zonder zorgen.</span>
+              <span className="hv-t"><span className="hv-accent">
+                <span style={{ color: "#9BCB6C" }}>een dak zonder zorgen.</span>
+                <svg className="hv-streep" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 12 C 60 4, 140 3, 296 9" fill="none" stroke="#9BCB6C" strokeWidth="5" strokeLinecap="round" />
+                </svg>
+              </span></span>
             </h1>
 
             <p
