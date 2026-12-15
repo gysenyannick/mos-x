@@ -1033,7 +1033,7 @@ p[style*="text-align:center"], p[style*="text-align: center"],
 /* Hero op gsm: compacter, badges klein naast elkaar */
 @media (max-width: 767px) {
   .hero-sectie.hero-sectie { height: auto !important; min-height: 0 !important; }
-  .hero-sectie .hero-content-wrap { height: auto !important; padding-top: 92px !important; padding-bottom: 124px !important; }
+  .hero-sectie .hero-content-wrap { height: auto !important; padding-top: 116px !important; padding-bottom: 124px !important; }
   .hero-sectie .hero-content-wrap > div { padding-top: 0 !important; padding-bottom: 0 !important; }
   /* Regio-label altijd op 1 regel: de letter schaalt mee met de schermbreedte */
   .hero-sectie .hero-region-label { font-size: clamp(8.5px, calc((100vw - 70px) / 31.5), 11px) !important; letter-spacing: 0.03em !important; white-space: nowrap; margin-bottom: 16px !important; }
