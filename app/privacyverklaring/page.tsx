@@ -25,7 +25,7 @@ export default function Privacyverklaring() {
       <ul>
         <li><b>Contact en aanvragen:</b> je naam, e-mailadres, telefoonnummer, adres of postcode, de dienst waarvoor je interesse hebt en je bericht, wanneer je een plaatsbezoek, richtprijs of contact aanvraagt.</li>
         <li><b>Dakkleur-tool:</b> je voornaam, e-mailadres, telefoonnummer en de foto van je woning die je uploadt.</li>
-        <li><b>Klanten:</b> de gegevens die nodig zijn om de werken voor te bereiden, uit te voeren en op te volgen, zoals het werfadres, afspraken, foto&apos;s van je dak voor en na de werken, offertes, facturen en garantiegegevens. Die vind je ook terug in je persoonlijke klantenzone.</li>
+        <li><b>Klanten:</b> de gegevens die nodig zijn om de werken voor te bereiden, uit te voeren en op te volgen, zoals het werfadres, afspraken, foto&apos;s van je dak voor en na de werken, offertes, facturen en garantiegegevens.</li>
         <li><b>Communicatie:</b> berichten die je ons stuurt via e-mail, telefoon of WhatsApp.</li>
         <li><b>Technische gegevens:</b> je IP-adres, enkel om misbruik van onze formulieren en de dakkleur-tool te beperken.</li>
       </ul>
@@ -52,7 +52,7 @@ export default function Privacyverklaring() {
       <ul>
         <li>Vercel, voor het hosten van de website;</li>
         <li>Resend, voor het versturen van e-mails;</li>
-        <li>Upstash, voor de veilige opslag van gegevens van de website en de klantenzone;</li>
+        <li>Upstash, voor de veilige opslag van gegevens van de website;</li>
         <li>Google, voor de dakkleur-tool, de kaart op onze contactpagina en onze Google-reviews;</li>
         <li>Trustindex, voor het tonen van onze reviews;</li>
         <li>Beavr, ons systeem voor het opvolgen van aanvragen en klanten;</li>
@@ -92,7 +92,7 @@ export default function Privacyverklaring() {
       <h2>Beveiliging</h2>
       <p>
         We beschermen je gegevens met passende technische en organisatorische maatregelen. De website werkt via een beveiligde
-        verbinding en je klantenzone is enkel bereikbaar via je persoonlijke link.
+        verbinding.
       </p>
 
       <h2>Wijzigingen</h2>

@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       { source: "/mos-pro-hydrofuge", destination: "/mos-select-hydrofuge", permanent: true },
       // Oude pagina's van de vorige website die nog in Google staan.
       { source: "/about", destination: "/over-ons", permanent: true },
+      { source: "/klantenzone", destination: "/", permanent: false },
+      { source: "/klant", destination: "/", permanent: false },
       { source: "/about-us", destination: "/over-ons", permanent: true },
       { source: "/over", destination: "/over-ons", permanent: true },
       { source: "/diensten/dakreiniging", destination: "/dakreiniging", permanent: true },

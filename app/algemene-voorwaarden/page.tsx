@@ -73,7 +73,7 @@ export default function AlgemeneVoorwaarden() {
         <li>mechanische schade, storm, hagel, vallende takken of andere overmacht;</li>
         <li>gebreken die al aanwezig waren voor de werken.</li>
       </ul>
-      <p>4.3 Een garantiegeval meldt de klant met foto&apos;s via info@mos-x.be of via de klantenzone.</p>
+      <p>4.3 Een garantiegeval meldt de klant met foto&apos;s via info@mos-x.be.</p>
 
       <h2>Artikel 5: Facturatie en betalingen</h2>
       <p>
