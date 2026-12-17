@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Inter, Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
 import CalculatorScroll from "@/components/calculator-scroll";
 import SiteChrome from "@/components/site-chrome";
 import CookieKoekje from "@/components/cookie-koekje";
@@ -66,6 +67,8 @@ export default function RootLayout({
         <JsonLd data={[bedrijfSchema, websiteSchema]} />
         {children}
         <CalculatorScroll />
+        {/* Bezoekers tellen in Beavr (zonder cookies, zonder IP-adres) */}
+        <Script src="https://app.beavr.be/stats.js" data-key="in_908Bq5cIovRHuq3g531bEQ" strategy="afterInteractive" />
         <SiteChrome>
         <ExitPopup />
         <CookieKoekje />
