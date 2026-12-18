@@ -27,7 +27,7 @@ const inbegrepen = [
   { titel: "Preventieve antimos", tekst: "Bij elke beurt brengen we een antimosbehandeling aan. Dat werkt preventief: mos krijgt geen kans en een volledige reiniging is niet meer nodig." },
   { titel: "Tot 5 dakpannen vervangen", tekst: "Zien we een gebroken of verschoven pan, dan vervangen we die meteen. Tot 5 pannen per beurt zijn inbegrepen." },
   { titel: "Goten en afvoeren", tekst: "Waar nodig reinigen we je dakgoten en afvoeren, zodat het water goed wegloopt." },
-  { titel: "Fotorapport", tekst: "Na elke beurt een digitaal conditierapport met foto's en aanbevelingen in je klantenzone." },
+  { titel: "Fotorapport", tekst: "Na elke beurt een digitaal conditierapport met foto's en aanbevelingen." },
 
   { titel: "Tot 5 pannen vervangen", tekst: "Kapotte of beschadigde pannen vervangen we meteen, tot 5 per beurt." },
 ];
