@@ -30,6 +30,7 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+// Metadata voor Google en sociale media.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
