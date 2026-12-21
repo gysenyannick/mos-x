@@ -33,11 +33,11 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "MOS-X | Dakontmossing en dakcoating in Vlaanderen",
+    default: "MOS-X | Dakontmossing en dakcoating",
     template: "%s | MOS-X",
   },
   description:
-    "MOS-X ontmost, reinigt en coat daken in Antwerpen, Vlaams-Brabant en Limburg. Gratis plaatsbezoek, vaste prijs vooraf en 10 jaar garantie op coating.",
+    "MOS-X reinigt en coat je dak, en houdt het levenslang mosvrij met ons onderhoudsplan. In Antwerpen, Vlaams-Brabant en Limburg. Gratis plaatsbezoek, vaste prijs vooraf.",
   applicationName: "MOS-X",
   icons: {
     icon: "/images/Favicon Mos-x.png",
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     siteName: "MOS-X",
-    title: "MOS-X | Dakontmossing en dakcoating in Vlaanderen",
-    description: "Je dak opnieuw proper en beschermd. Dakontmossing, dakcoating en dakonderhoud door MOS-X.",
+    title: "MOS-X | Dakontmossing en dakcoating",
+    description: "MOS-X reinigt en coat je dak, en houdt het levenslang mosvrij met ons onderhoudsplan. In Antwerpen, Vlaams-Brabant en Limburg. Gratis plaatsbezoek, vaste prijs vooraf.",
     type: "website",
     locale: "nl_BE",
     url: SITE,
