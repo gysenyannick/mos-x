@@ -1,6 +1,5 @@
 export const REVIEW_CSS = `
-// Sterrenpagina: /review
-  .rv { position: relative; min-height: 100vh; padding: 170px 24px 110px; text-align: center; background: radial-gradient(640px 320px at 50% 0%, rgba(155,203,108,0.10), transparent 70%), #F7F8F6; }
+  .rv { position: relative; min-height: 72vh; box-sizing: border-box; padding: 170px 24px 110px; text-align: center; background: radial-gradient(640px 320px at 50% 0%, rgba(155,203,108,0.10), transparent 70%), #F7F8F6; }
   .rv-in { max-width: 560px; margin: 0 auto; }
   .rv-oog { margin: 0 0 12px; font: 700 13px var(--font-montserrat), system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #9BCB6C; }
   .rv h1 { margin: 0 0 14px; font: 800 clamp(1.9rem, 4.4vw, 2.8rem)/1.12 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.028em; color: #1A1A1A; text-wrap: balance; }
