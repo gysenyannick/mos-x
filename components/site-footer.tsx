@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Tm } from "@/components/tm";
 import { openCookieMelding } from "@/lib/cookie-keuze";
 
@@ -77,6 +78,8 @@ function SocialBtn({ href, label, children }: { href: string; label: string; chi
 }
 
 export default function SiteFooter() {
+  // Op de zakelijke pagina's toont de footer het MOS-X Industrial-logo.
+  const isZakelijk = usePathname()?.startsWith("/zakelijk") ?? false;
   return (
     <footer style={{
       backgroundColor: "#0B0F0C",
@@ -95,12 +98,21 @@ export default function SiteFooter() {
           {/* Col 1 — Brand */}
           <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
             <Link href="/" style={{ display: "inline-block", marginBottom: "20px" }}>
-              <Image
-                src="/images/logo-footer-wit.png"
-                alt="MOS-X"
-                width={1001} height={345}
-                style={{ height: "52px", width: "auto", objectFit: "contain" }}
-              />
+              {isZakelijk ? (
+                <Image
+                  src="/images/logo-mos-x-industrial-wit.png"
+                  alt="MOS-X Industrial"
+                  width={683} height={229}
+                  style={{ height: "46px", width: "auto", objectFit: "contain" }}
+                />
+              ) : (
+                <Image
+                  src="/images/logo-footer-wit.png"
+                  alt="MOS-X"
+                  width={1001} height={345}
+                  style={{ height: "52px", width: "auto", objectFit: "contain" }}
+                />
+              )}
             </Link>
             <p style={{
               fontSize: "15px",
@@ -148,6 +160,7 @@ export default function SiteFooter() {
             <span style={colTitle}>Navigatie</span>
             <FLink href="/">Home</FLink>
             <FLink href="/realisaties">Realisaties</FLink>
+            <FLink href="/zakelijk">Zakelijk</FLink>
             <FLink href="/kennisbank">Kennisbank</FLink>
             <FLink href="/over-ons">Over ons</FLink>
             <FLink href="/contact">Contact</FLink>

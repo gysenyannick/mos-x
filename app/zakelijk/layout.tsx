@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   openGraph: { title: "Zakelijk | MOS-X", description: "Dakontmossing, dakcoating en onderhoud voor bedrijven, syndici en vastgoedbeheerders. Offerte op maat per gebouw, factuur op firma.", url: "/zakelijk" },
 };
 
-// Voorlopig offline: de B2B-pagina's geven een 404 tot ze terug live mogen.
-const B2B_ONLINE = false;
+// Zet op false om de B2B-pagina's weer offline te halen (ze geven dan een 404).
+const B2B_ONLINE = true;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   if (!B2B_ONLINE) notFound();

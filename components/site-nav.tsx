@@ -238,7 +238,7 @@ export default function SiteNav() {
             <Image
               src={logo.src} alt={logo.alt}
               width={logo.width} height={logo.height}
-              style={{ height: isZakelijk ? "32px" : "28px", width: "auto", objectFit: "contain" }}
+              style={{ height: isZakelijk ? "25px" : "28px", width: "auto", objectFit: "contain" }}
               priority
             />
           </Link>
@@ -469,7 +469,7 @@ export default function SiteNav() {
         <div className="mm-paneel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mm-kop">
             <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Naar de homepage">
-              <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} style={{ height: isZakelijk ? "38px" : "34px", width: "auto", objectFit: "contain" }} />
+              <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} style={{ height: isZakelijk ? "30px" : "34px", width: "auto", objectFit: "contain" }} />
             </Link>
             <button type="button" className="mm-sluit" onClick={() => setMobileOpen(false)} aria-label="Menu sluiten"><X size={20} /></button>
           </div>
