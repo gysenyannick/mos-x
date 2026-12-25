@@ -18,6 +18,14 @@ const diensten: MegaItem[] = [
 ];
 
 
+/** Kleinere klussen: rustig naast de vier hoofddiensten in het megamenu. */
+const extraDiensten = [
+  "Kleine dakherstellingen",
+  "Dakgootreiniging",
+  "Gevelreiniging",
+  "Terras- en opritreiniging",
+];
+
 const links = [
   { label: "Realisaties", href: "/realisaties" },
 ];
@@ -163,6 +171,20 @@ export default function SiteNav() {
         .nav-mk-naam { display: flex; align-items: baseline; gap: 8px; margin: 12px 2px 2px; white-space: nowrap; font: 700 15px var(--font-montserrat), system-ui, sans-serif; letter-spacing: -0.01em; transition: color .15s ease; }
         .nav-mk-naam small { font: 400 13px var(--font-inter), system-ui, sans-serif; letter-spacing: 0; color: #8E8E89; }
         .nav-mk:hover .nav-mk-naam { color: #7AB54E; }
+        .nav-mega-extra-in { grid-template-columns: minmax(0, 1fr) 206px; gap: 22px; }
+        .nav-extra { align-self: stretch; padding: 4px 0 4px 22px; border-left: 1px solid #E5E7EB; }
+        .nav-extra p { margin: 0 0 10px; font: 700 11.5px var(--font-montserrat), system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #8E8E89; }
+        .nav-extra ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+        .nav-extra a { display: block; white-space: nowrap; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; font: 500 13.5px/1.35 var(--font-inter), system-ui, sans-serif; color: #545454; text-decoration: none; transition: color .15s ease, background-color .15s ease; }
+        .nav-extra a:hover { color: #7AB54E; background: #F7F8F6; }
+        .nav-extra a:active { background: #F2F8EC; }
+        .nav-extra a:focus-visible { outline: 2px solid #9BCB6C; outline-offset: 0; }
+        @media (max-width: 1279px) {
+          .nav-mega-extra-in { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+          .nav-extra { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; row-gap: 4px; padding: 16px 0 0; border-left: 0; border-top: 1px solid #E5E7EB; }
+          .nav-extra p { margin: 0 6px 0 0; }
+          .nav-extra ul { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
+        }
         .nav-uit-kolom { display: grid; grid-template-rows: 1fr; gap: 12px; }
         .nav-uit { position: relative; width: 100%; border: 0; margin: 0; text-align: left; cursor: pointer; font: inherit; align-items: flex-start; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; padding: 18px; border-radius: 14px; text-decoration: none; color: #FFFFFF; background: #0B0F0C; }
         .nav-uit img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: transform .5s ease, opacity .3s ease; }
@@ -499,7 +521,7 @@ export default function SiteNav() {
 function MegaMenu({ items, sluit }: { items: MegaItem[]; sluit: () => void }) {
   return (
     <div className="nav-mega">
-      <div className="nav-mega-in">
+      <div className="nav-mega-in nav-mega-extra-in">
         <div className="nav-mega-kaarten">
           {items.map((d) => (
             <Link key={d.naam + d.href} href={d.href} className="nav-mk" onClick={sluit}>
@@ -510,6 +532,14 @@ function MegaMenu({ items, sluit }: { items: MegaItem[]; sluit: () => void }) {
               <span className="nav-mk-naam"><span><Tm t={d.naam} /></span>{d.dienst && <small>{d.dienst}</small>}</span>
             </Link>
           ))}
+        </div>
+        <div className="nav-extra">
+          <p>Ook mogelijk</p>
+          <ul>
+            {extraDiensten.map((naam) => (
+              <li key={naam}><Link href="/contact" onClick={sluit}>{naam}</Link></li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
