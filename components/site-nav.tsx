@@ -79,6 +79,11 @@ export default function SiteNav() {
   const navRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const isDakzorg = pathname === "/diensten/onderhoudsplan";
+  // Op de zakelijke pagina's toont de header het MOS-X Industrial-logo.
+  const isZakelijk = pathname?.startsWith("/zakelijk") ?? false;
+  const logo = isZakelijk
+    ? { src: "/images/logo-mos-x-industrial.png", alt: "MOS-X Industrial", width: 683, height: 229 }
+    : { src: "/images/logo-header.png", alt: "MOS-X", width: 900, height: 386 };
 
   // Gsm-menu: de pagina eronder scrolt niet mee, Escape sluit het menu
   useEffect(() => {
@@ -231,9 +236,9 @@ export default function SiteNav() {
           {/* Logo */}
           <Link href="/" style={{ display: "flex", alignItems: "center", flexShrink: 0, marginRight: "24px" }}>
             <Image
-              src="/images/logo-header.png" alt="MOS-X"
-              width={900} height={386}
-              style={{ height: "28px", width: "auto", objectFit: "contain" }}
+              src={logo.src} alt={logo.alt}
+              width={logo.width} height={logo.height}
+              style={{ height: isZakelijk ? "32px" : "28px", width: "auto", objectFit: "contain" }}
               priority
             />
           </Link>
@@ -464,7 +469,7 @@ export default function SiteNav() {
         <div className="mm-paneel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mm-kop">
             <Link href="/" onClick={() => setMobileOpen(false)} aria-label="Naar de homepage">
-              <Image src="/images/logo-header.png" alt="MOS-X" width={900} height={386} style={{ height: "34px", width: "auto", objectFit: "contain" }} />
+              <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} style={{ height: isZakelijk ? "38px" : "34px", width: "auto", objectFit: "contain" }} />
             </Link>
             <button type="button" className="mm-sluit" onClick={() => setMobileOpen(false)} aria-label="Menu sluiten"><X size={20} /></button>
           </div>
